@@ -35,11 +35,13 @@ internal sealed class WebAppOfferBannerWindow : Window
 
     private readonly Border _cardBg;
     private readonly TextBlock _offerText;
+    private readonly CheckBox _rememberBox;
+
+    public bool RememberChoice => _rememberBox.IsChecked == true;
 
     public event Action? StayClicked;
     public event Action? HorizonClicked;
     public event Action? BrowserClicked;
-    public event Action? NeverClicked;
     public event Action? DismissClicked;
 
     public WebAppOfferBannerWindow(Window owner)
@@ -104,10 +106,19 @@ internal sealed class WebAppOfferBannerWindow : Window
         DockPanel.SetDock(btnBrowser, Dock.Left);
         dock.Children.Add(btnBrowser);
 
-        var btnNever = MakeButton("Don't ask again", accent: false, subtle: true);
-        btnNever.Click += (_, _) => NeverClicked?.Invoke();
-        DockPanel.SetDock(btnNever, Dock.Left);
-        dock.Children.Add(btnNever);
+        _rememberBox = new CheckBox
+        {
+            Content = "Remember my choice",
+            FontSize = 11.5,
+            Foreground = new SolidColorBrush(Color.FromRgb(0xF3, 0xF4, 0xF6)),
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(4, 0, 10, 0),
+            Cursor = System.Windows.Input.Cursors.Hand
+        };
+        DockPanel.SetDock(_rememberBox, Dock.Left);
+        dock.Children.Add(_rememberBox);
+
+
 
         var btnDismiss = MakeButton("\u2715", accent: false, subtle: true);
         btnDismiss.Margin = new Thickness(6, 0, 0, 0);

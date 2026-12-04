@@ -1124,6 +1124,14 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         ChkWebAppDesktop.IsChecked  = s.WebAppShortcutDesktop;
         ChkWebAppStartMenu.IsChecked = s.WebAppShortcutStartMenu;
         ChkWebAppOffer.IsChecked = s.WebAppOfferOnLeave;
+        foreach (ComboBoxItem webAppDefaultOption in CboWebAppDefault.Items)
+        {
+            if (webAppDefaultOption.Tag?.ToString() == s.WebAppOfferDefaultAction.ToString())
+            {
+                CboWebAppDefault.SelectedItem = webAppDefaultOption;
+                break;
+            }
+        }
         ChkDebugLogging.IsChecked = s.DebugLogging;
         RefreshWebApps();
         ChkSessionRestore.IsChecked      = s.ShowSessionRestore;
@@ -1419,6 +1427,8 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         s.WebAppShortcutDesktop   = ChkWebAppDesktop.IsChecked   == true;
         s.WebAppShortcutStartMenu = ChkWebAppStartMenu.IsChecked == true;
         s.WebAppOfferOnLeave = ChkWebAppOffer.IsChecked == true;
+        if (CboWebAppDefault.SelectedItem is ComboBoxItem webAppDefaultItem && int.TryParse(webAppDefaultItem.Tag?.ToString(), out var webAppDefaultValue))
+            s.WebAppOfferDefaultAction = webAppDefaultValue;
         s.DebugLogging = ChkDebugLogging.IsChecked == true;
         s.ShowSessionRestore  = ChkSessionRestore.IsChecked     == true;
         s.AutoRestoreSession        = ChkAutoRestoreSession.IsChecked  == true;

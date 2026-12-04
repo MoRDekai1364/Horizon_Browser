@@ -36,6 +36,15 @@ public partial class WebAppManagerWindow : Window
         TxtUrl.Text = manifest?.StartUrl ?? "";
         TxtName.Text = name;
         ChkOffer.IsChecked = SettingsService.Current.WebAppOfferOnLeave;
+        foreach (System.Windows.Controls.ComboBoxItem offerDefaultOption in CboOfferDefault.Items)
+        {
+            if (offerDefaultOption.Tag?.ToString() == SettingsService.Current.WebAppOfferDefaultAction.ToString())
+            {
+                CboOfferDefault.SelectedItem = offerDefaultOption;
+                break;
+            }
+        }
+        CboOfferDefault.SelectionChanged += CboOfferDefault_SelectionChanged;
         ChkShareTarget.IsChecked = manifest?.RegisterInShareMenu == true;
 
         _policy = WebAppAccessService.Load(_id);
@@ -255,6 +264,15 @@ public partial class WebAppManagerWindow : Window
     {
         SettingsService.Current.WebAppOfferOnLeave = ChkOffer.IsChecked == true;
         SettingsService.Save();
+    }
+
+    private void CboOfferDefault_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (CboOfferDefault.SelectedItem is System.Windows.Controls.ComboBoxItem item && int.TryParse(item.Tag?.ToString(), out var value))
+        {
+            SettingsService.Current.WebAppOfferDefaultAction = value;
+            SettingsService.Save();
+        }
     }
 
     private void ChkShareTarget_Click(object sender, RoutedEventArgs e)

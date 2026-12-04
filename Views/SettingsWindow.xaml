@@ -712,7 +712,14 @@
                         <CheckBox x:Name="ChkWebAppStartMenu" Content="Create Start Menu shortcut when installing a Web App" Foreground="{StaticResource Brush_Text}" Margin="0,10"
                                   ToolTip="Adds a shortcut for the installed Web App to the Start Menu (Horizon Web Apps folder)."/>
                         <CheckBox x:Name="ChkWebAppOffer" Content="Ask what to do when a link leaves a Web App's site" Foreground="{StaticResource Brush_Text}" Margin="0,10"
-                                  ToolTip="Shows a bar offering to stay in the window, open in Horizon, or open in your default browser. Turn off to always stay in the window."/>
+                                  ToolTip="Shows a bar offering to stay in the window, open in Horizon, or open in your default browser. Turn off to always use the default action below."/>
+                        <TextBlock Text="Default action when asking is off" Foreground="{StaticResource Brush_Text}" Margin="0,6,0,0"/>
+                        <ComboBox x:Name="CboWebAppDefault" Height="30" Margin="0,5,0,5"
+                                  ToolTip="Used when a link leaves a Web App's site and the question is turned off.">
+                            <ComboBoxItem Content="Stay in the window" Tag="0"/>
+                            <ComboBoxItem Content="Open in Horizon" Tag="1"/>
+                            <ComboBoxItem Content="Open in default browser" Tag="2"/>
+                        </ComboBox>
 
                         <TextBlock Text="Installed Web Apps" Foreground="{StaticResource Brush_Text}" FontWeight="SemiBold" Margin="0,18,0,6"/>
                         <ListBox x:Name="LstWebApps" Height="150" Background="#101010" BorderBrush="#2a2a2a" BorderThickness="1"

@@ -435,7 +435,14 @@ public partial class WebAppWindow : Window
             }
 
             if (IsInScope(uri)) return;
-            if (!SettingsService.Current.WebAppOfferOnLeave) return;
+            if (!SettingsService.Current.WebAppOfferOnLeave)
+            {
+                var savedAction = (WebAppLinkAction)SettingsService.Current.WebAppOfferDefaultAction;
+                if (savedAction == WebAppLinkAction.SameWindow) return;
+                e.Cancel = true;
+                OpenLink(e.Uri, savedAction);
+                return;
+            }
 
             e.Cancel = true;
             ShowOffer(e.Uri);
@@ -458,9 +465,15 @@ public partial class WebAppWindow : Window
                     return;
                 }
 
-                if (!IsInScope(uri) && SettingsService.Current.WebAppOfferOnLeave)
+                if (!IsInScope(uri))
                 {
-                    ShowOffer(url);
+                    if (SettingsService.Current.WebAppOfferOnLeave)
+                    {
+                        ShowOffer(url);
+                        return;
+                    }
+
+                    OpenLink(url, (WebAppLinkAction)SettingsService.Current.WebAppOfferDefaultAction);
                     return;
                 }
 
@@ -484,10 +497,10 @@ public partial class WebAppWindow : Window
             if (_offerBannerWindow == null)
             {
                 _offerBannerWindow = new WebAppOfferBannerWindow(this);
-                _offerBannerWindow.StayClicked += () => ResolveOffer(WebAppLinkAction.SameWindow, false);
-                _offerBannerWindow.HorizonClicked += () => ResolveOffer(WebAppLinkAction.Horizon, false);
-                _offerBannerWindow.BrowserClicked += () => ResolveOffer(WebAppLinkAction.SystemBrowser, false);
-                _offerBannerWindow.NeverClicked += () => ResolveOffer(WebAppLinkAction.SameWindow, true);
+                _offerBannerWindow.StayClicked += () => ResolveOffer(WebAppLinkAction.SameWindow, false, _offerBannerWindow?.RememberChoice == true);
+                _offerBannerWindow.HorizonClicked += () => ResolveOffer(WebAppLinkAction.Horizon, false, _offerBannerWindow?.RememberChoice == true);
+                _offerBannerWindow.BrowserClicked += () => ResolveOffer(WebAppLinkAction.SystemBrowser, false, _offerBannerWindow?.RememberChoice == true);
+
                 _offerBannerWindow.DismissClicked += () =>
                 {
                     _pendingOfferUrl = null;
@@ -500,12 +513,13 @@ public partial class WebAppWindow : Window
         catch
         {
             OfferText.Text = msg;
+            ChkOfferRemember.IsChecked = false;
             OfferBar.Visibility = Visibility.Visible;
         }
         LogService.Write(LogTag, "Offer shown for: " + url);
     }
 
-    private void ResolveOffer(WebAppLinkAction action, bool neverAskAgain)
+    private void ResolveOffer(WebAppLinkAction action, bool neverAskAgain, bool remember = false)
     {
         string? url = _pendingOfferUrl;
         _pendingOfferUrl = null;
@@ -515,18 +529,25 @@ public partial class WebAppWindow : Window
         if (neverAskAgain)
         {
             SettingsService.Current.WebAppOfferOnLeave = false;
+            SettingsService.Current.WebAppOfferDefaultAction = (int)WebAppLinkAction.SameWindow;
             SettingsService.Save();
             LogService.Write(LogTag, "Offer permanently disabled by user.");
+        }
+        else if (remember)
+        {
+            SettingsService.Current.WebAppOfferOnLeave = false;
+            SettingsService.Current.WebAppOfferDefaultAction = (int)action;
+            SettingsService.Save();
+            LogService.Write(LogTag, "Default link action saved: " + action);
         }
 
         if (string.IsNullOrEmpty(url)) return;
         OpenLink(url, action);
     }
 
-    private void BtnOfferStay_Click(object sender, RoutedEventArgs e) => ResolveOffer(WebAppLinkAction.SameWindow, false);
-    private void BtnOfferHorizon_Click(object sender, RoutedEventArgs e) => ResolveOffer(WebAppLinkAction.Horizon, false);
-    private void BtnOfferBrowser_Click(object sender, RoutedEventArgs e) => ResolveOffer(WebAppLinkAction.SystemBrowser, false);
-    private void BtnOfferNever_Click(object sender, RoutedEventArgs e) => ResolveOffer(WebAppLinkAction.SameWindow, true);
+    private void BtnOfferStay_Click(object sender, RoutedEventArgs e) => ResolveOffer(WebAppLinkAction.SameWindow, false, ChkOfferRemember.IsChecked == true);
+    private void BtnOfferHorizon_Click(object sender, RoutedEventArgs e) => ResolveOffer(WebAppLinkAction.Horizon, false, ChkOfferRemember.IsChecked == true);
+    private void BtnOfferBrowser_Click(object sender, RoutedEventArgs e) => ResolveOffer(WebAppLinkAction.SystemBrowser, false, ChkOfferRemember.IsChecked == true);
 
     private void OpenLink(string url, WebAppLinkAction start)
     {

@@ -165,9 +165,8 @@
                         Content="Open in Horizon" Click="BtnOfferHorizon_Click"/>
                 <Button x:Name="BtnOfferBrowser" DockPanel.Dock="Left" Style="{StaticResource OfferButton}"
                         Content="Default browser" Click="BtnOfferBrowser_Click"/>
-                <Button x:Name="BtnOfferNever" DockPanel.Dock="Left" Style="{StaticResource OfferButton}"
-                        Background="Transparent" BorderThickness="0" Foreground="#9CA3AF"
-                        Content="Don't ask again" Click="BtnOfferNever_Click"/>
+                <CheckBox x:Name="ChkOfferRemember" DockPanel.Dock="Left" Content="Remember my choice"
+                          Foreground="#E5EDF7" FontSize="12" VerticalAlignment="Center" Margin="4,0,10,0"/>
                 <TextBlock x:Name="OfferText" VerticalAlignment="Center" Foreground="#E5EDF7"
                            FontSize="12.5" TextTrimming="CharacterEllipsis" Margin="4,0,4,0"/>
             </DockPanel>

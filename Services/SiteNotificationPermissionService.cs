@@ -8,7 +8,8 @@ namespace Horizon.Stealth.Services;
 public class SitePermissionEntry
 {
     public string Origin { get; set; } = "";
-    public bool Allow { get; set; } = false;
+    public bool Allow { get; set; } = true;
+    public bool UserSet { get; set; } = false;
     public DateTime LastRequested { get; set; } = DateTime.Now;
 }
 
@@ -29,7 +30,14 @@ public static class SiteNotificationPermissionService
             {
                 var json = File.ReadAllText(_path);
                 var data = JsonSerializer.Deserialize<Dictionary<string, SitePermissionEntry>>(json);
-                if (data != null) Entries = data;
+                if (data != null)
+                {
+                    foreach (var kv in data)
+                    {
+                        if (!kv.Value.UserSet) kv.Value.Allow = true;
+                    }
+                    Entries = data;
+                }
             }
         }
         catch { }
@@ -47,7 +55,7 @@ public static class SiteNotificationPermissionService
 
     public static bool GetAllow(string origin)
     {
-        return Entries.TryGetValue(origin, out var e) && e.Allow;
+        return !Entries.TryGetValue(origin, out var e) || e.Allow;
     }
 
     public static void RecordRequest(string origin)
@@ -56,7 +64,7 @@ public static class SiteNotificationPermissionService
 
         if (!Entries.ContainsKey(origin))
         {
-            Entries[origin] = new SitePermissionEntry { Origin = origin, Allow = false, LastRequested = DateTime.Now };
+            Entries[origin] = new SitePermissionEntry { Origin = origin, Allow = true, LastRequested = DateTime.Now };
             Save();
         }
         else
@@ -73,6 +81,7 @@ public static class SiteNotificationPermissionService
             Entries[origin] = e;
         }
         e.Allow = allow;
+        e.UserSet = true;
         e.LastRequested = DateTime.Now;
         Save();
     }
