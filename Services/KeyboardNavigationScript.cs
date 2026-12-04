@@ -30,11 +30,14 @@ public static class KeyboardNavigationScript
     if (window.__hzKeyboardNavInitialized) return;
     window.__hzKeyboardNavInitialized = true;
 
-    const HINT_CHARS = 'SADFJKLEWCMPGH';
-    // Web elements use prefixes S, A, D, F, K, L, C, M, P, G (10 prefixes * 14 = 140 two-letter codes)
+    // Clustered around 'S' on QWERTY so designations stay close together:
+    // SA, SQ, SW, SE, SD, SX, SZ, SC, SF, SR, ST, SG, SV, SB, SS
+    const HINT_CHARS = 'AQWEDXZCFRTGVBS';
+    const ALLOWED_KEYS = 'AQWEDXZCFRTGVBSHJKLMP';
+    // Web elements use left-hand prefixes (13 * 15 = 195 two-letter codes)
     // Reserved for Native Header: H, J
     // Reserved for Native Sidebar: W, E
-    const WEB_PREFIXES = ['S', 'A', 'D', 'F', 'K', 'L', 'C', 'M', 'P', 'G'];
+    const WEB_PREFIXES = ['S', 'A', 'D', 'F', 'Q', 'R', 'C', 'X', 'Z', 'G', 'V', 'B', 'T'];
     const NATIVE_PREFIXES = ['H', 'J', 'W', 'E'];
 
     let isHintsActive = false;
@@ -45,6 +48,8 @@ public static class KeyboardNavigationScript
     let hud = null;
     let isTabDown = false;
     let lastTabTimestamp = 0;
+    let domObserver = null;
+    let refreshTimer = null;
 
     const CSS = `
         #hz-hints-container {
@@ -170,7 +175,34 @@ public static class KeyboardNavigationScript
             }
         } catch (e) {}
 
-        return Array.from(set);
+        const results = Array.from(set);
+
+        // Synthetic hint targets for browser scrollbar arrows (top/bottom right, left/right bottom)
+        const docEl = document.scrollingElement || document.documentElement || document.body;
+        if (docEl) {
+            if (docEl.scrollHeight > window.innerHeight + 4) {
+                results.push({
+                    __hzScrollAction: 'up',
+                    __hzRect: { top: 2, left: Math.max(0, window.innerWidth - 28) }
+                });
+                results.push({
+                    __hzScrollAction: 'down',
+                    __hzRect: { top: Math.max(0, window.innerHeight - 22), left: Math.max(0, window.innerWidth - 28) }
+                });
+            }
+            if (docEl.scrollWidth > window.innerWidth + 4) {
+                results.push({
+                    __hzScrollAction: 'left',
+                    __hzRect: { top: Math.max(0, window.innerHeight - 22), left: 2 }
+                });
+                results.push({
+                    __hzScrollAction: 'right',
+                    __hzRect: { top: Math.max(0, window.innerHeight - 22), left: Math.max(0, window.innerWidth - 56) }
+                });
+            }
+        }
+
+        return results;
     }
 
     function generateKeySequence(count) {
@@ -197,7 +229,7 @@ public static class KeyboardNavigationScript
     }
 
     function createBadge(key, el) {
-        const rect = el.getBoundingClientRect();
+        const rect = el.__hzRect ? el.__hzRect : el.getBoundingClientRect();
         const marker = document.createElement('div');
         marker.className = 'hz-hint-marker';
         marker.dataset.key = key;
@@ -244,19 +276,118 @@ public static class KeyboardNavigationScript
             currentHints.push({ key, element: el, marker });
         }
 
-        hud = document.createElement('div');
-        hud.className = 'hz-hint-hud';
-        hud.textContent = isStickyMode
-            ? 'Permanent Keyboard Nav \u2014 Tab+` to exit'
-            : 'Open link in current tab.';
-        container.appendChild(hud);
+        if (window === window.top) {
+            hud = document.createElement('div');
+            hud.className = 'hz-hint-hud';
+            hud.textContent = isStickyMode
+                ? 'Permanent Keyboard Nav \u2014 Tab+` to exit'
+                : 'Open link in current tab.';
+            container.appendChild(hud);
+        }
 
         (document.body || document.documentElement).appendChild(container);
+        startLiveWatchers();
 
         if (notifyHost !== false) {
             try {
                 window.chrome?.webview?.postMessage({ type: 'hzHintToggle', sticky: isStickyMode, active: true });
             } catch (e) {}
+            broadcastNavSync('activate', isStickyMode);
+        }
+    }
+
+    function broadcastNavSync(action, sticky) {
+        const msg = { __hzNavSync: action, sticky: !!sticky };
+        try {
+            if (window.top && window.top !== window) {
+                window.top.postMessage(msg, '*');
+            } else {
+                for (let i = 0; i < window.frames.length; i++) {
+                    try { window.frames[i].postMessage(msg, '*'); } catch (e) {}
+                }
+            }
+        } catch (e) {}
+    }
+
+    window.addEventListener('message', (e) => {
+        const d = e && e.data;
+        if (!d || typeof d !== 'object' || !d.__hzNavSync) return;
+        if (window === window.top) {
+            for (let i = 0; i < window.frames.length; i++) {
+                try {
+                    if (window.frames[i] !== e.source) {
+                        window.frames[i].postMessage(d, '*');
+                    }
+                } catch (err) {}
+            }
+        } else {
+            for (let i = 0; i < window.frames.length; i++) {
+                try { window.frames[i].postMessage(d, '*'); } catch (err) {}
+            }
+        }
+        if (d.__hzNavSync === 'exit') {
+            exitHints(false);
+        } else if (d.__hzNavSync === 'activate') {
+            activateHints(!!d.sticky, false);
+        }
+    });
+
+    function isOwnHintNode(node) {
+        if (!node) return false;
+        const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+        if (!el) return false;
+        return el.id === 'hz-hints-container' || el.id === 'hz-hints-style' || !!(el.closest && el.closest('#hz-hints-container'));
+    }
+
+    function scheduleRefresh(delayMs) {
+        if (!isHintsActive || document.hidden) return;
+        if (refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => {
+            refreshTimer = null;
+            if (isHintsActive && !document.hidden) {
+                const prevQuery = currentQuery;
+                activateHints(isStickyMode, false);
+                if (prevQuery.length > 0 && currentHints.some(h => stringStartsWith(h.key, prevQuery))) {
+                    currentQuery = prevQuery;
+                    filterHints();
+                }
+            }
+        }, delayMs);
+    }
+
+    function startLiveWatchers() {
+        stopLiveWatchers();
+        const root = document.body || document.documentElement;
+        if (!root || typeof MutationObserver === 'undefined') return;
+        domObserver = new MutationObserver((mutations) => {
+            if (!isHintsActive || document.hidden) return;
+            for (let i = 0; i < mutations.length; i++) {
+                const m = mutations[i];
+                if (!isOwnHintNode(m.target)) {
+                    if (m.type === 'childList' && m.addedNodes.length === 0 && m.removedNodes.length === 0) continue;
+                    scheduleRefresh(250);
+                    return;
+                }
+            }
+        });
+        try {
+            domObserver.observe(root, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['style', 'class', 'hidden', 'open', 'aria-expanded', 'aria-hidden', 'disabled']
+            });
+        } catch (e) {}
+    }
+
+    function stopLiveWatchers() {
+        if (refreshTimer) {
+            clearTimeout(refreshTimer);
+            refreshTimer = null;
+        }
+        if (domObserver) {
+            try { domObserver.disconnect(); } catch (e) {}
+            domObserver = null;
         }
     }
 
@@ -266,12 +397,19 @@ public static class KeyboardNavigationScript
     }
 
     function exitHints(notifyHost) {
+        stopLiveWatchers();
         isHintsActive = false;
         isStickyMode = false;
         currentQuery = '';
         currentHints = [];
         try { sessionStorage.removeItem('__hzStickyNav'); } catch (e) {}
 
+        try {
+            const stale = document.querySelectorAll('#hz-hints-container');
+            for (let i = 0; i < stale.length; i++) {
+                if (stale[i].parentNode) stale[i].parentNode.removeChild(stale[i]);
+            }
+        } catch (e) {}
         if (container && container.parentNode) {
             container.parentNode.removeChild(container);
         }
@@ -282,6 +420,7 @@ public static class KeyboardNavigationScript
             try {
                 window.chrome?.webview?.postMessage({ type: 'hzHintExited' });
             } catch (e) {}
+            broadcastNavSync('exit', false);
         }
     }
 
@@ -314,7 +453,16 @@ public static class KeyboardNavigationScript
     function triggerElement(el) {
         if (!el) return;
 
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable) {
+        if (el.__hzScrollAction) {
+            const dy = Math.max(120, Math.round(window.innerHeight * 0.35));
+            const dx = Math.max(120, Math.round(window.innerWidth * 0.35));
+            const opts = { behavior: 'smooth', top: 0, left: 0 };
+            if (el.__hzScrollAction === 'up') opts.top = -dy;
+            else if (el.__hzScrollAction === 'down') opts.top = dy;
+            else if (el.__hzScrollAction === 'left') opts.left = -dx;
+            else if (el.__hzScrollAction === 'right') opts.left = dx;
+            try { window.scrollBy(opts); } catch (e) { window.scrollBy(opts.left, opts.top); }
+        } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable) {
             el.focus();
             if (typeof el.select === 'function' && el.tagName === 'INPUT') {
                 try { el.select(); } catch (e) {}
@@ -432,7 +580,7 @@ public static class KeyboardNavigationScript
 
             if (e.key && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
                 const char = e.key.toUpperCase();
-                if (HINT_CHARS.includes(char)) {
+                if (ALLOWED_KEYS.includes(char)) {
                     e.preventDefault();
                     e.stopImmediatePropagation();
                     try {
@@ -451,6 +599,11 @@ public static class KeyboardNavigationScript
             isTabDown = false;
         }
     }, true);
+
+    // Refresh hints when mouse clicks, scrolling, or resizing alter visible UI while hints are active
+    window.addEventListener('click', () => { if (isHintsActive) scheduleRefresh(80); }, true);
+    window.addEventListener('scroll', () => { if (isHintsActive) scheduleRefresh(60); }, true);
+    window.addEventListener('resize', () => { if (isHintsActive) scheduleRefresh(80); });
 
     // Automatic sticky re-scan on SPA navigation (YouTube, Netflix, etc.)
     window.addEventListener('popstate', () => { if (isStickyMode) setTimeout(refreshHints, 200); });
@@ -491,7 +644,7 @@ public static class KeyboardNavigationScript
             }
         } else if (typeof key === 'string' && key.length === 1) {
             const char = key.toUpperCase();
-            if (HINT_CHARS.includes(char)) {
+            if (ALLOWED_KEYS.includes(char)) {
                 currentQuery += char;
                 handleQueryMatch();
             }

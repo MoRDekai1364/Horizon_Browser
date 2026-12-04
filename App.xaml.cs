@@ -463,19 +463,25 @@ public partial class App : Application
             try { parent = System.Diagnostics.Process.GetProcessById(parentPid); }
             catch { }
 
-            bool gone = parent == null;
-            while (!gone)
+            if (parent != null)
             {
-                await System.Threading.Tasks.Task.Delay(1500);
-                try { gone = parent!.HasExited; }
-                catch { gone = true; }
-
-                if (!gone && !WebAppJournalService.JournalExists(parentPid))
+                using var exitCts = new System.Threading.CancellationTokenSource();
+                var waitExitTask = parent.WaitForExitAsync(exitCts.Token);
+                while (!waitExitTask.IsCompleted)
                 {
-                    LogService.Write("BOOT", "Standby: parent has no Web Apps left. Watcher exiting.");
-                    GC.KeepAlive(claim);
-                    Shutdown();
-                    return;
+                    var completed = await System.Threading.Tasks.Task.WhenAny(
+                        waitExitTask,
+                        System.Threading.Tasks.Task.Delay(1500));
+                    if (completed == waitExitTask) break;
+
+                    if (!WebAppJournalService.JournalExists(parentPid))
+                    {
+                        exitCts.Cancel();
+                        LogService.Write("BOOT", "Standby: parent has no Web Apps left. Watcher exiting.");
+                        GC.KeepAlive(claim);
+                        Shutdown();
+                        return;
+                    }
                 }
             }
             GC.KeepAlive(claim);
@@ -491,11 +497,11 @@ public partial class App : Application
 
             LogService.Write("BOOT", $"Standby: parent {parentPid} ended unexpectedly. Restoring {entries.Count} Web App window(s).");
 
-            if (BackgroundKeepAliveService.TryActivateExistingInstance("PING"))
+            if (WebAppHostService.IsHostRunning())
             {
                 foreach (var entry in entries)
-                    BackgroundKeepAliveService.TryActivateExistingInstance("OPENWEBAPP:" + entry.Id);
-                LogService.Write("BOOT", "Standby: another Horizon instance is running. Forwarded the Web Apps to it.");
+                    WebAppHostService.TrySendToHost(entry.Id);
+                LogService.Write("BOOT", "Standby: another Web App host is running. Forwarded the Web Apps to it.");
                 Shutdown();
                 return;
             }
@@ -503,11 +509,11 @@ public partial class App : Application
             bool isHost = WebAppHostService.TryBecomeHost();
             for (int i = 0; !isHost && i < 10; i++)
             {
-                await System.Threading.Tasks.Task.Delay(500);
-                if (BackgroundKeepAliveService.TryActivateExistingInstance("PING"))
+                await System.Threading.Tasks.Task.Delay(200);
+                if (WebAppHostService.IsHostRunning())
                 {
                     foreach (var entry in entries)
-                        BackgroundKeepAliveService.TryActivateExistingInstance("OPENWEBAPP:" + entry.Id);
+                        WebAppHostService.TrySendToHost(entry.Id);
                     LogService.Write("BOOT", "Standby: another host took over. Forwarded the Web Apps to it.");
                     Shutdown();
                     return;
@@ -538,7 +544,6 @@ public partial class App : Application
             catch (Exception ex) { LogService.RecordCrash(ex, "Standby ApplyTheme"); }
 
             _ = HorizonEnvironment.InitializeAsync();
-            BackgroundKeepAliveService.OnMainWindowRequested = ShowNewMainWindow;
 
             int opened = WebAppHostService.RestoreHost(entries);
             ShutdownMode = ShutdownMode.OnLastWindowClose;
@@ -618,7 +623,7 @@ public partial class App : Application
                 MessageBoxResult.No);
             if (answer != MessageBoxResult.Yes) return;
 
-            if (BackgroundKeepAliveService.TryActivateExistingInstance("CLOSEWEBAPP:" + id))
+            if (WebAppHostService.TrySendCloseToHost(id) || BackgroundKeepAliveService.TryActivateExistingInstance("CLOSEWEBAPP:" + id))
                 System.Threading.Thread.Sleep(800);
 
             var errors = new List<string>();
@@ -649,13 +654,6 @@ public partial class App : Application
             }
 
             WebAppHostService.AllowForeground();
-
-            if (BackgroundKeepAliveService.TryActivateExistingInstance("OPENWEBAPP:" + webAppId))
-            {
-                LogService.Write("BOOT", $"WebApp {webAppId} routed to the running Horizon.");
-                Shutdown();
-                return;
-            }
 
             bool routed = WebAppHostService.TrySendToHost(webAppId);
             bool isHost = false;
@@ -695,7 +693,6 @@ public partial class App : Application
             catch (Exception ex) { LogService.RecordCrash(ex, "WebAppHost ApplyTheme"); }
 
             _ = HorizonEnvironment.InitializeAsync();
-            BackgroundKeepAliveService.OnMainWindowRequested = ShowNewMainWindow;
             WebAppHostService.StartHost(manifest);
         }
         catch (Exception ex)

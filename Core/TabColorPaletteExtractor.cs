@@ -240,15 +240,31 @@ public static class TabColorPaletteExtractor
         return Math.Sqrt(r * r + g * g + b * b);
     }
 
+    private static readonly object _logLock = new();
+
     private static void LogError(Exception ex)
     {
-        string tempLog = Path.Combine(Path.GetTempPath(), "extractor_error.log");
-        File.AppendAllText(tempLog, $"{DateTime.Now}: {ex.Message}{Environment.NewLine}");
-        try 
+        try
         {
             string targetDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
-            Directory.CreateDirectory(targetDir);
-            File.Copy(tempLog, Path.Combine(targetDir, "extractor_error.log"), true);
+            string logPath = Path.Combine(targetDir, "extractor_error.log");
+            string line = $"{DateTime.Now}: {ex.Message}{Environment.NewLine}";
+            _ = System.Threading.Tasks.Task.Run(() =>
+            {
+                lock (_logLock)
+                {
+                    try
+                    {
+                        Directory.CreateDirectory(targetDir);
+                        var fi = new FileInfo(logPath);
+                        if (fi.Exists && fi.Length > 256 * 1024)
+                            File.WriteAllText(logPath, line);
+                        else
+                            File.AppendAllText(logPath, line);
+                    }
+                    catch { }
+                }
+            });
         }
         catch { }
     }

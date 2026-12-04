@@ -5223,8 +5223,9 @@ public partial class MainWindow : Window
                         _isHeaderLockedOpen = false;
                     }
 
-                    bool isInteracting = _isDragging 
-                                      || Mouse.Captured != null 
+                    bool isInteracting = _isDragging
+                                      || isMouseDown
+                                      || Mouse.Captured != null
                                       || (HeaderContainer != null && HeaderContainer.IsKeyboardFocusWithin);
 
                     if (isInteracting)
@@ -10921,25 +10922,8 @@ return colors.length > 0 ? colors : null;
 
 
         if (SettingsService.Current.BackgroundKeepAliveEnabled)
-
-
-
             this.Close(); // triggers Closing → intercepted by BackgroundKeepAliveService
-
-
-
-        else if (WebAppHostService.OpenWindowCount > 0)
-
-
-
-            this.Close();
-
-
-
         else
-
-
-
             Application.Current.Shutdown();
 
 

@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Pipes;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using Horizon.Stealth.Views;
 
@@ -31,9 +33,9 @@ public sealed class WebAppJournalEntry
 public static class WebAppJournalService
 {
     private const string LogTag = "WEBAPP";
-    private const int TickMs = 3000;
-    private const int SnapshotEvery = 4;
-    private const int WatcherCheckEvery = 4;
+    private const int TickMs = 5000;
+    private const int SnapshotEvery = 12;
+    private const int WatcherCheckEvery = 3;
 
     private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true };
     private static readonly Dictionary<string, WebAppJournalEntry> Last = new(StringComparer.OrdinalIgnoreCase);
@@ -267,10 +269,15 @@ public static class WebAppHostService
     private const string LogTag = "WEBAPP";
     private const string MutexName = @"Local\Horizon.Stealth.WebAppHost";
 
+    private static string HostPipeName => ConfigService.IsDevMode
+        ? $"HorizonWebAppHost_Dev_{ConfigService.ProfileName}_v1"
+        : "HorizonWebAppHost_v1";
+
     private static readonly Dictionary<string, (WebAppManifest Manifest, WebAppWindow Window)> Windows =
         new(StringComparer.OrdinalIgnoreCase);
 
     private static Mutex? _mutex;
+    private static CancellationTokenSource? _hostPipeCts;
 
     public static bool IsHostProcess { get; private set; }
 
@@ -318,6 +325,12 @@ public static class WebAppHostService
 
     public static void CloseById(string id)
     {
+        if (!IsHostProcess)
+        {
+            TrySendCloseToHost(id);
+            return;
+        }
+
         var app = Application.Current;
         if (app == null) return;
 
@@ -333,10 +346,117 @@ public static class WebAppHostService
         catch { }
     }
 
+    private static bool TrySendCommandToHost(string command)
+    {
+        try
+        {
+            using var client = new NamedPipeClientStream(".", HostPipeName, PipeDirection.Out);
+            client.Connect(250);
+            using var w = new StreamWriter(client) { AutoFlush = true };
+            w.WriteLine(command);
+            return true;
+        }
+        catch { return false; }
+    }
+
     public static bool TrySendToHost(string id)
     {
         AllowForeground();
-        return BackgroundKeepAliveService.TryActivateExistingInstance("OPENWEBAPP:" + id);
+        return TrySendCommandToHost("OPENWEBAPP:" + id);
+    }
+
+    public static bool TrySendCloseToHost(string id)
+    {
+        return TrySendCommandToHost("CLOSEWEBAPP:" + id);
+    }
+
+    public static bool IsHostRunning() => TrySendCommandToHost("PING");
+
+    private static void SpawnHostProcess(string webAppId)
+    {
+        try
+        {
+            string exe = Environment.ProcessPath ?? "";
+            if (string.IsNullOrEmpty(exe) || !File.Exists(exe)) return;
+            if (string.Equals(Path.GetFileNameWithoutExtension(exe), "dotnet", StringComparison.OrdinalIgnoreCase)) return;
+
+            var sb = new StringBuilder();
+            sb.Append("--webapp-id=\"").Append(webAppId).Append('"');
+
+            if (ConfigService.IsDevMode)
+            {
+                foreach (var arg in Environment.GetCommandLineArgs().Skip(1))
+                {
+                    if (arg.Equals("--dev", StringComparison.OrdinalIgnoreCase) ||
+                        arg.StartsWith("--profile=", StringComparison.OrdinalIgnoreCase))
+                    {
+                        sb.Append(' ').Append(arg.Contains(' ') ? $"\"{arg}\"" : arg);
+                    }
+                }
+            }
+
+            Process.Start(new ProcessStartInfo(exe, sb.ToString()) { UseShellExecute = false })?.Dispose();
+            LogService.Write(LogTag, $"Spawned independent WebApp host process for {webAppId}.");
+        }
+        catch (Exception ex)
+        {
+            LogService.RecordCrash(ex, "WebAppHostService.SpawnHostProcess");
+        }
+    }
+
+    private static void StartHostPipeServer()
+    {
+        if (_hostPipeCts is { IsCancellationRequested: false }) return;
+
+        _hostPipeCts = new CancellationTokenSource();
+        var token = _hostPipeCts.Token;
+
+        Task.Run(async () =>
+        {
+            while (!token.IsCancellationRequested)
+            {
+                try
+                {
+                    using var server = new NamedPipeServerStream(
+                        HostPipeName, PipeDirection.In, 1,
+                        PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+
+                    await server.WaitForConnectionAsync(token);
+                    using var reader = new StreamReader(server);
+                    var cmd = await reader.ReadLineAsync(token);
+                    if (string.IsNullOrEmpty(cmd) || cmd == "PING") continue;
+
+                    if (cmd.StartsWith("OPENWEBAPP:", StringComparison.Ordinal))
+                    {
+                        var webAppId = cmd.Substring("OPENWEBAPP:".Length).Trim();
+                        if (WebAppService.IsValidId(webAppId))
+                        {
+                            Application.Current?.Dispatcher.Invoke(() =>
+                            {
+                                var m = WebAppService.Load(webAppId);
+                                if (m != null) OpenOrActivate(m);
+                            });
+                        }
+                    }
+                    else if (cmd.StartsWith("CLOSEWEBAPP:", StringComparison.Ordinal))
+                    {
+                        var closeId = cmd.Substring("CLOSEWEBAPP:".Length).Trim();
+                        if (WebAppService.IsValidId(closeId))
+                        {
+                            CloseById(closeId);
+                        }
+                    }
+                }
+                catch (OperationCanceledException) { break; }
+                catch { /* pipe reset — recreate on next loop */ }
+            }
+        }, token);
+    }
+
+    private static void StopHostPipeServer()
+    {
+        _hostPipeCts?.Cancel();
+        _hostPipeCts = null;
     }
 
     public static bool TryBecomeHost()
@@ -363,16 +483,14 @@ public static class WebAppHostService
     public static void StartHost(WebAppManifest first)
     {
         IsHostProcess = true;
-
-        BackgroundKeepAliveService.OnOpenWebAppReceived = id =>
-        {
-            var m = WebAppService.Load(id);
-            if (m != null) OpenOrActivate(m);
-        };
-        BackgroundKeepAliveService.StartPipeServerForHost();
+        StartHostPipeServer();
 
         if (Application.Current != null)
-            Application.Current.Exit += (_, _) => ReleaseHostMutex();
+            Application.Current.Exit += (_, _) =>
+            {
+                StopHostPipeServer();
+                ReleaseHostMutex();
+            };
 
         LogService.Write(LogTag, "Host started. First app: " + first.Id);
         OpenOrActivate(first);
@@ -381,16 +499,14 @@ public static class WebAppHostService
     public static int RestoreHost(IReadOnlyList<WebAppJournalEntry> entries)
     {
         IsHostProcess = true;
-
-        BackgroundKeepAliveService.OnOpenWebAppReceived = id =>
-        {
-            var m = WebAppService.Load(id);
-            if (m != null) OpenOrActivate(m);
-        };
-        BackgroundKeepAliveService.StartPipeServerForHost();
+        StartHostPipeServer();
 
         if (Application.Current != null)
-            Application.Current.Exit += (_, _) => ReleaseHostMutex();
+            Application.Current.Exit += (_, _) =>
+            {
+                StopHostPipeServer();
+                ReleaseHostMutex();
+            };
 
         int opened = 0;
         foreach (var entry in entries)
@@ -411,6 +527,14 @@ public static class WebAppHostService
 
     public static void OpenOrActivate(WebAppManifest manifest, WebAppJournalEntry? restore = null)
     {
+        if (!IsHostProcess)
+        {
+            AllowForeground();
+            if (!TrySendToHost(manifest.Id))
+                SpawnHostProcess(manifest.Id);
+            return;
+        }
+
         var app = Application.Current;
         if (app == null) return;
 

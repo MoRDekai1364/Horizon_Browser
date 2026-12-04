@@ -708,11 +708,6 @@ public partial class BrowserView : UserControl
             if (e.NewValue is true)
                 _ = ClearBackgroundViewportAsync();
         };
-        MainWebView.SizeChanged += (_, _) =>
-        {
-            if (IsVisible && MainWebView.ActualWidth > 50 && MainWebView.ActualHeight > 50)
-                _ = ClearBackgroundViewportAsync();
-        };
         Loaded += (_, _) =>
         {
             if (MainWebView.CoreWebView2 == null) InitializeAsync();

@@ -53,6 +53,7 @@ public partial class WebAppWindow : Window
 
     private readonly WebAppJournalEntry? _restore;
     private bool _restoreRevealed;
+    private bool _isClosed;
     private int _generation;
 
     public WebAppManifest Manifest => _manifest;
@@ -88,6 +89,7 @@ public partial class WebAppWindow : Window
         Deactivated += (_, _) => HideBar(true);
         Closed += (_, _) =>
         {
+            _isClosed = true;
             _barTimer.Stop();
             BarPopup.IsOpen = false;
             try { _offerBannerWindow?.Close(); } catch { }
@@ -178,8 +180,10 @@ public partial class WebAppWindow : Window
         var core = Browser.MainWebView.CoreWebView2;
         core.NavigationStarting += OnNavigationStarting;
         core.NavigationCompleted += OnNavigationCompletedForRestore;
+        core.HistoryChanged += (_, _) => Dispatcher.BeginInvoke(UpdateNavButtons);
         core.DocumentTitleChanged += (_, _) => UpdateTitle();
         core.ContainsFullScreenElementChanged += (_, _) => RequestFullscreen(core.ContainsFullScreenElement);
+        UpdateNavButtons();
     }
 
     private const string StateScript =
@@ -254,8 +258,24 @@ public partial class WebAppWindow : Window
         if (_restoreRevealed) return;
         _restoreRevealed = true;
         Browser.Visibility = Visibility.Visible;
-        SnapshotImage.Visibility = Visibility.Collapsed;
-        SnapshotImage.Source = null;
+        if (SnapshotImage.Visibility != Visibility.Visible || SnapshotImage.Source == null)
+        {
+            SnapshotImage.Visibility = Visibility.Collapsed;
+            SnapshotImage.Source = null;
+            return;
+        }
+
+        var fade = new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.0, TimeSpan.FromMilliseconds(150))
+        {
+            FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop
+        };
+        fade.Completed += (_, _) =>
+        {
+            SnapshotImage.Visibility = Visibility.Collapsed;
+            SnapshotImage.Source = null;
+            SnapshotImage.Opacity = 1.0;
+        };
+        SnapshotImage.BeginAnimation(OpacityProperty, fade);
     }
 
     private async void OnNavigationCompletedForRestore(object? sender, CoreWebView2NavigationCompletedEventArgs e)
@@ -287,11 +307,14 @@ public partial class WebAppWindow : Window
 
     public async System.Threading.Tasks.Task<WebAppJournalEntry?> CaptureStateAsync(bool withSnapshot)
     {
+        if (_isClosed) return null;
         try
         {
             if (_restore != null && !_restoreRevealed) return _restore;
 
-            var core = Browser.MainWebView?.CoreWebView2;
+            var wv = Browser?.MainWebView;
+            if (wv == null) return null;
+            var core = wv.CoreWebView2;
 
             Rect bounds;
             bool maximized;
@@ -337,7 +360,8 @@ public partial class WebAppWindow : Window
                     entry.MediaTime = doc.RootElement.GetProperty("t").GetDouble();
                 }
 
-                if (withSnapshot && WindowState != WindowState.Minimized && IsVisible && Browser.Visibility == Visibility.Visible)
+                bool isVideoOrFullscreen = _isFullscreen || core.ContainsFullScreenElement || core.IsDocumentPlayingAudio;
+                if (withSnapshot && !isVideoOrFullscreen && WindowState != WindowState.Minimized && IsVisible && Browser.Visibility == Visibility.Visible)
                     await SaveSnapshotAsync(core);
             }
 
@@ -740,12 +764,36 @@ public partial class WebAppWindow : Window
 
     private void ShowBar()
     {
+        UpdateNavButtons();
         BarRoot.Width = RootGrid.ActualWidth;
         PrepareBarGlass();
         BarPopup.IsOpen = true;
         _barVisible = true;
         BarRoot.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(1, TimeSpan.FromMilliseconds(150)));
         _ = RefreshBarGlassAsync();
+    }
+
+    private void UpdateNavButtons()
+    {
+        var wv = Browser?.MainWebView;
+        bool canBack = wv?.CanGoBack == true;
+        bool canFwd = wv?.CanGoForward == true;
+        if (BtnBarBack != null)
+            BtnBarBack.Visibility = canBack ? Visibility.Visible : Visibility.Collapsed;
+        if (BtnBarForward != null)
+            BtnBarForward.Visibility = canFwd ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void BtnBarBack_Click(object sender, RoutedEventArgs e)
+    {
+        if (Browser?.MainWebView?.CanGoBack == true)
+            Browser.MainWebView.GoBack();
+    }
+
+    private void BtnBarForward_Click(object sender, RoutedEventArgs e)
+    {
+        if (Browser?.MainWebView?.CanGoForward == true)
+            Browser.MainWebView.GoForward();
     }
 
     private void PrepareBarGlass()
