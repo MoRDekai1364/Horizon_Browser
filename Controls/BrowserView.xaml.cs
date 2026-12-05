@@ -2344,6 +2344,7 @@ public partial class BrowserView : UserControl
     };
 })();
 ");
+        InitializeCardAutofill();
         MainWebView.CoreWebView2.WebMessageReceived += async (s, msg) =>
         {
             try
@@ -2358,6 +2359,10 @@ public partial class BrowserView : UserControl
                     string svPass  = obj.TryGetProperty("pass",  out var pw) ? pw.GetString() ?? "" : "";
                     if (!string.IsNullOrEmpty(svPass))
                         Dispatcher.Invoke(() => ShowSavePasswordBar(svTitle, svUrl, svUser, svPass));
+                }
+                else if (msgType != null && msgType.StartsWith("card_"))
+                {
+                    HandleCardMessage(null, obj, msg.Source);
                 }
                 else if (msgType == "horizonPrint")
                 {
@@ -2511,7 +2516,8 @@ public partial class BrowserView : UserControl
         // same fetch + <a download> trick a web page would use, which DOES route
         // through CoreWebView2's DownloadStarting pipeline where our CRX intercept
         // (and normal download tracking) then takes over.
-        var _regVault = MainWebView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(@"
+        var _regCards = MainWebView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(CardDetectionScript.Source);
+        var _regVault = MainWebView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(@"    
 (function() {
     'use strict';
     if (window.__horizonVaultWired) return;
@@ -2556,6 +2562,7 @@ public partial class BrowserView : UserControl
             _regAutomation,
             _regPrint,
             _regVault,
+            _regCards,
             MainWebView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(
                 Horizon.Stealth.Core.ExtensionPolyfillService.GetUniversalPolyfillScript()),
             MainWebView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(KeyboardNavigationScript.GetScript()));

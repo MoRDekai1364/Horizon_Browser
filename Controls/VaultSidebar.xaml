@@ -74,6 +74,11 @@
 
             
 
+            <UniformGrid Grid.Row="0" Rows="1" Columns="2" Margin="0,0,0,8">
+                <Button x:Name="BtnTabLogins" Content="LOGINS" Click="BtnTabLogins_Click" Background="#112211" Foreground="{DynamicResource Brush.Neon}" BorderThickness="0" Height="26" FontSize="10" FontWeight="Bold" Margin="0,0,2,0"/>
+                <Button x:Name="BtnTabCards" Content="CARDS" Click="BtnTabCards_Click" Background="#111" Foreground="#888" BorderThickness="0" Height="26" FontSize="10" FontWeight="Bold" Margin="2,0,0,0"/>
+            </UniformGrid>
+
             <Border Grid.Row="1" Background="#111" CornerRadius="6" Padding="8,4" Margin="0,0,0,10" BorderBrush="#222" BorderThickness="1">
                 <Grid>
                     <TextBox x:Name="TxtSearch" Background="Transparent" Foreground="White" BorderThickness="0" CaretBrush="White" TextChanged="TxtSearch_TextChanged"/>
@@ -96,6 +101,30 @@
                      ItemContainerStyle="{StaticResource Style.StealthListItem}"
                      Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      MouseDoubleClick="ListVault_MouseDoubleClick"/>
+
+            <ListBox x:Name="ListCards" Grid.Row="2" Visibility="Collapsed"
+                     ItemContainerStyle="{StaticResource Style.StealthListItem}"
+                     Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="5,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="20" Height="20" CornerRadius="3" Background="{DynamicResource Brush_HeaderButtonScrim}" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <TextBlock Text="&#x1F4B3;" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding DisplayTitle}" Foreground="#EEE" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding MaskedNumber}" Foreground="#888" FontSize="9" Margin="0,1,0,0"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{Binding ExpiryDisplay}" Foreground="#666" FontSize="10" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
 
             <UniformGrid Grid.Row="3" Rows="1" Columns="5" Margin="0,10,0,5">
                 <Button Content="&#x2795;" Click="BtnAddNew_Click" Background="#112211" Foreground="#00AA00" BorderThickness="0" Height="30" Margin="0,0,2,0" ToolTip="Add New Credential"/>

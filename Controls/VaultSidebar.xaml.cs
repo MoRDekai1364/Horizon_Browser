@@ -13,6 +13,8 @@ public partial class VaultSidebar : UserControl
 {
     private ICollectionView? _vaultView;
     private VaultItem? _itemBeingEdited;
+    private bool _cardsMode;
+    private ICollectionView? _cardsView;
 
     public VaultSidebar()
     {
@@ -33,12 +35,76 @@ public partial class VaultSidebar : UserControl
             }
 
             OverlayLocked.Visibility = VaultService.IsLocked ? Visibility.Visible : Visibility.Collapsed;
+            ListCards.ItemsSource = null;
+            ListCards.ItemsSource = VaultService.Cards;
+            _cardsView = CollectionViewSource.GetDefaultView(ListCards.ItemsSource);
+            if (_cardsView != null)
+            {
+                _cardsView.Filter = card => IsCardMatch((CardItem)card, TxtSearch.Text.ToLower());
+            }
         });
     }
 
-    private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)
+    private void BtnTabLogins_Click(object sender, RoutedEventArgs e) => SetMode(false);
+
+    private void BtnTabCards_Click(object sender, RoutedEventArgs e) => SetMode(true);
+
+    private void SetMode(bool cards)
+    {
+        _cardsMode = cards;
+        ListVault.Visibility = cards ? Visibility.Collapsed : Visibility.Visible;
+        ListCards.Visibility = cards ? Visibility.Visible : Visibility.Collapsed;
+        var active = (System.Windows.Media.Brush)FindResource("Brush.Neon");
+        var idle = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x88, 0x88, 0x88));
+        BtnTabLogins.Foreground = cards ? idle : active;
+        BtnTabCards.Foreground = cards ? active : idle;
+    }
+
+    private bool IsCardMatch(CardItem card, string query)
+    {
+        if (string.IsNullOrEmpty(query)) return true;
+        return card.DisplayTitle.ToLower().Contains(query) ||
+               card.Holder.ToLower().Contains(query) ||
+               card.Brand.ToLower().Contains(query) ||
+               card.Last4.Contains(query);
+    }
+
+    private async System.Threading.Tasks.Task AddCardAsync()
+    {
+        var owner = Window.GetWindow(this);
+        var card = Horizon.Stealth.Views.CardEditDialog.Show(owner, null);
+        if (card == null) return;
+        await VaultService.AddCardAsync(card, owner);
+    }
+
+    private void CopyCardHolder()
+    {
+        if (ListCards.SelectedItem is CardItem card) VaultService.CopySensitive(card.Holder);
+    }
+
+    private void CopyCardNumber()
+    {
+        if (ListCards.SelectedItem is CardItem card) VaultService.CopySensitive(card.Number);
+    }
+
+    private void EditCard()
+    {
+        if (ListCards.SelectedItem is not CardItem card) return;
+        var edited = Horizon.Stealth.Views.CardEditDialog.Show(Window.GetWindow(this), card);
+        if (edited != null) VaultService.UpdateCard(card, edited);
+    }
+
+    private void DeleteCard()
+    {
+        if (ListCards.SelectedItem is not CardItem card) return;
+        if (MessageBox.Show("Delete card \"" + card.DisplayTitle + "\"?", "Horizon Vault", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+            VaultService.RemoveCard(card);
+    }
+
+    private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)_vaultView?.Refresh();
     {
         _vaultView?.Refresh();
+        _cardsView?.Refresh();
     }
 
     private bool IsMatch(VaultItem item, string query)
@@ -49,6 +115,16 @@ public partial class VaultSidebar : UserControl
     }
 
     private void BtnAddNew_Click(object sender, RoutedEventArgs e)
+    {
+        if (_cardsMode)
+        {
+            _ = AddCardAsync();
+            return;
+        }
+        AddNewLogin();
+    }
+
+    private void AddNewLogin()
     {
         _itemBeingEdited = null;
         TxtOverlayHeader.Text = "ADD CREDENTIAL";
@@ -61,6 +137,16 @@ public partial class VaultSidebar : UserControl
 
     private void BtnCopyUser_Click(object sender, RoutedEventArgs e)
     {
+        if (_cardsMode)
+        {
+            CopyCardHolder();
+            return;
+        }
+        CopyUserLogin();
+    }
+
+    private void CopyUserLogin()
+    {
         if (ListVault.SelectedItem is VaultItem item)
         {
             try { Clipboard.SetText(item.Username); } catch { }
@@ -69,6 +155,16 @@ public partial class VaultSidebar : UserControl
 
     private void BtnCopyPass_Click(object sender, RoutedEventArgs e)
     {
+        if (_cardsMode)
+        {
+            CopyCardNumber();
+            return;
+        }
+        CopyPassLogin();
+    }
+
+    private void CopyPassLogin()
+    {
         if (ListVault.SelectedItem is VaultItem item)
         {
             try { Clipboard.SetText(item.Password); } catch { }
@@ -76,6 +172,16 @@ public partial class VaultSidebar : UserControl
     }
 
     private void BtnEdit_Click(object sender, RoutedEventArgs e)
+    {
+        if (_cardsMode)
+        {
+            EditCard();
+            return;
+        }
+        EditLogin();
+    }
+
+    private void EditLogin()
     {
         if (ListVault.SelectedItem is VaultItem item)
         {
@@ -110,6 +216,16 @@ public partial class VaultSidebar : UserControl
     }
 
     private void BtnDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_cardsMode)
+        {
+            DeleteCard();
+            return;
+        }
+        DeleteLogin();
+    }
+
+    private void DeleteLogin()
     {
         if (ListVault.SelectedItem is VaultItem item)
         {

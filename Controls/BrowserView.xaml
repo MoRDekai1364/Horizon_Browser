@@ -122,6 +122,28 @@
             </DockPanel>
         </Border>
 
+        <Border x:Name="CardBar" Grid.Row="2" Visibility="Collapsed"
+                Background="#E60E0E0E" BorderBrush="#334F46E5" BorderThickness="0,0,0,1">
+            <DockPanel Margin="14,7">
+                <Button x:Name="CardBarDismissBtn" DockPanel.Dock="Right"
+                        Content="&#x2715;" Margin="6,0,0,0" Padding="8,4"
+                        Style="{StaticResource BannerPillButtonStyle}" Background="Transparent" BorderThickness="0" Foreground="#9CA3AF"/>
+                <Button x:Name="CardBarSecondaryBtn" DockPanel.Dock="Right"
+                        Content="Never for this site" Margin="8,0,0,0" Visibility="Collapsed"
+                        Style="{StaticResource BannerPillButtonStyle}"/>
+                <Button x:Name="CardBarPrimaryBtn" DockPanel.Dock="Right"
+                        Content="Fill card..." Margin="8,0,0,0"
+                        Style="{StaticResource BannerAccentButtonStyle}" Background="#FF4F46E5" BorderBrush="#66818CF8"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="#264F46E5" BorderBrush="#4D818CF8" BorderThickness="1" Margin="0,0,9,0">
+                        <TextBlock Text="&#x1F4B3;" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="CardBarText" VerticalAlignment="Center"
+                               Foreground="#EEF2FF" FontSize="12.5" Text="Fill a saved card?"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
         <!-- Modern Extension Install Bar (Ctrl+Tab smoked-glass palette) -->
         <Border x:Name="ExtensionInstallBar" Grid.Row="2" Visibility="Collapsed"
                 Background="#E60E0E0E" BorderBrush="#333B82F6" BorderThickness="0,0,0,1">

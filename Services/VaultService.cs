@@ -30,11 +30,29 @@ public static class VaultService
     {
         Load();
         LogService.Write("VAULT", $"Initialized. Loaded {_items.Count} credentials.");
+        VaultSecurity.SessionEnded -= OnSecuritySessionEnded;
+        VaultSecurity.SessionEnded += OnSecuritySessionEnded;
+        if (VaultSecurity.HasVaultFile)
+        {
+            _items.Clear();
+            IsLocked = true;
+            LogService.Write("VAULT", "Encrypted vault found. Locked until authentication.");
+        }
+        else if (_items.Count > 0)
+        {
+            SchedulePrompt();
+        }
         OnUpdated?.Invoke();
     }
 
     public static void Add(string url, string user, string pass, string title = "")
     {
+        if (IsLocked)
+        {
+            _ = UnlockThenAddAsync(url, user, pass, title);
+            return;
+        }
+
         if (IsDuplicate(url, user)) return;
 
         _items.Add(new VaultItem { Title = title, Url = url, Username = user, Password = pass });
@@ -66,11 +84,277 @@ public static class VaultService
     {
         _items.Clear();
         IsLocked = true;
+        VaultSecurity.EndSession();
         try { System.Windows.Clipboard.Clear(); } catch { }
+        VaultSecurity.EndSession();
+        _cards.Clear();
+        _ledger.Clear();
         OnUpdated?.Invoke();
     }
 
-    public static void Unlock()
+    private static Dictionary<string, JsonElement>? _sections;
+    private static bool _setupPrompted;
+
+    public static void Unlock() => _ = UnlockAsync();
+
+    public static async Task<bool> UnlockAsync()
+    {
+        if (!VaultSecurity.HasVaultFile)
+        {
+            UnlockLegacy();
+            return true;
+        }
+
+        if (IsLocked) VaultSecurity.EndSession();
+        if (!IsLocked && VaultSecurity.IsUnlocked) return true;
+
+        bool ok = await VaultSecurity.UnlockAsync();
+        if (!ok) return false;
+
+        var payload = VaultSecurity.ReadPayload();
+        if (payload == null)
+        {
+            VaultSecurity.EndSession();
+            return false;
+        }
+
+        _items = payload.Passwords ?? new List<VaultItem>();
+        _sections = payload.Sections;
+        LoadCards();
+        LoadLedger();    
+        IsLocked = false;
+        OnUpdated?.Invoke();
+        return true;
+    }
+
+    public static async Task<bool> SetupProtectionAsync(Window? owner)
+    {
+        if (IsLocked || VaultSecurity.HasVaultFile) return false;
+
+        bool ok = await VaultSecurity.SetupAsync(owner, BuildPayload());
+        if (!ok) return false;
+
+        TryDeleteLegacyFile();
+        OnUpdated?.Invoke();
+        return true;
+    }
+
+    private static List<CardItem> _cards = new();
+    private static bool _cardsLoadFailed;
+
+    public static IReadOnlyList<CardItem> Cards => _cards;
+
+    private static void LoadCards()
+    {
+        _cards = new List<CardItem>();
+        _cardsLoadFailed = false;
+        try
+        {
+            if (_sections != null && _sections.TryGetValue("cards", out var element))
+                _cards = JsonSerializer.Deserialize<List<CardItem>>(element.GetRawText()) ?? new List<CardItem>();
+        }
+        catch (Exception ex)
+        {
+            _cardsLoadFailed = true;
+            LogService.RecordCrash(ex, "VaultService.LoadCards");
+        }
+    }
+
+    public static async Task<bool> AddCardAsync(CardItem card, Window? owner)
+    {
+        if (!VaultSecurity.HasVaultFile)
+        {
+            if (IsLocked) UnlockLegacy();
+            if (!await SetupProtectionAsync(owner))
+            {
+                MessageBox.Show("Cards can only be saved after the vault is protected with Windows Hello or a PIN.", "Horizon Vault");
+                return false;
+            }
+        }
+        else if (IsLocked && !await UnlockAsync())
+        {
+            return false;
+        }
+
+        if (_cardsLoadFailed)
+        {
+            MessageBox.Show("Saved cards could not be read, so new cards cannot be added safely. Check the logs.", "Horizon Vault");
+            return false;
+        }
+
+        if (_cards.Any(c => c.Number == card.Number))
+        {
+            MessageBox.Show("This card is already saved.", "Horizon Vault");
+            return false;
+        }
+
+        _cards.Add(card);
+        Save();
+        OnUpdated?.Invoke();
+        return true;
+    }
+
+    public static void UpdateCard(CardItem target, CardItem edited)
+    {
+        if (IsLocked || !_cards.Contains(target)) return;
+
+        target.Nickname = edited.Nickname;
+        target.Holder = edited.Holder;
+        target.Number = edited.Number;
+        target.ExpMonth = edited.ExpMonth;
+        target.ExpYear = edited.ExpYear;
+        target.Cvv = edited.Cvv;
+        target.Notes = edited.Notes;
+        target.MonthlyLimit = edited.MonthlyLimit;
+        Save();
+        OnUpdated?.Invoke();
+    }
+
+    public static void RemoveCard(CardItem card)
+    {
+        if (IsLocked || !_cards.Remove(card)) return;
+        Save();
+        OnUpdated?.Invoke();
+    }
+
+    private static List<PurchaseRecord> _ledger = new();
+    private static bool _ledgerLoadFailed;
+
+    public static IReadOnlyList<PurchaseRecord> Ledger => _ledger;
+
+    private static void LoadLedger()
+    {
+        _ledger = new List<PurchaseRecord>();
+        _ledgerLoadFailed = false;
+        try
+        {
+            if (_sections != null && _sections.TryGetValue("ledger", out var element))
+                _ledger = JsonSerializer.Deserialize<List<PurchaseRecord>>(element.GetRawText()) ?? new List<PurchaseRecord>();
+        }
+        catch (Exception ex)
+        {
+            _ledgerLoadFailed = true;
+            LogService.RecordCrash(ex, "VaultService.LoadLedger");
+        }
+    }
+
+    public static bool AddPurchase(PurchaseRecord record)
+    {
+        if (IsLocked || _ledgerLoadFailed || !VaultSecurity.HasVaultFile) return false;
+        _ledger.Add(record);
+        Save();
+        OnUpdated?.Invoke();
+        return true;
+    }
+
+    public static void UpdatePurchase(PurchaseRecord target, PurchaseRecord edited)
+    {
+        if (IsLocked || !_ledger.Contains(target)) return;
+        target.CardId = edited.CardId;
+        target.CardLabel = edited.CardLabel;
+        target.Merchant = edited.Merchant;
+        target.Host = edited.Host;
+        target.Url = edited.Url;
+        target.Amount = edited.Amount;
+        target.Currency = edited.Currency;
+        target.Rate = edited.Rate;
+        target.BaseCurrency = edited.BaseCurrency;
+        target.Date = edited.Date;
+        target.OrderRef = edited.OrderRef;
+        target.DetailLines = edited.DetailLines;
+        target.IsRefund = edited.IsRefund;
+        target.Notes = edited.Notes;
+        Save();
+        OnUpdated?.Invoke();
+    }
+
+    public static void RemovePurchase(PurchaseRecord record)
+    {
+        if (IsLocked || !_ledger.Remove(record)) return;
+        if (!string.IsNullOrEmpty(record.ReceiptId)) SpendingTracker.DeleteReceipt(record.ReceiptId);
+        Save();
+        OnUpdated?.Invoke();
+    }
+
+    public static void CopySensitive(string value, int clearAfterSeconds = 30)
+    {
+        try
+        {
+            System.Windows.Clipboard.SetText(value);
+            var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(clearAfterSeconds) };
+            timer.Tick += (_, _) =>
+            {
+                timer.Stop();
+                try
+                {
+                    if (System.Windows.Clipboard.ContainsText() && System.Windows.Clipboard.GetText() == value)
+                        System.Windows.Clipboard.Clear();
+                }
+                catch
+                {
+                }
+            };
+            timer.Start();
+        }
+        catch
+        {
+        }
+    }
+
+    private static VaultPayload BuildPayload()
+    {
+        var sections = _sections != null
+            ? new Dictionary<string, JsonElement>(_sections)
+            : new Dictionary<string, JsonElement>();
+        if (!_cardsLoadFailed) sections["cards"] = JsonSerializer.SerializeToElement(_cards);
+        if (!_ledgerLoadFailed) sections["ledger"] = JsonSerializer.SerializeToElement(_ledger);
+        return new VaultPayload { Passwords = _items, Sections = sections };
+    }
+
+    private static async Task UnlockThenAddAsync(string url, string user, string pass, string title)
+    {
+        if (await UnlockAsync()) Add(url, user, pass, title);
+    }
+
+    private static void OnSecuritySessionEnded()
+    {
+        if (!IsLocked) Lock();
+    }
+
+    private static void SchedulePrompt()
+    {
+        if (_setupPrompted) return;
+        _setupPrompted = true;
+
+        _ = Task.Delay(2500).ContinueWith(_ =>
+            System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(async () =>
+            {
+                try
+                {
+                    await SetupProtectionAsync(System.Windows.Application.Current.MainWindow);
+                }
+                catch (Exception ex)
+                {
+                    LogService.RecordCrash(ex, "VaultService.SetupPrompt");
+                }
+            })));
+    }
+
+    private static void TryDeleteLegacyFile()
+    {
+        try
+        {
+            if (!File.Exists(_vaultPath)) return;
+            long length = new FileInfo(_vaultPath).Length;
+            File.WriteAllBytes(_vaultPath, RandomNumberGenerator.GetBytes((int)Math.Min(length, int.MaxValue)));
+            File.Delete(_vaultPath);
+        }
+        catch
+        {
+        }
+    }
+
+    private static void UnlockLegacy()
     {
         Load();
         OnUpdated?.Invoke();
@@ -192,6 +476,13 @@ public static class VaultService
     {
         try
         {
+            if (VaultSecurity.HasVaultFile || VaultSecurity.IsUnlocked)
+            {
+                if (IsLocked || !VaultSecurity.IsUnlocked) return;
+                VaultSecurity.WritePayload(BuildPayload());
+                return;
+            }
+
             var json = JsonSerializer.Serialize(_items);
             var bytes = Encoding.UTF8.GetBytes(json);
             var encrypted = ProtectedData.Protect(bytes, null, DataProtectionScope.CurrentUser);

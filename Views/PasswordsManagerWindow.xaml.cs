@@ -93,6 +93,8 @@ public partial class PasswordsManagerWindow : Window
 
     private void RefreshView()
     {
+        ApplyModeVisibility(TabCards.IsChecked == true);
+        ApplySpendingVisibility(TabSpending.IsChecked == true);
         bool locked = VaultService.IsLocked;
         PnlLocked.Visibility = locked ? Visibility.Visible : Visibility.Collapsed;
         BtnLockToggle.Content = locked ? "\U0001F513 Unlock Vault" : "\U0001F512 Lock Vault";
@@ -102,6 +104,20 @@ public partial class PasswordsManagerWindow : Window
             LstPasswords.ItemsSource = null;
             LstSites.ItemsSource = null;
             TxtStats.Text = "Vault locked";
+            LstCards.ItemsSource = null;
+            LstPurchases.ItemsSource = null;
+            return;
+        }
+
+        if (TabCards.IsChecked == true)
+        {
+            RefreshCards();
+            return;
+        }
+
+        if (TabSpending.IsChecked == true)
+        {
+            RefreshSpending();
             return;
         }
 
@@ -177,6 +193,283 @@ public partial class PasswordsManagerWindow : Window
         catch { return null; }
     }
 
+    public sealed class CardRowView
+    {
+        public CardItem Source { get; }
+        public string DisplayTitle => Source.DisplayTitle;
+        public string Brand => Source.Brand;
+        public string HolderDisplay { get; }
+        public string NumberDisplay { get; }
+        public string ExpiryDisplay => Source.ExpiryDisplay;
+        public string CvvDisplay { get; }
+        public string ExpiryNote { get; }
+        public Brush ExpiryNoteBrush { get; }
+        public Visibility ExpiryNoteVisibility => ExpiryNote.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        public CardRowView(CardItem card, bool revealed)
+        {
+            Source = card;
+            HolderDisplay = string.IsNullOrWhiteSpace(card.Holder) ? "(no name)" : card.Holder;
+            NumberDisplay = revealed ? CardBrand.Format(card.Number) : card.MaskedNumber;
+            CvvDisplay = string.IsNullOrEmpty(card.Cvv) ? "-" : (revealed ? card.Cvv : "\u2022\u2022\u2022");
+
+            if (card.IsExpired)
+            {
+                ExpiryNote = "Expired";
+                ExpiryNoteBrush = new SolidColorBrush(Color.FromRgb(0xF8, 0x71, 0x71));
+            }
+            else if (card.IsExpiringSoon)
+            {
+                ExpiryNote = "Expires soon";
+                ExpiryNoteBrush = new SolidColorBrush(Color.FromRgb(0xFB, 0xBF, 0x24));
+            }
+            else
+            {
+                ExpiryNote = "";
+                ExpiryNoteBrush = Brushes.Transparent;
+            }
+        }
+    }
+
+    public sealed class PurchaseRowView
+    {
+        public PurchaseRecord Source { get; }
+        public string DateDisplay => Source.DateDisplay;
+        public string Merchant => Source.Merchant;
+        public string OrderRef => Source.OrderRef;
+        public string CardDisplay => string.IsNullOrEmpty(Source.CardLabel) ? "(card not listed)" : Source.CardLabel;
+        public string AmountDisplay => Source.AmountDisplay;
+        public string BaseDisplay => Source.BaseDisplay;
+        public Visibility ReceiptVisibility => string.IsNullOrEmpty(Source.ReceiptId) ? Visibility.Collapsed : Visibility.Visible;
+
+        public PurchaseRowView(PurchaseRecord source)
+        {
+            Source = source;
+        }
+    }
+
+    public sealed class CardSpendView
+    {
+        public string Title { get; set; } = "";
+        public string Line { get; set; } = "";
+        public double Percent { get; set; }
+        public Visibility BarVisibility { get; set; } = Visibility.Collapsed;
+    }
+
+    private void ApplySpendingVisibility(bool spending)
+    {
+        RailSpending.Visibility = spending ? Visibility.Visible : Visibility.Collapsed;
+        LstPurchases.Visibility = spending ? Visibility.Visible : Visibility.Collapsed;
+        if (!spending) return;
+
+        RailLogins.Visibility = Visibility.Collapsed;
+        RailCards.Visibility = Visibility.Collapsed;
+        LstPasswords.Visibility = Visibility.Collapsed;
+        LstCards.Visibility = Visibility.Collapsed;
+        BtnAdd.Content = "+ Add Purchase";
+        TxtEmpty.Text = "No purchases in this period.";
+    }
+
+    private void RefreshSpending()
+    {
+        string baseCurrency = SpendingTracker.BaseCurrency;
+        var ledger = VaultService.Ledger.ToList();
+        var (start, end) = SpendingTracker.PeriodFor(DateTime.Today);
+
+        DateTime from = DateTime.MinValue;
+        DateTime to = DateTime.MaxValue;
+        string label = "all time";
+        if (RbSpendThis.IsChecked == true)
+        {
+            from = start;
+            to = end;
+            label = "this period";
+        }
+        else if (RbSpendLast.IsChecked == true)
+        {
+            from = start.AddMonths(-1);
+            to = start;
+            label = "last period";
+        }
+
+        string query = (TxtSearch.Text ?? "").Trim();
+        BtnClearSearch.Visibility = query.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        var filtered = ledger
+            .Where(p => p.Date.Date >= from && p.Date.Date < to)
+            .Where(p => query.Length == 0 ||
+                        p.Merchant.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                        p.OrderRef.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                        p.CardLabel.Contains(query, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(p => p.Date)
+            .ToList();
+
+        LstPurchases.ItemsSource = filtered.Select(p => new PurchaseRowView(p)).ToList();
+        TxtEmpty.Visibility = filtered.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        decimal total = SpendingTracker.Spent(filtered, null, DateTime.MinValue, DateTime.MaxValue, out int unconverted);
+        TxtStats.Text = $"{filtered.Count} purchases, {total:N2} {baseCurrency} ({label})" +
+                        (unconverted > 0 ? $", {unconverted} without a rate" : "");
+
+        decimal spent = SpendingTracker.Spent(ledger, null, start, end, out _);
+        decimal? overallLimit = SettingsService.Current.SpendOverallLimit;
+        TxtSpendOverall.Text = $"{spent:N2} {baseCurrency}" + (overallLimit.HasValue ? $" of {overallLimit.Value:N2}" : " (no limit set)");
+        PbSpendOverall.Visibility = overallLimit.HasValue ? Visibility.Visible : Visibility.Collapsed;
+        PbSpendOverall.Value = overallLimit.HasValue && overallLimit.Value > 0
+            ? Math.Min(100, (double)(spent / overallLimit.Value * 100m))
+            : 0;
+
+        var cardViews = new List<CardSpendView>();
+        foreach (var card in VaultService.Cards)
+        {
+            decimal cardSpent = SpendingTracker.Spent(ledger, card.Id, start, end, out _);
+            var view = new CardSpendView
+            {
+                Title = card.DisplayTitle + "  \u2022\u2022\u2022\u2022 " + card.Last4,
+                Line = $"{cardSpent:N2} {baseCurrency}" + (card.MonthlyLimit.HasValue ? $" of {card.MonthlyLimit.Value:N2}" : " (no limit)")
+            };
+            if (card.MonthlyLimit.HasValue && card.MonthlyLimit.Value > 0)
+            {
+                view.Percent = Math.Min(100, (double)(cardSpent / card.MonthlyLimit.Value * 100m));
+                view.BarVisibility = Visibility.Visible;
+            }
+            cardViews.Add(view);
+        }
+        LstSpendCards.ItemsSource = cardViews;
+    }
+
+    private void BtnSpendLimits_Click(object sender, RoutedEventArgs e)
+    {
+        if (SpendingSettingsDialog.Show(this)) RefreshView();
+    }
+
+    private async System.Threading.Tasks.Task AddPurchaseManualAsync()
+    {
+        if (!VaultSecurity.HasVaultFile)
+        {
+            MessageBox.Show(this, "Spending is stored in the encrypted vault. Protect the vault first by adding a card.", "Horizon Vault");
+            return;
+        }
+        if (VaultService.IsLocked && !await VaultService.UnlockAsync()) return;
+
+        var record = PurchaseDialog.Show(this, new PurchaseRecord { BaseCurrency = SpendingTracker.BaseCurrency }, true);
+        if (record != null) VaultService.AddPurchase(record);
+    }
+
+    private void BtnRowPurchaseReceipt_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not PurchaseRowView row) return;
+        if (!SpendingTracker.OpenReceipt(row.Source.ReceiptId)) FlashStatus("The receipt could not be opened");
+    }
+
+    private void BtnRowPurchaseEdit_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not PurchaseRowView row) return;
+        var edited = PurchaseDialog.Show(this, row.Source, false);
+        if (edited != null) VaultService.UpdatePurchase(row.Source, edited);
+    }
+
+    private void BtnRowPurchaseDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not PurchaseRowView row) return;
+        if (MessageBox.Show(this, $"Delete the purchase from \"{row.Merchant}\" and its receipt?", "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        VaultService.RemovePurchase(row.Source);
+    }
+
+    private readonly HashSet<CardItem> _revealedCards = new();
+
+    private void ApplyModeVisibility(bool cards)
+    {
+        RailLogins.Visibility = cards ? Visibility.Collapsed : Visibility.Visible;
+        RailCards.Visibility = cards ? Visibility.Visible : Visibility.Collapsed;
+        LstPasswords.Visibility = cards ? Visibility.Collapsed : Visibility.Visible;
+        LstCards.Visibility = cards ? Visibility.Visible : Visibility.Collapsed;
+        BtnAdd.Content = cards ? "+ Add Card" : "+ Add Login";
+        TxtEmpty.Text = cards ? "No saved cards match your filter." : "No saved credentials match your filter.";
+    }
+
+    private void RefreshCards()
+    {
+        var all = VaultService.Cards.ToList();
+        string query = (TxtSearch.Text ?? "").Trim();
+        BtnClearSearch.Visibility = query.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        IEnumerable<CardItem> filtered = all;
+        if (RbCardExpiring.IsChecked == true) filtered = filtered.Where(c => c.IsExpiringSoon);
+        else if (RbCardExpired.IsChecked == true) filtered = filtered.Where(c => c.IsExpired);
+
+        if (query.Length > 0)
+        {
+            filtered = filtered.Where(c =>
+                c.DisplayTitle.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                c.Holder.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                c.Brand.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                c.Last4.Contains(query));
+        }
+
+        var rows = filtered
+            .OrderBy(c => c.DisplayTitle, StringComparer.OrdinalIgnoreCase)
+            .Select(c => new CardRowView(c, _revealedCards.Contains(c)))
+            .ToList();
+
+        LstCards.ItemsSource = rows;
+        TxtEmpty.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        TxtStats.Text = $"{rows.Count} of {all.Count} saved cards";
+
+        int expired = all.Count(c => c.IsExpired);
+        TxtCardSummary.Text = all.Count == 0
+            ? "No cards saved yet."
+            : all.Count + " card(s) saved" + (expired > 0 ? "\n" + expired + " expired" : "");
+    }
+
+    private async System.Threading.Tasks.Task AddCardAsync()
+    {
+        var card = CardEditDialog.Show(this, null);
+        if (card == null) return;
+        await VaultService.AddCardAsync(card, this);
+    }
+
+    private void BtnRowCardReveal_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not CardRowView row) return;
+        if (!_revealedCards.Add(row.Source)) _revealedCards.Remove(row.Source);
+        RefreshView();
+    }
+
+    private void BtnRowCardCopyNumber_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not CardRowView row) return;
+        VaultService.CopySensitive(row.Source.Number);
+        FlashStatus("Card number copied. The clipboard clears in 30 seconds");
+    }
+
+    private void BtnRowCardCopyCvv_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not CardRowView row) return;
+        if (string.IsNullOrEmpty(row.Source.Cvv))
+        {
+            FlashStatus("No CVV saved for this card");
+            return;
+        }
+        VaultService.CopySensitive(row.Source.Cvv);
+        FlashStatus("CVV copied. The clipboard clears in 30 seconds");
+    }
+
+    private void BtnRowCardEdit_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not CardRowView row) return;
+        var edited = CardEditDialog.Show(this, row.Source);
+        if (edited != null) VaultService.UpdateCard(row.Source, edited);
+    }
+
+    private void BtnRowCardDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not CardRowView row) return;
+        if (MessageBox.Show(this, $"Delete card \"{row.DisplayTitle}\"?", "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        _revealedCards.Remove(row.Source);
+        VaultService.RemoveCard(row.Source);
+    }
+
     private void FlashStatus(string msg) => TxtStatus.Text = msg;
 
     private void ViewMode_Changed(object sender, RoutedEventArgs e) { if (IsLoaded) RefreshView(); }
@@ -249,6 +542,21 @@ public partial class PasswordsManagerWindow : Window
 
     private void BtnAdd_Click(object sender, RoutedEventArgs e)
     {
+        if (TabCards.IsChecked == true)
+        {
+            _ = AddCardAsync();
+            return;
+        }
+        if (TabSpending.IsChecked == true)
+        {
+            _ = AddPurchaseManualAsync();
+            return;
+        }
+        AddLogin();
+    }
+
+    private void AddLogin()
+    {
         var res = ShowCredentialDialog("Add Login", "", "https://", "", GenerateStrongPassword());
         if (res == null || string.IsNullOrWhiteSpace(res.Value.Url)) return;
         VaultService.Add(res.Value.Url, res.Value.User, res.Value.Pass, res.Value.Title);
@@ -257,7 +565,7 @@ public partial class PasswordsManagerWindow : Window
     private void BtnLockToggle_Click(object sender, RoutedEventArgs e)
     {
         if (VaultService.IsLocked) VaultService.Unlock();
-        else { _revealed.Clear(); VaultService.Lock(); }
+        else { _revealed.Clear(); _revealedCards.Clear(); VaultService.Lock(); }
     }
 
     private void BtnImport_Click(object sender, RoutedEventArgs e)
