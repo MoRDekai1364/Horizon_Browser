@@ -101,7 +101,7 @@ public partial class VaultSidebar : UserControl
             VaultService.RemoveCard(card);
     }
 
-    private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)_vaultView?.Refresh();
+    private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)
     {
         _vaultView?.Refresh();
         _cardsView?.Refresh();

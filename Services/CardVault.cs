@@ -12,12 +12,16 @@ public class CardItem
     public int ExpMonth { get; set; }
     public int ExpYear { get; set; }
     public string Cvv { get; set; } = "";
+    public string CvvSealed { get; set; } = "";
     public string Notes { get; set; } = "";
     public decimal? MonthlyLimit { get; set; }
     public DateTime DateAdded { get; set; } = DateTime.Now;
 
     [JsonIgnore]
     public string Brand => CardBrand.Detect(Number);
+
+    [JsonIgnore]
+    public bool HasCvv => !string.IsNullOrEmpty(Cvv) || !string.IsNullOrEmpty(CvvSealed);
 
     [JsonIgnore]
     public string Last4

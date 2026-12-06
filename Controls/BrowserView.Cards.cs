@@ -378,10 +378,14 @@ public partial class BrowserView
                 "Horizon Vault", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
             return;
 
+        string? cvvValue = null;
+        if (_cardFrames.Values.Any(f => f.Roles.Contains("cvv")))
+            cvvValue = await VaultService.GetCvvAsync(card, owner);
+
         int filled = 0;
         foreach (var info in _cardFrames.Values.ToList())
         {
-            string script = "window.__hzFillCard&&window.__hzFillCard(" + BuildCardFillPayload(card, info.Roles) + ")";
+            string script = "window.__hzFillCard&&window.__hzFillCard(" + BuildCardFillPayload(card, info.Roles, cvvValue) + ")";
             string result = info.Frame != null
                 ? await info.Frame.ExecuteScriptAsync(script)
                 : await MainWebView.CoreWebView2.ExecuteScriptAsync(script);
@@ -423,12 +427,12 @@ public partial class BrowserView
         return completion.Task;
     }
 
-    private static string BuildCardFillPayload(CardItem card, HashSet<string> roles)
+    private static string BuildCardFillPayload(CardItem card, HashSet<string> roles, string? cvv)
     {
         var data = new Dictionary<string, string>();
         if (roles.Contains("number")) data["number"] = CardBrand.Digits(card.Number);
         if (roles.Contains("name") && !string.IsNullOrWhiteSpace(card.Holder)) data["name"] = card.Holder;
-        if (roles.Contains("cvv") && !string.IsNullOrEmpty(card.Cvv)) data["cvv"] = card.Cvv;
+        if (roles.Contains("cvv") && !string.IsNullOrEmpty(cvv)) data["cvv"] = cvv;
         if (roles.Contains("exp") || roles.Contains("expMonth") || roles.Contains("expYear"))
         {
             data["month"] = card.ExpMonth.ToString("00");

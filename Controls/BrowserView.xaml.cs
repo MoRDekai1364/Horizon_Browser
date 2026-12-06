@@ -2350,6 +2350,8 @@ public partial class BrowserView : UserControl
             try
             {
                 var obj = System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(msg.WebMessageAsJson);
+                if (obj.ValueKind == System.Text.Json.JsonValueKind.String)
+                    obj = System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(obj.GetString() ?? "{}");
                 string? msgType = obj.TryGetProperty("type", out var t) ? t.GetString() : null;
                 if (msgType == "vault_save")
                 {

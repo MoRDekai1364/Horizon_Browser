@@ -69,6 +69,21 @@ public partial class VaultAuthWindow : Window
         return window.ShowDialog() == true ? window.Result : null;
     }
 
+    public static string? ShowNewPin(Window? owner)
+    {
+        var window = new VaultAuthWindow(true, false, null);
+        window.TxtTitle.Text = "Set a new PIN";
+        window.TxtIntro.Text = "Choose a new PIN for your vault (6 to 16 digits).";
+        window.ChkHello.IsChecked = false;
+        window.ChkHello.Visibility = Visibility.Collapsed;
+        window.BtnHelloSettings.Visibility = Visibility.Collapsed;
+        window.ChkPin.IsChecked = true;
+        window.ChkPin.Visibility = Visibility.Collapsed;
+        window.BtnOk.Content = "Save PIN";
+        Attach(window, owner);
+        return window.ShowDialog() == true ? window.Result?.Pin : null;
+    }
+
     public static VaultAuthResult? ShowUnlock(Window? owner, bool helloOffered, string? error)
     {
         var window = new VaultAuthWindow(false, helloOffered, error);

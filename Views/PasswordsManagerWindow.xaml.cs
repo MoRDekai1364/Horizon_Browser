@@ -211,7 +211,7 @@ public partial class PasswordsManagerWindow : Window
             Source = card;
             HolderDisplay = string.IsNullOrWhiteSpace(card.Holder) ? "(no name)" : card.Holder;
             NumberDisplay = revealed ? CardBrand.Format(card.Number) : card.MaskedNumber;
-            CvvDisplay = string.IsNullOrEmpty(card.Cvv) ? "-" : (revealed ? card.Cvv : "\u2022\u2022\u2022");
+            CvvDisplay = !card.HasCvv ? "-" : (revealed && !string.IsNullOrEmpty(card.Cvv) ? card.Cvv : "\u2022\u2022\u2022");
 
             if (card.IsExpired)
             {
@@ -338,6 +338,27 @@ public partial class PasswordsManagerWindow : Window
         LstSpendCards.ItemsSource = cardViews;
     }
 
+    private async void BtnVaultOptions_Click(object sender, RoutedEventArgs e)
+    {
+        await VaultOptionsDialog.ShowAsync(this);
+        RefreshView();
+    }
+
+    private async void BtnSpendReconvert_Click(object sender, RoutedEventArgs e)
+    {
+        FlashStatus("Re-converting purchases...");
+        int changed = await VaultService.ReconvertLedgerAsync();
+        FlashStatus(changed + " purchase(s) converted to " + SpendingTracker.BaseCurrency);
+    }
+
+    private async void BtnSpendExport_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new SaveFileDialog { Filter = "CSV Files (*.csv)|*.csv", FileName = "horizon_spending.csv", Title = "Export purchases" };
+        if (dlg.ShowDialog(this) != true) return;
+        bool ok = await SpendingTracker.ExportLedgerCsvAsync(dlg.FileName);
+        FlashStatus(ok ? "Spending exported" : "Export cancelled");
+    }
+
     private void BtnSpendLimits_Click(object sender, RoutedEventArgs e)
     {
         if (SpendingSettingsDialog.Show(this)) RefreshView();
@@ -443,7 +464,20 @@ public partial class PasswordsManagerWindow : Window
         FlashStatus("Card number copied. The clipboard clears in 30 seconds");
     }
 
-    private void BtnRowCardCopyCvv_Click(object sender, RoutedEventArgs e)
+    private async void BtnRowCardCopyCvv_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not CardRowView row) return;
+        string? cvv = await VaultService.GetCvvAsync(row.Source, this);
+        if (string.IsNullOrEmpty(cvv))
+        {
+            FlashStatus("No CVV available for this card");
+            return;
+        }
+        VaultService.CopySensitive(cvv);
+        FlashStatus("CVV copied. The clipboard clears in 30 seconds");
+    }
+
+    private void BtnRowCardCopyCvvUnused(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.Tag is not CardRowView row) return;
         if (string.IsNullOrEmpty(row.Source.Cvv))

@@ -139,6 +139,40 @@ public static class SpendingTracker
 
     public static async Task<decimal?> GetRateAsync(string from, string to, DateTime date)
     {
+        var primary = await GetRateFromFrankfurterDevAsync(from, to, date);
+        if (primary.HasValue) return primary;
+
+        string f = from.Trim().ToUpperInvariant();
+        string t = to.Trim().ToUpperInvariant();
+        string day = date.Date > DateTime.Today ? "latest" : date.ToString("yyyy-MM-dd");
+
+        var secondary = await GetRateFromUrlAsync($"https://api.frankfurter.app/{day}?from={f}&to={t}", t);
+        if (secondary.HasValue) return secondary;
+
+        if (date.Date >= DateTime.Today.AddDays(-2))
+            return await GetRateFromUrlAsync($"https://open.er-api.com/v6/latest/{f}", t);
+
+        return null;
+    }
+
+    private static async Task<decimal?> GetRateFromUrlAsync(string url, string to)
+    {
+        try
+        {
+            using var response = await Http.GetAsync(url);
+            if (!response.IsSuccessStatusCode) return null;
+            using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            if (doc.RootElement.TryGetProperty("rates", out var rates) && rates.TryGetProperty(to.ToUpperInvariant(), out var value))
+                return value.GetDecimal();
+        }
+        catch
+        {
+        }
+        return null;
+    }
+
+    private static async Task<decimal?> GetRateFromFrankfurterDevAsync(string from, string to, DateTime date)   
+    {
         from = from.Trim().ToUpperInvariant();
         to = to.Trim().ToUpperInvariant();
         if (from == to) return 1m;
@@ -223,6 +257,76 @@ public static class SpendingTracker
         var matches = Regex.Matches(text, @"\d[\d.,\u00A0 ]*\d|\d");
         decimal? amount = matches.Count > 0 ? ParseNumber(matches[matches.Count - 1].Value) : null;
         return (amount, DetectCurrency(text));
+    }
+
+    public static async Task<int> ReconvertAsync(IEnumerable<PurchaseRecord> ledger)
+    {
+        string target = BaseCurrency;
+        int changed = 0;
+        var cache = new Dictionary<string, decimal?>();
+
+        foreach (var purchase in ledger.ToList())
+        {
+            if (string.Equals(purchase.Currency, target, StringComparison.OrdinalIgnoreCase)) continue;
+            if (purchase.Rate.HasValue && string.Equals(purchase.BaseCurrency, target, StringComparison.OrdinalIgnoreCase)) continue;
+
+            string key = purchase.Currency + ">" + target + "@" + purchase.Date.ToString("yyyy-MM-dd");
+            if (!cache.TryGetValue(key, out var rate))
+            {
+                rate = await GetRateAsync(purchase.Currency, target, purchase.Date);
+                cache[key] = rate;
+            }
+
+            if (rate.HasValue)
+            {
+                purchase.Rate = rate;
+                purchase.BaseCurrency = target;
+                changed++;
+            }
+        }
+        return changed;
+    }
+
+    private static string CsvText(string? value)
+    {
+        string s = value ?? "";
+        if (s.Length > 0 && "=+-@\t\r".IndexOf(s[0]) >= 0) s = "'" + s;
+        if (s.IndexOfAny(new[] { ',', '"', '\n', '\r' }) >= 0) s = "\"" + s.Replace("\"", "\"\"") + "\"";
+        return s;
+    }
+
+    public static async Task<bool> ExportLedgerCsvAsync(string path)
+    {
+        if (!await VaultSecurity.ConfirmIdentityAsync()) return false;
+
+        try
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("Date,Merchant,Order,Card,Amount,Currency,Refund,Rate,BaseAmount,BaseCurrency,Details");
+            foreach (var p in VaultService.Ledger.OrderBy(x => x.Date))
+            {
+                var baseAmount = p.AmountIn(p.BaseCurrency);
+                sb.AppendLine(string.Join(",",
+                    p.Date.ToString("yyyy-MM-dd"),
+                    CsvText(p.Merchant),
+                    CsvText(p.OrderRef),
+                    CsvText(p.CardLabel),
+                    (p.IsRefund ? -p.Amount : p.Amount).ToString("0.00", CultureInfo.InvariantCulture),
+                    p.Currency,
+                    p.IsRefund ? "yes" : "no",
+                    p.Rate.HasValue ? p.Rate.Value.ToString("0.######", CultureInfo.InvariantCulture) : "",
+                    baseAmount.HasValue ? baseAmount.Value.ToString("0.00", CultureInfo.InvariantCulture) : "",
+                    p.BaseCurrency,
+                    CsvText(string.Join(" ; ", p.DetailLines))));
+            }
+            File.WriteAllText(path, sb.ToString(), new System.Text.UTF8Encoding(true));
+            return true;
+        }
+        catch (Exception ex)
+        {
+            LogService.RecordCrash(ex, "SpendingTracker.ExportLedgerCsv");
+            return false;
+        }
     }
 
     public static string ReceiptsDir => Path.Combine(ConfigService.UserDataRoot, "Receipts");

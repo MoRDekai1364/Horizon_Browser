@@ -38,6 +38,8 @@ public sealed class VaultEnvelope
     public string Tag { get; set; } = "";
     public int FailedPinAttempts { get; set; }
     public long LockedUntilUtcTicks { get; set; }
+    public long Rev { get; set; }
+    public List<VaultWrap> CvvWraps { get; set; } = new();
 }
 
 public static class VaultSecurity
@@ -240,6 +242,355 @@ public static class VaultSecurity
         }
     }
 
+    private static bool PinLockedNow()
+    {
+        var current = LoadEnvelope();
+        if (current == null || current.LockedUntilUtcTicks <= DateTime.UtcNow.Ticks) return false;
+        var wait = TimeSpan.FromTicks(current.LockedUntilUtcTicks - DateTime.UtcNow.Ticks);
+        System.Windows.MessageBox.Show(
+            "Too many wrong PIN attempts. Try again in " + (wait.TotalMinutes >= 1 ? Math.Ceiling(wait.TotalMinutes) + " minute(s)." : Math.Ceiling(wait.TotalSeconds) + " second(s)."),
+            "Horizon Vault", MessageBoxButton.OK, MessageBoxImage.Warning);
+        return true;
+    }
+
+    private static void RegisterPinFailure()
+    {
+        var current = LoadEnvelope();
+        if (current == null) return;
+        current.FailedPinAttempts++;
+        if (current.FailedPinAttempts >= 3)
+        {
+            int seconds = (int)Math.Min(900, 5 * Math.Pow(2, current.FailedPinAttempts - 3));
+            current.LockedUntilUtcTicks = DateTime.UtcNow.AddSeconds(seconds).Ticks;
+        }
+        SaveEnvelope(current);
+    }
+
+    private static void ClearPinFailures()
+    {
+        var current = LoadEnvelope();
+        if (current == null) return;
+        current.FailedPinAttempts = 0;
+        current.LockedUntilUtcTicks = 0;
+        SaveEnvelope(current);
+    }
+
+    private static VaultWrap BuildTypedPinWrap(string type, byte[] secret, string pin)
+    {
+        var salt = RandomNumberGenerator.GetBytes(32);
+        var device = GetOrCreateDeviceSecret();
+        var kek = DerivePinKek(pin, salt, PinIterations, device);
+        var wrap = BuildWrap(type, salt, PinIterations, kek, secret);
+        CryptographicOperations.ZeroMemory(kek);
+        CryptographicOperations.ZeroMemory(device);
+        return wrap;
+    }
+
+    private static async Task<string?> AskVerifiedPinAsync(Window? owner, VaultWrap pinWrap)
+    {
+        string? error = null;
+        for (int attempt = 0; attempt < 3; attempt++)
+        {
+            if (PinLockedNow()) return null;
+
+            var result = VaultAuthWindow.ShowUnlock(owner, false, error);
+            if (result == null || result.Pin == null) return null;
+
+            string typed = result.Pin;
+            var mk = await Task.Run(() => UnwrapPin(pinWrap, typed));
+            if (mk != null)
+            {
+                CryptographicOperations.ZeroMemory(mk);
+                ClearPinFailures();
+                return typed;
+            }
+
+            RegisterPinFailure();
+            error = "Wrong PIN.";
+        }
+        return null;
+    }
+
+    public static string SealCvv(byte[] key, string cvv)
+    {
+        var plain = Encoding.UTF8.GetBytes(cvv);
+        Encrypt(key, plain, Encoding.UTF8.GetBytes("HZV2.cvv"), out var nonce, out var cipher, out var tag);
+        CryptographicOperations.ZeroMemory(plain);
+        var blob = new byte[12 + 16 + cipher.Length];
+        Buffer.BlockCopy(nonce, 0, blob, 0, 12);
+        Buffer.BlockCopy(tag, 0, blob, 12, 16);
+        Buffer.BlockCopy(cipher, 0, blob, 28, cipher.Length);
+        return Convert.ToBase64String(blob);
+    }
+
+    public static string? UnsealCvv(byte[] key, string sealedValue)
+    {
+        try
+        {
+            var blob = Convert.FromBase64String(sealedValue);
+            if (blob.Length < 28) return null;
+            var nonce = new byte[12];
+            var tag = new byte[16];
+            var cipher = new byte[blob.Length - 28];
+            Buffer.BlockCopy(blob, 0, nonce, 0, 12);
+            Buffer.BlockCopy(blob, 12, tag, 0, 16);
+            Buffer.BlockCopy(blob, 28, cipher, 0, cipher.Length);
+            var plain = Decrypt(key, nonce, cipher, tag, Encoding.UTF8.GetBytes("HZV2.cvv"));
+            string text = Encoding.UTF8.GetString(plain);
+            CryptographicOperations.ZeroMemory(plain);
+            return text;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public static async Task<byte[]?> CreateCvvProtectionAsync(Window? owner)
+    {
+        if (_masterKey == null) return null;
+        var env = LoadEnvelope();
+        if (env == null) return null;
+
+        var ck = RandomNumberGenerator.GetBytes(32);
+        var wraps = new List<VaultWrap>();
+        var hello = env.Wraps.FirstOrDefault(w => w.Type == "hello");
+        var pin = env.Wraps.FirstOrDefault(w => w.Type == "pin");
+
+        if (hello != null && await IsHelloAvailableAsync())
+        {
+            var challenge = RandomNumberGenerator.GetBytes(32);
+            var signature = await HelloSignAsync(challenge, false);
+            if (signature == null)
+            {
+                CryptographicOperations.ZeroMemory(ck);
+                return null;
+            }
+            var kek = DeriveKek(SHA256.HashData(signature), challenge, "horizon-vault-hello-v1");
+            wraps.Add(BuildWrap("cvv-hello", challenge, 0, kek, ck));
+            CryptographicOperations.ZeroMemory(kek);
+        }
+
+        if (pin != null)
+        {
+            string? typed = await AskVerifiedPinAsync(owner, pin);
+            if (typed == null)
+            {
+                CryptographicOperations.ZeroMemory(ck);
+                return null;
+            }
+            var secret = ck;
+            wraps.Add(await Task.Run(() => BuildTypedPinWrap("cvv-pin", secret, typed)));
+        }
+
+        if (wraps.Count == 0)
+        {
+            CryptographicOperations.ZeroMemory(ck);
+            return null;
+        }
+
+        var fresh = LoadEnvelope();
+        if (fresh == null)
+        {
+            CryptographicOperations.ZeroMemory(ck);
+            return null;
+        }
+        fresh.CvvWraps = wraps;
+        SaveEnvelope(fresh);
+        return ck;
+    }
+
+    public static async Task<byte[]?> GetCvvKeyAsync(Window? owner)
+    {
+        var env = LoadEnvelope();
+        if (env == null || env.CvvWraps.Count == 0) return null;
+
+        var helloWrap = env.CvvWraps.FirstOrDefault(w => w.Type == "cvv-hello");
+        var pinWrap = env.CvvWraps.FirstOrDefault(w => w.Type == "cvv-pin");
+        bool helloReady = helloWrap != null && await IsHelloAvailableAsync();
+
+        if (helloReady)
+        {
+            var key = await UnwrapHelloAsync(helloWrap!);
+            if (key != null) return key;
+            if (pinWrap == null) return null;
+        }
+
+        if (pinWrap == null) return null;
+
+        string? error = null;
+        for (int attempt = 0; attempt < 3; attempt++)
+        {
+            if (PinLockedNow()) return null;
+
+            var result = VaultAuthWindow.ShowUnlock(owner, helloReady, error);
+            if (result == null) return null;
+
+            if (result.UseHello)
+            {
+                var helloKey = await UnwrapHelloAsync(helloWrap!);
+                if (helloKey != null) return helloKey;
+                error = "Windows Hello verification failed.";
+                continue;
+            }
+
+            string typed = result.Pin ?? "";
+            var pinKey = await Task.Run(() => UnwrapPin(pinWrap, typed));
+            if (pinKey != null)
+            {
+                ClearPinFailures();
+                return pinKey;
+            }
+
+            RegisterPinFailure();
+            error = "Wrong PIN.";
+        }
+        return null;
+    }
+
+    public static void RemoveCvvProtection()
+    {
+        var current = LoadEnvelope();
+        if (current == null) return;
+        current.CvvWraps.Clear();
+        SaveEnvelope(current);
+    }
+
+    public static async Task<bool> ChangePinAsync(Window? owner)
+    {
+        if (_masterKey == null) return false;
+        var env = LoadEnvelope();
+        if (env == null) return false;
+
+        var mk = (byte[])_masterKey.Clone();
+        byte[]? ck = null;
+        try
+        {
+            var pinWrap = env.Wraps.FirstOrDefault(w => w.Type == "pin");
+            string? oldPin = null;
+            if (pinWrap != null)
+            {
+                oldPin = await AskVerifiedPinAsync(owner, pinWrap);
+                if (oldPin == null) return false;
+            }
+            else if (!await ConfirmIdentityAsync())
+            {
+                return false;
+            }
+
+            string? newPin = VaultAuthWindow.ShowNewPin(owner);
+            if (newPin == null) return false;
+
+            if (env.CvvWraps.Count > 0)
+            {
+                var cvvPin = env.CvvWraps.FirstOrDefault(w => w.Type == "cvv-pin");
+                if (cvvPin != null && oldPin != null)
+                {
+                    string typedOld = oldPin;
+                    ck = await Task.Run(() => UnwrapPin(cvvPin, typedOld));
+                }
+                else
+                {
+                    ck = await GetCvvKeyAsync(owner);
+                }
+                if (ck == null) return false;
+            }
+
+            var newWrap = await Task.Run(() => BuildPinWrap(mk, newPin));
+            VaultWrap? newCvvWrap = null;
+            if (ck != null)
+            {
+                var secret = ck;
+                newCvvWrap = await Task.Run(() => BuildTypedPinWrap("cvv-pin", secret, newPin));
+            }
+
+            var fresh = LoadEnvelope();
+            if (fresh == null) return false;
+            fresh.Wraps.RemoveAll(w => w.Type == "pin");
+            fresh.Wraps.Add(newWrap);
+            if (newCvvWrap != null)
+            {
+                fresh.CvvWraps.RemoveAll(w => w.Type == "cvv-pin");
+                fresh.CvvWraps.Add(newCvvWrap);
+            }
+            SaveEnvelope(fresh);
+            return true;
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(mk);
+            if (ck != null) CryptographicOperations.ZeroMemory(ck);
+        }
+    }
+
+    public static async Task<bool> RefreshHelloAsync(Window? owner)
+    {
+        if (_masterKey == null) return false;
+        var env = LoadEnvelope();
+        if (env == null) return false;
+
+        if (!env.Wraps.Any(w => w.Type == "pin"))
+        {
+            System.Windows.MessageBox.Show("Add a PIN first, so the vault can still be opened if Windows Hello changes.",
+                "Horizon Vault", MessageBoxButton.OK, MessageBoxImage.Information);
+            return false;
+        }
+
+        if (!await IsHelloAvailableAsync())
+        {
+            System.Windows.MessageBox.Show("Windows Hello is not set up on this PC.",
+                "Horizon Vault", MessageBoxButton.OK, MessageBoxImage.Information);
+            return false;
+        }
+
+        var mk = (byte[])_masterKey.Clone();
+        byte[]? ck = null;
+        try
+        {
+            if (env.CvvWraps.Count > 0)
+            {
+                ck = await GetCvvKeyAsync(owner);
+                if (ck == null) return false;
+            }
+
+            var helloWrap = await BuildHelloWrapAsync(mk);
+            if (helloWrap == null)
+            {
+                System.Windows.MessageBox.Show("Windows Hello could not be set up. Use your PIN to open the vault.",
+                    "Horizon Vault", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
+            }
+
+            VaultWrap? cvvHello = null;
+            if (ck != null)
+            {
+                var challenge = RandomNumberGenerator.GetBytes(32);
+                var signature = await HelloSignAsync(challenge, false);
+                if (signature == null) return false;
+                var kek = DeriveKek(SHA256.HashData(signature), challenge, "horizon-vault-hello-v1");
+                cvvHello = BuildWrap("cvv-hello", challenge, 0, kek, ck);
+                CryptographicOperations.ZeroMemory(kek);
+            }
+
+            var fresh = LoadEnvelope();
+            if (fresh == null) return false;
+            fresh.Wraps.RemoveAll(w => w.Type == "hello");
+            fresh.Wraps.Add(helloWrap);
+            if (cvvHello != null)
+            {
+                fresh.CvvWraps.RemoveAll(w => w.Type == "cvv-hello");
+                fresh.CvvWraps.Add(cvvHello);
+            }
+            SaveEnvelope(fresh);
+            return true;
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(mk);
+            if (ck != null) CryptographicOperations.ZeroMemory(ck);
+        }
+    }
+
     public static byte[] EncryptBlob(byte[] plain)
     {
         if (_masterKey == null) throw new InvalidOperationException("The vault is locked.");
@@ -340,7 +691,7 @@ public static class VaultSecurity
         return false;
     }
 
-    public static void EndSession()
+    public static void EndSession() 
     {
         _timer?.Stop();
         _timer = null;
@@ -419,6 +770,18 @@ public static class VaultSecurity
 
     private static void SaveEnvelope(VaultEnvelope env)
     {
+        var current = LoadEnvelope();
+        if (current != null && current.Rev > env.Rev)
+        {
+            current.FailedPinAttempts = env.FailedPinAttempts;
+            current.LockedUntilUtcTicks = env.LockedUntilUtcTicks;
+            env = current;
+        }
+        WriteEnvelopeFile(env);
+    }
+
+    private static void WriteEnvelopeFile(VaultEnvelope env)
+    {
         Directory.CreateDirectory(ConfigService.UserDataRoot);
         string tmp = EnvelopePath + ".tmp";
         File.WriteAllText(tmp, JsonSerializer.Serialize(env), new UTF8Encoding(false));
@@ -431,6 +794,7 @@ public static class VaultSecurity
         env.Nonce = Convert.ToBase64String(nonce);
         env.Cipher = Convert.ToBase64String(cipher);
         env.Tag = Convert.ToBase64String(tag);
+        env.Rev++;
     }
 
     private static void Encrypt(byte[] key, byte[] plain, byte[] aad, out byte[] nonce, out byte[] cipher, out byte[] tag)

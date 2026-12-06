@@ -188,13 +188,48 @@ public static class VaultService
             return false;
         }
 
+        if (SettingsService.Current.CvvProtected && !string.IsNullOrEmpty(card.Cvv))
+        {
+            var cvvKey = await VaultSecurity.GetCvvKeyAsync(owner);
+            if (cvvKey == null) return false;
+            card.CvvSealed = VaultSecurity.SealCvv(cvvKey, card.Cvv);
+            card.Cvv = "";
+            CryptographicOperations.ZeroMemory(cvvKey);
+        }
+
+        if (!SettingsService.Current.CvvProtected && !SettingsService.Current.CvvPromptShown)
+        {
+            SettingsService.Current.CvvPromptShown = true;
+            SettingsService.Save();
+            _ = OfferCvvProtectionAsync(owner);
+        }
+
         _cards.Add(card);
         Save();
         OnUpdated?.Invoke();
         return true;
     }
 
-    public static void UpdateCard(CardItem target, CardItem edited)
+    public static void UpdateCard(CardItem target, CardItem edited) => _ = UpdateCardAsync(target, edited);
+
+    private static async Task UpdateCardAsync(CardItem target, CardItem edited)
+    {
+        if (IsLocked || !_cards.Contains(target)) return;
+
+        if (SettingsService.Current.CvvProtected && !string.IsNullOrEmpty(edited.Cvv))
+        {
+            var owner = System.Windows.Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
+            var cvvKey = await VaultSecurity.GetCvvKeyAsync(owner);
+            if (cvvKey == null) return;
+            edited.CvvSealed = VaultSecurity.SealCvv(cvvKey, edited.Cvv);
+            edited.Cvv = "";
+            CryptographicOperations.ZeroMemory(cvvKey);
+        }
+
+        UpdateCardCore(target, edited);
+    }
+
+    private static void UpdateCardCore(CardItem target, CardItem edited)
     {
         if (IsLocked || !_cards.Contains(target)) return;
 
@@ -204,10 +239,101 @@ public static class VaultService
         target.ExpMonth = edited.ExpMonth;
         target.ExpYear = edited.ExpYear;
         target.Cvv = edited.Cvv;
+        target.CvvSealed = edited.CvvSealed;
         target.Notes = edited.Notes;
         target.MonthlyLimit = edited.MonthlyLimit;
         Save();
         OnUpdated?.Invoke();
+    }
+
+    public static async Task<string?> GetCvvAsync(CardItem card, Window? owner)
+    {
+        if (!string.IsNullOrEmpty(card.Cvv)) return card.Cvv;
+        if (string.IsNullOrEmpty(card.CvvSealed)) return null;
+
+        var key = await VaultSecurity.GetCvvKeyAsync(owner);
+        if (key == null) return null;
+
+        string? value = VaultSecurity.UnsealCvv(key, card.CvvSealed);
+        CryptographicOperations.ZeroMemory(key);
+        return value;
+    }
+
+    private static async Task OfferCvvProtectionAsync(Window? owner)
+    {
+        await Task.Yield();
+        var answer = MessageBox.Show(
+            "Protect saved CVVs with an extra check?\n\nIf you choose Yes, Horizon asks for Windows Hello or your PIN every time a saved CVV is used. You can change this later in Vault options.",
+            "Horizon Vault", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+        if (answer == MessageBoxResult.Yes) await EnableCvvProtectionAsync(owner);
+    }
+
+    public static async Task<bool> EnableCvvProtectionAsync(Window? owner)
+    {
+        if (IsLocked && !await UnlockAsync()) return false;
+
+        var key = await VaultSecurity.CreateCvvProtectionAsync(owner);
+        if (key == null) return false;
+
+        foreach (var card in _cards.Where(c => !string.IsNullOrEmpty(c.Cvv)))
+        {
+            card.CvvSealed = VaultSecurity.SealCvv(key, card.Cvv);
+            card.Cvv = "";
+        }
+        CryptographicOperations.ZeroMemory(key);
+
+        SettingsService.Current.CvvProtected = true;
+        SettingsService.Save();
+        Save();
+        OnUpdated?.Invoke();
+        return true;
+    }
+
+    public static async Task<bool> DisableCvvProtectionAsync(Window? owner)
+    {
+        if (IsLocked && !await UnlockAsync()) return false;
+
+        var key = await VaultSecurity.GetCvvKeyAsync(owner);
+        if (key == null) return false;
+
+        var plain = new Dictionary<CardItem, string>();
+        foreach (var card in _cards.Where(c => !string.IsNullOrEmpty(c.CvvSealed)))
+        {
+            string? value = VaultSecurity.UnsealCvv(key, card.CvvSealed);
+            if (value == null)
+            {
+                CryptographicOperations.ZeroMemory(key);
+                MessageBox.Show("A saved CVV could not be decrypted, so protection was not removed.", "Horizon Vault");
+                return false;
+            }
+            plain[card] = value;
+        }
+        CryptographicOperations.ZeroMemory(key);
+
+        foreach (var pair in plain)
+        {
+            pair.Key.Cvv = pair.Value;
+            pair.Key.CvvSealed = "";
+        }
+
+        VaultSecurity.RemoveCvvProtection();
+        SettingsService.Current.CvvProtected = false;
+        SettingsService.Save();
+        Save();
+        OnUpdated?.Invoke();
+        return true;
+    }
+
+    public static async Task<int> ReconvertLedgerAsync()
+    {
+        if (IsLocked && !await UnlockAsync()) return 0;
+        int changed = await SpendingTracker.ReconvertAsync(_ledger);
+        if (changed > 0)
+        {
+            Save();
+            OnUpdated?.Invoke();
+        }
+        return changed;
     }
 
     public static void RemoveCard(CardItem card)
@@ -430,7 +556,15 @@ public static class VaultService
         }
     }
 
-    public static void ExportCsv(string filePath)
+    public static void ExportCsv(string filePath) => _ = ExportCsvAsync(filePath);
+
+    public static async Task ExportCsvAsync(string filePath)
+    {
+        if (VaultSecurity.HasVaultFile && !await VaultSecurity.ConfirmIdentityAsync()) return;
+        ExportCsvCore(filePath);
+    }
+
+    private static void ExportCsvCore(string filePath)
     {
         try
         {

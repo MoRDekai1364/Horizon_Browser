@@ -472,6 +472,8 @@ public class SettingsData
     public int SpendResetDay { get; set; } = 1;
     public bool SpendLimitRequiresAuth { get; set; }
     public bool SpendTrackingEnabled { get; set; } = true;
+    public bool CvvProtected { get; set; }
+    public bool CvvPromptShown { get; set; }
     public int VaultAutoLockMinutes { get; set; } = 5;
     public bool WebAppShortcutStartMenu { get; set; } = true;
     public bool WebAppOfferOnLeave { get; set; } = true;
