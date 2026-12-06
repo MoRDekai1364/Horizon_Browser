@@ -9,7 +9,7 @@ public partial class VaultOptionsDialog : Window
     private VaultOptionsDialog()
     {
         InitializeComponent();
-        TxtAutoLock.Text = Math.Clamp(SettingsService.Current.VaultAutoLockMinutes, 1, 120).ToString();
+        TxtAutoLock.Text = Math.Clamp(SettingsService.Current.VaultAutoLockMinutes, 0, 120).ToString();
         ChkCvv.IsChecked = SettingsService.Current.CvvProtected;
     }
 
@@ -60,9 +60,9 @@ public partial class VaultOptionsDialog : Window
 
     private async void BtnSave_Click(object sender, RoutedEventArgs e)
     {
-        if (!int.TryParse(TxtAutoLock.Text.Trim(), out int minutes) || minutes < 1 || minutes > 120)
+        if (!int.TryParse(TxtAutoLock.Text.Trim(), out int minutes) || minutes < 0 || minutes > 120)
         {
-            ShowStatus("The auto-lock time must be between 1 and 120 minutes.");
+            ShowStatus("The auto-lock time must be between 0 (immediate) and 120 minutes.");
             return;
         }
 
@@ -108,4 +108,4 @@ public partial class VaultOptionsDialog : Window
         DialogResult = false;
         Close();
     }
-}
+} 

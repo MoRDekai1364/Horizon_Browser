@@ -1,0 +1,156 @@
+<Window x:Class="Horizon.Stealth.Views.MemberCardDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Member card"
+        WindowStyle="None" ResizeMode="NoResize"
+        Width="460" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource Brush_SurfaceCard}"
+        Foreground="{DynamicResource Brush_Text}"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource Brush_SurfaceField}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush_SurfaceFieldStroke}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Brush_Text}"/>
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource Brush_SurfaceField}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush_SurfaceFieldStroke}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Brush_Text}"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="1">
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Height="44" Padding="18,0"
+                    Background="{DynamicResource Brush_SurfaceChrome}"
+                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <TextBlock x:Name="TxtTitle" Text="Add Member Card" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </Border>
+
+            <Border DockPanel.Dock="Bottom" Padding="18,12"
+                    Background="{DynamicResource Brush_SurfaceChrome}"
+                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel" Width="82" Height="30"
+                            Style="{DynamicResource Style_StealthButton}" Click="BtnCancel_Click"/>
+                    <Button Content="Save" Width="96" Height="30" Margin="8,0,0,0" IsDefault="True"
+                            Style="{DynamicResource Style_StealthButton}" Click="BtnSave_Click"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Margin="18,16,18,16">
+                <TextBlock Text="Name (start typing a store, e.g. Kaufland)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
+                           Foreground="{DynamicResource Brush_SoftText}"/>
+                <Grid Margin="0,0,0,12">
+                    <TextBox x:Name="TxtName" MaxLength="60" Margin="0"
+                             TextChanged="TxtName_TextChanged"
+                             PreviewKeyDown="TxtName_PreviewKeyDown"
+                             LostKeyboardFocus="TxtName_LostKeyboardFocus"/>
+                    <Popup x:Name="PopSuggest" PlacementTarget="{Binding ElementName=TxtName}" Placement="Bottom"
+                           StaysOpen="False" AllowsTransparency="True" Focusable="False" PopupAnimation="None">
+                        <Border Background="{DynamicResource Brush_SurfaceCard}"
+                                BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                                BorderThickness="1" CornerRadius="6" Padding="2">
+                            <ListBox x:Name="LstSuggest" MaxHeight="260" Focusable="False" BorderThickness="0"
+                                     Background="Transparent" Foreground="{DynamicResource Brush_Text}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     MouseLeftButtonUp="LstSuggest_MouseLeftButtonUp">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Focusable" Value="False"/>
+                                        <Setter Property="Padding" Value="6,4"/>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid Width="30" Height="30" Margin="0,0,10,0">
+                                                <Border Background="White" CornerRadius="5" Visibility="{Binding LogoVisibility}">
+                                                    <Image Source="{Binding LogoSource}" Margin="3" Stretch="Uniform"/>
+                                                </Border>
+                                                <Border Background="{Binding AccentBrush}" CornerRadius="5" Visibility="{Binding InitialVisibility}">
+                                                    <TextBlock Text="{Binding Initial}" Foreground="White" FontSize="14" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Subtitle}" FontSize="10" TextTrimming="CharacterEllipsis"
+                                                           Foreground="{DynamicResource Brush_SoftText}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+                    </Popup>
+                </Grid>
+
+                <TextBlock Text="Website domain (optional, used for the logo)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
+                           Foreground="{DynamicResource Brush_SoftText}"/>
+                <TextBox x:Name="TxtDomain" MaxLength="100" Margin="0,0,0,4"/>
+                <TextBlock Text="Brand list: OpenStreetMap Name Suggestion Index (BSD-3). Logos: Google favicon service." FontSize="10"
+                           Margin="0,0,0,12" TextWrapping="Wrap" Foreground="{DynamicResource Brush_SoftText}"/>
+
+                <TextBlock Text="Card number / barcode value" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
+                           Foreground="{DynamicResource Brush_SoftText}"/>
+                <TextBox x:Name="TxtNumber" MaxLength="500" FontFamily="Consolas"/>
+
+                <TextBlock Text="Barcode type" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
+                           Foreground="{DynamicResource Brush_SoftText}"/>
+                <ComboBox x:Name="CmbFormat"/>
+
+                <TextBlock Text="Notes (optional)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
+                           Foreground="{DynamicResource Brush_SoftText}"/>
+                <TextBox x:Name="TxtNotes" MaxLength="200"/>
+
+                <TextBlock Text="PIN lock (optional, 4 to 12 digits)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
+                           Foreground="{DynamicResource Brush_SoftText}"/>
+                <TextBlock x:Name="TxtPinHint" FontSize="11" Margin="0,0,0,6" TextWrapping="Wrap"
+                           Foreground="{DynamicResource Brush_SoftText}" Visibility="Collapsed"
+                           Text="A PIN is set. Enter a new one to change it."/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <PasswordBox x:Name="PbPin" Grid.Column="0" MaxLength="12" Margin="0,0,6,12"/>
+                    <PasswordBox x:Name="PbPin2" Grid.Column="1" MaxLength="12" Margin="6,0,0,12"/>
+                </Grid>
+                <CheckBox x:Name="ChkRemovePin" Content="Remove the PIN lock" Margin="0,0,0,12"
+                          Foreground="{DynamicResource Brush_Text}" Visibility="Collapsed"/>
+
+                <TextBlock x:Name="TxtError" Foreground="#E5534B" FontSize="12" TextWrapping="Wrap"
+                           Visibility="Collapsed"/>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</Window>

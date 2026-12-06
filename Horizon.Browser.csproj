@@ -47,11 +47,14 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2849.39" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
     <PackageReference Include="WpfAnimatedGif" Version="2.0.2" />
+    <PackageReference Include="ZXing.Net" Version="0.16.9" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="Extensions\**" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Languages\**" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Data\brands.json" LogicalName="brands.json" Condition="Exists('Data\brands.json')" />
+    <None Include="Data\brands.NOTICE.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Data\brands.NOTICE.txt')" />
     <EmbeddedResource Include="Languages\**" />
     <None Include="start_videos\**" CopyToOutputDirectory="PreserveNewest" />
     <None Include="test_fixtures\**" CopyToOutputDirectory="PreserveNewest" Condition="'$(IncludeBenchmarkFixtures)' == 'true'" />

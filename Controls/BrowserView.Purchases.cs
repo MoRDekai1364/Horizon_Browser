@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Threading;
 using Horizon.Stealth.Services;
+using Horizon.Stealth.Views;
 
 namespace Horizon.Stealth.Controls;
 
@@ -194,7 +195,7 @@ public partial class BrowserView
         pending.ReceiptBytes = null;
         if (!string.IsNullOrEmpty(pending.Record.ReceiptId)) SpendingTracker.DeleteReceipt(pending.Record.ReceiptId);
         ResetBarLabels();
-        if (clearBar) HideCardBarCore();
+        if (clearBar) HideCardBar();
     }
 
     private static bool IsDuplicatePurchase(PurchaseRecord p)
@@ -242,7 +243,7 @@ public partial class BrowserView
         _pendingPurchase = null;
         pending.ReceiptBytes = null;
         ResetBarLabels();
-        HideCardBarCore();
+        HideCardBar();
     }
 
     private async Task<decimal> ReadCheckoutTotalBaseAsync()

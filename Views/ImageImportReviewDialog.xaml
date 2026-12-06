@@ -1,0 +1,100 @@
+<Window x:Class="Horizon.Stealth.Views.ImageImportReviewDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Import member cards"
+        WindowStyle="None" ResizeMode="NoResize"
+        Width="640" Height="560"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource Brush_SurfaceCard}"
+        Foreground="{DynamicResource Brush_Text}"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource Brush_SurfaceCard}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush_SurfaceFieldStroke}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Brush_Text}"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="1">
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Height="44" Padding="18,0"
+                    Background="{DynamicResource Brush_SurfaceChrome}"
+                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <TextBlock x:Name="TxtTitle" Text="Review imported cards" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </Border>
+
+            <Border DockPanel.Dock="Bottom" Padding="18,12"
+                    Background="{DynamicResource Brush_SurfaceChrome}"
+                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel" Width="82" Height="30"
+                            Style="{DynamicResource Style_StealthButton}" Click="BtnCancel_Click"/>
+                    <Button x:Name="BtnSave" Content="Save all" Width="110" Height="30" Margin="8,0,0,0" IsDefault="True"
+                            Style="{DynamicResource Style_StealthButton}" Click="BtnSave_Click"/>
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="18,14,18,8">
+                <ItemsControl x:Name="ListItems">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,10" Padding="10" CornerRadius="6"
+                                    Background="{DynamicResource Brush_SurfaceField}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Width="110" Height="76" Background="Black" CornerRadius="4" VerticalAlignment="Top">
+                                        <Image Source="{Binding Thumbnail}" Stretch="Uniform"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="12,0,8,0">
+                                        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="Name"/>
+                                        <TextBox Text="{Binding Number, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" ToolTip="Card number / barcode value"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="140"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox ItemsSource="{Binding Formats}" SelectedItem="{Binding Format, Mode=TwoWay}" Margin="0,0,6,6"/>
+                                            <TextBox Grid.Column="1" Text="{Binding Domain, UpdateSourceTrigger=PropertyChanged}" ToolTip="Website domain for the logo (optional)"/>
+                                        </Grid>
+                                        <CheckBox Content="Keep the photo with this card" IsChecked="{Binding KeepPhoto}" Margin="0,0,0,4"
+                                                  Foreground="{DynamicResource Brush_Text}"/>
+                                        <TextBlock Text="{Binding Status}" FontSize="11" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource Brush_SoftText}"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" Content="&#x2715;" Width="28" Height="28" VerticalAlignment="Top"
+                                            Style="{DynamicResource Style_StealthButton}" ToolTip="Remove from import"
+                                            Click="BtnRemove_Click"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</Window>

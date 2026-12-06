@@ -48,7 +48,7 @@
             </Border>
 
             <StackPanel Margin="18,16,18,16">
-                <TextBlock Text="Lock the vault after (minutes)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
+                <TextBlock Text="Lock the vault after (minutes, 0 = immediately)" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"
                            Foreground="{DynamicResource Brush_SoftText}"/>
                 <TextBox x:Name="TxtAutoLock" MaxLength="3"/>
 

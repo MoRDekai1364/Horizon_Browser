@@ -467,6 +467,7 @@ public class SettingsData
     public bool HomeSidebarFloatingOverlay { get; set; } = true;
     public bool WebAppShortcutDesktop { get; set; } = true;
     public List<string> CardNeverSaveHosts { get; set; } = new();
+    public bool CardSaveOffersEnabled { get; set; } = true;
     public string SpendBaseCurrency { get; set; } = "EUR";
     public decimal? SpendOverallLimit { get; set; }
     public int SpendResetDay { get; set; } = 1;
@@ -474,7 +475,7 @@ public class SettingsData
     public bool SpendTrackingEnabled { get; set; } = true;
     public bool CvvProtected { get; set; }
     public bool CvvPromptShown { get; set; }
-    public int VaultAutoLockMinutes { get; set; } = 5;
+    public int VaultAutoLockMinutes { get; set; } = 3;
     public bool WebAppShortcutStartMenu { get; set; } = true;
     public bool WebAppOfferOnLeave { get; set; } = true;
     public int WebAppOfferDefaultAction { get; set; } = 0;

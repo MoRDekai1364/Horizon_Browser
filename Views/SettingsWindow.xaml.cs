@@ -1124,6 +1124,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         ChkWebAppDesktop.IsChecked  = s.WebAppShortcutDesktop;
         ChkWebAppStartMenu.IsChecked = s.WebAppShortcutStartMenu;
         ChkWebAppOffer.IsChecked = s.WebAppOfferOnLeave;
+        ChkCardSaveOffers.IsChecked = s.CardSaveOffersEnabled;
         foreach (ComboBoxItem webAppDefaultOption in CboWebAppDefault.Items)
         {
             if (webAppDefaultOption.Tag?.ToString() == s.WebAppOfferDefaultAction.ToString())
@@ -1427,6 +1428,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         s.WebAppShortcutDesktop   = ChkWebAppDesktop.IsChecked   == true;
         s.WebAppShortcutStartMenu = ChkWebAppStartMenu.IsChecked == true;
         s.WebAppOfferOnLeave = ChkWebAppOffer.IsChecked == true;
+        s.CardSaveOffersEnabled = ChkCardSaveOffers.IsChecked == true;
         if (CboWebAppDefault.SelectedItem is ComboBoxItem webAppDefaultItem && int.TryParse(webAppDefaultItem.Tag?.ToString(), out var webAppDefaultValue))
             s.WebAppOfferDefaultAction = webAppDefaultValue;
         s.DebugLogging = ChkDebugLogging.IsChecked == true;

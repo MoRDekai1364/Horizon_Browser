@@ -21,6 +21,12 @@ public class CardItem
     public string Brand => CardBrand.Detect(Number);
 
     [JsonIgnore]
+    public System.Windows.Media.Brush BrandBrush => CardBrand.GradientFor(Brand);
+
+    [JsonIgnore]
+    public string BrandLabel => Brand == "Card" ? "CARD" : Brand.ToUpperInvariant();
+
+    [JsonIgnore]
     public bool HasCvv => !string.IsNullOrEmpty(Cvv) || !string.IsNullOrEmpty(CvvSealed);
 
     [JsonIgnore]
@@ -111,6 +117,38 @@ public static class CardBrand
         if ((p3 >= 300 && p3 <= 305) || p2 == 36 || p2 == 38 || p2 == 39) return "Diners Club";
         if (p2 == 50 || (p2 >= 56 && p2 <= 69)) return "Maestro";
         return "Card";
+    }
+
+    private static readonly Dictionary<string, System.Windows.Media.Brush> GradientCache = new();
+
+    public static System.Windows.Media.Brush GradientFor(string brand)
+    {
+        lock (GradientCache)
+        {
+            if (GradientCache.TryGetValue(brand, out var cached)) return cached;
+
+            var (a, b) = brand switch
+            {
+                "Visa" => ("#1A1F71", "#2F6FE0"),
+                "Mastercard" => ("#B3261E", "#F79E1B"),
+                "American Express" => ("#006FCF", "#00A3E0"),
+                "Discover" => ("#E55C00", "#F58220"),
+                "JCB" => ("#0B4EA2", "#1B9E5A"),
+                "UnionPay" => ("#C8102E", "#00447C"),
+                "Diners Club" => ("#0079BE", "#4A90C2"),
+                "Maestro" => ("#0066B3", "#CC2131"),
+                _ => ("#2B2B2B", "#555555")
+            };
+
+            var brush = new System.Windows.Media.LinearGradientBrush(
+                (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(a),
+                (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(b),
+                new System.Windows.Point(0, 0),
+                new System.Windows.Point(1, 1));
+            brush.Freeze();
+            GradientCache[brand] = brush;
+            return brush;
+        }
     }
 
     public static string Format(string? number)

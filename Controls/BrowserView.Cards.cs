@@ -23,6 +23,7 @@ public partial class BrowserView
         public int ExpYear;
         public string Cvv = "";
         public string Holder = "";
+        public DateTime Utc = DateTime.UtcNow;
     }
 
     private enum CardBarMode
@@ -56,16 +57,25 @@ public partial class BrowserView
         var core = MainWebView.CoreWebView2;
         core.FrameCreated += (_, e) => RegisterCardFrame(e.Frame);
         core.NavigationStarting += (_, _) => Dispatcher.BeginInvoke(new Action(ResetCardState));
+        core.NavigationCompleted += (_, _) => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            CardLog("nav completed, host=" + CurrentTopHost() + ", draft=" + (_cardDraft != null));
+            if (_cardDraft != null) ScheduleCardSaveOffer();
+        }));
 
         if (_cardUiWired) return;
         _cardUiWired = true;
         CardBarPrimaryBtn.Click += (_, _) => _ = OnCardBarPrimaryAsync();
         CardBarSecondaryBtn.Click += (_, _) => NeverSaveCardsForSite();
+        CardBarTertiaryBtn.Click += (_, _) => DisableCardSaveOffers();
         CardBarDismissBtn.Click += (_, _) => HideCardBar();
     }
 
+    private static void CardLog(string message) => LogService.Write("Cards", message);
+
     private void RegisterCardFrame(CoreWebView2Frame frame)
     {
+        CardLog("frame registered, name=" + frame.Name);
         frame.WebMessageReceived += (_, e) =>
         {
             try
@@ -93,6 +103,7 @@ public partial class BrowserView
     {
         string type = obj.TryGetProperty("type", out var t) ? t.GetString() ?? "" : "";
         string host = HostOf(source);
+        CardLog("msg " + type + ", fromFrame=" + (frame != null) + ", host=" + host);
 
         if (type == "card_fields")
         {
@@ -124,6 +135,7 @@ public partial class BrowserView
                 foreach (var role in roles) info.Roles.Add(role);
             }
 
+            CardLog("fields roles=[" + string.Join(",", roles) + "], trackedFrames=" + _cardFrames.Count);
             RefreshCardBar();
             return;
         }
@@ -131,6 +143,8 @@ public partial class BrowserView
         if (type == "card_capture")
         {
             MergeCardDraft(obj);
+            CardLog("capture merged, hasNumber=" + (_cardDraft != null && _cardDraft.Number.Length > 0) +
+                    ", expMonth=" + (_cardDraft?.ExpMonth ?? 0) + ", hasCvv=" + (_cardDraft != null && _cardDraft.Cvv.Length > 0));
             ScheduleCardSaveOffer();
         }
     }
@@ -180,6 +194,8 @@ public partial class BrowserView
             string holder = (nm.GetString() ?? "").Trim();
             if (holder.Length > 0 && holder.Length <= 60) _cardDraft.Holder = holder;
         }
+
+        _cardDraft.Utc = DateTime.UtcNow;
     }
 
     private static (int Month, int Year)? ParseCardExpiry(string? text)
@@ -235,18 +251,43 @@ public partial class BrowserView
     private void TryOfferSaveCard()
     {
         var draft = _cardDraft;
-        if (draft == null || draft.Number.Length == 0 || draft.ExpMonth == 0) return;
+        if (draft == null || draft.Number.Length == 0)
+        {
+            CardLog("offer skipped: no draft number");
+            return;
+        }
+
+        if (!SettingsService.Current.CardSaveOffersEnabled)
+        {
+            CardLog("offer skipped: disabled in settings");
+            _cardDraft = null;
+            return;
+        }
 
         string host = CurrentTopHost();
-        if (host.Length == 0 || !IsHttpsPage()) return;
-        if (SettingsService.Current.CardNeverSaveHosts.Contains(host, StringComparer.OrdinalIgnoreCase)) return;
-        if (VaultService.Cards.Any(c => c.Number == draft.Number)) return;
+        if (host.Length == 0 || !IsHttpsPage())
+        {
+            CardLog("offer skipped: host/https, host=" + host);
+            return;
+        }
+        if (SettingsService.Current.CardNeverSaveHosts.Contains(host, StringComparer.OrdinalIgnoreCase))
+        {
+            CardLog("offer skipped: never-save host " + host);
+            return;
+        }
+        if (VaultService.Cards.Any(c => c.Number == draft.Number))
+        {
+            CardLog("offer skipped: card already in vault");
+            return;
+        }
+        CardLog("offer shown, host=" + host);
 
         string last4 = draft.Number.Substring(draft.Number.Length - 4);
         _cardBarMode = CardBarMode.Save;
         CardBarText.Text = "\U0001F4B3  Save " + CardBrand.Detect(draft.Number) + " \u2022\u2022\u2022\u2022 " + last4 + " to Vault?";
         CardBarPrimaryBtn.Content = "Save card";
         CardBarSecondaryBtn.Visibility = Visibility.Visible;
+        CardBarTertiaryBtn.Visibility = Visibility.Visible;
         CardBar.Visibility = Visibility.Visible;
     }
 
@@ -266,12 +307,14 @@ public partial class BrowserView
         CardBarText.Text = "\U0001F4B3  Fill a saved card on " + CurrentTopHost() + "?";
         CardBarPrimaryBtn.Content = "Fill card...";
         CardBarSecondaryBtn.Visibility = Visibility.Collapsed;
+        CardBarTertiaryBtn.Visibility = Visibility.Collapsed;
         CardBar.Visibility = Visibility.Visible;
     }
 
     private void HideCardBar()
     {
         CardBar.Visibility = Visibility.Collapsed;
+        CardBarTertiaryBtn.Visibility = Visibility.Collapsed;
         if (_cardBarMode == CardBarMode.Save) _cardDraft = null;
         _cardBarMode = CardBarMode.Fill;
     }
@@ -279,7 +322,8 @@ public partial class BrowserView
     private void ResetCardState()
     {
         _cardFrames.Clear();
-        _cardDraft = null;
+        if (_cardDraft != null && (_cardDraft.Number.Length == 0 || (DateTime.UtcNow - _cardDraft.Utc).TotalSeconds > 90))
+            _cardDraft = null;
         _cardSaveTimer?.Stop();
         CardBar.Visibility = Visibility.Collapsed;
         _cardBarMode = CardBarMode.Fill;
@@ -293,6 +337,14 @@ public partial class BrowserView
             SettingsService.Current.CardNeverSaveHosts.Add(host);
             SettingsService.Save();
         }
+        HideCardBar();
+    }
+
+    private void DisableCardSaveOffers()
+    {
+        SettingsService.Current.CardSaveOffersEnabled = false;
+        SettingsService.Save();
+        _cardDraft = null;
         HideCardBar();
     }
 
@@ -348,7 +400,13 @@ public partial class BrowserView
             return;
         }
 
-        if (VaultService.IsLocked && !await VaultService.UnlockAsync()) return;
+        bool wasLocked = VaultService.IsLocked;
+        if (wasLocked && !await VaultService.UnlockAsync()) return;
+        if (wasLocked)
+        {
+            owner?.Activate();
+            await Task.Delay(250);
+        }
 
         var cards = VaultService.Cards.ToList();
         if (cards.Count == 0)
@@ -422,7 +480,21 @@ public partial class BrowserView
             menu.Items.Add(item);
         }
 
-        menu.Closed += (_, _) => Dispatcher.BeginInvoke(new Action(() => completion.TrySetResult(null)), DispatcherPriority.Background);
+        var opened = DateTime.UtcNow;
+        bool retried = false;
+        menu.Closed += (_, _) => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (completion.Task.IsCompleted) return;
+            if (!retried && (DateTime.UtcNow - opened).TotalMilliseconds < 500)
+            {
+                retried = true;
+                opened = DateTime.UtcNow;
+                CardLog("picker closed instantly, reopening");
+                menu.IsOpen = true;
+                return;
+            }
+            completion.TrySetResult(null);
+        }), DispatcherPriority.Background);
         menu.IsOpen = true;
         return completion.Task;
     }

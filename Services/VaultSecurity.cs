@@ -714,9 +714,10 @@ public static class VaultSecurity
     private static void StartSession()
     {
         HookSystemEvents();
-        int minutes = Math.Clamp(SettingsService.Current.VaultAutoLockMinutes, 1, 120);
+        int minutes = Math.Clamp(SettingsService.Current.VaultAutoLockMinutes, 0, 120);
+        TimeSpan interval = minutes == 0 ? TimeSpan.FromSeconds(10) : TimeSpan.FromMinutes(minutes);
         _timer?.Stop();
-        _timer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(minutes) };
+        _timer = new DispatcherTimer { Interval = interval };
         _timer.Tick += (_, _) => EndSession();
         _timer.Start();
     }
