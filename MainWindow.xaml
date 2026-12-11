@@ -3413,7 +3413,7 @@
                             HorizontalAlignment="Left" VerticalAlignment="Center"
                             Width="20" Height="52" Margin="4,0,0,0"
                             Cursor="Hand" ToolTip="Widen into full menu"
-                            Click="BtnWidenToMenu_Click" MouseEnter="BtnWidenToMenu_MouseEnter">
+                            Click="BtnWidenToMenu_Click" MouseEnter="BtnWidenToMenu_MouseEnter" Loaded="BtnWidenToMenu_Loaded">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border x:Name="Bd" BorderBrush="#35FFFFFF" BorderThickness="1"

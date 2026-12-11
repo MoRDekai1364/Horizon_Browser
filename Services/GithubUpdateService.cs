@@ -116,13 +116,9 @@ public static class GithubUpdateService
 
         try
         {
-            if (string.IsNullOrWhiteSpace(versionTxtPath) || !File.Exists(versionTxtPath))
-            {
-                result.ErrorMessage = "version.txt not found.";
-                return result;
-            }
-
-            string localRaw = File.ReadAllText(versionTxtPath).Trim();
+            string localRaw = (!string.IsNullOrWhiteSpace(versionTxtPath) && File.Exists(versionTxtPath))
+                ? File.ReadAllText(versionTxtPath).Trim()
+                : "version " + (System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0");
             var (localVersion, localChannel) = ParseLocalVersion(localRaw);
             result.CurrentVersion = localVersion;
             result.CurrentChannel = localChannel;

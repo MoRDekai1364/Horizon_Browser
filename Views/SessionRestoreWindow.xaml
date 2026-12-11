@@ -1,0 +1,202 @@
+<Window x:Class="Horizon.Stealth.Views.SessionRestoreWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Restore Previous Session"
+        WindowStyle="None" AllowsTransparency="False" Background="Transparent"
+        Width="720" Height="520" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <Style x:Key="SrCheckBox" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="Box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5"
+                                BorderBrush="#66FFFFFF" Background="Transparent">
+                            <Grid>
+                                <Path x:Name="Tick" Data="M 3.5,9 L 7,12.5 L 14,5" Stroke="White" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Stretch="Uniform" Margin="3" Visibility="Collapsed"/>
+                                <Rectangle x:Name="Dash" Width="8" Height="2" RadiusX="1" RadiusY="1" Fill="White"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#CCFFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#FF7CC4FF"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#FF3B82F6"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#FF3B82F6"/>
+                                <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="{x:Null}">
+                                <Setter TargetName="Box" Property="Background" Value="#FF3B82F6"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#FF3B82F6"/>
+                                <Setter TargetName="Dash" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SrButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#F3F4F6"/>
+            <Setter Property="Background" Value="#1FFFFFFF"/>
+            <Setter Property="BorderBrush" Value="#2EFFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FF7CC4FF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.38"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SrPrimaryButton" TargetType="Button" BasedOn="{StaticResource SrButton}">
+            <Setter Property="Background" Value="#FF2F6FEB"/>
+            <Setter Property="BorderBrush" Value="#FF5B93F5"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="SrGhostButton" TargetType="Button" BasedOn="{StaticResource SrButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#9CA3AF"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="OuterGrid">
+        <Grid x:Name="CardClipHost">
+            <Border x:Name="CardBaseBg" CornerRadius="8" Background="#8C0E0E0E" IsHitTestVisible="False"/>
+            <Grid x:Name="GlassBackdropHost" IsHitTestVisible="False" ClipToBounds="True"/>
+
+            <DockPanel x:Name="RootDock" LastChildFill="True">
+                <Border DockPanel.Dock="Top" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="0,0,0,1"
+                        Padding="22,16,14,14" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="38" Height="38" CornerRadius="11"
+                                Background="#2244AAFF" BorderBrush="#5544AAFF" BorderThickness="1" Margin="0,0,14,0">
+                            <TextBlock Text="&#x21BA;" FontSize="20" Foreground="#FF7CC4FF"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Restore previous session" FontSize="16" FontWeight="SemiBold" Foreground="#F3F4F6"/>
+                            <TextBlock x:Name="TxtSummary" FontSize="11.5" Foreground="#9CA3AF" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="BtnClose" Grid.Column="2" Content="&#x2715;" Width="34" Padding="0"
+                                Style="{StaticResource SrGhostButton}" Click="BtnClose_Click" ToolTip="Decide later (Esc)"/>
+                    </Grid>
+                </Border>
+
+                <Grid DockPanel.Dock="Top" Margin="22,12,22,6">
+                    <CheckBox x:Name="ChkAll" Style="{StaticResource SrCheckBox}" IsThreeState="True"
+                              Click="ChkAll_Click" HorizontalAlignment="Left">
+                        <TextBlock Text="Select all" Foreground="#D1D5DB" FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </CheckBox>
+                    <TextBlock x:Name="TxtSelected" FontSize="11.5" Foreground="#9CA3AF"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+
+                <Border DockPanel.Dock="Bottom" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="0,1,0,0"
+                        Padding="16,12">
+                    <Grid>
+                        <Button x:Name="BtnDiscard" Content="Discard session" HorizontalAlignment="Left"
+                                Style="{StaticResource SrGhostButton}" Click="BtnDiscard_Click"
+                                ToolTip="Forget this session permanently"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="BtnRestoreAll" Content="Restore all" Margin="0,0,8,0"
+                                    Style="{StaticResource SrButton}" Click="BtnRestoreAll_Click"/>
+                            <Button x:Name="BtnRestoreSelected" Content="Restore selected"
+                                    Style="{StaticResource SrPrimaryButton}" Click="BtnRestoreSelected_Click" IsDefault="False"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              Margin="14,2,8,10" Padding="0,0,6,0">
+                    <ItemsControl x:Name="TabList" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="Row" Margin="0,0,0,2" Padding="10,8" CornerRadius="8" Background="Transparent"
+                                        Cursor="Hand" ToolTip="{Binding Url}" MouseLeftButtonUp="Row_MouseLeftButtonUp">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox Grid.Column="0" Style="{StaticResource SrCheckBox}"
+                                                  IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0,0,12,0"/>
+                                        <Grid Grid.Column="1" Width="24" Height="24" Margin="0,0,12,0" VerticalAlignment="Center">
+                                            <Border x:Name="Initial" CornerRadius="7" Background="#26FFFFFF">
+                                                <TextBlock Text="{Binding Initial}" FontSize="12" FontWeight="SemiBold" Foreground="#E5E7EB"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <Image x:Name="Fav" Source="{Binding Icon}" Width="18" Height="18" Stretch="Uniform"
+                                                   Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        </Grid>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F3F4F6"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Subtitle}" FontSize="10.5" Foreground="#9CA3AF" Margin="0,1,0,0"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding HasIcon}" Value="True">
+                                        <Setter TargetName="Fav" Property="Visibility" Value="Visible"/>
+                                        <Setter TargetName="Initial" Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Row" Property="Background" Value="#16FFFFFF"/>
+                                    </Trigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>

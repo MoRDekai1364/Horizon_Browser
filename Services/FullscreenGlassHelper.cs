@@ -50,6 +50,9 @@ public static class FullscreenGlassHelper
 
     public static DateTime LastClosedUtc { get; private set; } = DateTime.MinValue;
 
+    public static event Action<bool>? MenuStateChanged;
+    private static int _openMenuCount;
+
     public static void Attach(Window win, Panel glassHost)
     {
         if (win == null || glassHost == null) return;
@@ -129,28 +132,106 @@ public static class FullscreenGlassHelper
         win.Height = Math.Max(420, height);
     }
 
+        [StructLayout(LayoutKind.Sequential)]
+    private struct NativeRect
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetWindowRect(IntPtr hwnd, out NativeRect rect);
+
+    [DllImport("user32.dll")]
+    private static extern int SetWindowRgn(IntPtr hwnd, IntPtr hRgn, bool redraw);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateRectRgn(int left, int top, int right, int bottom);
+
+    private sealed class RevealState
+    {
+        public double P;
+        public Action? Stop;
+    }
+
+    private static void ApplyReveal(IntPtr hwnd, double p)
+    {
+        if (!GetWindowRect(hwnd, out NativeRect r)) return;
+        int w = r.Right - r.Left;
+        int h = r.Bottom - r.Top;
+        int visible = Math.Max(1, (int)Math.Round(w * Math.Clamp(p, 0.0, 1.0)));
+        SetWindowRgn(hwnd, CreateRectRgn(w - visible, 0, w, h), true);
+    }
+
+    private static void StartReveal(Window win, FrameworkElement? root, RevealState state, double target, TimeSpan dur, bool easeOut, Action? done)
+    {
+        state.Stop?.Invoke();
+        state.Stop = null;
+        IntPtr hwnd = new WindowInteropHelper(win).Handle;
+        if (hwnd == IntPtr.Zero)
+        {
+            state.P = target;
+            if (root != null) root.Opacity = target;
+            done?.Invoke();
+            return;
+        }
+
+        double from = state.P;
+        System.Diagnostics.Stopwatch? sw = null;
+        EventHandler? handler = null;
+        handler = (_, _) =>
+        {
+            sw ??= System.Diagnostics.Stopwatch.StartNew();
+            double t = Math.Min(1.0, sw.Elapsed.TotalMilliseconds / dur.TotalMilliseconds);
+            double e = easeOut ? 1.0 - Math.Pow(1.0 - t, 3.0) : (t < 0.5 ? 4.0 * t * t * t : 1.0 - Math.Pow(-2.0 * t + 2.0, 3.0) / 2.0);
+            state.P = from + (target - from) * e;
+            if (target >= 1.0 && t >= 1.0)
+                SetWindowRgn(hwnd, IntPtr.Zero, true);
+            else
+                ApplyReveal(hwnd, state.P);
+            if (root != null)
+            {
+                root.Opacity = state.P;
+                if (root.RenderTransform is TranslateTransform tt) tt.X = (1.0 - state.P) * 56.0;
+            }
+            if (t >= 1.0)
+            {
+                CompositionTarget.Rendering -= handler;
+                state.Stop = null;
+                done?.Invoke();
+            }
+        };
+        state.Stop = () => CompositionTarget.Rendering -= handler;
+        CompositionTarget.Rendering += handler;
+    }
+
     private static void AttachSidebarSlideAnimations(Window win)
     {
-        UIElement? root = win.Content as UIElement;
+        FrameworkElement? root = win.Content as FrameworkElement;
         if (root != null)
         {
-            root.RenderTransformOrigin = new Point(1.0, 0.5);
-            root.RenderTransform = new ScaleTransform(0.92, 1.0);
             root.Opacity = 0;
+            root.RenderTransform = new TranslateTransform(56.0, 0.0);
         }
+        var state = new RevealState();
+
+        win.SourceInitialized += (_, _) =>
+        {
+            IntPtr hwnd = new WindowInteropHelper(win).Handle;
+            if (hwnd != IntPtr.Zero) SetWindowRgn(hwnd, CreateRectRgn(0, 0, 1, 1), false);
+        };
 
         win.Loaded += (_, _) =>
         {
-            var dur = TimeSpan.FromMilliseconds(190);
-            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
-            double targetLeft = win.Left;
-            win.BeginAnimation(Window.LeftProperty, new System.Windows.Media.Animation.DoubleAnimation(targetLeft + 90, targetLeft, dur) { EasingFunction = ease });
-            if (root != null)
+            _openMenuCount++;
+            MenuStateChanged?.Invoke(true);
+            win.Dispatcher.BeginInvoke(new Action(() =>
             {
-                root.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, dur) { EasingFunction = ease });
-                if (root.RenderTransform is ScaleTransform st)
-                    st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(0.92, 1.0, dur) { EasingFunction = ease });
-            }
+                if (!win.IsHitTestVisible) return;
+                StartReveal(win, root, state, 1.0, TimeSpan.FromMilliseconds(340), true, null);
+            }), System.Windows.Threading.DispatcherPriority.Background);
         };
 
         bool isAnimatingOut = false;
@@ -163,29 +244,13 @@ public static class FullscreenGlassHelper
             isAnimatingOut = true;
             win.IsHitTestVisible = false;
             LastClosedUtc = DateTime.UtcNow;
-
-            var dur = TimeSpan.FromMilliseconds(150);
-            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn };
-            double curLeft = win.Left;
-            win.BeginAnimation(Window.LeftProperty, new System.Windows.Media.Animation.DoubleAnimation(curLeft, curLeft + 90, dur) { EasingFunction = ease });
-
-            if (root != null)
-            {
-                if (root.RenderTransform is ScaleTransform st)
-                    st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.92, dur) { EasingFunction = ease });
-                var fadeOut = new System.Windows.Media.Animation.DoubleAnimation(root.Opacity, 0, dur) { EasingFunction = ease };
-                fadeOut.Completed += (_, _) =>
-                {
-                    allowClose = true;
-                    try { win.Close(); } catch { }
-                };
-                root.BeginAnimation(UIElement.OpacityProperty, fadeOut);
-            }
-            else
+            _openMenuCount = Math.Max(0, _openMenuCount - 1);
+            MenuStateChanged?.Invoke(_openMenuCount > 0);
+            StartReveal(win, root, state, 0.0, TimeSpan.FromMilliseconds(260), false, () =>
             {
                 allowClose = true;
                 try { win.Close(); } catch { }
-            }
+            });
         };
     }
 

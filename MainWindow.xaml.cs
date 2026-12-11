@@ -4000,7 +4000,7 @@ public partial class MainWindow : Window
 
             string? updateTxtPath = ResolveStartupFilePath("update.txt");
             string? versionTxtPath = ResolveStartupFilePath("version.txt");
-            if (versionTxtPath == null) return;
+
 
             var result = await Services.GithubUpdateService.CheckForUpdateAsync(updateTxtPath, versionTxtPath);
 
@@ -9895,6 +9895,42 @@ return colors.length > 0 ? colors : null;
         if (SidebarContainer.Width <= 10) return false;
         if (SidebarSlideTransform != null && SidebarSlideTransform.X > 50) return false;
         return true;
+    }
+
+    private bool _widenArrowHooked;
+    private bool _widenArrowOpen;
+    private static readonly System.Windows.Media.Geometry WidenArrowClosedGeometry = System.Windows.Media.Geometry.Parse("M 8,2 L 2,8 L 8,14");
+    private static readonly System.Windows.Media.Geometry WidenArrowOpenGeometry = System.Windows.Media.Geometry.Parse("M 2,2 L 8,8 L 2,14");
+
+    private void BtnWidenToMenu_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (_widenArrowHooked) return;
+        _widenArrowHooked = true;
+        Services.FullscreenGlassHelper.MenuStateChanged += open => Dispatcher.BeginInvoke(new Action(() => SetWidenArrowState(open)));
+    }
+
+    private void SetWidenArrowState(bool open)
+    {
+        if (BtnWidenToMenu == null) return;
+        if (_widenArrowOpen == open) return;
+        BtnWidenToMenu.ApplyTemplate();
+        if (BtnWidenToMenu.Template.FindName("ArrowPath", BtnWidenToMenu) is not System.Windows.Shapes.Path arrow) return;
+        _widenArrowOpen = open;
+
+        var fadeOut = new System.Windows.Media.Animation.DoubleAnimation(arrow.Opacity, 0, TimeSpan.FromMilliseconds(110))
+        {
+            FillBehavior = System.Windows.Media.Animation.FillBehavior.HoldEnd
+        };
+        fadeOut.Completed += (_, _) =>
+        {
+            arrow.Data = _widenArrowOpen ? WidenArrowOpenGeometry : WidenArrowClosedGeometry;
+            var fadeIn = new System.Windows.Media.Animation.DoubleAnimation(0, 0.92, TimeSpan.FromMilliseconds(170))
+            {
+                FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop
+            };
+            arrow.BeginAnimation(UIElement.OpacityProperty, fadeIn);
+        };
+        arrow.BeginAnimation(UIElement.OpacityProperty, fadeOut);
     }
 
     private void BtnWidenToMenu_Click(object sender, RoutedEventArgs e)

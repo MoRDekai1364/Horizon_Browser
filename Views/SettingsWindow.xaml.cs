@@ -2518,7 +2518,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         string? updateTxtPath = ResolvePath("update.txt");
         string? versionTxtPath = ResolvePath("version.txt");
 
-        if (versionTxtPath == null) { MessageBox.Show("version.txt not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error); return; }
+
 
         BtnCheckForUpdates.IsEnabled = false;
         BtnCheckForUpdates.Content = "CHECKING...";
