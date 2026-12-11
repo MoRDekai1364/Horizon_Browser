@@ -169,6 +169,7 @@ public partial class MediaManagerWindow : Window
     public MediaManagerWindow()
     {
         InitializeComponent();
+        FullscreenGlassHelper.Attach(this, GlassBackdropHost);
 
         // A borderless maximized WPF window would cover the taskbar.
         var area = SystemParameters.WorkArea;

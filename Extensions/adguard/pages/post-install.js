@@ -1,6 +1,6 @@
 (() => {
 var __webpack_modules__ = ({
-32250(module) {
+"./node_modules/.pnpm/nanobar@0.4.2/node_modules/nanobar/nanobar.js"(module) {
 /* http://nanobar.micronube.com/  ||  https://github.com/jacoborus/nanobar/    MIT LICENSE */
 (function (root) {
   'use strict'
@@ -141,7 +141,7 @@ var __webpack_modules__ = ({
 
 
 },
-28467(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js"(module, __unused_webpack_exports, __webpack_require__) {
 /* module decorator */ module = __webpack_require__.nmd(module);
 (function (global, factory) {
   if (typeof define === "function" && define.amd) {
@@ -1364,2106 +1364,6 @@ var __webpack_modules__ = ({
 
 
 },
-1110(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-var tryToString = __webpack_require__(38691);
-
-var $TypeError = TypeError;
-
-// `Assert: IsCallable(argument) is true`
-module.exports = function (argument) {
-  if (isCallable(argument)) return argument;
-  throw new $TypeError(tryToString(argument) + ' is not a function');
-};
-
-
-},
-96790(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isPossiblePrototype = __webpack_require__(6545);
-
-var $String = String;
-var $TypeError = TypeError;
-
-module.exports = function (argument) {
-  if (isPossiblePrototype(argument)) return argument;
-  throw new $TypeError("Can't set " + $String(argument) + ' as a prototype');
-};
-
-
-},
-35681(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var wellKnownSymbol = __webpack_require__(21735);
-var create = __webpack_require__(88156);
-var defineProperty = (__webpack_require__(3597)/* .f */.f);
-
-var UNSCOPABLES = wellKnownSymbol('unscopables');
-var ArrayPrototype = Array.prototype;
-
-// Array.prototype[@@unscopables]
-// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
-if (ArrayPrototype[UNSCOPABLES] === undefined) {
-  defineProperty(ArrayPrototype, UNSCOPABLES, {
-    configurable: true,
-    value: create(null)
-  });
-}
-
-// add a key to Array.prototype[@@unscopables]
-module.exports = function (key) {
-  ArrayPrototype[UNSCOPABLES][key] = true;
-};
-
-
-},
-55339(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-
-var $String = String;
-var $TypeError = TypeError;
-
-// `Assert: Type(argument) is Object`
-module.exports = function (argument) {
-  if (isObject(argument)) return argument;
-  throw new $TypeError($String(argument) + ' is not an object');
-};
-
-
-},
-17909(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toIndexedObject = __webpack_require__(94993);
-var toAbsoluteIndex = __webpack_require__(29670);
-var lengthOfArrayLike = __webpack_require__(69290);
-
-// `Array.prototype.{ indexOf, includes }` methods implementation
-var createMethod = function (IS_INCLUDES) {
-  return function ($this, el, fromIndex) {
-    var O = toIndexedObject($this);
-    var length = lengthOfArrayLike(O);
-    if (length === 0) return !IS_INCLUDES && -1;
-    var index = toAbsoluteIndex(fromIndex, length);
-    var value;
-    // Array#includes uses SameValueZero equality algorithm
-    // eslint-disable-next-line no-self-compare -- NaN check
-    if (IS_INCLUDES && el !== el) while (length > index) {
-      value = O[index++];
-      // eslint-disable-next-line no-self-compare -- NaN check
-      if (value !== value) return true;
-    // Array#indexOf ignores holes, Array#includes - not
-    } else for (;length > index; index++) {
-      if ((IS_INCLUDES || index in O) && O[index] === el) return IS_INCLUDES || index || 0;
-    } return !IS_INCLUDES && -1;
-  };
-};
-
-module.exports = {
-  // `Array.prototype.includes` method
-  // https://tc39.es/ecma262/#sec-array.prototype.includes
-  includes: createMethod(true),
-  // `Array.prototype.indexOf` method
-  // https://tc39.es/ecma262/#sec-array.prototype.indexof
-  indexOf: createMethod(false)
-};
-
-
-},
-37402(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-
-module.exports = function (METHOD_NAME, argument) {
-  var method = [][METHOD_NAME];
-  return !!method && fails(function () {
-    // eslint-disable-next-line no-useless-call -- required for testing
-    method.call(null, argument || function () { return 1; }, 1);
-  });
-};
-
-
-},
-19450(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var aCallable = __webpack_require__(1110);
-var toObject = __webpack_require__(76945);
-var IndexedObject = __webpack_require__(74187);
-var lengthOfArrayLike = __webpack_require__(69290);
-
-var $TypeError = TypeError;
-
-var REDUCE_EMPTY = 'Reduce of empty array with no initial value';
-
-// `Array.prototype.{ reduce, reduceRight }` methods implementation
-var createMethod = function (IS_RIGHT) {
-  return function (that, callbackfn, argumentsLength, memo) {
-    var O = toObject(that);
-    var self = IndexedObject(O);
-    var length = lengthOfArrayLike(O);
-    aCallable(callbackfn);
-    if (length === 0 && argumentsLength < 2) throw new $TypeError(REDUCE_EMPTY);
-    var index = IS_RIGHT ? length - 1 : 0;
-    var i = IS_RIGHT ? -1 : 1;
-    if (argumentsLength < 2) while (true) {
-      if (index in self) {
-        memo = self[index];
-        index += i;
-        break;
-      }
-      index += i;
-      if (IS_RIGHT ? index < 0 : length <= index) {
-        throw new $TypeError(REDUCE_EMPTY);
-      }
-    }
-    for (;IS_RIGHT ? index >= 0 : length > index; index += i) if (index in self) {
-      memo = callbackfn(memo, self[index], index, O);
-    }
-    return memo;
-  };
-};
-
-module.exports = {
-  // `Array.prototype.reduce` method
-  // https://tc39.es/ecma262/#sec-array.prototype.reduce
-  left: createMethod(false),
-  // `Array.prototype.reduceRight` method
-  // https://tc39.es/ecma262/#sec-array.prototype.reduceright
-  right: createMethod(true)
-};
-
-
-},
-70788(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-var toString = uncurryThis({}.toString);
-var stringSlice = uncurryThis(''.slice);
-
-module.exports = function (it) {
-  return stringSlice(toString(it), 8, -1);
-};
-
-
-},
-76975(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var TO_STRING_TAG_SUPPORT = __webpack_require__(59328);
-var isCallable = __webpack_require__(83513);
-var classofRaw = __webpack_require__(70788);
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var $Object = Object;
-
-// ES3 wrong here
-var CORRECT_ARGUMENTS = classofRaw(function () { return arguments; }()) === 'Arguments';
-
-// fallback for IE11 Script Access Denied error
-var tryGet = function (it, key) {
-  try {
-    return it[key];
-  } catch (error) { /* empty */ }
-};
-
-// getting tag from ES6+ `Object.prototype.toString`
-module.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function (it) {
-  var O, tag, result;
-  return it === undefined ? 'Undefined' : it === null ? 'Null'
-    // @@toStringTag case
-    : typeof (tag = tryGet(O = $Object(it), TO_STRING_TAG)) == 'string' ? tag
-    // builtinTag case
-    : CORRECT_ARGUMENTS ? classofRaw(O)
-    // ES3 arguments fallback
-    : (result = classofRaw(O)) === 'Object' && isCallable(O.callee) ? 'Arguments' : result;
-};
-
-
-},
-4768(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var hasOwn = __webpack_require__(63477);
-var ownKeys = __webpack_require__(99379);
-var getOwnPropertyDescriptorModule = __webpack_require__(61959);
-var definePropertyModule = __webpack_require__(3597);
-
-module.exports = function (target, source, exceptions) {
-  var keys = ownKeys(source);
-  var defineProperty = definePropertyModule.f;
-  var getOwnPropertyDescriptor = getOwnPropertyDescriptorModule.f;
-  for (var i = 0; i < keys.length; i++) {
-    var key = keys[i];
-    if (!hasOwn(target, key) && !(exceptions && hasOwn(exceptions, key))) {
-      defineProperty(target, key, getOwnPropertyDescriptor(source, key));
-    }
-  }
-};
-
-
-},
-88663(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var definePropertyModule = __webpack_require__(3597);
-var createPropertyDescriptor = __webpack_require__(34184);
-
-module.exports = DESCRIPTORS ? function (object, key, value) {
-  return definePropertyModule.f(object, key, createPropertyDescriptor(1, value));
-} : function (object, key, value) {
-  object[key] = value;
-  return object;
-};
-
-
-},
-34184(module) {
-"use strict";
-
-module.exports = function (bitmap, value) {
-  return {
-    enumerable: !(bitmap & 1),
-    configurable: !(bitmap & 2),
-    writable: !(bitmap & 4),
-    value: value
-  };
-};
-
-
-},
-55390(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var makeBuiltIn = __webpack_require__(58391);
-var defineProperty = __webpack_require__(3597);
-
-module.exports = function (target, name, descriptor) {
-  if (descriptor.get) makeBuiltIn(descriptor.get, name, { getter: true });
-  if (descriptor.set) makeBuiltIn(descriptor.set, name, { setter: true });
-  return defineProperty.f(target, name, descriptor);
-};
-
-
-},
-59356(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-var definePropertyModule = __webpack_require__(3597);
-var makeBuiltIn = __webpack_require__(58391);
-var defineGlobalProperty = __webpack_require__(24157);
-
-module.exports = function (O, key, value, options) {
-  if (!options) options = {};
-  var simple = options.enumerable;
-  var name = options.name !== undefined ? options.name : key;
-  if (isCallable(value)) makeBuiltIn(value, name, options);
-  if (options.global) {
-    if (simple) O[key] = value;
-    else defineGlobalProperty(key, value);
-  } else {
-    try {
-      if (!options.unsafe) delete O[key];
-      else if (O[key]) simple = true;
-    } catch (error) { /* empty */ }
-    if (simple) O[key] = value;
-    else definePropertyModule.f(O, key, {
-      value: value,
-      enumerable: false,
-      configurable: !options.nonConfigurable,
-      writable: !options.nonWritable
-    });
-  } return O;
-};
-
-
-},
-24157(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var defineProperty = Object.defineProperty;
-
-module.exports = function (key, value) {
-  try {
-    defineProperty(globalThis, key, { value: value, configurable: true, writable: true });
-  } catch (error) {
-    globalThis[key] = value;
-  } return value;
-};
-
-
-},
-15144(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-
-// Detect IE8's incomplete defineProperty implementation
-module.exports = !fails(function () {
-  // eslint-disable-next-line es/no-object-defineproperty -- required for testing
-  return Object.defineProperty({}, 1, { get: function () { return 7; } })[1] !== 7;
-});
-
-
-},
-14475(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
-
-var document = globalThis.document;
-// typeof document.createElement is 'object' in old IE
-var EXISTS = isObject(document) && isObject(document.createElement);
-
-module.exports = function (it) {
-  return EXISTS ? document.createElement(it) : {};
-};
-
-
-},
-28939(module) {
-"use strict";
-
-// IE8- don't enum bug keys
-module.exports = [
-  'constructor',
-  'hasOwnProperty',
-  'isPrototypeOf',
-  'propertyIsEnumerable',
-  'toLocaleString',
-  'toString',
-  'valueOf'
-];
-
-
-},
-41573(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var ENVIRONMENT = __webpack_require__(35803);
-
-module.exports = ENVIRONMENT === 'NODE';
-
-
-},
-57427(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-
-var navigator = globalThis.navigator;
-var userAgent = navigator && navigator.userAgent;
-
-module.exports = userAgent ? String(userAgent) : '';
-
-
-},
-55011(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var userAgent = __webpack_require__(57427);
-
-var process = globalThis.process;
-var Deno = globalThis.Deno;
-var versions = process && process.versions || Deno && Deno.version;
-var v8 = versions && versions.v8;
-var match, version;
-
-if (v8) {
-  match = v8.split('.');
-  // in old Chrome, versions of V8 isn't V8 = Chrome / 10
-  // but their correct versions are not interesting for us
-  version = match[0] > 0 && match[0] < 4 ? 1 : +(match[0] + match[1]);
-}
-
-// BrowserFS NodeJS `process` polyfill incorrectly set `.v8` to `0.0`
-// so check `userAgent` even if `.v8` exists, but 0
-if (!version && userAgent) {
-  match = userAgent.match(/Edge\/(\d+)/);
-  if (!match || match[1] >= 74) {
-    match = userAgent.match(/Chrome\/(\d+)/);
-    if (match) version = +match[1];
-  }
-}
-
-module.exports = version;
-
-
-},
-35803(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* global Bun, Deno -- detection */
-var globalThis = __webpack_require__(95516);
-var userAgent = __webpack_require__(57427);
-var classof = __webpack_require__(70788);
-
-var userAgentStartsWith = function (string) {
-  return userAgent.slice(0, string.length) === string;
-};
-
-module.exports = (function () {
-  if (userAgentStartsWith('Bun/')) return 'BUN';
-  if (userAgentStartsWith('Cloudflare-Workers')) return 'CLOUDFLARE';
-  if (userAgentStartsWith('Deno/')) return 'DENO';
-  if (userAgentStartsWith('Node.js/')) return 'NODE';
-  if (globalThis.Bun && typeof Bun.version == 'string') return 'BUN';
-  if (globalThis.Deno && typeof Deno.version == 'object') return 'DENO';
-  if (classof(globalThis.process) === 'process') return 'NODE';
-  if (globalThis.window && globalThis.document) return 'BROWSER';
-  return 'REST';
-})();
-
-
-},
-25109(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-var $Error = Error;
-var replace = uncurryThis(''.replace);
-
-var TEST = (function (arg) { return String(new $Error(arg).stack); })('zxcasd');
-// eslint-disable-next-line redos/no-vulnerable, sonarjs/slow-regex -- safe
-var V8_OR_CHAKRA_STACK_ENTRY = /\n\s*at [^:]*:[^\n]*/;
-var IS_V8_OR_CHAKRA_STACK = V8_OR_CHAKRA_STACK_ENTRY.test(TEST);
-
-module.exports = function (stack, dropEntries) {
-  if (IS_V8_OR_CHAKRA_STACK && typeof stack == 'string' && !$Error.prepareStackTrace) {
-    while (dropEntries--) stack = replace(stack, V8_OR_CHAKRA_STACK_ENTRY, '');
-  } return stack;
-};
-
-
-},
-46847(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var createNonEnumerableProperty = __webpack_require__(88663);
-var clearErrorStack = __webpack_require__(25109);
-var ERROR_STACK_INSTALLABLE = __webpack_require__(94279);
-
-// non-standard V8
-var captureStackTrace = Error.captureStackTrace;
-
-module.exports = function (error, C, stack, dropEntries) {
-  if (ERROR_STACK_INSTALLABLE) {
-    if (captureStackTrace) captureStackTrace(error, C);
-    else createNonEnumerableProperty(error, 'stack', clearErrorStack(stack, dropEntries));
-  }
-};
-
-
-},
-94279(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-var createPropertyDescriptor = __webpack_require__(34184);
-
-module.exports = !fails(function () {
-  var error = new Error('a');
-  if (!('stack' in error)) return true;
-  // eslint-disable-next-line es/no-object-defineproperty -- safe
-  Object.defineProperty(error, 'stack', createPropertyDescriptor(1, 7));
-  return error.stack !== 7;
-});
-
-
-},
-3234(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var getOwnPropertyDescriptor = (__webpack_require__(61959)/* .f */.f);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var defineBuiltIn = __webpack_require__(59356);
-var defineGlobalProperty = __webpack_require__(24157);
-var copyConstructorProperties = __webpack_require__(4768);
-var isForced = __webpack_require__(71072);
-
-/*
-  options.target         - name of the target object
-  options.global         - target is the global object
-  options.stat           - export as static methods of target
-  options.proto          - export as prototype methods of target
-  options.real           - real prototype method for the `pure` version
-  options.forced         - export even if the native feature is available
-  options.bind           - bind methods to the target, required for the `pure` version
-  options.wrap           - wrap constructors to preventing global pollution, required for the `pure` version
-  options.unsafe         - use the simple assignment of property instead of delete + defineProperty
-  options.sham           - add a flag to not completely full polyfills
-  options.enumerable     - export as enumerable property
-  options.dontCallGetSet - prevent calling a getter on target
-  options.name           - the .name of the function if it does not match the key
-*/
-module.exports = function (options, source) {
-  var TARGET = options.target;
-  var GLOBAL = options.global;
-  var STATIC = options.stat;
-  var FORCED, target, key, targetProperty, sourceProperty, descriptor;
-  if (GLOBAL) {
-    target = globalThis;
-  } else if (STATIC) {
-    target = globalThis[TARGET] || defineGlobalProperty(TARGET, {});
-  } else {
-    target = globalThis[TARGET] && globalThis[TARGET].prototype;
-  }
-  if (target) for (key in source) {
-    sourceProperty = source[key];
-    if (options.dontCallGetSet) {
-      descriptor = getOwnPropertyDescriptor(target, key);
-      targetProperty = descriptor && descriptor.value;
-    } else targetProperty = target[key];
-    FORCED = isForced(GLOBAL ? key : TARGET + (STATIC ? '.' : '#') + key, options.forced);
-    // contained in target
-    if (!FORCED && targetProperty !== undefined) {
-      if (typeof sourceProperty == typeof targetProperty) continue;
-      copyConstructorProperties(sourceProperty, targetProperty);
-    }
-    // add a flag to not completely full polyfills
-    if (options.sham || (targetProperty && targetProperty.sham)) {
-      createNonEnumerableProperty(sourceProperty, 'sham', true);
-    }
-    defineBuiltIn(target, key, sourceProperty, options);
-  }
-};
-
-
-},
-63195(module) {
-"use strict";
-
-module.exports = function (exec) {
-  try {
-    return !!exec();
-  } catch (error) {
-    return true;
-  }
-};
-
-
-},
-86237(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
-
-var FunctionPrototype = Function.prototype;
-var apply = FunctionPrototype.apply;
-var call = FunctionPrototype.call;
-
-// eslint-disable-next-line es/no-function-prototype-bind, es/no-reflect -- safe
-module.exports = typeof Reflect == 'object' && Reflect.apply || (NATIVE_BIND ? call.bind(apply) : function () {
-  return call.apply(apply, arguments);
-});
-
-
-},
-40076(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-
-module.exports = !fails(function () {
-  // eslint-disable-next-line es/no-function-prototype-bind -- safe
-  var test = (function () { /* empty */ }).bind();
-  // eslint-disable-next-line no-prototype-builtins -- safe
-  return typeof test != 'function' || test.hasOwnProperty('prototype');
-});
-
-
-},
-26673(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
-
-var call = Function.prototype.call;
-// eslint-disable-next-line es/no-function-prototype-bind -- safe
-module.exports = NATIVE_BIND ? call.bind(call) : function () {
-  return call.apply(call, arguments);
-};
-
-
-},
-58634(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var hasOwn = __webpack_require__(63477);
-
-var FunctionPrototype = Function.prototype;
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var getDescriptor = DESCRIPTORS && Object.getOwnPropertyDescriptor;
-
-var EXISTS = hasOwn(FunctionPrototype, 'name');
-// additional protection from minified / mangled / dropped function names
-var PROPER = EXISTS && (function something() { /* empty */ }).name === 'something';
-var CONFIGURABLE = EXISTS && (!DESCRIPTORS || (DESCRIPTORS && getDescriptor(FunctionPrototype, 'name').configurable));
-
-module.exports = {
-  EXISTS: EXISTS,
-  PROPER: PROPER,
-  CONFIGURABLE: CONFIGURABLE
-};
-
-
-},
-65726(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var aCallable = __webpack_require__(1110);
-
-module.exports = function (object, key, method) {
-  try {
-    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-    return uncurryThis(aCallable(Object.getOwnPropertyDescriptor(object, key)[method]));
-  } catch (error) { /* empty */ }
-};
-
-
-},
-89852(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
-
-var FunctionPrototype = Function.prototype;
-var call = FunctionPrototype.call;
-// eslint-disable-next-line es/no-function-prototype-bind -- safe
-var uncurryThisWithBind = NATIVE_BIND && FunctionPrototype.bind.bind(call, call);
-
-module.exports = NATIVE_BIND ? uncurryThisWithBind : function (fn) {
-  return function () {
-    return call.apply(fn, arguments);
-  };
-};
-
-
-},
-56771(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
-
-var aFunction = function (argument) {
-  return isCallable(argument) ? argument : undefined;
-};
-
-module.exports = function (namespace, method) {
-  return arguments.length < 2 ? aFunction(globalThis[namespace]) : globalThis[namespace] && globalThis[namespace][method];
-};
-
-
-},
-9386(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var aCallable = __webpack_require__(1110);
-var isNullOrUndefined = __webpack_require__(98489);
-
-// `GetMethod` abstract operation
-// https://tc39.es/ecma262/#sec-getmethod
-module.exports = function (V, P) {
-  var func = V[P];
-  return isNullOrUndefined(func) ? undefined : aCallable(func);
-};
-
-
-},
-95516(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var check = function (it) {
-  return it && it.Math === Math && it;
-};
-
-// https://github.com/zloirock/core-js/issues/86#issuecomment-115759028
-module.exports =
-  // eslint-disable-next-line es/no-global-this -- safe
-  check(typeof globalThis == 'object' && globalThis) ||
-  check(typeof window == 'object' && window) ||
-  // eslint-disable-next-line no-restricted-globals -- safe
-  check(typeof self == 'object' && self) ||
-  check(typeof __webpack_require__.g == 'object' && __webpack_require__.g) ||
-  check(typeof this == 'object' && this) ||
-  // eslint-disable-next-line no-new-func -- fallback
-  (function () { return this; })() || Function('return this')();
-
-
-},
-63477(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var toObject = __webpack_require__(76945);
-
-var hasOwnProperty = uncurryThis({}.hasOwnProperty);
-
-// `HasOwnProperty` abstract operation
-// https://tc39.es/ecma262/#sec-hasownproperty
-// eslint-disable-next-line es/no-object-hasown -- safe
-module.exports = Object.hasOwn || function hasOwn(it, key) {
-  return hasOwnProperty(toObject(it), key);
-};
-
-
-},
-10257(module) {
-"use strict";
-
-module.exports = {};
-
-
-},
-78473(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-
-module.exports = getBuiltIn('document', 'documentElement');
-
-
-},
-32089(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
-var createElement = __webpack_require__(14475);
-
-// Thanks to IE8 for its funny defineProperty
-module.exports = !DESCRIPTORS && !fails(function () {
-  // eslint-disable-next-line es/no-object-defineproperty -- required for testing
-  return Object.defineProperty(createElement('div'), 'a', {
-    get: function () { return 7; }
-  }).a !== 7;
-});
-
-
-},
-74187(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var classof = __webpack_require__(70788);
-
-var $Object = Object;
-var split = uncurryThis(''.split);
-
-// fallback for non-array-like ES3 and non-enumerable old V8 strings
-module.exports = fails(function () {
-  // throws an error in rhino, see https://github.com/mozilla/rhino/issues/346
-  // eslint-disable-next-line no-prototype-builtins -- safe
-  return !$Object('z').propertyIsEnumerable(0);
-}) ? function (it) {
-  return classof(it) === 'String' ? split(it, '') : $Object(it);
-} : $Object;
-
-
-},
-41627(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
-var setPrototypeOf = __webpack_require__(89883);
-
-// makes subclassing work correct for wrapped built-ins
-module.exports = function ($this, dummy, Wrapper) {
-  var NewTarget, NewTargetPrototype;
-  if (
-    // it can work only with native `setPrototypeOf`
-    setPrototypeOf &&
-    // we haven't completely correct pre-ES6 way for getting `new.target`, so use this
-    isCallable(NewTarget = dummy.constructor) &&
-    NewTarget !== Wrapper &&
-    isObject(NewTargetPrototype = NewTarget.prototype) &&
-    NewTargetPrototype !== Wrapper.prototype
-  ) setPrototypeOf($this, NewTargetPrototype);
-  return $this;
-};
-
-
-},
-1974(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var isCallable = __webpack_require__(83513);
-var store = __webpack_require__(353);
-
-var functionToString = uncurryThis(Function.toString);
-
-// this helper broken in `core-js@3.4.1-3.4.4`, so we can't use `shared` helper
-if (!isCallable(store.inspectSource)) {
-  store.inspectSource = function (it) {
-    return functionToString(it);
-  };
-}
-
-module.exports = store.inspectSource;
-
-
-},
-94716(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-
-// `InstallErrorCause` abstract operation
-// https://tc39.es/proposal-error-cause/#sec-errorobjects-install-error-cause
-module.exports = function (O, options) {
-  if (isObject(options) && 'cause' in options) {
-    createNonEnumerableProperty(O, 'cause', options.cause);
-  }
-};
-
-
-},
-11449(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_WEAK_MAP = __webpack_require__(63546);
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var hasOwn = __webpack_require__(63477);
-var shared = __webpack_require__(353);
-var sharedKey = __webpack_require__(1291);
-var hiddenKeys = __webpack_require__(10257);
-
-var OBJECT_ALREADY_INITIALIZED = 'Object already initialized';
-var TypeError = globalThis.TypeError;
-var WeakMap = globalThis.WeakMap;
-var set, get, has;
-
-var enforce = function (it) {
-  return has(it) ? get(it) : set(it, {});
-};
-
-var getterFor = function (TYPE) {
-  return function (it) {
-    var state;
-    if (!isObject(it) || (state = get(it)).type !== TYPE) {
-      throw new TypeError('Incompatible receiver, ' + TYPE + ' required');
-    } return state;
-  };
-};
-
-if (NATIVE_WEAK_MAP || shared.state) {
-  var store = shared.state || (shared.state = new WeakMap());
-  /* eslint-disable no-self-assign -- prototype methods protection */
-  store.get = store.get;
-  store.has = store.has;
-  store.set = store.set;
-  /* eslint-enable no-self-assign -- prototype methods protection */
-  set = function (it, metadata) {
-    if (store.has(it)) throw new TypeError(OBJECT_ALREADY_INITIALIZED);
-    metadata.facade = it;
-    store.set(it, metadata);
-    return metadata;
-  };
-  get = function (it) {
-    return store.get(it) || {};
-  };
-  has = function (it) {
-    return store.has(it);
-  };
-} else {
-  var STATE = sharedKey('state');
-  hiddenKeys[STATE] = true;
-  set = function (it, metadata) {
-    if (hasOwn(it, STATE)) throw new TypeError(OBJECT_ALREADY_INITIALIZED);
-    metadata.facade = it;
-    createNonEnumerableProperty(it, STATE, metadata);
-    return metadata;
-  };
-  get = function (it) {
-    return hasOwn(it, STATE) ? it[STATE] : {};
-  };
-  has = function (it) {
-    return hasOwn(it, STATE);
-  };
-}
-
-module.exports = {
-  set: set,
-  get: get,
-  has: has,
-  enforce: enforce,
-  getterFor: getterFor
-};
-
-
-},
-83513(module) {
-"use strict";
-
-// https://tc39.es/ecma262/#sec-IsHTMLDDA-internal-slot
-var documentAll = typeof document == 'object' && document.all;
-
-// `IsCallable` abstract operation
-// https://tc39.es/ecma262/#sec-iscallable
-// eslint-disable-next-line unicorn/no-typeof-undefined -- required for testing
-module.exports = typeof documentAll == 'undefined' && documentAll !== undefined ? function (argument) {
-  return typeof argument == 'function' || argument === documentAll;
-} : function (argument) {
-  return typeof argument == 'function';
-};
-
-
-},
-71072(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
-
-var replacement = /#|\.prototype\./;
-
-var isForced = function (feature, detection) {
-  var value = data[normalize(feature)];
-  return value === POLYFILL ? true
-    : value === NATIVE ? false
-    : isCallable(detection) ? fails(detection)
-    : !!detection;
-};
-
-var normalize = isForced.normalize = function (string) {
-  return String(string).replace(replacement, '.').toLowerCase();
-};
-
-var data = isForced.data = {};
-var NATIVE = isForced.NATIVE = 'N';
-var POLYFILL = isForced.POLYFILL = 'P';
-
-module.exports = isForced;
-
-
-},
-98489(module) {
-"use strict";
-
-// we can't use just `it == null` since of `document.all` special case
-// https://tc39.es/ecma262/#sec-IsHTMLDDA-internal-slot-aec
-module.exports = function (it) {
-  return it === null || it === undefined;
-};
-
-
-},
-38014(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-
-module.exports = function (it) {
-  return typeof it == 'object' ? it !== null : isCallable(it);
-};
-
-
-},
-6545(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-
-module.exports = function (argument) {
-  return isObject(argument) || argument === null;
-};
-
-
-},
-35919(module) {
-"use strict";
-
-module.exports = false;
-
-
-},
-97153(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-var isCallable = __webpack_require__(83513);
-var isPrototypeOf = __webpack_require__(8229);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
-
-var $Object = Object;
-
-module.exports = USE_SYMBOL_AS_UID ? function (it) {
-  return typeof it == 'symbol';
-} : function (it) {
-  var $Symbol = getBuiltIn('Symbol');
-  return isCallable($Symbol) && isPrototypeOf($Symbol.prototype, $Object(it));
-};
-
-
-},
-69290(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toLength = __webpack_require__(76538);
-
-// `LengthOfArrayLike` abstract operation
-// https://tc39.es/ecma262/#sec-lengthofarraylike
-module.exports = function (obj) {
-  return toLength(obj.length);
-};
-
-
-},
-58391(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
-var hasOwn = __webpack_require__(63477);
-var DESCRIPTORS = __webpack_require__(15144);
-var CONFIGURABLE_FUNCTION_NAME = (__webpack_require__(58634)/* .CONFIGURABLE */.CONFIGURABLE);
-var inspectSource = __webpack_require__(1974);
-var InternalStateModule = __webpack_require__(11449);
-
-var enforceInternalState = InternalStateModule.enforce;
-var getInternalState = InternalStateModule.get;
-var $String = String;
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var defineProperty = Object.defineProperty;
-var stringSlice = uncurryThis(''.slice);
-var replace = uncurryThis(''.replace);
-var join = uncurryThis([].join);
-
-var CONFIGURABLE_LENGTH = DESCRIPTORS && !fails(function () {
-  return defineProperty(function () { /* empty */ }, 'length', { value: 8 }).length !== 8;
-});
-
-var TEMPLATE = String(String).split('String');
-
-var makeBuiltIn = module.exports = function (value, name, options) {
-  if (stringSlice($String(name), 0, 7) === 'Symbol(') {
-    name = '[' + replace($String(name), /^Symbol\(([^)]*)\).*$/, '$1') + ']';
-  }
-  if (options && options.getter) name = 'get ' + name;
-  if (options && options.setter) name = 'set ' + name;
-  if (!hasOwn(value, 'name') || (CONFIGURABLE_FUNCTION_NAME && value.name !== name)) {
-    if (DESCRIPTORS) defineProperty(value, 'name', { value: name, configurable: true });
-    else value.name = name;
-  }
-  if (CONFIGURABLE_LENGTH && options && hasOwn(options, 'arity') && value.length !== options.arity) {
-    defineProperty(value, 'length', { value: options.arity });
-  }
-  try {
-    if (options && hasOwn(options, 'constructor') && options.constructor) {
-      if (DESCRIPTORS) defineProperty(value, 'prototype', { writable: false });
-    // in V8 ~ Chrome 53, prototypes of some methods, like `Array.prototype.values`, are non-writable
-    } else if (value.prototype) value.prototype = undefined;
-  } catch (error) { /* empty */ }
-  var state = enforceInternalState(value);
-  if (!hasOwn(state, 'source')) {
-    state.source = join(TEMPLATE, typeof name == 'string' ? name : '');
-  } return value;
-};
-
-// add fake Function#toString for correct work wrapped methods / constructors with methods like LoDash isNative
-// eslint-disable-next-line no-extend-native -- required
-Function.prototype.toString = makeBuiltIn(function toString() {
-  return isCallable(this) && getInternalState(this).source || inspectSource(this);
-}, 'toString');
-
-
-},
-85705(module) {
-"use strict";
-
-var ceil = Math.ceil;
-var floor = Math.floor;
-
-// `Math.trunc` method
-// https://tc39.es/ecma262/#sec-math.trunc
-// eslint-disable-next-line es/no-math-trunc -- safe
-module.exports = Math.trunc || function trunc(x) {
-  var n = +x;
-  return (n > 0 ? floor : ceil)(n);
-};
-
-
-},
-57943(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toString = __webpack_require__(19419);
-
-module.exports = function (argument, $default) {
-  return argument === undefined ? arguments.length < 2 ? '' : $default : toString(argument);
-};
-
-
-},
-88156(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* global ActiveXObject -- old IE, WSH */
-var anObject = __webpack_require__(55339);
-var definePropertiesModule = __webpack_require__(77557);
-var enumBugKeys = __webpack_require__(28939);
-var hiddenKeys = __webpack_require__(10257);
-var html = __webpack_require__(78473);
-var documentCreateElement = __webpack_require__(14475);
-var sharedKey = __webpack_require__(1291);
-
-var GT = '>';
-var LT = '<';
-var PROTOTYPE = 'prototype';
-var SCRIPT = 'script';
-var IE_PROTO = sharedKey('IE_PROTO');
-
-var EmptyConstructor = function () { /* empty */ };
-
-var scriptTag = function (content) {
-  return LT + SCRIPT + GT + content + LT + '/' + SCRIPT + GT;
-};
-
-// Create object with fake `null` prototype: use ActiveX Object with cleared prototype
-var NullProtoObjectViaActiveX = function (activeXDocument) {
-  activeXDocument.write(scriptTag(''));
-  activeXDocument.close();
-  var temp = activeXDocument.parentWindow.Object;
-  // eslint-disable-next-line no-useless-assignment -- avoid memory leak
-  activeXDocument = null;
-  return temp;
-};
-
-// Create object with fake `null` prototype: use iframe Object with cleared prototype
-var NullProtoObjectViaIFrame = function () {
-  // Thrash, waste and sodomy: IE GC bug
-  var iframe = documentCreateElement('iframe');
-  var JS = 'java' + SCRIPT + ':';
-  var iframeDocument;
-  iframe.style.display = 'none';
-  html.appendChild(iframe);
-  // https://github.com/zloirock/core-js/issues/475
-  iframe.src = String(JS);
-  iframeDocument = iframe.contentWindow.document;
-  iframeDocument.open();
-  iframeDocument.write(scriptTag('document.F=Object'));
-  iframeDocument.close();
-  return iframeDocument.F;
-};
-
-// Check for document.domain and active x support
-// No need to use active x approach when document.domain is not set
-// see https://github.com/es-shims/es5-shim/issues/150
-// variation of https://github.com/kitcambridge/es5-shim/commit/4f738ac066346
-// avoid IE GC bug
-var activeXDocument;
-var NullProtoObject = function () {
-  try {
-    activeXDocument = new ActiveXObject('htmlfile');
-  } catch (error) { /* ignore */ }
-  NullProtoObject = typeof document != 'undefined'
-    ? document.domain && activeXDocument
-      ? NullProtoObjectViaActiveX(activeXDocument) // old IE
-      : NullProtoObjectViaIFrame()
-    : NullProtoObjectViaActiveX(activeXDocument); // WSH
-  var length = enumBugKeys.length;
-  while (length--) delete NullProtoObject[PROTOTYPE][enumBugKeys[length]];
-  return NullProtoObject();
-};
-
-hiddenKeys[IE_PROTO] = true;
-
-// `Object.create` method
-// https://tc39.es/ecma262/#sec-object.create
-// eslint-disable-next-line es/no-object-create -- safe
-module.exports = Object.create || function create(O, Properties) {
-  var result;
-  if (O !== null) {
-    EmptyConstructor[PROTOTYPE] = anObject(O);
-    result = new EmptyConstructor();
-    EmptyConstructor[PROTOTYPE] = null;
-    // add "__proto__" for Object.getPrototypeOf polyfill
-    result[IE_PROTO] = O;
-  } else result = NullProtoObject();
-  return Properties === undefined ? result : definePropertiesModule.f(result, Properties);
-};
-
-
-},
-77557(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__(64746);
-var definePropertyModule = __webpack_require__(3597);
-var anObject = __webpack_require__(55339);
-var toIndexedObject = __webpack_require__(94993);
-var objectKeys = __webpack_require__(22740);
-
-// `Object.defineProperties` method
-// https://tc39.es/ecma262/#sec-object.defineproperties
-// eslint-disable-next-line es/no-object-defineproperties -- safe
-exports.f = DESCRIPTORS && !V8_PROTOTYPE_DEFINE_BUG ? Object.defineProperties : function defineProperties(O, Properties) {
-  anObject(O);
-  var props = toIndexedObject(Properties);
-  var keys = objectKeys(Properties);
-  var length = keys.length;
-  var index = 0;
-  var key;
-  while (length > index) definePropertyModule.f(O, key = keys[index++], props[key]);
-  return O;
-};
-
-
-},
-3597(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
-var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__(64746);
-var anObject = __webpack_require__(55339);
-var toPropertyKey = __webpack_require__(90869);
-
-var $TypeError = TypeError;
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var $defineProperty = Object.defineProperty;
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-var ENUMERABLE = 'enumerable';
-var CONFIGURABLE = 'configurable';
-var WRITABLE = 'writable';
-
-// `Object.defineProperty` method
-// https://tc39.es/ecma262/#sec-object.defineproperty
-exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P, Attributes) {
-  anObject(O);
-  P = toPropertyKey(P);
-  anObject(Attributes);
-  if (typeof O === 'function' && P === 'prototype' && 'value' in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
-    var current = $getOwnPropertyDescriptor(O, P);
-    if (current && current[WRITABLE]) {
-      O[P] = Attributes.value;
-      Attributes = {
-        configurable: CONFIGURABLE in Attributes ? Attributes[CONFIGURABLE] : current[CONFIGURABLE],
-        enumerable: ENUMERABLE in Attributes ? Attributes[ENUMERABLE] : current[ENUMERABLE],
-        writable: false
-      };
-    }
-  } return $defineProperty(O, P, Attributes);
-} : $defineProperty : function defineProperty(O, P, Attributes) {
-  anObject(O);
-  P = toPropertyKey(P);
-  anObject(Attributes);
-  if (IE8_DOM_DEFINE) try {
-    return $defineProperty(O, P, Attributes);
-  } catch (error) { /* empty */ }
-  if ('get' in Attributes || 'set' in Attributes) throw new $TypeError('Accessors not supported');
-  if ('value' in Attributes) O[P] = Attributes.value;
-  return O;
-};
-
-
-},
-61959(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var call = __webpack_require__(26673);
-var propertyIsEnumerableModule = __webpack_require__(24049);
-var createPropertyDescriptor = __webpack_require__(34184);
-var toIndexedObject = __webpack_require__(94993);
-var toPropertyKey = __webpack_require__(90869);
-var hasOwn = __webpack_require__(63477);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
-
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-
-// `Object.getOwnPropertyDescriptor` method
-// https://tc39.es/ecma262/#sec-object.getownpropertydescriptor
-exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P) {
-  O = toIndexedObject(O);
-  P = toPropertyKey(P);
-  if (IE8_DOM_DEFINE) try {
-    return $getOwnPropertyDescriptor(O, P);
-  } catch (error) { /* empty */ }
-  if (hasOwn(O, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P), O[P]);
-};
-
-
-},
-32516(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var internalObjectKeys = __webpack_require__(64048);
-var enumBugKeys = __webpack_require__(28939);
-
-var hiddenKeys = enumBugKeys.concat('length', 'prototype');
-
-// `Object.getOwnPropertyNames` method
-// https://tc39.es/ecma262/#sec-object.getownpropertynames
-// eslint-disable-next-line es/no-object-getownpropertynames -- safe
-exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
-  return internalObjectKeys(O, hiddenKeys);
-};
-
-
-},
-33593(__unused_webpack_module, exports) {
-"use strict";
-
-// eslint-disable-next-line es/no-object-getownpropertysymbols -- safe
-exports.f = Object.getOwnPropertySymbols;
-
-
-},
-8229(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-module.exports = uncurryThis({}.isPrototypeOf);
-
-
-},
-64048(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var hasOwn = __webpack_require__(63477);
-var toIndexedObject = __webpack_require__(94993);
-var indexOf = (__webpack_require__(17909)/* .indexOf */.indexOf);
-var hiddenKeys = __webpack_require__(10257);
-
-var push = uncurryThis([].push);
-
-module.exports = function (object, names) {
-  var O = toIndexedObject(object);
-  var i = 0;
-  var result = [];
-  var key;
-  for (key in O) !hasOwn(hiddenKeys, key) && hasOwn(O, key) && push(result, key);
-  // Don't enum bug & hidden keys
-  while (names.length > i) if (hasOwn(O, key = names[i++])) {
-    ~indexOf(result, key) || push(result, key);
-  }
-  return result;
-};
-
-
-},
-22740(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var internalObjectKeys = __webpack_require__(64048);
-var enumBugKeys = __webpack_require__(28939);
-
-// `Object.keys` method
-// https://tc39.es/ecma262/#sec-object.keys
-// eslint-disable-next-line es/no-object-keys -- safe
-module.exports = Object.keys || function keys(O) {
-  return internalObjectKeys(O, enumBugKeys);
-};
-
-
-},
-24049(__unused_webpack_module, exports) {
-"use strict";
-
-var $propertyIsEnumerable = {}.propertyIsEnumerable;
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-
-// Nashorn ~ JDK8 bug
-var NASHORN_BUG = getOwnPropertyDescriptor && !$propertyIsEnumerable.call({ 1: 2 }, 1);
-
-// `Object.prototype.propertyIsEnumerable` method implementation
-// https://tc39.es/ecma262/#sec-object.prototype.propertyisenumerable
-exports.f = NASHORN_BUG ? function propertyIsEnumerable(V) {
-  var descriptor = getOwnPropertyDescriptor(this, V);
-  return !!descriptor && descriptor.enumerable;
-} : $propertyIsEnumerable;
-
-
-},
-89883(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable no-proto -- safe */
-var uncurryThisAccessor = __webpack_require__(65726);
-var isObject = __webpack_require__(38014);
-var requireObjectCoercible = __webpack_require__(47930);
-var aPossiblePrototype = __webpack_require__(96790);
-
-// `Object.setPrototypeOf` method
-// https://tc39.es/ecma262/#sec-object.setprototypeof
-// Works with __proto__ only. Old v8 can't work with null proto objects.
-// eslint-disable-next-line es/no-object-setprototypeof -- safe
-module.exports = Object.setPrototypeOf || ('__proto__' in {} ? function () {
-  var CORRECT_SETTER = false;
-  var test = {};
-  var setter;
-  try {
-    setter = uncurryThisAccessor(Object.prototype, '__proto__', 'set');
-    setter(test, []);
-    CORRECT_SETTER = test instanceof Array;
-  } catch (error) { /* empty */ }
-  return function setPrototypeOf(O, proto) {
-    requireObjectCoercible(O);
-    aPossiblePrototype(proto);
-    if (!isObject(O)) return O;
-    if (CORRECT_SETTER) setter(O, proto);
-    else O.__proto__ = proto;
-    return O;
-  };
-}() : undefined);
-
-
-},
-45570(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var call = __webpack_require__(26673);
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
-
-var $TypeError = TypeError;
-
-// `OrdinaryToPrimitive` abstract operation
-// https://tc39.es/ecma262/#sec-ordinarytoprimitive
-module.exports = function (input, pref) {
-  var fn, val;
-  if (pref === 'string' && isCallable(fn = input.toString) && !isObject(val = call(fn, input))) return val;
-  if (isCallable(fn = input.valueOf) && !isObject(val = call(fn, input))) return val;
-  if (pref !== 'string' && isCallable(fn = input.toString) && !isObject(val = call(fn, input))) return val;
-  throw new $TypeError("Can't convert object to primitive value");
-};
-
-
-},
-99379(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-var uncurryThis = __webpack_require__(89852);
-var getOwnPropertyNamesModule = __webpack_require__(32516);
-var getOwnPropertySymbolsModule = __webpack_require__(33593);
-var anObject = __webpack_require__(55339);
-
-var concat = uncurryThis([].concat);
-
-// all object keys, includes non-enumerable and symbols
-module.exports = getBuiltIn('Reflect', 'ownKeys') || function ownKeys(it) {
-  var keys = getOwnPropertyNamesModule.f(anObject(it));
-  var getOwnPropertySymbols = getOwnPropertySymbolsModule.f;
-  return getOwnPropertySymbols ? concat(keys, getOwnPropertySymbols(it)) : keys;
-};
-
-
-},
-29268(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var defineProperty = (__webpack_require__(3597)/* .f */.f);
-
-module.exports = function (Target, Source, key) {
-  key in Target || defineProperty(Target, key, {
-    configurable: true,
-    get: function () { return Source[key]; },
-    set: function (it) { Source[key] = it; }
-  });
-};
-
-
-},
-47930(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isNullOrUndefined = __webpack_require__(98489);
-
-var $TypeError = TypeError;
-
-// `RequireObjectCoercible` abstract operation
-// https://tc39.es/ecma262/#sec-requireobjectcoercible
-module.exports = function (it) {
-  if (isNullOrUndefined(it)) throw new $TypeError("Can't call method on " + it);
-  return it;
-};
-
-
-},
-1291(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var shared = __webpack_require__(39877);
-var uid = __webpack_require__(92172);
-
-var keys = shared('keys');
-
-module.exports = function (key) {
-  return keys[key] || (keys[key] = uid(key));
-};
-
-
-},
-353(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var IS_PURE = __webpack_require__(35919);
-var globalThis = __webpack_require__(95516);
-var defineGlobalProperty = __webpack_require__(24157);
-
-var SHARED = '__core-js_shared__';
-var store = module.exports = globalThis[SHARED] || defineGlobalProperty(SHARED, {});
-
-(store.versions || (store.versions = [])).push({
-  version: '3.40.0',
-  mode: IS_PURE ? 'pure' : 'global',
-  copyright: '© 2014-2025 Denis Pushkarev (zloirock.ru)',
-  license: 'https://github.com/zloirock/core-js/blob/v3.40.0/LICENSE',
-  source: 'https://github.com/zloirock/core-js'
-});
-
-
-},
-39877(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var store = __webpack_require__(353);
-
-module.exports = function (key, value) {
-  return store[key] || (store[key] = value || {});
-};
-
-
-},
-28515(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable es/no-symbol -- required for testing */
-var V8_VERSION = __webpack_require__(55011);
-var fails = __webpack_require__(63195);
-var globalThis = __webpack_require__(95516);
-
-var $String = globalThis.String;
-
-// eslint-disable-next-line es/no-object-getownpropertysymbols -- required for testing
-module.exports = !!Object.getOwnPropertySymbols && !fails(function () {
-  var symbol = Symbol('symbol detection');
-  // Chrome 38 Symbol has incorrect toString conversion
-  // `get-own-property-symbols` polyfill symbols converted to object are not Symbol instances
-  // nb: Do not call `String` directly to avoid this being optimized out to `symbol+''` which will,
-  // of course, fail.
-  return !$String(symbol) || !(Object(symbol) instanceof Symbol) ||
-    // Chrome 38-40 symbols are not inherited from DOM collections prototypes to instances
-    !Symbol.sham && V8_VERSION && V8_VERSION < 41;
-});
-
-
-},
-29670(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toIntegerOrInfinity = __webpack_require__(59047);
-
-var max = Math.max;
-var min = Math.min;
-
-// Helper for a popular repeating case of the spec:
-// Let integer be ? ToInteger(index).
-// If integer < 0, let result be max((length + integer), 0); else let result be min(integer, length).
-module.exports = function (index, length) {
-  var integer = toIntegerOrInfinity(index);
-  return integer < 0 ? max(integer + length, 0) : min(integer, length);
-};
-
-
-},
-94993(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-// toObject with fallback for non-array-like ES3 strings
-var IndexedObject = __webpack_require__(74187);
-var requireObjectCoercible = __webpack_require__(47930);
-
-module.exports = function (it) {
-  return IndexedObject(requireObjectCoercible(it));
-};
-
-
-},
-59047(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var trunc = __webpack_require__(85705);
-
-// `ToIntegerOrInfinity` abstract operation
-// https://tc39.es/ecma262/#sec-tointegerorinfinity
-module.exports = function (argument) {
-  var number = +argument;
-  // eslint-disable-next-line no-self-compare -- NaN check
-  return number !== number || number === 0 ? 0 : trunc(number);
-};
-
-
-},
-76538(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toIntegerOrInfinity = __webpack_require__(59047);
-
-var min = Math.min;
-
-// `ToLength` abstract operation
-// https://tc39.es/ecma262/#sec-tolength
-module.exports = function (argument) {
-  var len = toIntegerOrInfinity(argument);
-  return len > 0 ? min(len, 0x1FFFFFFFFFFFFF) : 0; // 2 ** 53 - 1 == 9007199254740991
-};
-
-
-},
-76945(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var requireObjectCoercible = __webpack_require__(47930);
-
-var $Object = Object;
-
-// `ToObject` abstract operation
-// https://tc39.es/ecma262/#sec-toobject
-module.exports = function (argument) {
-  return $Object(requireObjectCoercible(argument));
-};
-
-
-},
-16037(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var call = __webpack_require__(26673);
-var isObject = __webpack_require__(38014);
-var isSymbol = __webpack_require__(97153);
-var getMethod = __webpack_require__(9386);
-var ordinaryToPrimitive = __webpack_require__(45570);
-var wellKnownSymbol = __webpack_require__(21735);
-
-var $TypeError = TypeError;
-var TO_PRIMITIVE = wellKnownSymbol('toPrimitive');
-
-// `ToPrimitive` abstract operation
-// https://tc39.es/ecma262/#sec-toprimitive
-module.exports = function (input, pref) {
-  if (!isObject(input) || isSymbol(input)) return input;
-  var exoticToPrim = getMethod(input, TO_PRIMITIVE);
-  var result;
-  if (exoticToPrim) {
-    if (pref === undefined) pref = 'default';
-    result = call(exoticToPrim, input, pref);
-    if (!isObject(result) || isSymbol(result)) return result;
-    throw new $TypeError("Can't convert object to primitive value");
-  }
-  if (pref === undefined) pref = 'number';
-  return ordinaryToPrimitive(input, pref);
-};
-
-
-},
-90869(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toPrimitive = __webpack_require__(16037);
-var isSymbol = __webpack_require__(97153);
-
-// `ToPropertyKey` abstract operation
-// https://tc39.es/ecma262/#sec-topropertykey
-module.exports = function (argument) {
-  var key = toPrimitive(argument, 'string');
-  return isSymbol(key) ? key : key + '';
-};
-
-
-},
-59328(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var test = {};
-
-test[TO_STRING_TAG] = 'z';
-
-module.exports = String(test) === '[object z]';
-
-
-},
-19419(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var classof = __webpack_require__(76975);
-
-var $String = String;
-
-module.exports = function (argument) {
-  if (classof(argument) === 'Symbol') throw new TypeError('Cannot convert a Symbol value to a string');
-  return $String(argument);
-};
-
-
-},
-38691(module) {
-"use strict";
-
-var $String = String;
-
-module.exports = function (argument) {
-  try {
-    return $String(argument);
-  } catch (error) {
-    return 'Object';
-  }
-};
-
-
-},
-92172(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-var id = 0;
-var postfix = Math.random();
-var toString = uncurryThis(1.0.toString);
-
-module.exports = function (key) {
-  return 'Symbol(' + (key === undefined ? '' : key) + ')_' + toString(++id + postfix, 36);
-};
-
-
-},
-56636(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable es/no-symbol -- required for testing */
-var NATIVE_SYMBOL = __webpack_require__(28515);
-
-module.exports = NATIVE_SYMBOL &&
-  !Symbol.sham &&
-  typeof Symbol.iterator == 'symbol';
-
-
-},
-64746(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
-
-// V8 ~ Chrome 36-
-// https://bugs.chromium.org/p/v8/issues/detail?id=3334
-module.exports = DESCRIPTORS && fails(function () {
-  // eslint-disable-next-line es/no-object-defineproperty -- required for testing
-  return Object.defineProperty(function () { /* empty */ }, 'prototype', {
-    value: 42,
-    writable: false
-  }).prototype !== 42;
-});
-
-
-},
-63546(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
-
-var WeakMap = globalThis.WeakMap;
-
-module.exports = isCallable(WeakMap) && /native code/.test(String(WeakMap));
-
-
-},
-21735(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var shared = __webpack_require__(39877);
-var hasOwn = __webpack_require__(63477);
-var uid = __webpack_require__(92172);
-var NATIVE_SYMBOL = __webpack_require__(28515);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
-
-var Symbol = globalThis.Symbol;
-var WellKnownSymbolsStore = shared('wks');
-var createWellKnownSymbol = USE_SYMBOL_AS_UID ? Symbol['for'] || Symbol : Symbol && Symbol.withoutSetter || uid;
-
-module.exports = function (name) {
-  if (!hasOwn(WellKnownSymbolsStore, name)) {
-    WellKnownSymbolsStore[name] = NATIVE_SYMBOL && hasOwn(Symbol, name)
-      ? Symbol[name]
-      : createWellKnownSymbol('Symbol.' + name);
-  } return WellKnownSymbolsStore[name];
-};
-
-
-},
-58733(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-var hasOwn = __webpack_require__(63477);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var isPrototypeOf = __webpack_require__(8229);
-var setPrototypeOf = __webpack_require__(89883);
-var copyConstructorProperties = __webpack_require__(4768);
-var proxyAccessor = __webpack_require__(29268);
-var inheritIfRequired = __webpack_require__(41627);
-var normalizeStringArgument = __webpack_require__(57943);
-var installErrorCause = __webpack_require__(94716);
-var installErrorStack = __webpack_require__(46847);
-var DESCRIPTORS = __webpack_require__(15144);
-var IS_PURE = __webpack_require__(35919);
-
-module.exports = function (FULL_NAME, wrapper, FORCED, IS_AGGREGATE_ERROR) {
-  var STACK_TRACE_LIMIT = 'stackTraceLimit';
-  var OPTIONS_POSITION = IS_AGGREGATE_ERROR ? 2 : 1;
-  var path = FULL_NAME.split('.');
-  var ERROR_NAME = path[path.length - 1];
-  var OriginalError = getBuiltIn.apply(null, path);
-
-  if (!OriginalError) return;
-
-  var OriginalErrorPrototype = OriginalError.prototype;
-
-  // V8 9.3- bug https://bugs.chromium.org/p/v8/issues/detail?id=12006
-  if (!IS_PURE && hasOwn(OriginalErrorPrototype, 'cause')) delete OriginalErrorPrototype.cause;
-
-  if (!FORCED) return OriginalError;
-
-  var BaseError = getBuiltIn('Error');
-
-  var WrappedError = wrapper(function (a, b) {
-    var message = normalizeStringArgument(IS_AGGREGATE_ERROR ? b : a, undefined);
-    var result = IS_AGGREGATE_ERROR ? new OriginalError(a) : new OriginalError();
-    if (message !== undefined) createNonEnumerableProperty(result, 'message', message);
-    installErrorStack(result, WrappedError, result.stack, 2);
-    if (this && isPrototypeOf(OriginalErrorPrototype, this)) inheritIfRequired(result, this, WrappedError);
-    if (arguments.length > OPTIONS_POSITION) installErrorCause(result, arguments[OPTIONS_POSITION]);
-    return result;
-  });
-
-  WrappedError.prototype = OriginalErrorPrototype;
-
-  if (ERROR_NAME !== 'Error') {
-    if (setPrototypeOf) setPrototypeOf(WrappedError, BaseError);
-    else copyConstructorProperties(WrappedError, BaseError, { name: true });
-  } else if (DESCRIPTORS && STACK_TRACE_LIMIT in OriginalError) {
-    proxyAccessor(WrappedError, OriginalError, STACK_TRACE_LIMIT);
-    proxyAccessor(WrappedError, OriginalError, 'prepareStackTrace');
-  }
-
-  copyConstructorProperties(WrappedError, OriginalError);
-
-  if (!IS_PURE) try {
-    // Safari 13- bug: WebAssembly errors does not have a proper `.name`
-    if (OriginalErrorPrototype.name !== ERROR_NAME) {
-      createNonEnumerableProperty(OriginalErrorPrototype, 'name', ERROR_NAME);
-    }
-    OriginalErrorPrototype.constructor = WrappedError;
-  } catch (error) { /* empty */ }
-
-  return WrappedError;
-};
-
-
-},
-45403(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var $includes = (__webpack_require__(17909)/* .includes */.includes);
-var fails = __webpack_require__(63195);
-var addToUnscopables = __webpack_require__(35681);
-
-// FF99+ bug
-var BROKEN_ON_SPARSE = fails(function () {
-  // eslint-disable-next-line es/no-array-prototype-includes -- detection
-  return !Array(1).includes();
-});
-
-// `Array.prototype.includes` method
-// https://tc39.es/ecma262/#sec-array.prototype.includes
-$({ target: 'Array', proto: true, forced: BROKEN_ON_SPARSE }, {
-  includes: function includes(el /* , fromIndex = 0 */) {
-    return $includes(this, el, arguments.length > 1 ? arguments[1] : undefined);
-  }
-});
-
-// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
-addToUnscopables('includes');
-
-
-},
-80852(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var $reduce = (__webpack_require__(19450)/* .left */.left);
-var arrayMethodIsStrict = __webpack_require__(37402);
-var CHROME_VERSION = __webpack_require__(55011);
-var IS_NODE = __webpack_require__(41573);
-
-// Chrome 80-82 has a critical bug
-// https://bugs.chromium.org/p/chromium/issues/detail?id=1049982
-var CHROME_BUG = !IS_NODE && CHROME_VERSION > 79 && CHROME_VERSION < 83;
-var FORCED = CHROME_BUG || !arrayMethodIsStrict('reduce');
-
-// `Array.prototype.reduce` method
-// https://tc39.es/ecma262/#sec-array.prototype.reduce
-$({ target: 'Array', proto: true, forced: FORCED }, {
-  reduce: function reduce(callbackfn /* , initialValue */) {
-    var length = arguments.length;
-    return $reduce(this, callbackfn, length, length > 1 ? arguments[1] : undefined);
-  }
-});
-
-
-},
-38796(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable no-unused-vars -- required for functions `.length` */
-var $ = __webpack_require__(3234);
-var globalThis = __webpack_require__(95516);
-var apply = __webpack_require__(86237);
-var wrapErrorConstructorWithCause = __webpack_require__(58733);
-
-var WEB_ASSEMBLY = 'WebAssembly';
-var WebAssembly = globalThis[WEB_ASSEMBLY];
-
-// eslint-disable-next-line es/no-error-cause -- feature detection
-var FORCED = new Error('e', { cause: 7 }).cause !== 7;
-
-var exportGlobalErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  var O = {};
-  O[ERROR_NAME] = wrapErrorConstructorWithCause(ERROR_NAME, wrapper, FORCED);
-  $({ global: true, constructor: true, arity: 1, forced: FORCED }, O);
-};
-
-var exportWebAssemblyErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  if (WebAssembly && WebAssembly[ERROR_NAME]) {
-    var O = {};
-    O[ERROR_NAME] = wrapErrorConstructorWithCause(WEB_ASSEMBLY + '.' + ERROR_NAME, wrapper, FORCED);
-    $({ target: WEB_ASSEMBLY, stat: true, constructor: true, arity: 1, forced: FORCED }, O);
-  }
-};
-
-// https://tc39.es/ecma262/#sec-nativeerror
-exportGlobalErrorCauseWrapper('Error', function (init) {
-  return function Error(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('EvalError', function (init) {
-  return function EvalError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('RangeError', function (init) {
-  return function RangeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('ReferenceError', function (init) {
-  return function ReferenceError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('SyntaxError', function (init) {
-  return function SyntaxError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('TypeError', function (init) {
-  return function TypeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('URIError', function (init) {
-  return function URIError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('CompileError', function (init) {
-  return function CompileError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('LinkError', function (init) {
-  return function LinkError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('RuntimeError', function (init) {
-  return function RuntimeError(message) { return apply(init, this, arguments); };
-});
-
-
-},
-73175(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var globalThis = __webpack_require__(95516);
-var defineBuiltInAccessor = __webpack_require__(55390);
-var DESCRIPTORS = __webpack_require__(15144);
-
-var $TypeError = TypeError;
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var defineProperty = Object.defineProperty;
-var INCORRECT_VALUE = globalThis.self !== globalThis;
-
-// `self` getter
-// https://html.spec.whatwg.org/multipage/window-object.html#dom-self
-try {
-  if (DESCRIPTORS) {
-    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-    var descriptor = Object.getOwnPropertyDescriptor(globalThis, 'self');
-    // some engines have `self`, but with incorrect descriptor
-    // https://github.com/denoland/deno/issues/15765
-    if (INCORRECT_VALUE || !descriptor || !descriptor.get || !descriptor.enumerable) {
-      defineBuiltInAccessor(globalThis, 'self', {
-        get: function self() {
-          return globalThis;
-        },
-        set: function self(value) {
-          if (this !== globalThis) throw new $TypeError('Illegal invocation');
-          defineProperty(globalThis, 'self', {
-            value: value,
-            writable: true,
-            configurable: true,
-            enumerable: true
-          });
-        },
-        configurable: true,
-        enumerable: true
-      });
-    }
-  } else $({ global: true, simple: true, forced: INCORRECT_VALUE }, {
-    self: globalThis
-  });
-} catch (error) { /* empty */ }
-
-
-},
 
 });
 // The module cache
@@ -3515,17 +1415,6 @@ __webpack_require__.d = (exports, definition) => {
     }
 };
 })();
-// webpack/runtime/global
-(() => {
-__webpack_require__.g = (() => {
-	if (typeof globalThis === 'object') return globalThis;
-	try {
-		return this || new Function('return this')();
-	} catch (e) {
-		if (typeof window === 'object') return window;
-	}
-})();
-})();
 // webpack/runtime/has_own_property
 (() => {
 __webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
@@ -3546,17 +1435,16 @@ __webpack_require__.rv = () => ("1.6.6")
 (() => {
 __webpack_require__.ruid = "bundler=rspack@1.6.6";
 })();
-var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
 (() => {
 "use strict";
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js
-var browser_polyfill = __webpack_require__(28467);
+var browser_polyfill = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
 var browser_polyfill_default = /*#__PURE__*/__webpack_require__.n(browser_polyfill);
 ;// CONCATENATED MODULE: ./Extension/src/common/i18n.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3706,12 +1594,8 @@ var browser_polyfill_default = /*#__PURE__*/__webpack_require__.n(browser_polyfi
 }
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/nanobar@0.4.2/node_modules/nanobar/nanobar.js
-var nanobar = __webpack_require__(32250);
+var nanobar = __webpack_require__("./node_modules/.pnpm/nanobar@0.4.2/node_modules/nanobar/nanobar.js");
 var nanobar_default = /*#__PURE__*/__webpack_require__.n(nanobar);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.includes.js
-var es_array_includes = __webpack_require__(45403);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/web.self.js
-var web_self = __webpack_require__(73175);
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+logger@2.0.0/node_modules/@adguard/logger/dist/es/index.mjs
 /**
  * Checks if error has message.
@@ -4025,7 +1909,7 @@ class Logger {
 
 ;// CONCATENATED MODULE: ./Extension/src/background/storages/browser-storage.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4042,24 +1926,19 @@ class Logger {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-/**
+ */ /**
  * Wrapper for StorageArea with dev-friendly interface.
  *
  * @template Data The type of the value stored in the storage.
  */ class BrowserStorage {
+    storage;
+    /**
+     * Constructs an instance of the BrowserStorage class.
+     *
+     * @param storage The storage area to use.
+     */ constructor(storage){
+        this.storage = storage;
+    }
     /**
      * Sets data to storage.
      *
@@ -4149,18 +2028,8 @@ class Logger {
      */ async clear() {
         await this.storage.clear();
     }
-    /**
-     * Constructs an instance of the BrowserStorage class.
-     *
-     * @param storage The storage area to use.
-     */ constructor(storage){
-        _define_property(this, "storage", void 0);
-        this.storage = storage;
-    }
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.reduce.js
-var es_array_reduce = __webpack_require__(80852);
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js
 
 let random = bytes => crypto.getRandomValues(new Uint8Array(bytes))
@@ -5500,9 +3369,9 @@ replaceTraps((oldTraps) => ({
 
 
 
-;// CONCATENATED MODULE: ./Extension/src/background/storages/idb-storage.ts
+;// CONCATENATED MODULE: ./Extension/src/background/storages/constants.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5519,19 +3388,45 @@ replaceTraps((oldTraps) => ({
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function idb_storage_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
+ */ /**
+ * Name of the IndexedDB database used by the extension.
+ */ const IDB_STORAGE_NAME = 'adguardIDB';
+/**
+ * Version of the IndexedDB database used by the extension.
+ */ const IDB_STORAGE_VERSION = 1;
+/**
+ * Name of the object store inside the IndexedDB database.
+ */ const IDB_STORE_NAME = 'defaultStore';
+/**
+ * Separator between a storage key prefix and a filter identifier.
+ */ const FILTER_STORAGE_KEY_COMBINER = '_';
+/**
+ * Prefix of the storage key that contains preprocessed filter content.
+ */ const FILTER_CONTENT_STORAGE_KEY = 'filterContent';
+/**
+ * Prefix of the storage key that contains filter conversion data.
+ */ const FILTER_CONVERSION_DATA_STORAGE_KEY = 'conversionData';
+
+;// CONCATENATED MODULE: ./Extension/src/background/storages/idb-storage.ts
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
 
 
 /**
@@ -5540,6 +3435,41 @@ replaceTraps((oldTraps) => ({
  *
  * @template Data The type of the value stored in the storage.
  */ class IDBStorage {
+    /**
+     * The default name of the store within the database.
+     */ static DEFAULT_STORE_NAME = IDB_STORE_NAME;
+    /**
+     * The default version of the database.
+     */ static DEFAULT_IDB_VERSION = IDB_STORAGE_VERSION;
+    /**
+     * The default name of the database.
+     */ static DEFAULT_IDB_NAME = IDB_STORAGE_NAME;
+    /**
+     * Holds the instance of the IndexedDB database.
+     */ db = null;
+    /**
+     * Promise to get IndexedDB database.
+     */ dbGetterPromise = null;
+    /**
+     * The name of the database.
+     */ name;
+    /**
+     * The version of the database. Used for upgrades.
+     */ version;
+    /**
+     * The name of the store within the database.
+     */ store;
+    /**
+     * Constructs an instance of the IDBStorage class.
+     *
+     * @param [name=IDBStorage.DEFAULT_IDB_NAME] The name of the database.
+     * @param [version=1] The version of the database.
+     * @param [store=IDBStorage.DEFAULT_STORE_NAME] The name of the store within the database.
+     */ constructor(name = IDBStorage.DEFAULT_IDB_NAME, version = IDBStorage.DEFAULT_IDB_VERSION, store = IDBStorage.DEFAULT_STORE_NAME){
+        this.name = name;
+        this.version = version;
+        this.store = store;
+    }
     /**
      * Ensures the database is opened before any operations. If the database
      * is not already opened, it opens the database.
@@ -5683,46 +3613,11 @@ replaceTraps((oldTraps) => ({
         const db = await this.getOpenedDb();
         await db.clear(this.store);
     }
-    /**
-     * Constructs an instance of the IDBStorage class.
-     *
-     * @param [name=IDBStorage.DEFAULT_IDB_NAME] The name of the database.
-     * @param [version=1] The version of the database.
-     * @param [store=IDBStorage.DEFAULT_STORE_NAME] The name of the store within the database.
-     */ constructor(name = IDBStorage.DEFAULT_IDB_NAME, version = IDBStorage.DEFAULT_IDB_VERSION, store = IDBStorage.DEFAULT_STORE_NAME){
-        /**
-     * Holds the instance of the IndexedDB database.
-     */ idb_storage_define_property(this, "db", null);
-        /**
-     * Promise to get IndexedDB database.
-     */ idb_storage_define_property(this, "dbGetterPromise", null);
-        /**
-     * The name of the database.
-     */ idb_storage_define_property(this, "name", void 0);
-        /**
-     * The version of the database. Used for upgrades.
-     */ idb_storage_define_property(this, "version", void 0);
-        /**
-     * The name of the store within the database.
-     */ idb_storage_define_property(this, "store", void 0);
-        this.name = name;
-        this.version = version;
-        this.store = store;
-    }
 }
-/**
-     * The default name of the store within the database.
-     */ idb_storage_define_property(IDBStorage, "DEFAULT_STORE_NAME", 'defaultStore');
-/**
-     * The default version of the database.
-     */ idb_storage_define_property(IDBStorage, "DEFAULT_IDB_VERSION", 1);
-/**
-     * The default name of the database.
-     */ idb_storage_define_property(IDBStorage, "DEFAULT_IDB_NAME", 'adguardIDB');
 
 ;// CONCATENATED MODULE: ./Extension/src/background/storages/hybrid-storage.ts
 /* eslint-disable @typescript-eslint/no-explicit-any */ /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5743,21 +3638,7 @@ replaceTraps((oldTraps) => ({
  * This file implements a hybrid storage solution that abstracts over different storage mechanisms,
  * providing a unified API for storage operations. It automatically chooses between IndexedDB storage and
  * a fallback storage mechanism based on the environment's capabilities.
- */ function hybrid_storage_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 
 
@@ -5769,6 +3650,43 @@ replaceTraps((oldTraps) => ({
  *
  * @template Data The type of the value stored in the storage.
  */ class HybridStorage {
+    /**
+     * A flag indicating whether IndexedDB support has already been checked.
+     */ static isIDBCapabilityChecked = false;
+    /**
+     * A promise that resolves to whether IndexedDB is supported in the environment.
+     * This promise is used to cache the result of the support check to prevent multiple checks.
+     */ static idbCapabilityCheckerPromise = null;
+    /**
+     * A flag that stores the result of the IndexedDB support check.
+     * If true, IndexedDB is supported in the environment.
+     */ static idbSupported = false;
+    /**
+     * Prefix for the test IndexedDB database name.
+     * This test database is used to check if IndexedDB is supported in the current environment.
+     */ static TEST_IDB_NAME_PREFIX = 'test_';
+    /**
+     * Version number for the test IndexedDB database.
+     */ static TEST_IDB_VERSION = 1;
+    /**
+     * The key used to store metadata in SuperJSON-serialized data.
+     */ static SUPERJSON_META_KEY = 'meta';
+    /**
+     * Holds the instance of the selected storage mechanism.
+     *
+     * @note We use SuperJSON to serialize and deserialize the data when using the fallback storage mechanism,
+     * because it only supports storing JSON-serializable data.
+     */ storage = null;
+    /**
+     * The storage area to use when IndexedDB is not supported.
+     */ fallbackStorage;
+    /**
+     * Constructs an instance of the HybridStorage class.
+     *
+     * @param fallbackStorage The storage area to use when IndexedDB is not supported.
+     */ constructor(fallbackStorage){
+        this.fallbackStorage = fallbackStorage;
+    }
     /**
      * Checks if the given storage is an instance of IDBStorage.
      *
@@ -5795,6 +3713,20 @@ replaceTraps((oldTraps) => ({
         }
         return this.storage;
     }
+    /**
+     * Serializes the given data using SuperJSON.
+     *
+     * @param data The data to serialize.
+     *
+     * @returns The serialized data.
+     */ static serialize = (data)=>SuperJSON.serialize(data);
+    /**
+     * Deserializes the given data using SuperJSON.
+     *
+     * @param data The data to deserialize.
+     *
+     * @returns The deserialized data.
+     */ static deserialize = (data)=>SuperJSON.deserialize(data);
     /**
      * Checks if the given value is a SuperJSONResult.
      *
@@ -5913,8 +3845,7 @@ replaceTraps((oldTraps) => ({
      */ async setMultiple(data) {
         const storage = await this.getStorage();
         if (HybridStorage.isIdbStorage(storage)) {
-            var _ref;
-            return (_ref = await storage.setMultiple(data)) !== null && _ref !== void 0 ? _ref : false;
+            return await storage.setMultiple(data) ?? false;
         }
         const cloneData = Object.entries(data).reduce((acc, [key, value])=>{
             const serialized = SuperJSON.serialize(value);
@@ -5933,8 +3864,7 @@ replaceTraps((oldTraps) => ({
             acc[key] = value;
             return acc;
         }, {});
-        var _ref1;
-        return (_ref1 = await storage.setMultiple(cloneData)) !== null && _ref1 !== void 0 ? _ref1 : false;
+        return await storage.setMultiple(cloneData) ?? false;
     }
     /**
      * Removes multiple key-value pairs from the storage.
@@ -5944,8 +3874,7 @@ replaceTraps((oldTraps) => ({
      * @returns True if all operations were successful, false otherwise.
      */ async removeMultiple(keys) {
         const storage = await this.getStorage();
-        var _ref;
-        return (_ref = await storage.removeMultiple(keys)) !== null && _ref !== void 0 ? _ref : false;
+        return await storage.removeMultiple(keys) ?? false;
     }
     /**
      * Get the entire contents of the storage.
@@ -5986,62 +3915,11 @@ replaceTraps((oldTraps) => ({
         const storage = await this.getStorage();
         await storage.clear();
     }
-    /**
-     * Constructs an instance of the HybridStorage class.
-     *
-     * @param fallbackStorage The storage area to use when IndexedDB is not supported.
-     */ constructor(fallbackStorage){
-        /**
-     * Holds the instance of the selected storage mechanism.
-     *
-     * @note We use SuperJSON to serialize and deserialize the data when using the fallback storage mechanism,
-     * because it only supports storing JSON-serializable data.
-     */ hybrid_storage_define_property(this, "storage", null);
-        /**
-     * The storage area to use when IndexedDB is not supported.
-     */ hybrid_storage_define_property(this, "fallbackStorage", void 0);
-        this.fallbackStorage = fallbackStorage;
-    }
 }
-/**
-     * A flag indicating whether IndexedDB support has already been checked.
-     */ hybrid_storage_define_property(HybridStorage, "isIDBCapabilityChecked", false);
-/**
-     * A promise that resolves to whether IndexedDB is supported in the environment.
-     * This promise is used to cache the result of the support check to prevent multiple checks.
-     */ hybrid_storage_define_property(HybridStorage, "idbCapabilityCheckerPromise", null);
-/**
-     * A flag that stores the result of the IndexedDB support check.
-     * If true, IndexedDB is supported in the environment.
-     */ hybrid_storage_define_property(HybridStorage, "idbSupported", false);
-/**
-     * Prefix for the test IndexedDB database name.
-     * This test database is used to check if IndexedDB is supported in the current environment.
-     */ hybrid_storage_define_property(HybridStorage, "TEST_IDB_NAME_PREFIX", 'test_');
-/**
-     * Version number for the test IndexedDB database.
-     */ hybrid_storage_define_property(HybridStorage, "TEST_IDB_VERSION", 1);
-/**
-     * The key used to store metadata in SuperJSON-serialized data.
-     */ hybrid_storage_define_property(HybridStorage, "SUPERJSON_META_KEY", 'meta');
-/**
-     * Serializes the given data using SuperJSON.
-     *
-     * @param data The data to serialize.
-     *
-     * @returns The serialized data.
-     */ hybrid_storage_define_property(HybridStorage, "serialize", (data)=>SuperJSON.serialize(data));
-/**
-     * Deserializes the given data using SuperJSON.
-     *
-     * @param data The data to deserialize.
-     *
-     * @returns The deserialized data.
-     */ hybrid_storage_define_property(HybridStorage, "deserialize", (data)=>SuperJSON.deserialize(data));
 
 ;// CONCATENATED MODULE: ./Extension/src/background/storages/shared-instances.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6062,7 +3940,6 @@ replaceTraps((oldTraps) => ({
 
 
 
-
 /**
  * Storage instance for accessing `browser.storage.local`.
  */ const browserStorage = new BrowserStorage((browser_polyfill_default()).storage.local);
@@ -6076,7 +3953,7 @@ if (false) {}
 
 ;// CONCATENATED MODULE: ./Extension/src/common/logger.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6093,28 +3970,19 @@ if (false) {}
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function logger_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
-
+ */ 
 
 /**
  * Extended logger with persistent log level setting.
  * Extends the base Logger class with browser storage integration
  * for saving and retrieving log level preferences.
  */ class ExtendedLogger extends Logger {
+    /**
+     * Key for storing the current log level in browser storage.
+     */ static LOG_LEVEL_LOCAL_STORAGE_KEY = 'log-level';
+    /**
+     * Default log level based on the build configuration.
+     */ static DEFAULT_LOG_LEVEL =  true ? es_LogLevel.Info : 0;
     /**
      * Checks if the current log level is verbose (Debug or Verbose).
      *
@@ -6183,12 +4051,6 @@ if (false) {}
         this.currentLevel = ExtendedLogger.DEFAULT_LOG_LEVEL;
     }
 }
-/**
-     * Key for storing the current log level in browser storage.
-     */ logger_define_property(ExtendedLogger, "LOG_LEVEL_LOCAL_STORAGE_KEY", 'log-level');
-/**
-     * Default log level based on the build configuration.
-     */ logger_define_property(ExtendedLogger, "DEFAULT_LOG_LEVEL",  true ? es_LogLevel.Info : 0);
 const logger = new ExtendedLogger();
 // Expose logger to the window object,
 // to have possibility to switch log level from the console.
@@ -6204,7 +4066,7 @@ Object.assign(self, {
 
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/constants.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6239,6 +4101,7 @@ Object.assign(self, {
     MessageType["ApplySettingsJson"] = "applySettingsJson";
     MessageType["OpenFilteringLog"] = "openFilteringLog";
     MessageType["OpenFullscreenUserRules"] = "openFullscreenUserRules";
+    MessageType["CloseFullscreenUserRules"] = "closeFullscreenUserRules";
     MessageType["UpdateFullscreenUserRulesTheme"] = "updateFullscreenUserRulesTheme";
     MessageType["ResetBlockedAdsCount"] = "resetBlockedAdsCount";
     MessageType["ResetSettings"] = "resetSettings";
@@ -6247,10 +4110,12 @@ Object.assign(self, {
     MessageType["GetAllowlistDomains"] = "getAllowlistDomains";
     MessageType["SaveAllowlistDomains"] = "saveAllowlistDomains";
     MessageType["CheckFiltersUpdate"] = "checkFiltersUpdate";
+    MessageType["GetCategoriesFilters"] = "getCategoriesFilters";
     MessageType["CheckExtensionUpdateMv3"] = "checkExtensionUpdateMv3";
     MessageType["UpdateExtensionMv3"] = "updateExtensionMv3";
     MessageType["DisableFiltersGroup"] = "disableFiltersGroup";
     MessageType["DisableFilter"] = "disableFilter";
+    MessageType["ClearUnusedFiltersStatus"] = "clearUnusedFiltersStatus";
     MessageType["LoadCustomFilterInfo"] = "loadCustomFilterInfo";
     MessageType["SubscribeToCustomFilter"] = "subscribeToCustomFilter";
     MessageType["RemoveAntiBannerFilter"] = "removeAntiBannerFilter";
@@ -6262,8 +4127,7 @@ Object.assign(self, {
     MessageType["OpenAssistant"] = "openAssistant";
     MessageType["OpenAbuseTab"] = "openAbuseTab";
     MessageType["OpenSiteReportTab"] = "openSiteReportTab";
-    MessageType["OpenComparePage"] = "openComparePage";
-    MessageType["OpenChromeExtensionsSettingsPage"] = "openChromeExtensionsSettingsPage";
+    MessageType["OpenExtensionsSettingsPage"] = "openExtensionsSettingsPage";
     MessageType["OpenExtensionDetailsPage"] = "openExtensionDetailsPage";
     MessageType["ResetUserRulesForPage"] = "resetUserRulesForPage";
     MessageType["RemoveAllowlistDomain"] = "removeAllowlistDomain";
@@ -6284,6 +4148,8 @@ Object.assign(self, {
     MessageType["NotifyListeners"] = "notifyListeners";
     MessageType["AddLongLivedConnection"] = "addLongLivedConnection";
     MessageType["GetOptionsData"] = "getOptionsData";
+    MessageType["GetAutoDisableNotifications"] = "getAutoDisableNotifications";
+    MessageType["AcknowledgeAutoDisableNotifications"] = "acknowledgeAutoDisableNotifications";
     MessageType["ChangeUserSettings"] = "changeUserSetting";
     MessageType["CheckRequestFilterReady"] = "checkRequestFilterReady";
     MessageType["OpenThankYouPage"] = "openThankYouPage";
@@ -6310,6 +4176,7 @@ Object.assign(self, {
     MessageType["ShowRuleLimitsAlert"] = "showRuleLimitsAlert";
     MessageType["ShowAlertPopup"] = "showAlertPopup";
     MessageType["ShowVersionUpdatedPopup"] = "showVersionUpdatedPopup";
+    MessageType["ShowEdgeMv3MigrationPopup"] = "showEdgeMv3MigrationPopup";
     MessageType["UpdateListeners"] = "updateListeners";
     MessageType["SetConsentedFilters"] = "setConsentedFilters";
     MessageType["GetIsConsentedFilter"] = "getIsConsentedFilter";
@@ -6317,19 +4184,31 @@ Object.assign(self, {
     MessageType["SendTelemetryPageViewEvent"] = "sendTelemetryPageViewEvent";
     MessageType["AddTelemetryOpenedPage"] = "addTelemetryOpenedPage";
     MessageType["RemoveTelemetryOpenedPage"] = "removeTelemetryOpenedPage";
+    MessageType["DismissSearchPageAccessNotification"] = "dismissSearchPageAccessNotification";
     MessageType["GetRulesLimitsCountersMv3"] = "getRulesLimitsCountersMv3";
     MessageType["CanEnableStaticFilterMv3"] = "canEnableStaticFilterMv3";
     MessageType["CanEnableStaticGroupMv3"] = "canEnableStaticGroupMv3";
     MessageType["ClearRulesLimitsWarningMv3"] = "clearRulesLimitsWarningMv3";
-    MessageType["RestoreFiltersMv3"] = "restoreFiltersMv3";
     MessageType["CurrentLimitsMv3"] = "currentLimitsMv3";
     MessageType["GetExtensionStatusForPopupMV3"] = "getExtensionStatusForPopupMV3";
+    MessageType["ImportConfiguration"] = "importConfiguration";
+    MessageType["IsPendingForImport"] = "isPendingForImport";
+    MessageType["GetPendingImportBlockWebrtc"] = "getPendingImportBlockWebrtc";
+    MessageType["ApplyImportConfiguration"] = "applyImportConfiguration";
+    MessageType["CancelImportConfiguration"] = "cancelImportConfiguration";
+    MessageType["GenerateShareUrl"] = "generateShareUrl";
+    MessageType["ReapplyCanvasProtection"] = "reapplyCanvasProtection";
     return MessageType;
 }({});
+const FULLSCREEN_STATE = 'fullscreen';
+/**
+ * Id of the link to the extension settings in the Edge MV3 migration popup.
+ * The background renders the link into `userScriptsText`, the content script handles its clicks.
+ */ const EDGE_MV3_MIGRATION_SETTINGS_LINK_ID = 'adguard-edge-mv3-migration-settings-link';
 
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/send-message.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6384,11 +4263,9 @@ Object.assign(self, {
     });
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.error.cause.js
-var es_error_cause = __webpack_require__(38796);
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/message-handler.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6405,21 +4282,7 @@ var es_error_cause = __webpack_require__(38796);
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function message_handler_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 /**
  * Type guard for messages that have a 'type' field with possible {@link MessageType}.
@@ -6446,6 +4309,10 @@ var es_error_cause = __webpack_require__(38796);
 /**
  * API for handling Messages via {@link browser.runtime.onMessage}
  */ class MessageHandler {
+    listeners = new Map();
+    constructor(){
+        this.handleMessage = this.handleMessage.bind(this);
+    }
     init() {
         browser.runtime.onMessage.addListener(this.handleMessage);
     }
@@ -6489,15 +4356,11 @@ var es_error_cause = __webpack_require__(38796);
      */ static isValidMessageType(message) {
         return message.handlerName === APP_MESSAGE_HANDLER_NAME && 'type' in message;
     }
-    constructor(){
-        message_handler_define_property(this, "listeners", new Map());
-        this.handleMessage = this.handleMessage.bind(this);
-    }
 }
 
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6523,7 +4386,7 @@ var es_error_cause = __webpack_require__(38796);
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/services/messenger/messenger-common.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6540,21 +4403,7 @@ var es_error_cause = __webpack_require__(38796);
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function messenger_common_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 
 
@@ -6568,6 +4417,7 @@ var messenger_common_Page = /*#__PURE__*/ (/* unused pure expression or super */
  * MessengerCommon class, used to communicate with the background page from the UI.
  * Actually, it's a wrapper around the browser.runtime.sendMessage method.
  */ class MessengerCommon {
+    onMessage = (browser_polyfill_default()).runtime.onMessage;
     /**
      * Sends a message to the background page.
      *
@@ -6589,9 +4439,74 @@ var messenger_common_Page = /*#__PURE__*/ (/* unused pure expression or super */
         });
         return response;
     }
-    constructor(){
-        messenger_common_define_property(this, "onMessage", (browser_polyfill_default()).runtime.onMessage);
-        /**
+    /**
+     * Creates long-lived connections between an extension page and the background page.
+     *
+     * @param page Page name.
+     * @param events List of events to which subscribe.
+     * @param callback Callback called when event fires.
+     *
+     * @returns Object with onUnload callback and portId.
+     */ static createLongLivedConnection = (page, events, callback)=>{
+        let port;
+        let forceDisconnected = false;
+        const portId = `${page}_${nanoid()}`;
+        const connect = ()=>{
+            port = browser_polyfill_default().runtime.connect({
+                name: portId
+            });
+            port.postMessage({
+                type: constants_MessageType.AddLongLivedConnection,
+                data: {
+                    events
+                }
+            });
+            port.onMessage.addListener((message)=>{
+                if (!messageHasTypeField(message)) {
+                    logger.error('[ext.MessengerCommon]: received message in MessengerCommon.createLongLivedConnection has no type field:', message);
+                    return;
+                }
+                if (message.type === constants_MessageType.NotifyListeners) {
+                    if (!messageHasTypeAndDataFields(message)) {
+                        logger.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
+                        return;
+                    }
+                    const castedMessage = message;
+                    const [type, ...data] = castedMessage.data;
+                    callback({
+                        type,
+                        data
+                    });
+                }
+            });
+            port.onDisconnect.addListener(()=>{
+                if ((browser_polyfill_default()).runtime.lastError) {
+                    logger.error('[ext.MessengerCommon]: received error on disconnect:', (browser_polyfill_default()).runtime.lastError.message);
+                }
+                // we try to connect again if the background page was terminated
+                if (!forceDisconnected) {
+                    connect();
+                }
+            });
+        };
+        connect();
+        const onUnload = ()=>{
+            if (port) {
+                forceDisconnected = true;
+                port.disconnect();
+            }
+        };
+        // `pagehide` instead of `beforeunload`: `beforeunload` fires before the
+        // browser's leave confirmation, so tearing the connection down there
+        // would disconnect the page even when the user chooses to stay.
+        window.addEventListener('pagehide', onUnload);
+        window.addEventListener('unload', onUnload);
+        return {
+            onUnload,
+            portId
+        };
+    };
+    /**
      * Method subscribes to notifier module events.
      *
      * @param events List of events to which subscribe.
@@ -6599,438 +4514,452 @@ var messenger_common_Page = /*#__PURE__*/ (/* unused pure expression or super */
      * @param onUnloadCallback Callback used to remove listener on unload.
      *
      * @returns Function to remove listener on unload.
-     */ messenger_common_define_property(this, "createEventListener", async (events, callback, onUnloadCallback)=>{
-            let listenerId;
-            const response = await this.sendMessage(constants_MessageType.CreateEventListener, {
+     */ createEventListener = async (events, callback, onUnloadCallback)=>{
+        let listenerId;
+        const response = await this.sendMessage(constants_MessageType.CreateEventListener, {
+            events
+        });
+        listenerId = response.listenerId;
+        const onUpdateListeners = async ()=>{
+            const updatedResponse = await this.sendMessage(constants_MessageType.CreateEventListener, {
                 events
             });
-            listenerId = response.listenerId;
-            const onUpdateListeners = async ()=>{
-                const updatedResponse = await this.sendMessage(constants_MessageType.CreateEventListener, {
-                    events
-                });
-                listenerId = updatedResponse.listenerId;
-            };
-            const messageHandler = (message)=>{
-                if (!messageHasTypeField(message)) {
-                    logger.error('[ext.MessengerCommon]: received message in MessengerCommon.createEventListener has no type field:', message);
+            listenerId = updatedResponse.listenerId;
+        };
+        const messageHandler = (message)=>{
+            if (!messageHasTypeField(message)) {
+                logger.error('[ext.MessengerCommon]: received message in MessengerCommon.createEventListener has no type field:', message);
+                return undefined;
+            }
+            if (message.type === constants_MessageType.NotifyListeners) {
+                if (!messageHasTypeAndDataFields(message)) {
+                    logger.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
                     return undefined;
                 }
-                if (message.type === constants_MessageType.NotifyListeners) {
-                    if (!messageHasTypeAndDataFields(message)) {
-                        logger.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
-                        return undefined;
-                    }
-                    const castedMessage = message;
-                    const [type, ...data] = castedMessage.data;
-                    if (events.includes(type)) {
-                        callback({
-                            type,
-                            data
-                        });
-                    }
+                const castedMessage = message;
+                const [type, ...data] = castedMessage.data;
+                if (events.includes(type)) {
+                    callback({
+                        type,
+                        data
+                    });
                 }
-                if (message.type === constants_MessageType.UpdateListeners) {
-                    onUpdateListeners();
-                }
-            };
-            const onUnload = ()=>{
-                if (!listenerId) {
-                    return;
-                }
-                browser_polyfill_default().runtime.onMessage.removeListener(messageHandler);
-                window.removeEventListener('beforeunload', onUnload);
-                window.removeEventListener('unload', onUnload);
-                this.sendMessage(constants_MessageType.RemoveListener, {
-                    listenerId
-                });
-                listenerId = null;
-                if (typeof onUnloadCallback === 'function') {
-                    onUnloadCallback();
-                }
-            };
-            browser_polyfill_default().runtime.onMessage.addListener(messageHandler);
-            window.addEventListener('beforeunload', onUnload);
-            window.addEventListener('unload', onUnload);
-            return onUnload;
-        });
-        /**
+            }
+            if (message.type === constants_MessageType.UpdateListeners) {
+                onUpdateListeners();
+            }
+        };
+        const onUnload = ()=>{
+            if (!listenerId) {
+                return;
+            }
+            browser_polyfill_default().runtime.onMessage.removeListener(messageHandler);
+            window.removeEventListener('pagehide', onUnload);
+            window.removeEventListener('unload', onUnload);
+            this.sendMessage(constants_MessageType.RemoveListener, {
+                listenerId
+            });
+            listenerId = null;
+            if (typeof onUnloadCallback === 'function') {
+                onUnloadCallback();
+            }
+        };
+        browser_polyfill_default().runtime.onMessage.addListener(messageHandler);
+        // `pagehide` instead of `beforeunload`: `beforeunload` fires before the
+        // browser's leave confirmation, so unsubscribing there would drop the
+        // page's listeners even when the user chooses to stay.
+        window.addEventListener('pagehide', onUnload);
+        window.addEventListener('unload', onUnload);
+        return onUnload;
+    };
+    /**
      * Sends a message from background page to update listeners on the UI.
      *
      * @returns Promise that resolves when the message is sent.
-     */ messenger_common_define_property(this, "updateListeners", async ()=>{
-            return this.sendMessage(constants_MessageType.UpdateListeners);
-        });
-        /**
+     */ updateListeners = async ()=>{
+        return this.sendMessage(constants_MessageType.UpdateListeners);
+    };
+    /**
      * Sends a message to the background page to get the settings data for
      * the options page with some additional info.
      *
      * @returns Promise that resolves with the settings data for
      * the options page with some additional info.
-     */ messenger_common_define_property(this, "getOptionsData", async ()=>{
-            return this.sendMessage(constants_MessageType.GetOptionsData);
-        });
-        /**
+     */ getOptionsData = async ()=>{
+        return this.sendMessage(constants_MessageType.GetOptionsData);
+    };
+    /**
+     * Sends a message to the background page to get all filters
+     * with current version timestamps and state data.
+     * Lightweight alternative to {@link getOptionsData} for refreshing
+     * only filter timestamps.
+     *
+     * @returns Promise that resolves with the list of filters.
+     */ getCategoriesFilters = async ()=>{
+        return this.sendMessage(constants_MessageType.GetCategoriesFilters);
+    };
+    /**
      * Sends a message to the background page to change the user setting.
      *
      * @param settingId Setting identifier.
      * @param value Setting value.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "changeUserSetting", async (settingId, value)=>{
-            await this.sendMessage(constants_MessageType.ChangeUserSettings, {
-                key: settingId,
-                value
-            });
+     */ changeUserSetting = async (settingId, value)=>{
+        await this.sendMessage(constants_MessageType.ChangeUserSettings, {
+            key: settingId,
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the extension store.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "openExtensionStore", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenExtensionStore);
-        });
-        /**
-     * Sends a message to the background page to open the compare page.
+     */ openExtensionStore = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenExtensionStore);
+    };
+    /**
+     * Sends a message to the background page to open the extensions settings page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "openComparePage", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenComparePage);
-        });
-        /**
-     * Sends a message to the background page to open the Chrome extensions settings page.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "openChromeExtensionsPage", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenChromeExtensionsSettingsPage);
-        });
-        /**
+     */ openExtensionsSettingsPage = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenExtensionsSettingsPage);
+    };
+    /**
      * Sends a message to the background page to open the extension details page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "openExtensionDetailsPage", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenExtensionDetailsPage);
-        });
-        /**
+     */ openExtensionDetailsPage = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenExtensionDetailsPage);
+    };
+    /**
      * Sends a message to the background page to enable a filter by filter id.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "enableFilter", async (filterId)=>{
-            return this.sendMessage(constants_MessageType.AddAndEnableFilter, {
-                filterId
-            });
+     */ enableFilter = async (filterId)=>{
+        return this.sendMessage(constants_MessageType.AddAndEnableFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to disable a filter by filter id.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "disableFilter", async (filterId)=>{
-            return this.sendMessage(constants_MessageType.DisableFilter, {
-                filterId
-            });
+     */ disableFilter = async (filterId)=>{
+        return this.sendMessage(constants_MessageType.DisableFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to apply settings from a JSON object.
      *
      * @param json JSON object representing the settings to apply.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "applySettingsJson", async (json)=>{
-            return this.sendMessage(constants_MessageType.ApplySettingsJson, {
-                json
-            });
+     */ applySettingsJson = async (json)=>{
+        return this.sendMessage(constants_MessageType.ApplySettingsJson, {
+            json
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the filtering log.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "openFilteringLog", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenFilteringLog);
+     */ openFilteringLog = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenFilteringLog);
+    };
+    /**
+     * Sends a message to the background page to save filtering log window state.
+     *
+     * @param windowState Window state (position and size) to save.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ saveFilteringLogWindowState = async (windowState)=>{
+        return this.sendMessage(constants_MessageType.SetFilteringLogWindowState, {
+            windowState
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to reset the blocked ads statistics.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "resetStatistics", async ()=>{
-            return this.sendMessage(constants_MessageType.ResetBlockedAdsCount);
-        });
-        /**
-     * Sends a message to the background page to set the filtering log window state.
-     *
-     * @param windowState State of the filtering log window.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "setFilteringLogWindowState", async (windowState)=>{
-            return this.sendMessage(constants_MessageType.SetFilteringLogWindowState, {
-                windowState
-            });
-        });
-        /**
+     */ resetStatistics = async ()=>{
+        return this.sendMessage(constants_MessageType.ResetBlockedAdsCount);
+    };
+    /**
      * Sends a message to the background page to reset the settings.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "resetSettings", async ()=>{
-            return this.sendMessage(constants_MessageType.ResetSettings);
-        });
-        /**
+     */ resetSettings = async ()=>{
+        return this.sendMessage(constants_MessageType.ResetSettings);
+    };
+    /**
      * Sends a message to the background page to get the user rules.
      *
      * @returns Promise that resolves with the user rules.
-     */ messenger_common_define_property(this, "getUserRules", async ()=>{
-            return this.sendMessage(constants_MessageType.GetUserRules);
-        });
-        /**
+     */ getUserRules = async ()=>{
+        return this.sendMessage(constants_MessageType.GetUserRules);
+    };
+    /**
      * Sends a message to the background page to save user rules.
      *
      * @param value User rules value to save.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "saveUserRules", async (value)=>{
-            await this.sendMessage(constants_MessageType.SaveUserRules, {
-                value
-            });
+     */ saveUserRules = async (value)=>{
+        await this.sendMessage(constants_MessageType.SaveUserRules, {
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open user rules editor in fullscreen.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "openFullscreenUserRules", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenFullscreenUserRules);
-        });
-        /**
+     */ openFullscreenUserRules = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenFullscreenUserRules);
+    };
+    /**
+     * Sends a message to the background page to close the fullscreen user rules
+     * editor window if it is open.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ closeFullscreenUserRules = async ()=>{
+        return this.sendMessage(constants_MessageType.CloseFullscreenUserRules);
+    };
+    /**
      * Sends a message to the background page to get the allowlist domains.
      *
      * @returns Promise that resolves with the list of allowlist domains.
-     */ messenger_common_define_property(this, "getAllowlist", async ()=>{
-            return this.sendMessage(constants_MessageType.GetAllowlistDomains);
-        });
-        /**
+     */ getAllowlist = async ()=>{
+        return this.sendMessage(constants_MessageType.GetAllowlistDomains);
+    };
+    /**
      * Sends a message to the background page to save the allowlist domains.
      *
      * @param value Allowlist domains value to save.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "saveAllowlist", async (value)=>{
-            await this.sendMessage(constants_MessageType.SaveAllowlistDomains, {
-                value
-            });
+     */ saveAllowlist = async (value)=>{
+        await this.sendMessage(constants_MessageType.SaveAllowlistDomains, {
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to mark a notification as viewed.
      *
      * @param withDelay Whether the notification should be marked as viewed after a delay.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "setNotificationViewed", async (withDelay)=>{
-            await this.sendMessage(constants_MessageType.SetNotificationViewed, {
-                withDelay
-            });
+     */ setNotificationViewed = async (withDelay)=>{
+        await this.sendMessage(constants_MessageType.SetNotificationViewed, {
+            withDelay
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to update the status of a filter group.
      *
      * @param groupId Group identifier.
      * @param enabled Whether the group should be enabled or disabled.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "updateGroupStatus", async (groupId, enabled)=>{
-            const type = enabled ? constants_MessageType.EnableFiltersGroup : constants_MessageType.DisableFiltersGroup;
-            return this.sendMessage(type, {
-                groupId
-            });
+     */ updateGroupStatus = async (groupId, enabled)=>{
+        const type = enabled ? constants_MessageType.EnableFiltersGroup : constants_MessageType.DisableFiltersGroup;
+        return this.sendMessage(type, {
+            groupId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to set consented filters.
      *
      * @param filterIds List of filter identifiers.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "setConsentedFilters", async (filterIds)=>{
-            return this.sendMessage(constants_MessageType.SetConsentedFilters, {
-                filterIds
-            });
+     */ setConsentedFilters = async (filterIds)=>{
+        return this.sendMessage(constants_MessageType.SetConsentedFilters, {
+            filterIds
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if a filter is consented.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves with the result of the check.
-     */ messenger_common_define_property(this, "getIsConsentedFilter", async (filterId)=>{
-            return this.sendMessage(constants_MessageType.GetIsConsentedFilter, {
-                filterId
-            });
+     */ getIsConsentedFilter = async (filterId)=>{
+        return this.sendMessage(constants_MessageType.GetIsConsentedFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check a custom filter URL.
      *
      * @param url Custom filter URL.
      *
      * @returns Promise that resolves with the result of the check.
-     */ messenger_common_define_property(this, "checkCustomUrl", async (url)=>{
-            return this.sendMessage(constants_MessageType.LoadCustomFilterInfo, {
-                url
-            });
+     */ checkCustomUrl = async (url)=>{
+        return this.sendMessage(constants_MessageType.LoadCustomFilterInfo, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add a custom filter.
      *
      * @param {CustomFilterSubscriptionData} filter Custom filter data.
      *
      * @returns {Promise<CustomFilterMetadata>} Custom filter metadata.
-     */ messenger_common_define_property(this, "addCustomFilter", async (filter)=>{
-            return this.sendMessage(constants_MessageType.SubscribeToCustomFilter, {
-                filter
-            });
+     */ addCustomFilter = async (filter)=>{
+        return this.sendMessage(constants_MessageType.SubscribeToCustomFilter, {
+            filter
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to remove a custom filter.
      *
      * @param filterId Custom filter ID.
      *
      * @returns Promise that resolves after the filter is removed.
-     */ messenger_common_define_property(this, "removeCustomFilter", async (filterId)=>{
-            await this.sendMessage(constants_MessageType.RemoveAntiBannerFilter, {
-                filterId
-            });
+     */ removeCustomFilter = async (filterId)=>{
+        await this.sendMessage(constants_MessageType.RemoveAntiBannerFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if the application is initialized.
      *
      * @returns Promise that resolves to a boolean value:
      * true if the application is initialized, false otherwise.
-     */ messenger_common_define_property(this, "getIsAppInitialized", async ()=>{
-            return this.sendMessage(constants_MessageType.GetIsAppInitialized);
-        });
-        /**
+     */ getIsAppInitialized = async ()=>{
+        return this.sendMessage(constants_MessageType.GetIsAppInitialized);
+    };
+    /**
      * Sends a message to the background to get the tab info for the popup.
      *
      * @param tabId Tab ID.
      *
      * @returns Promise that resolves with the tab info or undefined.
-     */ messenger_common_define_property(this, "getTabInfoForPopup", async (tabId)=>{
-            return this.sendMessage(constants_MessageType.GetTabInfoForPopup, {
-                tabId
-            });
+     */ getTabInfoForPopup = async (tabId)=>{
+        return this.sendMessage(constants_MessageType.GetTabInfoForPopup, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to change application filtering state.
      *
      * @param state Application filtering state.
      *
      * @returns Promise that resolves after the state is changed.
-     */ messenger_common_define_property(this, "changeApplicationFilteringPaused", async (state)=>{
-            return this.sendMessage(constants_MessageType.ChangeApplicationFilteringPaused, {
-                state
-            });
+     */ changeApplicationFilteringPaused = async (state)=>{
+        return this.sendMessage(constants_MessageType.ChangeApplicationFilteringPaused, {
+            state
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to update the theme of the fullscreen user rules.
      *
      * @param theme Theme to set.
      *
      * @returns Promise that resolves after the theme is updated.
-     */ messenger_common_define_property(this, "updateFullscreenUserRulesTheme", async (theme)=>{
-            return this.sendMessage(constants_MessageType.UpdateFullscreenUserRulesTheme, {
-                theme
-            });
+     */ updateFullscreenUserRulesTheme = async (theme)=>{
+        return this.sendMessage(constants_MessageType.UpdateFullscreenUserRulesTheme, {
+            theme
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the rules limits tab.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ messenger_common_define_property(this, "openRulesLimitsTab", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenRulesLimitsTab);
-        });
-        /**
+     */ openRulesLimitsTab = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenRulesLimitsTab);
+    };
+    /**
      * Sends a message to the background page to open the settings tab.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ messenger_common_define_property(this, "openSettingsTab", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenSettingsTab);
-        });
-        /**
+     */ openSettingsTab = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenSettingsTab);
+    };
+    /**
      * Sends a message to the background page to open the assistant.
      *
      * @returns Promise that resolves after the assistant is opened.
-     */ messenger_common_define_property(this, "openAssistant", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenAssistant);
-        });
-        /**
+     */ openAssistant = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenAssistant);
+    };
+    /**
      * Sends a message to the background page to open the abuse reporting tab for a site.
      *
      * @param url The URL of the site to report abuse for.
      * @param from The source of the request.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ messenger_common_define_property(this, "openAbuseSite", async (url, from)=>{
-            return this.sendMessage(constants_MessageType.OpenAbuseTab, {
-                url,
-                from
-            });
+     */ openAbuseSite = async (url, from)=>{
+        return this.sendMessage(constants_MessageType.OpenAbuseTab, {
+            url,
+            from
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check site security.
      *
      * @param url The URL of the site to check.
      * @param from The source of the request.
      *
      * @returns Promise that resolves with the site security info.
-     */ messenger_common_define_property(this, "checkSiteSecurity", async (url, from)=>{
-            return this.sendMessage(constants_MessageType.OpenSiteReportTab, {
-                url,
-                from
-            });
+     */ checkSiteSecurity = async (url, from)=>{
+        return this.sendMessage(constants_MessageType.OpenSiteReportTab, {
+            url,
+            from
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to reset user rules for a specific page.
      *
      * @param url The URL of the page.
      *
      * @returns Promise that resolves after the user rules are reset.
-     */ messenger_common_define_property(this, "resetUserRulesForPage", async (url)=>{
-            const [currentTab] = await browser_polyfill_default().tabs.query({
-                active: true,
-                currentWindow: true
-            });
-            if (!(currentTab === null || currentTab === void 0 ? void 0 : currentTab.id)) {
-                logger.warn('[ext.MessengerCommon]: cannot get current tab id');
-                return;
-            }
-            return this.sendMessage(constants_MessageType.ResetUserRulesForPage, {
-                url,
-                tabId: currentTab === null || currentTab === void 0 ? void 0 : currentTab.id
-            });
+     */ resetUserRulesForPage = async (url)=>{
+        const [currentTab] = await browser_polyfill_default().tabs.query({
+            active: true,
+            currentWindow: true
         });
-        /**
+        if (!currentTab?.id) {
+            logger.warn('[ext.MessengerCommon]: cannot get current tab id');
+            return;
+        }
+        return this.sendMessage(constants_MessageType.ResetUserRulesForPage, {
+            url,
+            tabId: currentTab?.id
+        });
+    };
+    /**
      * Sends a message to the background page to remove an allowlist domain.
      *
      * @param tabId The ID of the tab.
      * @param tabRefresh Whether the tab should be refreshed.
      *
      * @returns Promise that resolves after the domain is removed.
-     */ messenger_common_define_property(this, "removeAllowlistDomain", async (tabId, tabRefresh)=>{
-            return this.sendMessage(constants_MessageType.RemoveAllowlistDomain, {
-                tabId,
-                tabRefresh
-            });
+     */ removeAllowlistDomain = async (tabId, tabRefresh)=>{
+        return this.sendMessage(constants_MessageType.RemoveAllowlistDomain, {
+            tabId,
+            tabRefresh
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add an allowlist domain for a specific tab.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves after the domain is added.
-     */ messenger_common_define_property(this, "addAllowlistDomainForTabId", async (tabId)=>{
-            return this.sendMessage(constants_MessageType.AddAllowlistDomainForTabId, {
-                tabId
-            });
+     */ addAllowlistDomainForTabId = async (tabId)=>{
+        return this.sendMessage(constants_MessageType.AddAllowlistDomainForTabId, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add an allowlist domain for a specific URL.
      *
      * Please note that after adding an allowlist domain, the tab will not be reloaded,
@@ -7039,133 +4968,133 @@ var messenger_common_Page = /*#__PURE__*/ (/* unused pure expression or super */
      * @param url The URL of the page.
      *
      * @returns Promise that resolves after the domain is added.
-     */ messenger_common_define_property(this, "addAllowlistDomainForUrl", async (url)=>{
-            return this.sendMessage(constants_MessageType.AddAllowlistDomainForUrl, {
-                url
-            });
+     */ addAllowlistDomainForUrl = async (url)=>{
+        return this.sendMessage(constants_MessageType.AddAllowlistDomainForUrl, {
+            url
         });
-        /**
+    };
+    /**
      * Works only in MV2, since MV3 doesn't support filtering log yet.
      *
      * @returns Promise that resolves after the filtering log page is opened.
-     */ messenger_common_define_property(this, "onOpenFilteringLogPage", async ()=>{
-            await this.sendMessage(constants_MessageType.OnOpenFilteringLogPage);
-        });
-        /**
+     */ onOpenFilteringLogPage = async ()=>{
+        await this.sendMessage(constants_MessageType.OnOpenFilteringLogPage);
+    };
+    /**
      * Sends a message to the background page to get filtering log data.
      *
      * @returns Promise that resolves with filtering log data.
-     */ messenger_common_define_property(this, "getFilteringLogData", async ()=>{
-            return this.sendMessage(constants_MessageType.GetFilteringLogData);
-        });
-        /**
+     */ getFilteringLogData = async ()=>{
+        return this.sendMessage(constants_MessageType.GetFilteringLogData);
+    };
+    /**
      * Sends a message to the background page to close the filtering log page.
      *
      * @returns Promise that resolves after the page is closed.
-     */ messenger_common_define_property(this, "onCloseFilteringLogPage", async ()=>{
-            await this.sendMessage(constants_MessageType.OnCloseFilteringLogPage);
-        });
-        /**
+     */ onCloseFilteringLogPage = async ()=>{
+        await this.sendMessage(constants_MessageType.OnCloseFilteringLogPage);
+    };
+    /**
      * Sends a message to the background page to get filtering info by tab ID.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves with filtering info about the tab.
-     */ messenger_common_define_property(this, "getFilteringInfoByTabId", async (tabId)=>{
-            return this.sendMessage(constants_MessageType.GetFilteringInfoByTabId, {
-                tabId
-            });
+     */ getFilteringInfoByTabId = async (tabId)=>{
+        return this.sendMessage(constants_MessageType.GetFilteringInfoByTabId, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to synchronize the list of open tabs.
      *
      * @returns Promise that resolves with an array of filtering info about open tabs.
-     */ messenger_common_define_property(this, "synchronizeOpenTabs", async ()=>{
-            return this.sendMessage(constants_MessageType.SynchronizeOpenTabs);
-        });
-        /**
+     */ synchronizeOpenTabs = async ()=>{
+        return this.sendMessage(constants_MessageType.SynchronizeOpenTabs);
+    };
+    /**
      * Sends a message to the background page to clear events by tab ID.
      *
      * @param tabId The ID of the tab.
      * @param ignorePreserveLog Optional flag to ignore the preserve log state.
      *
      * @returns Promise that resolves after the events are cleared.
-     */ messenger_common_define_property(this, "clearEventsByTabId", async (tabId, ignorePreserveLog)=>{
-            return this.sendMessage(constants_MessageType.ClearEventsByTabId, {
-                tabId,
-                ignorePreserveLog
-            });
+     */ clearEventsByTabId = async (tabId, ignorePreserveLog)=>{
+        return this.sendMessage(constants_MessageType.ClearEventsByTabId, {
+            tabId,
+            ignorePreserveLog
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to refresh the current page by tab ID.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves after the page is refreshed.
-     */ messenger_common_define_property(this, "refreshPage", async (tabId)=>{
-            await this.sendMessage(constants_MessageType.RefreshPage, {
-                tabId
-            });
+     */ refreshPage = async (tabId)=>{
+        await this.sendMessage(constants_MessageType.RefreshPage, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add a user rule.
      *
      * @param ruleText User rule text to be added.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "addUserRule", async (ruleText)=>{
-            await this.sendMessage(constants_MessageType.AddUserRule, {
-                ruleText
-            });
+     */ addUserRule = async (ruleText)=>{
+        await this.sendMessage(constants_MessageType.AddUserRule, {
+            ruleText
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to remove a user rule.
      *
      * @param ruleText User rule text to be removed.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "removeUserRule", async (ruleText)=>{
-            await this.sendMessage(constants_MessageType.RemoveUserRule, {
-                ruleText
-            });
+     */ removeUserRule = async (ruleText)=>{
+        await this.sendMessage(constants_MessageType.RemoveUserRule, {
+            ruleText
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to set the preserve log state.
      *
      * @param state State indicating whether to preserve the log.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "setPreserveLogState", async (state)=>{
-            return this.sendMessage(constants_MessageType.SetPreserveLogState, {
-                state
-            });
+     */ setPreserveLogState = async (state)=>{
+        return this.sendMessage(constants_MessageType.SetPreserveLogState, {
+            state
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the editor storage content.
      *
      * @returns Promise that resolves with the editor storage content.
-     */ messenger_common_define_property(this, "getEditorStorageContent", async ()=>{
-            return this.sendMessage(constants_MessageType.GetEditorStorageContent);
-        });
-        /**
+     */ getEditorStorageContent = async ()=>{
+        return this.sendMessage(constants_MessageType.GetEditorStorageContent);
+    };
+    /**
      * Sends a message to the background page to set the editor storage content.
      *
      * @param content Content to be stored in the editor.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "setEditorStorageContent", async (content)=>{
-            return this.sendMessage(constants_MessageType.SetEditorStorageContent, {
-                content
-            });
+     */ setEditorStorageContent = async (content)=>{
+        return this.sendMessage(constants_MessageType.SetEditorStorageContent, {
+            content
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the rules limits counters for MV3.
      *
      * @returns Promise that resolves with the rules limits counters for MV3.
-     */ messenger_common_define_property(this, "getRulesLimitsCounters", async ()=>{
-            return this.sendMessage(constants_MessageType.GetRulesLimitsCountersMv3);
-        });
-        /**
+     */ getRulesLimitsCounters = async ()=>{
+        return this.sendMessage(constants_MessageType.GetRulesLimitsCountersMv3);
+    };
+    /**
      * Sends a message to the background page to check if it is possible to enable a static filter.
      *
      * @param filterId Filter ID to check.
@@ -7173,227 +5102,207 @@ var messenger_common_Page = /*#__PURE__*/ (/* unused pure expression or super */
      * @returns Promise that resolves with the result of the static filter check.
      *
      * @throws Error If the filter is not static.
-     */ messenger_common_define_property(this, "canEnableStaticFilter", async (filterId)=>{
-            return this.sendMessage(constants_MessageType.CanEnableStaticFilterMv3, {
-                filterId
-            });
+     */ canEnableStaticFilter = async (filterId)=>{
+        return this.sendMessage(constants_MessageType.CanEnableStaticFilterMv3, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if all dynamic rules for a user rules' group can be enabled.
      *
      * @param groupId Group identifier to check.
      *
      * @returns Promise that resolves with the result of the static group check.
-     */ messenger_common_define_property(this, "canEnableStaticGroup", async (groupId)=>{
-            return this.sendMessage(constants_MessageType.CanEnableStaticGroupMv3, {
-                groupId
-            });
+     */ canEnableStaticGroup = async (groupId)=>{
+        return this.sendMessage(constants_MessageType.CanEnableStaticGroupMv3, {
+            groupId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the current static filters limits.
      *
      * @returns Promise that resolves with the current static filters limits.
-     */ messenger_common_define_property(this, "getCurrentLimits", async ()=>{
-            return this.sendMessage(constants_MessageType.CurrentLimitsMv3);
-        });
-        /**
+     */ getCurrentLimits = async ()=>{
+        return this.sendMessage(constants_MessageType.CurrentLimitsMv3);
+    };
+    /**
      * Sends a message to the background page to check if the request filter is ready.
      *
      * @returns Promise that resolves to a boolean indicating if the request filter is ready.
-     */ messenger_common_define_property(this, "checkRequestFilterReady", async ()=>{
-            return this.sendMessage(constants_MessageType.CheckRequestFilterReady);
-        });
-        /**
+     */ checkRequestFilterReady = async ()=>{
+        return this.sendMessage(constants_MessageType.CheckRequestFilterReady);
+    };
+    /**
      * Sends a message to the background page to add a URL to the trusted list.
      *
      * @param url URL to be added to the trusted list.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "addUrlToTrusted", async (url)=>{
-            return this.sendMessage(constants_MessageType.AddUrlToTrusted, {
-                url
-            });
+     */ addUrlToTrusted = async (url)=>{
+        return this.sendMessage(constants_MessageType.AddUrlToTrusted, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get user rules editor data.
      *
      * @returns Promise that resolves with the user rules editor data.
-     */ messenger_common_define_property(this, "getUserRulesEditorData", async ()=>{
-            return this.sendMessage(constants_MessageType.GetUserRulesEditorData);
-        });
-        /**
-     * Sends a message to the background page to restore filters in MV3.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "restoreFiltersMv3", async ()=>{
-            return this.sendMessage(constants_MessageType.RestoreFiltersMv3);
-        });
-        /**
+     */ getUserRulesEditorData = async ()=>{
+        return this.sendMessage(constants_MessageType.GetUserRulesEditorData);
+    };
+    /**
      * Sends a message to the background page to clear the rules limits warning in MV3.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "clearRulesLimitsWarningMv3", async ()=>{
-            return this.sendMessage(constants_MessageType.ClearRulesLimitsWarningMv3);
-        });
-        /**
+     */ clearRulesLimitsWarningMv3 = async ()=>{
+        return this.sendMessage(constants_MessageType.ClearRulesLimitsWarningMv3);
+    };
+    /**
      * Sends a message to the background page to get the allowlist domains.
      *
      * @returns Promise that resolves with the allowlist domains.
-     */ messenger_common_define_property(this, "getAllowlistDomains", async ()=>{
-            return this.sendMessage(constants_MessageType.GetAllowlistDomains);
-        });
-        /**
+     */ getAllowlistDomains = async ()=>{
+        return this.sendMessage(constants_MessageType.GetAllowlistDomains);
+    };
+    /**
      * Sends a message to the background page to load the settings JSON.
      *
      * @returns Promise that resolves with the loaded settings JSON.
-     */ messenger_common_define_property(this, "loadSettingsJson", async ()=>{
-            return this.sendMessage(constants_MessageType.LoadSettingsJson);
-        });
-        /**
+     */ loadSettingsJson = async ()=>{
+        return this.sendMessage(constants_MessageType.LoadSettingsJson);
+    };
+    /**
+     * Sends a message to the background to generate a share settings URL.
+     *
+     * @returns Promise that resolves with the share URL string.
+     */ generateShareUrl = async ()=>{
+        return this.sendMessage(constants_MessageType.GenerateShareUrl);
+    };
+    /**
+     * Sends a message to the background to re-apply the stored canvas
+     * protection setting.
+     *
+     * @returns Promise that resolves after the message is handled.
+     */ reapplyCanvasProtection = async ()=>{
+        return this.sendMessage(constants_MessageType.ReapplyCanvasProtection);
+    };
+    /**
      * Sends a message to the background page to open the thank you page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "openThankYouPage", async ()=>{
-            return this.sendMessage(constants_MessageType.OpenThankYouPage);
-        });
-        /**
+     */ openThankYouPage = async ()=>{
+        return this.sendMessage(constants_MessageType.OpenThankYouPage);
+    };
+    /**
      * Sends a message to the background page to initialize the frame script.
      *
      * @returns Promise that resolves with the initialization data for the frame script.
-     */ messenger_common_define_property(this, "initializeFrameScript", async ()=>{
-            return this.sendMessage(constants_MessageType.InitializeFrameScript);
-        });
-        /**
+     */ initializeFrameScript = async ()=>{
+        return this.sendMessage(constants_MessageType.InitializeFrameScript);
+    };
+    /**
      * Sends a message to the background page to initialize the blocking page script.
      *
      * @returns Promise that resolves with the initialization data for the blocking page script.
-     */ messenger_common_define_property(this, "initializeBlockingPageScript", async ()=>{
-            return this.sendMessage(constants_MessageType.InitializeBlockingPageScript);
-        });
-        /**
+     */ initializeBlockingPageScript = async ()=>{
+        return this.sendMessage(constants_MessageType.InitializeBlockingPageScript);
+    };
+    /**
      * Sends a message to the background page to mark url as trusted and ignore
      * safebrowsing checks for it.
      *
+     * @param url URL to mark as trusted.
+     *
      * @returns Promise that resolves with the initialization data for the frame script.
-     */ messenger_common_define_property(this, "openSafebrowsingTrusted", async (url)=>{
-            return this.sendMessage(constants_MessageType.OpenSafebrowsingTrusted, {
-                url
-            });
+     */ openSafebrowsingTrusted = async (url)=>{
+        return this.sendMessage(constants_MessageType.OpenSafebrowsingTrusted, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to send a telemetry page view event.
      *
      * @param screenName Screen name of the page.
      * @param pageId Page ID of the page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "sendTelemetryPageViewEvent", async (screenName, pageId)=>{
-            return this.sendMessage(constants_MessageType.SendTelemetryPageViewEvent, {
-                screenName,
-                pageId
-            });
+     */ sendTelemetryPageViewEvent = async (screenName, pageId)=>{
+        return this.sendMessage(constants_MessageType.SendTelemetryPageViewEvent, {
+            screenName,
+            pageId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to send a telemetry custom event.
      *
      * @param screenName Screen name of the page.
      * @param eventName Name of the event.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "sendTelemetryCustomEvent", async (screenName, eventName)=>{
-            return this.sendMessage(constants_MessageType.SendTelemetryCustomEvent, {
-                screenName,
-                eventName
-            });
+     */ sendTelemetryCustomEvent = async (screenName, eventName)=>{
+        return this.sendMessage(constants_MessageType.SendTelemetryCustomEvent, {
+            screenName,
+            eventName
         });
-        /**
+    };
+    /**
      * Adds opened page to telemetry tracking.
      *
      * @returns Promise that resolves with the page ID.
-     */ messenger_common_define_property(this, "addTelemetryOpenedPage", async ()=>{
-            return this.sendMessage(constants_MessageType.AddTelemetryOpenedPage);
-        });
-        /**
+     */ addTelemetryOpenedPage = async ()=>{
+        return this.sendMessage(constants_MessageType.AddTelemetryOpenedPage);
+    };
+    /**
      * Removes opened page from telemetry tracking.
      *
      * @param pageId Page ID to remove.
      *
      * @returns Promise that resolves after the message is sent.
-     */ messenger_common_define_property(this, "removeTelemetryOpenedPage", async (pageId)=>{
-            return this.sendMessage(constants_MessageType.RemoveTelemetryOpenedPage, {
-                pageId
-            });
+     */ removeTelemetryOpenedPage = async (pageId)=>{
+        return this.sendMessage(constants_MessageType.RemoveTelemetryOpenedPage, {
+            pageId
         });
-    }
+    };
+    /**
+     * Dismisses the search page access notification permanently.
+     *
+     * @returns Promise that resolves after the notification is dismissed.
+     */ dismissSearchPageAccessNotification = async ()=>{
+        return this.sendMessage(constants_MessageType.DismissSearchPageAccessNotification);
+    };
+    /**
+     * Checks whether there is a pending import configuration in the background.
+     *
+     * @returns `true` if there is a pending import config, `false` otherwise.
+     */ isPendingForImport = async ()=>{
+        return this.sendMessage(constants_MessageType.IsPendingForImport);
+    };
+    /**
+     * Returns whether the pending import configuration requests WebRTC blocking.
+     *
+     * @returns `true` if the pending config sets `blockWebrtc` to `true`.
+     */ getPendingImportBlockWebrtc = async ()=>{
+        return this.sendMessage(constants_MessageType.GetPendingImportBlockWebrtc);
+    };
+    /**
+     * Applies the pending import configuration.
+     *
+     * @returns `true` if the import succeeded, `false` otherwise.
+     */ applyImportConfiguration = async ()=>{
+        return this.sendMessage(constants_MessageType.ApplyImportConfiguration);
+    };
+    /**
+     * Cancels and discards the pending import configuration.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ cancelImportConfiguration = async ()=>{
+        return this.sendMessage(constants_MessageType.CancelImportConfiguration);
+    };
 }
-/**
-     * Creates long-lived connections between an extension page and the background page.
-     *
-     * @param page Page name.
-     * @param events List of events to which subscribe.
-     * @param callback Callback called when event fires.
-     *
-     * @returns Object with onUnload callback and portId.
-     */ messenger_common_define_property(MessengerCommon, "createLongLivedConnection", (page, events, callback)=>{
-    let port;
-    let forceDisconnected = false;
-    const portId = `${page}_${nanoid()}`;
-    const connect = ()=>{
-        port = browser_polyfill_default().runtime.connect({
-            name: portId
-        });
-        port.postMessage({
-            type: constants_MessageType.AddLongLivedConnection,
-            data: {
-                events
-            }
-        });
-        port.onMessage.addListener((message)=>{
-            if (!messageHasTypeField(message)) {
-                logger.error('[ext.MessengerCommon]: received message in MessengerCommon.createLongLivedConnection has no type field:', message);
-                return;
-            }
-            if (message.type === constants_MessageType.NotifyListeners) {
-                if (!messageHasTypeAndDataFields(message)) {
-                    logger.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
-                    return;
-                }
-                const castedMessage = message;
-                const [type, ...data] = castedMessage.data;
-                callback({
-                    type,
-                    data
-                });
-            }
-        });
-        port.onDisconnect.addListener(()=>{
-            if ((browser_polyfill_default()).runtime.lastError) {
-                logger.error('[ext.MessengerCommon]: received error on disconnect:', (browser_polyfill_default()).runtime.lastError.message);
-            }
-            // we try to connect again if the background page was terminated
-            if (!forceDisconnected) {
-                connect();
-            }
-        });
-    };
-    connect();
-    const onUnload = ()=>{
-        if (port) {
-            forceDisconnected = true;
-            port.disconnect();
-        }
-    };
-    window.addEventListener('beforeunload', onUnload);
-    window.addEventListener('unload', onUnload);
-    return {
-        onUnload,
-        portId
-    };
-});
 
-;// CONCATENATED MODULE: ./Extension/src/pages/services/messenger/messenger-mv2.ts
+;// CONCATENATED MODULE: ./Extension/src/pages/services/messenger/messenger-mv3.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -7410,37 +5319,36 @@ var messenger_common_Page = /*#__PURE__*/ (/* unused pure expression or super */
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function messenger_mv2_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
+ */ 
 
 class Messenger extends MessengerCommon {
-    constructor(...args){
-        super(...args), /**
-     * Sends a message to the background page to update filters.
+    /**
+     * Sends a message to the background page to check for extension updates.
+     */ checkUpdates = async ()=>{
+        return this.sendMessage(constants_MessageType.CheckExtensionUpdateMv3);
+    };
+    /**
+     * Sends a message to the background page to update extension.
      *
-     * @returns Promise that resolves with the list of filters.
-     */ messenger_mv2_define_property(this, "updateFilters", async ()=>{
-            return this.sendMessage(constants_MessageType.CheckFiltersUpdate);
+     * @param UpdateExtensionMessageMv3Data Message data with from field.
+     */ updateExtension = async ({ from })=>{
+        return this.sendMessage(constants_MessageType.UpdateExtensionMv3, {
+            from
         });
-    }
+    };
+    /**
+     * Sends a message to the background page to get extension status for popup.
+     *
+     * @returns Promise that resolves with extension status
+     */ getExtensionStatusForPopup = async ()=>{
+        return this.sendMessage(constants_MessageType.GetExtensionStatusForPopupMV3);
+    };
 }
 const messenger = new Messenger();
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/services/messenger/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -7462,7 +5370,7 @@ const messenger = new Messenger();
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/post-install.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -7480,23 +5388,15 @@ const messenger = new Messenger();
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
  */ // @ts-ignore
-function post_install_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
 
 
 
 class PostInstall {
+    static nanobar = new (nanobar_default())({
+        classname: 'adg-progress-bar'
+    });
+    static checkRequestTimeoutMs = 500;
+    static openThankyouPageTimeoutMs = 1000;
     static init() {
         document.addEventListener('DOMContentLoaded', PostInstall.onDOMContentLoaded);
     }
@@ -7527,15 +5427,10 @@ class PostInstall {
         }, PostInstall.openThankyouPageTimeoutMs);
     }
 }
-post_install_define_property(PostInstall, "nanobar", new (nanobar_default())({
-    classname: 'adg-progress-bar'
-}));
-post_install_define_property(PostInstall, "checkRequestTimeoutMs", 500);
-post_install_define_property(PostInstall, "openThankyouPageTimeoutMs", 1000);
 
 ;// CONCATENATED MODULE: ./Extension/pages/post-install/index.js
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).

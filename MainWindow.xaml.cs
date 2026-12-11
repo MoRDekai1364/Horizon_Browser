@@ -166,7 +166,7 @@ public partial class MainWindow : Window
 
 
 
-    private void ScheduleReflow()
+    public void ScheduleReflow()
 
 
 
@@ -1586,6 +1586,9 @@ public partial class MainWindow : Window
 
 
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
+    [DllImport("gdi32.dll")] private static extern IntPtr CreateRectRgn(int nLeftRect, int nTopRect, int nRightRect, int nBottomRect);
+    [DllImport("gdi32.dll")] private static extern bool DeleteObject(IntPtr hObject);
+    [DllImport("user32.dll")] private static extern int SetWindowRgn(IntPtr hWnd, IntPtr hRgn, bool bRedraw);
 
 
 
@@ -3997,7 +4000,7 @@ public partial class MainWindow : Window
 
             string? updateTxtPath = ResolveStartupFilePath("update.txt");
             string? versionTxtPath = ResolveStartupFilePath("version.txt");
-            if (updateTxtPath == null || versionTxtPath == null) return;
+            if (versionTxtPath == null) return;
 
             var result = await Services.GithubUpdateService.CheckForUpdateAsync(updateTxtPath, versionTxtPath);
 
@@ -4850,20 +4853,11 @@ public partial class MainWindow : Window
 
 
             if (SidebarContainer.Width > 10)
-
-
-
             {
-
-
-
-                SidebarContainer?.BeginAnimation(FrameworkElement.WidthProperty, null);
-
-
-
-                LogService.Debug("sidebar", () => $"SizeChanged actualW={ActualWidth:F0} state={WindowState} target={GetTargetSidebarWidth():F0} containerW={SidebarContainer.Width:F0} rightW={RightSidebar?.Width:F0} hostW={SidebarSlideHost?.Width:F0}");
-                if (SidebarContainer != null) SidebarContainer.Width = GetTargetSidebarWidth();
-                RightSidebar?.SetMiniMode(SettingsService.Current.SidebarMiniMode);
+                bool isMini = SettingsService.Current.SidebarMiniMode;
+                double target = isMini ? SidebarMiniWidth : GetTargetSidebarWidth();
+                LogService.Debug("sidebar", () => $"SizeChanged actualW={ActualWidth:F0} state={WindowState} target={target:F0} containerW={SidebarContainer.Width:F0} rightW={RightSidebar?.Width:F0} hostW={SidebarSlideHost?.Width:F0}");
+                SyncOpenSidebarWidth(target, isMini);
             }
 
 
@@ -4909,6 +4903,20 @@ public partial class MainWindow : Window
 
 
         this.ContentRendered += (s, e) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(ScheduleReflow));
+
+        this.ContentRendered += (s, e) =>
+        {
+            UpdateHeaderAmbientGlow(GetCurrentTabViewModel());
+            RefreshHeaderWallpaperCrop();
+            _sidebarWallpaperGlassRefresh?.Invoke();
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() =>
+            {
+                if (_closedForReal) return;
+                UpdateHeaderAmbientGlow(GetCurrentTabViewModel());
+                RefreshHeaderWallpaperCrop();
+                _sidebarWallpaperGlassRefresh?.Invoke();
+            }));
+        };
 
 
 
@@ -6273,8 +6281,24 @@ public partial class MainWindow : Window
 
 
 
-        int protectedCount = _allTabs.Count(t => t.HasEverPlayedAudio || t.HasEverDownloaded);
-        var regularTabs    = _allTabs.Where(t => !t.HasEverPlayedAudio && !t.HasEverDownloaded).ToList();
+        int pinnedCount = _allTabs.Count(t => t.IsPinned && !t.HasEverPlayedAudio && !t.HasEverDownloaded);
+        bool stackPinned = ShouldStackPinnedTabs(pinnedCount);
+
+        if (stackPinned)
+        {
+            if (BtnPinnedTabsStack != null) BtnPinnedTabsStack.Visibility = Visibility.Visible;
+            if (TxtPinnedStackCount != null) TxtPinnedStackCount.Text = pinnedCount.ToString();
+            ListTabs.Margin = new Thickness(124, 0, 0, 0);
+            HidePinnedPreviewPill();
+        }
+        else
+        {
+            if (BtnPinnedTabsStack != null) BtnPinnedTabsStack.Visibility = Visibility.Collapsed;
+            ListTabs.Margin = new Thickness(84, 0, 0, 0);
+        }
+
+        int protectedCount = _allTabs.Count(t => (t.IsPinned && !stackPinned) || t.HasEverPlayedAudio || t.HasEverDownloaded);
+        var regularTabs    = _allTabs.Where(t => !t.IsPinned && !t.HasEverPlayedAudio && !t.HasEverDownloaded).ToList();
 
         var mediaWidths = ComputeMediaTabWidths(true);
 
@@ -6285,6 +6309,8 @@ public partial class MainWindow : Window
                 protectedSpace += (mediaWidths.TryGetValue(t, out var mTarget) ? mTarget : TAB_MEDIA_WIDTH) + TAB_MARGIN * 2;
             else if (t.HasEverDownloaded)
                 protectedSpace += TAB_DEFAULT_WIDTH + TAB_MARGIN * 2;
+            else if (t.IsPinned && !stackPinned)
+                protectedSpace += (ReferenceEquals(t, _hoveredPinnedTab) ? Math.Clamp(ComputeDesiredTabWidth(t), 110.0, TAB_EXPAND_MAX_WIDTH) : PINNED_TAB_WIDTH) + TAB_MARGIN * 2;
         }
 
         foreach (var protectedTab in _allTabs.Where(t => t.HasEverPlayedAudio || t.HasEverDownloaded))
@@ -6376,6 +6402,18 @@ public partial class MainWindow : Window
             }
 
 
+
+            else if (tab.IsPinned)
+            {
+                if (stackPinned) continue;
+                goesToPrimary = true;
+                if (!ReferenceEquals(tab, _hoveredPinnedTab))
+                {
+                    tab.IsCompact = true;
+                    _tabWidthTargets.Remove(tab);
+                    tab.TabWidth = PINNED_TAB_WIDTH;
+                }
+            }
 
             else
 
@@ -8801,160 +8839,7 @@ return colors.length > 0 ? colors : null;
 
 
         if (selectedTab != null && _tabViews.ContainsKey(selectedTab))
-
-
-
-        {
-
-
-
-            if (_fullscreenTab != null && !ReferenceEquals(_fullscreenTab, selectedTab))
-
-
-
-            {
-
-
-
-                var fsView = _tabViews.TryGetValue(_fullscreenTab, out var fv) ? fv : null;
-
-
-
-                _fullscreenTab = null;
-
-
-
-                ApplyFullscreenState(false);
-
-
-
-                if (fsView != null) _ = ExitTabFullscreenAsync(fsView);
-
-
-
-            }
-
-
-
-            if (_activeTabView != null && !SplitViewPrepareSwitch(selectedTab)) _activeTabView.Visibility = Visibility.Collapsed;
-
-
-
-            _headerWallpaperGlassRefresh?.Invoke();
-
-
-
-            _headerHomeBlurBleedRefresh?.Invoke();
-
-
-
-            _sidebarWallpaperGlassRefresh?.Invoke();
-
-
-
-            _sidebarHomeBlurBleedRefresh?.Invoke();
-
-
-
-            var activeView = _tabViews[selectedTab];
-
-
-
-            activeView.Visibility = Visibility.Visible;
-
-
-
-            _activeTabView = activeView;
-
-            if (_isNativeHintsActive)
-            {
-                if (!_isNativeStickyMode)
-                {
-                    HideNativeHints();
-                }
-                else
-                {
-                    _ = Dispatcher.InvokeAsync(async () =>
-                    {
-                        await Task.Delay(100);
-                        if (_isNativeHintsActive && _isNativeStickyMode)
-                        {
-                            RenderNativeHints();
-                            CurrentBrowser?.ToggleKeyboardNavigation(true);
-                        }
-                    });
-                }
-            }
-
-
-
-            // Wake sleeping tab + reset its activity clock
-
-
-
-            _mruTabs.Remove(selectedTab);
-
-
-
-            _mruTabs.Insert(0, selectedTab);
-
-
-
-            selectedTab.LastActiveUtc = DateTime.UtcNow;
-
-
-
-            selectedTab.ClickCount++;
-
-
-
-            WakeTab(selectedTab);
-
-
-
-            if (!string.IsNullOrEmpty(selectedTab.Language))
-
-
-
-                TrySwitchKeyboardLayout(selectedTab.Language);
-
-
-
-            if (activeView.IsHomeActive || activeView.MainWebView?.Source != null)
-
-
-
-            {
-
-
-
-                string tabUrl = activeView.IsHomeActive ? Controls.BrowserView.HomeSentinel : activeView.MainWebView!.Source.ToString();
-
-
-
-                OmniboxControl.SetText(tabUrl);
-
-
-
-                MobileOmniboxControl.SetText(tabUrl);
-
-
-
-                UpdateInstallButtonVisibility(tabUrl);
-
-
-
-            }
-
-
-
-            UpdateBackButtonVisibility();
-
-
-
-        }
-
-
+            ActivateTabCore(selectedTab);
 
         _isReflowing = true;
 
@@ -9024,6 +8909,68 @@ return colors.length > 0 ? colors : null;
 
 
 
+    }
+
+    private void ActivateTabCore(TabViewModel selectedTab)
+    {
+        if (!_tabViews.ContainsKey(selectedTab)) return;
+
+        if (_fullscreenTab != null && !ReferenceEquals(_fullscreenTab, selectedTab))
+        {
+            var fsView = _tabViews.TryGetValue(_fullscreenTab, out var fv) ? fv : null;
+            _fullscreenTab = null;
+            ApplyFullscreenState(false);
+            if (fsView != null) _ = ExitTabFullscreenAsync(fsView);
+        }
+
+        if (_activeTabView != null && !SplitViewPrepareSwitch(selectedTab)) _activeTabView.Visibility = Visibility.Collapsed;
+
+        _headerWallpaperGlassRefresh?.Invoke();
+        _headerHomeBlurBleedRefresh?.Invoke();
+        _sidebarWallpaperGlassRefresh?.Invoke();
+        _sidebarHomeBlurBleedRefresh?.Invoke();
+
+        var activeView = _tabViews[selectedTab];
+        activeView.Visibility = Visibility.Visible;
+        _activeTabView = activeView;
+
+        if (_isNativeHintsActive)
+        {
+            if (!_isNativeStickyMode)
+            {
+                HideNativeHints();
+            }
+            else
+            {
+                _ = Dispatcher.InvokeAsync(async () =>
+                {
+                    await Task.Delay(100);
+                    if (_isNativeHintsActive && _isNativeStickyMode)
+                    {
+                        RenderNativeHints();
+                        CurrentBrowser?.ToggleKeyboardNavigation(true);
+                    }
+                });
+            }
+        }
+
+        _mruTabs.Remove(selectedTab);
+        _mruTabs.Insert(0, selectedTab);
+        selectedTab.LastActiveUtc = DateTime.UtcNow;
+        selectedTab.ClickCount++;
+        WakeTab(selectedTab);
+
+        if (!string.IsNullOrEmpty(selectedTab.Language))
+            TrySwitchKeyboardLayout(selectedTab.Language);
+
+        if (activeView.IsHomeActive || activeView.MainWebView?.Source != null)
+        {
+            string tabUrl = activeView.IsHomeActive ? Controls.BrowserView.HomeSentinel : activeView.MainWebView!.Source.ToString();
+            OmniboxControl.SetText(tabUrl);
+            MobileOmniboxControl.SetText(tabUrl);
+            UpdateInstallButtonVisibility(tabUrl);
+        }
+        UpdateBackButtonVisibility();
     }
 
 
@@ -9961,10 +9908,45 @@ return colors.length > 0 ? colors : null;
             BtnWidenToMenu.ToolTip = RightSidebar.GetWidenTooltip();
     }
 
+    private EventHandler? _sidebarRenderHandler;
+    private IntPtr _clippedWebViewHwnd = IntPtr.Zero;
+
+    private IntPtr GetActiveWebViewHwnd()
+    {
+        if (IsHomeActive()) return IntPtr.Zero;
+        return CurrentBrowser?.MainWebView?.Handle ?? IntPtr.Zero;
+    }
+
+    private void ApplyWebViewRightClip(IntPtr hwnd, double visibleWidthDip, double heightDip)
+    {
+        if (hwnd == IntPtr.Zero) return;
+        var dpi = VisualTreeHelper.GetDpi(this);
+        int wPx = (int)Math.Round(Math.Max(0, visibleWidthDip) * dpi.DpiScaleX);
+        int hPx = (int)Math.Round(Math.Max(0, heightDip) * dpi.DpiScaleY);
+        IntPtr rgn = CreateRectRgn(0, 0, wPx, hPx);
+        if (SetWindowRgn(hwnd, rgn, true) == 0 && rgn != IntPtr.Zero)
+            DeleteObject(rgn);
+        _clippedWebViewHwnd = hwnd;
+    }
+
+    private void ClearWebViewRightClip()
+    {
+        if (_clippedWebViewHwnd != IntPtr.Zero)
+        {
+            try { SetWindowRgn(_clippedWebViewHwnd, IntPtr.Zero, true); } catch { }
+            _clippedWebViewHwnd = IntPtr.Zero;
+        }
+    }
+
     private void ToggleSidebar(bool isOpen)
     {
-        UpdateSidebarDockMode();
+        if (_sidebarRenderHandler != null)
+        {
+            CompositionTarget.Rendering -= _sidebarRenderHandler;
+            _sidebarRenderHandler = null;
+        }
 
+        bool wasOpen = SidebarContainer.ActualWidth > 1.0;
         bool isHome = IsHomeActive();
         bool useOverlay = isHome && SettingsService.Current.HomeSidebarFloatingOverlay;
         if (isOpen)
@@ -9976,130 +9958,140 @@ return colors.length > 0 ? colors : null;
             BtnWidenToMenu.Visibility = SettingsService.Current.SidebarMiniMode ? Visibility.Collapsed : Visibility.Visible;
         }
         double contentW = GetTargetSidebarWidth();
-        double widenTabW = (BtnWidenToMenu != null && BtnWidenToMenu.Visibility == Visibility.Visible) ? 20.0 : 0.0;
-        double hostW = contentW + widenTabW;
-        double targetW = isOpen ? hostW : 0.0;
 
-        // Freeze child layout reflows: lock RightSidebar to contentW and SlideHost width to hostW
-        LogService.Debug("sidebar", () => $"Toggle isOpen={isOpen} actualW={ActualWidth:F0} targetW={targetW:F0} contentW={contentW:F0} overlay={useOverlay}");
+        LogService.Debug("sidebar", () => $"Toggle isOpen={isOpen} actualW={ActualWidth:F0} targetW={(isOpen ? contentW : 0):F0} contentW={contentW:F0} overlay={useOverlay}");
         if (RightSidebar != null) RightSidebar.Width = contentW;
-        if (SidebarSlideHost != null) SidebarSlideHost.Width = hostW;
+        if (SidebarSlideHost != null) SidebarSlideHost.Width = contentW;
 
         IsSidebarAnimating = true;
-
         int generation = ++_sidebarToggleGeneration;
 
-        // Temporarily enable GPU raster cache on the sidebar during motion for silky 60 FPS
-        if (RightSidebar != null && RightSidebar.CacheMode == null)
+        // Determine starting X before switching to temporary overlay slide
+        double fromX;
+        if (wasOpen && SidebarSlideTransform != null && Grid.GetColumnSpan(SidebarContainer) == 2)
+            fromX = SidebarSlideTransform.X;
+        else
+            fromX = isOpen ? contentW : 0.0;
+        double toX = isOpen ? 0.0 : contentW;
+
+        // Place SidebarContainer in overlay mode during the slide so Chromium never resizes per frame
+        double viewFullW = ViewContainer.ActualWidth + (ColSidebar.ActualWidth > 0 ? ColSidebar.ActualWidth : 0);
+        if (viewFullW <= 0) viewFullW = ActualWidth;
+        double viewFullH = Math.Max(ViewContainer.ActualHeight, ActualHeight);
+
+        Grid.SetColumn(SidebarContainer, 0);
+        Grid.SetColumnSpan(SidebarContainer, 2);
+        SidebarContainer.HorizontalAlignment = HorizontalAlignment.Right;
+        Panel.SetZIndex(SidebarContainer, 100);
+        SidebarContainer.BeginAnimation(FrameworkElement.WidthProperty, null);
+        SidebarContainer.Width = contentW;
+        SidebarContainer.ClipToBounds = true;
+        if (SidebarSlideHost != null) SidebarSlideHost.HorizontalAlignment = HorizontalAlignment.Right;
+
+        IntPtr webHwnd = useOverlay ? IntPtr.Zero : GetActiveWebViewHwnd();
+        if (!isOpen && !useOverlay)
         {
-            RightSidebar.CacheMode = new BitmapCache { EnableClearType = false, RenderAtScale = 1.0 };
+            // Closing on a web page: clip WebView2 to the currently visible width BEFORE resetting ColSidebar to 0,
+            // so the single Chromium resize happens hidden behind the sidebar with zero flicker.
+            double visibleSidebarW = Math.Max(0, contentW - fromX);
+            if (webHwnd != IntPtr.Zero)
+                ApplyWebViewRightClip(webHwnd, Math.Max(0, viewFullW - visibleSidebarW), viewFullH);
+            ColSidebar.Width = new GridLength(0);
+        }
+        else if (useOverlay)
+        {
+            ColSidebar.Width = new GridLength(0);
         }
 
-        if (useOverlay)
+        if (SidebarSlideTransform != null)
         {
-            // OVERLAY MODE (Homepage):
-            // ColSidebar stays 0 -> homepage never shifts or resizes!
-            ColSidebar.Width = new GridLength(0);
-            SidebarContainer.BeginAnimation(FrameworkElement.WidthProperty, null);
-            SidebarContainer.Width = hostW;
-            SidebarContainer.ClipToBounds = true;
-            SidebarContainer.HorizontalAlignment = HorizontalAlignment.Right;
-            if (SidebarSlideHost != null) SidebarSlideHost.HorizontalAlignment = HorizontalAlignment.Right;
+            SidebarSlideTransform.BeginAnimation(TranslateTransform.XProperty, null);
+            SidebarSlideTransform.X = fromX;
 
-            double fromX = SidebarSlideTransform != null ? SidebarSlideTransform.X : (isOpen ? hostW : 0.0);
-            double toX = isOpen ? 0.0 : hostW;
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            const double durationMs = 220.0;
 
-            if (SidebarSlideTransform != null)
+            _sidebarRenderHandler = (_, _) =>
             {
-                var animX = new System.Windows.Media.Animation.DoubleAnimation
+                if (generation != _sidebarToggleGeneration)
                 {
-                    From = fromX,
-                    To = toX,
-                    Duration = TimeSpan.FromMilliseconds(240),
-                    EasingFunction = new System.Windows.Media.Animation.CubicEase
+                    if (_sidebarRenderHandler != null)
                     {
-                        EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut
+                        CompositionTarget.Rendering -= _sidebarRenderHandler;
+                        _sidebarRenderHandler = null;
                     }
-                };
+                    return;
+                }
 
-                animX.Completed += (s, e) =>
+                double p = Math.Min(1.0, sw.Elapsed.TotalMilliseconds / durationMs);
+                double ease = 1.0 - Math.Pow(1.0 - p, 3.0);
+                double x = fromX + (toX - fromX) * ease;
+                SidebarSlideTransform.X = x;
+
+                if (webHwnd != IntPtr.Zero)
                 {
-                    if (generation != _sidebarToggleGeneration) return;
+                    double visibleSidebarW = Math.Max(0, contentW - x);
+                    ApplyWebViewRightClip(webHwnd, Math.Max(0, viewFullW - visibleSidebarW), viewFullH);
+                }
+
+                if (p >= 1.0)
+                {
+                    if (_sidebarRenderHandler != null)
+                    {
+                        CompositionTarget.Rendering -= _sidebarRenderHandler;
+                        _sidebarRenderHandler = null;
+                    }
                     IsSidebarAnimating = false;
-                    if (RightSidebar != null) RightSidebar.CacheMode = null;
-                    if (!isOpen)
-                    {
-                        SidebarContainer.BeginAnimation(FrameworkElement.WidthProperty, null);
-                        SidebarContainer.Width = 0;
-                    }
-                    if (SidebarSlideTransform != null) SidebarSlideTransform.X = toX;
-                    try { CurrentBrowser?.NativeHomePage?.OnSidebarAnimationCompleted(); } catch { }
-                    _sidebarWallpaperGlassRefresh?.Invoke();
-                };
 
-                SidebarSlideTransform.BeginAnimation(TranslateTransform.XProperty, animX);
-            }
-            else
-            {
-                IsSidebarAnimating = false;
-                if (RightSidebar != null) RightSidebar.CacheMode = null;
-                SidebarContainer.Width = targetW;
-                try { CurrentBrowser?.NativeHomePage?.OnSidebarAnimationCompleted(); } catch { }
-            }
+                    if (useOverlay)
+                    {
+                        ClearWebViewRightClip();
+                        SidebarSlideTransform.X = toX;
+                        if (!isOpen) SidebarContainer.Width = 0;
+                        try { CurrentBrowser?.NativeHomePage?.OnSidebarAnimationCompleted(); } catch { }
+                        _sidebarWallpaperGlassRefresh?.Invoke();
+                    }
+                    else
+                    {
+                        Grid.SetColumn(SidebarContainer, 1);
+                        Grid.SetColumnSpan(SidebarContainer, 1);
+                        SidebarContainer.HorizontalAlignment = HorizontalAlignment.Stretch;
+                        Panel.SetZIndex(SidebarContainer, 0);
+                        SidebarSlideTransform.X = 0;
+                        if (isOpen)
+                        {
+                            ColSidebar.Width = new GridLength(contentW);
+                            SidebarContainer.Width = contentW;
+                            if (SidebarSlideHost != null)
+                            {
+                                SidebarSlideHost.Width = contentW;
+                                SidebarSlideHost.HorizontalAlignment = HorizontalAlignment.Right;
+                            }
+                        }
+                        else
+                        {
+                            ColSidebar.Width = new GridLength(0);
+                            SidebarContainer.Width = 0;
+                        }
+
+                        // Keep SetWindowRgn for 1 render frame so the WebView2 resize settles behind the sidebar
+                        Dispatcher.BeginInvoke(new Action(() =>
+                        {
+                            if (generation == _sidebarToggleGeneration)
+                                ClearWebViewRightClip();
+                        }), System.Windows.Threading.DispatcherPriority.Render);
+                    }
+                }
+            };
+
+            CompositionTarget.Rendering += _sidebarRenderHandler;
         }
         else
         {
-            // PUSH MODE (Web pages or overlay disabled):
-            if (isOpen)
-            {
-                ColSidebar.Width = GridLength.Auto;
-            }
-
-            if (SidebarSlideTransform != null)
-            {
-                SidebarSlideTransform.BeginAnimation(TranslateTransform.XProperty, null);
-                SidebarSlideTransform.X = 0;
-            }
-            if (SidebarSlideHost != null)
-            {
-                SidebarSlideHost.HorizontalAlignment = HorizontalAlignment.Left;
-            }
-
-            SidebarContainer.ClipToBounds = true;
-            double fromW = SidebarContainer.ActualWidth > 0 ? SidebarContainer.ActualWidth : SidebarContainer.Width;
-            if (double.IsNaN(fromW) || fromW < 0) fromW = isOpen ? 0.0 : contentW;
-
-            var animW = new System.Windows.Media.Animation.DoubleAnimation
-            {
-                From = fromW,
-                To = targetW,
-                Duration = TimeSpan.FromMilliseconds(240),
-                EasingFunction = new System.Windows.Media.Animation.CubicEase
-                {
-                    EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut
-                }
-            };
-
-            animW.Completed += (s, e) =>
-            {
-                if (generation != _sidebarToggleGeneration) return;
-                IsSidebarAnimating = false;
-                if (RightSidebar != null) RightSidebar.CacheMode = null;
-                SidebarContainer.BeginAnimation(FrameworkElement.WidthProperty, null);
-                if (!isOpen)
-                {
-                    ColSidebar.Width = new GridLength(0);
-                    SidebarContainer.Width = 0;
-                }
-                else
-                {
-                    SidebarContainer.Width = targetW;
-                }
-                try { CurrentBrowser?.NativeHomePage?.OnSidebarAnimationCompleted(); } catch { }
-                _sidebarWallpaperGlassRefresh?.Invoke();
-            };
-
-            SidebarContainer.BeginAnimation(FrameworkElement.WidthProperty, animW);
+            IsSidebarAnimating = false;
+            ClearWebViewRightClip();
+            SidebarContainer.Width = isOpen ? contentW : 0.0;
+            try { CurrentBrowser?.NativeHomePage?.OnSidebarAnimationCompleted(); } catch { }
         }
     }
 
@@ -10876,6 +10868,11 @@ return colors.length > 0 ? colors : null;
 
     private void BtnSettings_Click(object sender, RoutedEventArgs e)
     {
+        if (_openSettingsWindow != null)
+        {
+            _openSettingsWindow.Close();
+            return;
+        }
         OpenSettings(0);
     }
 
@@ -11494,7 +11491,12 @@ return colors.length > 0 ? colors : null;
 
         if (ListOverflowTabs.SelectedItem is TabViewModel t2) return t2;
 
-
+        if (_activeTabView != null)
+        {
+            foreach (var kv in _tabViews)
+                if (ReferenceEquals(kv.Value, _activeTabView))
+                    return kv.Key;
+        }
 
         return null;
 
@@ -12407,6 +12409,8 @@ return colors.length > 0 ? colors : null;
 
             UpdateHeaderHomeState();
 
+            if (IsHomeActive()) UpdateHeaderAmbientGlow(GetCurrentTabViewModel());
+
 
 
         }));
@@ -12458,6 +12462,7 @@ return colors.length > 0 ? colors : null;
 
 
                 RefreshHeaderWallpaperCrop();
+                if (IsHomeActive()) UpdateHeaderAmbientGlow(GetCurrentTabViewModel());
 
 
 
@@ -12614,12 +12619,405 @@ return colors.length > 0 ? colors : null;
     private const double TAB_EXPAND_MAX_WIDTH = 190.0;
 
 
+    private const double PINNED_TAB_WIDTH = 38.0;
+    private TabViewModel? _hoveredPinnedTab;
+    private TabViewModel? _hoveredPinnedPreviewTab;
+    private Window? _pinnedPreviewWindow;
+    private Border? _pinnedPreviewRoot;
+    private Border? _pinnedPreviewSnapshotFrame;
+    private int _previewAnimGen;
+    private bool _isPreviewVisible;
+    private System.Windows.Controls.Image? _pinnedPreviewImage;
+    private System.Windows.Controls.Image? _pinnedPreviewFavicon;
+    private TextBlock? _pinnedPreviewTitle;
+    private TextBlock? _pinnedPreviewDomain;
+    private ContextMenu? _pinnedStackMenu;
+    private DateTime _pinnedStackClosedUtc = DateTime.MinValue;
+    private Dictionary<TabViewModel, double>? _pinnedHoverSavedWidths;
     private TabViewModel? _compactExpandedTab;
     private double _compactBaseWidth;
+
+    private static bool ShouldStackPinnedTabs(int pinnedCount)
+    {
+        return SettingsService.Current.PinnedTabMode switch
+        {
+            "Hybrid" => pinnedCount >= Math.Max(2, SettingsService.Current.PinnedTabStackThreshold),
+            "AlwaysStackButton" => pinnedCount > 0,
+            _ => false
+        };
+    }
+
+    private void EnsurePinnedPreviewWindow()
+    {
+        if (_pinnedPreviewWindow != null) return;
+
+        _pinnedPreviewImage = new System.Windows.Controls.Image
+        {
+            Stretch = Stretch.UniformToFill
+        };
+        RenderOptions.SetBitmapScalingMode(_pinnedPreviewImage, BitmapScalingMode.HighQuality);
+
+        var snapshotFrame = new Border
+        {
+            Width = 220,
+            Height = 124,
+            CornerRadius = new CornerRadius(6),
+            ClipToBounds = true,
+            Background = new SolidColorBrush(Color.FromArgb(0x22, 0x00, 0x00, 0x00)),
+            Child = _pinnedPreviewImage
+        };
+
+        _pinnedPreviewSnapshotFrame = snapshotFrame;
+
+        _pinnedPreviewFavicon = new System.Windows.Controls.Image
+        {
+            Width = 14,
+            Height = 14,
+            Margin = new Thickness(0, 0, 7, 0),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        RenderOptions.SetBitmapScalingMode(_pinnedPreviewFavicon, BitmapScalingMode.HighQuality);
+
+        _pinnedPreviewDomain = new TextBlock
+        {
+            FontSize = 10.5,
+            Foreground = new SolidColorBrush(Color.FromArgb(180, 255, 255, 255)),
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+
+        _pinnedPreviewTitle = new TextBlock
+        {
+            FontSize = 12,
+            FontWeight = FontWeights.SemiBold,
+            Foreground = Brushes.White,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+
+        var textStack = new StackPanel
+        {
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        textStack.Children.Add(_pinnedPreviewDomain);
+        textStack.Children.Add(_pinnedPreviewTitle);
+
+        var infoRow = new Grid
+        {
+            Margin = new Thickness(0, 7, 0, 0)
+        };
+        infoRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        infoRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        Grid.SetColumn(_pinnedPreviewFavicon, 0);
+        Grid.SetColumn(textStack, 1);
+        infoRow.Children.Add(_pinnedPreviewFavicon);
+        infoRow.Children.Add(textStack);
+
+        var contentStack = new StackPanel
+        {
+            Width = 220
+        };
+        contentStack.Children.Add(snapshotFrame);
+        contentStack.Children.Add(infoRow);
+
+        _pinnedPreviewRoot = new Border
+        {
+            Background = new SolidColorBrush(SettingsService.Current.DisableBlurEffects
+                ? Color.FromArgb(0xF2, 0x12, 0x12, 0x12)
+                : Color.FromArgb(0x8C, 0x0E, 0x0E, 0x0E)),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(8),
+            IsHitTestVisible = false,
+            RenderTransformOrigin = new Point(0.5, 0.5),
+            RenderTransform = new ScaleTransform(0.96, 0.96),
+            Child = contentStack
+        };
+
+        _pinnedPreviewWindow = new Window
+        {
+            WindowStyle = WindowStyle.None,
+            AllowsTransparency = false,
+            Background = Brushes.Transparent,
+            ShowActivated = false,
+            Topmost = true,
+            ShowInTaskbar = false,
+            ResizeMode = ResizeMode.NoResize,
+            SizeToContent = SizeToContent.WidthAndHeight,
+            IsHitTestVisible = false,
+            Content = _pinnedPreviewRoot
+        };
+
+        _pinnedPreviewWindow.SourceInitialized += (_, _) =>
+        {
+            if (!SettingsService.Current.DisableBlurEffects && _pinnedPreviewWindow != null && _pinnedPreviewRoot != null)
+                EnableNativeBlur(_pinnedPreviewWindow, _pinnedPreviewRoot);
+        };
+
+        this.Closed += (_, _) =>
+        {
+            _pinnedPreviewWindow?.Close();
+            _pinnedPreviewWindow = null;
+        };
+    }
+
+    private bool IsHomeTab(TabViewModel tab)
+    {
+        if (_tabViews.TryGetValue(tab, out var bv) && bv.IsHomeActive) return true;
+        string u = tab.Url ?? "";
+        return u.StartsWith("horizon://home", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private async Task CapturePinnedPreviewSnapshotAsync(TabViewModel tab)
+    {
+        try
+        {
+            if (tab.Thumbnail != null) return;
+            if (!_tabViews.TryGetValue(tab, out var browser)) return;
+            var core = browser.MainWebView?.CoreWebView2;
+            if (core == null) return;
+
+            using var ms = new System.IO.MemoryStream();
+            var captureTask = core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Jpeg, ms);
+            if (await Task.WhenAny(captureTask, Task.Delay(2500)) != captureTask) return;
+            await captureTask;
+
+            ms.Position = 0;
+            var bmp = new System.Windows.Media.Imaging.BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+            bmp.StreamSource = ms;
+            bmp.EndInit();
+            bmp.Freeze();
+
+            tab.Thumbnail ??= bmp;
+
+            if (ReferenceEquals(_hoveredPinnedPreviewTab, tab) && _pinnedPreviewWindow?.IsVisible == true && _pinnedPreviewImage != null)
+                _pinnedPreviewImage.Source = tab.Thumbnail;
+        }
+        catch { }
+    }
+
+    private void ShowPinnedPreviewPill(TabViewModel tab, ListBoxItem container)
+    {
+        string previewMode = SettingsService.Current.TabPreviewMode ?? "Snapshot";
+        if (previewMode == "Off" || IsHomeTab(tab))
+        {
+            HidePinnedPreviewPill();
+            return;
+        }
+
+        EnsurePinnedPreviewWindow();
+        bool showSnapshot = previewMode != "TextOnly";
+        if (_pinnedPreviewSnapshotFrame != null)
+            _pinnedPreviewSnapshotFrame.Visibility = showSnapshot ? Visibility.Visible : Visibility.Collapsed;
+
+        string title = string.IsNullOrWhiteSpace(tab.DisplayTitle) ? tab.DomainTitle : tab.DisplayTitle;
+        string domain = tab.DomainTitle;
+        _pinnedPreviewTitle!.Text = string.IsNullOrWhiteSpace(title) ? "Pinned Tab" : title;
+        _pinnedPreviewDomain!.Text = domain;
+        _pinnedPreviewDomain.Visibility = string.IsNullOrWhiteSpace(domain) || string.Equals(domain, title, StringComparison.OrdinalIgnoreCase)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+
+        if (tab.CompactFavicon is ImageSource faviconImg)
+        {
+            _pinnedPreviewFavicon!.Source = faviconImg;
+            _pinnedPreviewFavicon.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            _pinnedPreviewFavicon!.Source = null;
+            _pinnedPreviewFavicon.Visibility = Visibility.Collapsed;
+        }
+
+        _hoveredPinnedPreviewTab = tab;
+        _pinnedPreviewImage!.Source = showSnapshot ? tab.Thumbnail : null;
+        if (showSnapshot && tab.Thumbnail == null)
+            _ = CapturePinnedPreviewSnapshotAsync(tab);
+
+        _pinnedPreviewRoot!.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        double previewW = _pinnedPreviewRoot.DesiredSize.Width > 0 ? _pinnedPreviewRoot.DesiredSize.Width : 238;
+        double previewH = _pinnedPreviewRoot.DesiredSize.Height > 0 ? _pinnedPreviewRoot.DesiredSize.Height : 185;
+
+        double targetLeft = 0;
+        double targetTop = 0;
+        try
+        {
+            Point screenPx = container.PointToScreen(new Point(0, container.ActualHeight));
+            var source = PresentationSource.FromVisual(this);
+            Matrix fromDevice = source?.CompositionTarget?.TransformFromDevice ?? Matrix.Identity;
+            Point dipPt = fromDevice.Transform(screenPx);
+
+            var waPx = System.Windows.Forms.Screen.FromPoint(new System.Drawing.Point((int)screenPx.X, (int)screenPx.Y)).WorkingArea;
+            Point waTopLeft = fromDevice.Transform(new Point(waPx.Left, waPx.Top));
+            Point waBottomRight = fromDevice.Transform(new Point(waPx.Right, waPx.Bottom));
+
+            targetLeft = dipPt.X + (container.ActualWidth - previewW) * 0.5;
+            targetTop = dipPt.Y + 6;
+            targetLeft = Math.Max(waTopLeft.X + 6, Math.Min(targetLeft, waBottomRight.X - previewW - 6));
+            targetTop = Math.Max(waTopLeft.Y + 6, Math.Min(targetTop, waBottomRight.Y - previewH - 6));
+        }
+        catch { }
+
+        _previewAnimGen++;
+        bool alreadyShowing = _isPreviewVisible && _pinnedPreviewWindow!.IsVisible;
+        _isPreviewVisible = true;
+
+        if (!alreadyShowing)
+        {
+            _pinnedPreviewRoot.BeginAnimation(UIElement.OpacityProperty, null);
+            _pinnedPreviewRoot.Opacity = 0;
+            _pinnedPreviewWindow!.BeginAnimation(Window.LeftProperty, null);
+            _pinnedPreviewWindow.BeginAnimation(Window.TopProperty, null);
+            _pinnedPreviewWindow.Left = targetLeft;
+            _pinnedPreviewWindow.Top = targetTop - 10;
+            _pinnedPreviewWindow.Show();
+
+            var dur = TimeSpan.FromMilliseconds(115);
+            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+            _pinnedPreviewWindow.BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(targetTop - 10, targetTop, dur) { EasingFunction = ease });
+            _pinnedPreviewRoot.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, dur) { EasingFunction = ease });
+            if (_pinnedPreviewRoot.RenderTransform is ScaleTransform st)
+            {
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(0.96, 1.0, dur) { EasingFunction = ease });
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(0.96, 1.0, dur) { EasingFunction = ease });
+            }
+        }
+        else
+        {
+            var glideDur = TimeSpan.FromMilliseconds(95);
+            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+            _pinnedPreviewWindow!.BeginAnimation(Window.LeftProperty, new System.Windows.Media.Animation.DoubleAnimation(_pinnedPreviewWindow.Left, targetLeft, glideDur) { EasingFunction = ease });
+            _pinnedPreviewWindow.BeginAnimation(Window.TopProperty, null);
+            _pinnedPreviewWindow.Top = targetTop;
+            _pinnedPreviewRoot.BeginAnimation(UIElement.OpacityProperty, null);
+            _pinnedPreviewRoot.Opacity = 1;
+            if (_pinnedPreviewRoot.RenderTransform is ScaleTransform st)
+            {
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+                st.ScaleX = 1.0;
+                st.ScaleY = 1.0;
+            }
+        }
+    }
+
+    private void HidePinnedPreviewPill()
+    {
+        _hoveredPinnedPreviewTab = null;
+        if (_pinnedPreviewWindow == null || !_pinnedPreviewWindow.IsVisible || !_isPreviewVisible) return;
+
+        _isPreviewVisible = false;
+        int gen = ++_previewAnimGen;
+        var dur = TimeSpan.FromMilliseconds(90);
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn };
+        double curTop = _pinnedPreviewWindow.Top;
+
+        _pinnedPreviewWindow.BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(curTop, curTop - 8, dur) { EasingFunction = ease });
+        if (_pinnedPreviewRoot?.RenderTransform is ScaleTransform st)
+        {
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.96, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.96, dur) { EasingFunction = ease });
+        }
+        var fadeOut = new System.Windows.Media.Animation.DoubleAnimation(_pinnedPreviewRoot?.Opacity ?? 1.0, 0, dur) { EasingFunction = ease };
+        fadeOut.Completed += (_, _) =>
+        {
+            if (gen == _previewAnimGen && !_isPreviewVisible)
+            {
+                try { _pinnedPreviewWindow?.Hide(); } catch { }
+            }
+        };
+        _pinnedPreviewRoot?.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+    }
+
+    private void BtnPinnedTabsStack_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pinnedStackMenu?.IsOpen == true)
+        {
+            _pinnedStackMenu.IsOpen = false;
+            return;
+        }
+        if ((DateTime.UtcNow - _pinnedStackClosedUtc).TotalMilliseconds < 250) return;
+
+        var pinnedTabs = _allTabs.Where(t => t.IsPinned && !t.HasEverPlayedAudio && !t.HasEverDownloaded).ToList();
+        if (pinnedTabs.Count == 0) return;
+
+        var cm = new ContextMenu
+        {
+            StaysOpen = false,
+            PlacementTarget = BtnPinnedTabsStack,
+            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+            Style = FindResource("HeaderContextMenuStyle") as Style
+        };
+        cm.Closed += (_, _) =>
+        {
+            _pinnedStackClosedUtc = DateTime.UtcNow;
+            _pinnedStackMenu = null;
+        };
+
+        var current = GetCurrentTabViewModel();
+        foreach (var tab in pinnedTabs)
+        {
+            string domain = tab.DomainTitle;
+            string title = string.IsNullOrWhiteSpace(tab.DisplayTitle) ? domain : tab.DisplayTitle;
+            string label = !string.IsNullOrWhiteSpace(domain) && !title.Contains(domain, StringComparison.OrdinalIgnoreCase)
+                ? $"{domain} \u2014 {title}"
+                : title;
+            bool isCurrent = ReferenceEquals(tab, current);
+
+            var mi = new MenuItem
+            {
+                Header = isCurrent ? $"\u2713  {label}" : label,
+                FontWeight = isCurrent ? FontWeights.SemiBold : FontWeights.Normal
+            };
+            if (tab.CompactFavicon is ImageSource faviconImg)
+            {
+                mi.Icon = new System.Windows.Controls.Image
+                {
+                    Source = faviconImg,
+                    Width = 16,
+                    Height = 16
+                };
+            }
+            var captured = tab;
+            mi.Click += (_, _) =>
+            {
+                _isReflowing = true;
+                ListTabs.SelectedItem = null;
+                ListOverflowTabs.SelectedItem = null;
+                _isReflowing = false;
+                ActivateTabCore(captured);
+                UpdateHeaderAmbientGlow(captured);
+                UpdateHeaderHomeState();
+                if (!string.IsNullOrEmpty(captured.ImageUrl)) ShowImageOverlay(captured.ImageUrl);
+                else HideImageOverlay();
+            };
+            cm.Items.Add(mi);
+        }
+
+        cm.Items.Add(new Separator());
+        var miUnpinAll = new MenuItem { Header = "\U0001F4CC  Unpin All" };
+        miUnpinAll.Click += (_, _) =>
+        {
+            foreach (var pt in pinnedTabs)
+            {
+                pt.IsPinned = false;
+                pt.IsCompact = false;
+                if (!string.IsNullOrEmpty(pt.Url))
+                    SettingsService.Current.PermanentPinnedTabUrls.Remove(pt.Url);
+            }
+            SettingsService.Save();
+            ScheduleReflow();
+        };
+        cm.Items.Add(miUnpinAll);
+        _pinnedStackMenu = cm;
+        cm.IsOpen = true;
+    }
 
     private void InitCompactTabHover()
     {
         ListTabs.PreviewMouseMove += ListTabs_CompactPreviewMouseMove;
+        ListTabs.PreviewMouseLeftButtonDown += (_, _) => HidePinnedPreviewPill();
         ListTabs.MouseLeave += (_, _) => ResetCompactHover(true);
     }
 
@@ -12630,13 +13028,118 @@ return colors.length > 0 ? colors : null;
         return container?.DataContext as TabViewModel;
     }
 
+    private void RestorePinnedHover(bool restore)
+    {
+        var prevPinned = _hoveredPinnedTab;
+        _hoveredPinnedTab = null;
+        if (restore && prevPinned != null && prevPinned.IsPinned && !prevPinned.HasEverPlayedAudio && !prevPinned.HasEverDownloaded)
+        {
+            prevPinned.IsCompact = true;
+            AnimateTabWidth(prevPinned, PINNED_TAB_WIDTH);
+        }
+
+        if (_pinnedHoverSavedWidths != null)
+        {
+            if (restore)
+            {
+                foreach (var kv in _pinnedHoverSavedWidths)
+                {
+                    if (Tabs.Contains(kv.Key) && !kv.Key.IsPinned && !kv.Key.HasEverPlayedAudio && !kv.Key.HasEverDownloaded)
+                    {
+                        AnimateTabWidth(kv.Key, kv.Value);
+                    }
+                }
+            }
+            _pinnedHoverSavedWidths = null;
+        }
+    }
+
+    private void ApplyPinnedHoverExpansion(TabViewModel tab)
+    {
+        if (_compactExpandedTab != null)
+            ResetCompactHover(true);
+
+        if (_hoveredPinnedTab != null && !ReferenceEquals(_hoveredPinnedTab, tab))
+            RestorePinnedHover(true);
+
+        double wantedWidth = Math.Clamp(ComputeDesiredTabWidth(tab), TAB_MIN_WIDTH, TAB_EXPAND_MAX_WIDTH);
+        double extra = Math.Max(0, wantedWidth - PINNED_TAB_WIDTH);
+        double freeSpace = Math.Max(0, GetTabBarAvailableWidth() - Tabs.Sum(x => x.TabWidth + TAB_MARGIN * 2));
+        double give = extra;
+
+        if (extra > freeSpace)
+        {
+            double deficit = extra - freeSpace;
+            var neighbors = Tabs.Where(x => !x.IsPinned && !x.HasEverPlayedAudio && !x.HasEverDownloaded).ToList();
+            double capacity = neighbors.Sum(x => Math.Max(0, x.TabWidth - TAB_SQUISH_MIN));
+            double borrow = Math.Min(deficit, capacity);
+            give = freeSpace + borrow;
+
+            if (borrow > 0 && neighbors.Count > 0)
+            {
+                _pinnedHoverSavedWidths = new Dictionary<TabViewModel, double>();
+                double ratio = borrow / capacity;
+                foreach (var n in neighbors)
+                {
+                    double origW = n.TabWidth;
+                    double nCap = Math.Max(0, origW - TAB_SQUISH_MIN);
+                    if (nCap <= 0) continue;
+                    _pinnedHoverSavedWidths[n] = origW;
+                    AnimateTabWidth(n, origW - nCap * ratio);
+                }
+            }
+        }
+
+        _hoveredPinnedTab = tab;
+        tab.IsCompact = false;
+        AnimateTabWidth(tab, PINNED_TAB_WIDTH + give);
+    }
+
     private void ListTabs_CompactPreviewMouseMove(object sender, MouseEventArgs e)
     {
-        if (!SettingsService.Current.CompactTabsEnabled || e.LeftButton == MouseButtonState.Pressed) return;
+        if (e.LeftButton == MouseButtonState.Pressed) return;
 
         var tab = GetCompactTabUnderCursor(e);
-        if (tab == null) return;
+        if (tab == null)
+        {
+            HidePinnedPreviewPill();
+            if (_hoveredPinnedTab != null) RestorePinnedHover(true);
+            return;
+        }
 
+        if (tab.IsPinned && !tab.HasEverPlayedAudio && !tab.HasEverDownloaded)
+        {
+            if (SettingsService.Current.PinnedTabMode == "InlineExpand")
+            {
+                HidePinnedPreviewPill();
+                if (!ReferenceEquals(tab, _hoveredPinnedTab))
+                    ApplyPinnedHoverExpansion(tab);
+            }
+            else
+            {
+                if (_hoveredPinnedTab != null)
+                    RestorePinnedHover(true);
+                if (!ReferenceEquals(tab, _hoveredPinnedPreviewTab) &&
+                    e.OriginalSource is DependencyObject src &&
+                    ItemsControl.ContainerFromElement(ListTabs, src) is ListBoxItem container)
+                {
+                    ShowPinnedPreviewPill(tab, container);
+                }
+            }
+            return;
+        }
+
+        if (_hoveredPinnedTab != null)
+            RestorePinnedHover(true);
+
+        if (!ReferenceEquals(tab, _hoveredPinnedPreviewTab) &&
+            e.OriginalSource is DependencyObject regSrc &&
+            ItemsControl.ContainerFromElement(ListTabs, regSrc) is ListBoxItem regContainer)
+        {
+            ShowPinnedPreviewPill(tab, regContainer);
+        }
+
+        if (!SettingsService.Current.CompactTabsEnabled) return;
         if (ReferenceEquals(tab, _compactExpandedTab) || !tab.IsCompact) return;
 
         ApplyCompactExpansion(tab);
@@ -12647,7 +13150,7 @@ return colors.length > 0 ? colors : null;
         double baseWidth = _compactBaseWidth;
         if (baseWidth <= TAB_SQUISH_MIN) return;
 
-        var strip = Tabs.Where(x => !x.HasEverPlayedAudio && !x.HasEverDownloaded).ToList();
+        var strip = Tabs.Where(x => !x.IsPinned && !x.HasEverPlayedAudio && !x.HasEverDownloaded).ToList();
         if (strip.Count < 2 || !strip.Contains(target)) return;
 
         var others = strip.Where(x => !ReferenceEquals(x, target)).ToList();
@@ -12672,13 +13175,16 @@ return colors.length > 0 ? colors : null;
 
     private void ResetCompactHover(bool restore)
     {
+        HidePinnedPreviewPill();
+        RestorePinnedHover(restore);
+
         var expanded = _compactExpandedTab;
         _compactExpandedTab = null;
 
         if (!restore || expanded == null || _compactBaseWidth <= 0) return;
-        if (!Tabs.Any(x => x.IsCompact)) return;
+        if (!Tabs.Any(x => !x.IsPinned && x.IsCompact)) return;
 
-        foreach (var tab in Tabs.Where(x => !x.HasEverPlayedAudio && !x.HasEverDownloaded).ToList())
+        foreach (var tab in Tabs.Where(x => !x.IsPinned && !x.HasEverPlayedAudio && !x.HasEverDownloaded).ToList())
         {
             tab.IsCompact = true;
             AnimateTabWidth(tab, _compactBaseWidth);
@@ -14317,7 +14823,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-        win.Closed    += (_, _) => { _tabSwitcherWindow = null; };
+        win.Closed    += (_, _) => { _tabSwitcherWindow = null; _tabSwitcherClosedUtc = DateTime.UtcNow; };
 
 
 
@@ -15241,22 +15747,14 @@ return colors.length > 0 ? colors : null;
 
 
 
+    private DateTime _tabSwitcherClosedUtc = DateTime.MinValue;
+
     private void BtnCompactTabsBadge_Click(object sender, RoutedEventArgs e)
-
-
-
     {
-
-
-
         if (_tabSwitcherWindow != null) { _tabSwitcherWindow.Close(); return; }
-
-
+        if ((DateTime.UtcNow - _tabSwitcherClosedUtc).TotalMilliseconds < 250) return;
 
         OpenTabSwitcherPersistent();
-
-
-
     }
 
 
@@ -15349,7 +15847,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-        win.Closed    += (_, _) => { _tabSwitcherWindow = null; };
+        win.Closed    += (_, _) => { _tabSwitcherWindow = null; _tabSwitcherClosedUtc = DateTime.UtcNow; };
 
 
 
@@ -22589,6 +23087,18 @@ return colors.length > 0 ? colors : null;
         ScheduleReflow();
     }
 
+    public void DuplicateAndPinTab(TabViewModel tab)
+    {
+        if (tab == null) return;
+        string url = string.IsNullOrWhiteSpace(tab.Url) ? "about:blank" : tab.Url;
+        CreateNewTab(url, activate: false);
+        var created = _allTabs.LastOrDefault();
+        if (created != null && !ReferenceEquals(created, tab) && !created.IsPinned)
+        {
+            TogglePinTab(created);
+        }
+    }
+
     private void RestorePinnedTabs()
     {
         var pinnedUrls = SettingsService.Current.PermanentPinnedTabUrls?.ToList();
@@ -24165,6 +24675,8 @@ return colors.length > 0 ? colors : null;
         var tabTarget = (cm.PlacementTarget as FrameworkElement)?.DataContext as TabViewModel;
         var oldPin = cm.Items.OfType<FrameworkElement>().FirstOrDefault(x => x.Tag?.ToString() == "__pinopt__");
         if (oldPin != null) cm.Items.Remove(oldPin);
+        var oldDupPin = cm.Items.OfType<FrameworkElement>().FirstOrDefault(x => x.Tag?.ToString() == "__duppin__");
+        if (oldDupPin != null) cm.Items.Remove(oldDupPin);
         if (tabTarget != null)
         {
             var miPin = new MenuItem
@@ -24174,6 +24686,14 @@ return colors.length > 0 ? colors : null;
             };
             miPin.Click += (_, _) => TogglePinTab(tabTarget);
             cm.Items.Insert(0, miPin);
+
+            var miDupPin = new MenuItem
+            {
+                Header = "\U0001F4CC  Duplicate and Pin Tab",
+                Tag = "__duppin__"
+            };
+            miDupPin.Click += (_, _) => DuplicateAndPinTab(tabTarget);
+            cm.Items.Insert(1, miDupPin);
         }
 
         foreach (var itemObj in cm.Items)
@@ -26751,61 +27271,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-            var sb = new System.Text.StringBuilder();
-
-
-
-            sb.AppendLine("'" + r.Manifest.Name + "' " + (r.IsUpdate ? "updated." : "installed as a Web App."));
-
-
-
-            sb.AppendLine();
-
-
-
-            sb.AppendLine("Icon: " + (r.IconOk ? "available" : "not available"));
-
-
-
-            sb.AppendLine("Desktop shortcut: " + (!r.DesktopRequested ? "off" : r.DesktopOk ? "created" : "failed"));
-            sb.AppendLine("Start Menu shortcut: " + (!r.StartMenuRequested ? "off" : r.StartMenuOk ? "created" : "failed"));
-            sb.AppendLine("Windows 11 Share menu: " + (!r.ShareMenuRequested ? "off" : r.ShareMenuOk ? "registered" : "failed"));
-
-
-
-            sb.AppendLine("Folder: " + r.AppDir);
-
-
-
-            if (r.Errors.Count > 0)
-
-
-
-            {
-
-
-
-                sb.AppendLine();
-
-
-
-                sb.AppendLine("Details:");
-
-
-
-                foreach (var er in r.Errors) sb.AppendLine("- " + er);
-
-
-
-            }
-
-
-
-            MessageBox.Show(sb.ToString(), "Web App Installed", MessageBoxButton.OK,
-
-
-
-                r.Errors.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
+            new Views.WebAppInstalledDialog(r) { Owner = this }.ShowDialog();
 
 
 
@@ -46029,6 +46495,8 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
     {
 
         if (SidebarContainer == null || ColSidebar == null) return;
+        if (IsSidebarAnimating) return;
+        ClearWebViewRightClip();
 
 
 
@@ -46152,6 +46620,24 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
 
 
 
+    private void SyncOpenSidebarWidth(double target, bool isMini)
+    {
+        bool useOverlay = IsHomeActive() && SettingsService.Current.HomeSidebarFloatingOverlay;
+        SidebarContainer?.BeginAnimation(FrameworkElement.WidthProperty, null);
+        if (SidebarContainer != null) SidebarContainer.Width = target;
+        if (SidebarSlideHost != null) SidebarSlideHost.Width = target;
+        if (RightSidebar != null)
+        {
+            RightSidebar.Width = target;
+            RightSidebar.SetMiniMode(isMini);
+        }
+        if (!useOverlay && ColSidebar != null)
+            ColSidebar.Width = new GridLength(target);
+        if (BtnWidenToMenu != null)
+            BtnWidenToMenu.Visibility = isMini ? Visibility.Collapsed : Visibility.Visible;
+        _sidebarWallpaperGlassRefresh?.Invoke();
+    }
+
     public void ApplySidebarMode()
     {
         bool isMini = SettingsService.Current.SidebarMiniMode;
@@ -46159,10 +46645,15 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
         double target = isMini ? SidebarMiniWidth : GetTargetSidebarWidth();
         if (isOpen)
         {
-            SidebarContainer?.BeginAnimation(FrameworkElement.WidthProperty, null);
-            if (SidebarContainer != null) SidebarContainer.Width = target;
+            SyncOpenSidebarWidth(target, isMini);
         }
-        RightSidebar?.SetMiniMode(isMini);
+        else
+        {
+            RightSidebar?.SetMiniMode(isMini);
+            if (BtnWidenToMenu != null)
+                BtnWidenToMenu.Visibility = isMini ? Visibility.Collapsed : Visibility.Visible;
+            _sidebarWallpaperGlassRefresh?.Invoke();
+        }
     }
 
 

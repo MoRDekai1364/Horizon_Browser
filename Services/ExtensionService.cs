@@ -390,18 +390,22 @@ public static class ExtensionService
 
     private static void SyncBundledExtensions()
     {
-        var currentIds = Directory.Exists(AppBundleRoot)
-            ? Directory.GetDirectories(AppBundleRoot).Select(Path.GetFileName).OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase)
-            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        if (Directory.Exists(AppBundleRoot))
+        if (!Directory.Exists(AppBundleRoot) || !Directory.EnumerateDirectories(AppBundleRoot).Any())
         {
-            foreach (var src in Directory.GetDirectories(AppBundleRoot))
-            {
-                string id   = Path.GetFileName(src);
-                string dest = Path.Combine(BundleCache, id);
-                CopyDirectoryIfChanged(src, dest);
-            }
+            LogService.Write("EXT", $"AppBundleRoot missing or empty ({AppBundleRoot}); preserving existing bundled extensions.");
+            return;
+        }
+
+        var currentIds = Directory.GetDirectories(AppBundleRoot)
+            .Select(Path.GetFileName)
+            .OfType<string>()
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var src in Directory.GetDirectories(AppBundleRoot))
+        {
+            string id   = Path.GetFileName(src);
+            string dest = Path.Combine(BundleCache, id);
+            CopyDirectoryIfChanged(src, dest);
         }
 
         // Remove cached copies (and their catalog entries / install folders) for

@@ -377,6 +377,7 @@ public partial class VpnControlCenterWindow : Window
                 setter(chk.IsChecked == true);
         }
         SettingsService.Save();
+        _ = Controls.BrowserView.SyncAdGuardExtensionStateAsync(s.AdGuardEnabled);
     }
 
     private static CheckBox AdGuardRow(string label, bool value, Action<bool> setter)

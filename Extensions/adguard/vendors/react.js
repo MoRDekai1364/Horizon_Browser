@@ -1,6 +1,6 @@
 "use strict";
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["693"], {
-37363(module) {
+"./node_modules/.pnpm/object-assign@4.1.1/node_modules/object-assign/index.js"(module) {
 /*
 object-assign
 (c) Sindre Sorhus
@@ -94,7 +94,7 @@ module.exports = shouldUseNative() ? Object.assign : function (target, source) {
 
 
 },
-25247(__unused_webpack_module, exports, __webpack_require__) {
+"./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/cjs/react-dom.production.min.js"(__unused_webpack_module, exports, __webpack_require__) {
 /** @license React v17.0.2
  * react-dom.production.min.js
  *
@@ -106,7 +106,7 @@ module.exports = shouldUseNative() ? Object.assign : function (target, source) {
 /*
  Modernizr 3.0.0pre (Custom Build) | MIT
 */
-var aa=__webpack_require__(33353),m=__webpack_require__(37363),r=__webpack_require__(1847);function y(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}if(!aa)throw Error(y(227));var ba=new Set,ca={};function da(a,b){ea(a,b);ea(a+"Capture",b)}
+var aa=__webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js"),m=__webpack_require__("./node_modules/.pnpm/object-assign@4.1.1/node_modules/object-assign/index.js"),r=__webpack_require__("./node_modules/.pnpm/scheduler@0.20.2/node_modules/scheduler/index.js");function y(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}if(!aa)throw Error(y(227));var ba=new Set,ca={};function da(a,b){ea(a,b);ea(a+"Capture",b)}
 function ea(a,b){ca[a]=b;for(a=0;a<b.length;a++)ba.add(b[a])}
 var fa=!("undefined"===typeof window||"undefined"===typeof window.document||"undefined"===typeof window.document.createElement),ha=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,ia=Object.prototype.hasOwnProperty,
 ja={},ka={};function la(a){if(ia.call(ka,a))return!0;if(ia.call(ja,a))return!1;if(ha.test(a))return ka[a]=!0;ja[a]=!0;return!1}function ma(a,b,c,d){if(null!==c&&0===c.type)return!1;switch(typeof b){case "function":case "symbol":return!0;case "boolean":if(d)return!1;if(null!==c)return!c.acceptsBooleans;a=a.toLowerCase().slice(0,5);return"data-"!==a&&"aria-"!==a;default:return!1}}
@@ -395,7 +395,7 @@ exports.unstable_renderSubtreeIntoContainer=function(a,b,c,d){if(!rk(c))throw Er
 
 
 },
-71561(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js"(module, __unused_webpack_exports, __webpack_require__) {
 
 
 function checkDCE() {
@@ -421,12 +421,12 @@ if (true) {
   // DCE check should happen before ReactDOM bundle executes so that
   // DevTools can report bad minification during injection.
   checkDCE();
-  module.exports = __webpack_require__(25247);
+  module.exports = __webpack_require__("./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/cjs/react-dom.production.min.js");
 } else {}
 
 
 },
-60400(__unused_webpack_module, exports, __webpack_require__) {
+"./node_modules/.pnpm/react@17.0.2/node_modules/react/cjs/react.production.min.js"(__unused_webpack_module, exports, __webpack_require__) {
 /** @license React v17.0.2
  * react.production.min.js
  *
@@ -435,7 +435,7 @@ if (true) {
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var l=__webpack_require__(37363),n=60103,p=60106;exports.Fragment=60107;exports.StrictMode=60108;exports.Profiler=60114;var q=60109,r=60110,t=60112;exports.Suspense=60113;var u=60115,v=60116;
+var l=__webpack_require__("./node_modules/.pnpm/object-assign@4.1.1/node_modules/object-assign/index.js"),n=60103,p=60106;exports.Fragment=60107;exports.StrictMode=60108;exports.Profiler=60114;var q=60109,r=60110,t=60112;exports.Suspense=60113;var u=60115,v=60116;
 if("function"===typeof Symbol&&Symbol.for){var w=Symbol.for;n=w("react.element");p=w("react.portal");exports.Fragment=w("react.fragment");exports.StrictMode=w("react.strict_mode");exports.Profiler=w("react.profiler");q=w("react.provider");r=w("react.context");t=w("react.forward_ref");exports.Suspense=w("react.suspense");u=w("react.memo");v=w("react.lazy")}var x="function"===typeof Symbol&&Symbol.iterator;
 function y(a){if(null===a||"object"!==typeof a)return null;a=x&&a[x]||a["@@iterator"];return"function"===typeof a?a:null}function z(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}
 var A={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},B={};function C(a,b,c){this.props=a;this.context=b;this.refs=B;this.updater=c||A}C.prototype.isReactComponent={};C.prototype.setState=function(a,b){if("object"!==typeof a&&"function"!==typeof a&&null!=a)throw Error(z(85));this.updater.enqueueSetState(this,a,b,"setState")};C.prototype.forceUpdate=function(a){this.updater.enqueueForceUpdate(this,a,"forceUpdate")};
@@ -453,16 +453,16 @@ exports.useLayoutEffect=function(a,b){return S().useLayoutEffect(a,b)};exports.u
 
 
 },
-33353(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js"(module, __unused_webpack_exports, __webpack_require__) {
 
 
 if (true) {
-  module.exports = __webpack_require__(60400);
+  module.exports = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/cjs/react.production.min.js");
 } else {}
 
 
 },
-70000(__unused_webpack_module, exports) {
+"./node_modules/.pnpm/scheduler@0.20.2/node_modules/scheduler/cjs/scheduler.production.min.js"(__unused_webpack_module, exports) {
 /** @license React v0.20.2
  * scheduler.production.min.js
  *
@@ -486,11 +486,11 @@ exports.unstable_wrapCallback=function(a){var b=P;return function(){var c=P;P=b;
 
 
 },
-1847(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/scheduler@0.20.2/node_modules/scheduler/index.js"(module, __unused_webpack_exports, __webpack_require__) {
 
 
 if (true) {
-  module.exports = __webpack_require__(70000);
+  module.exports = __webpack_require__("./node_modules/.pnpm/scheduler@0.20.2/node_modules/scheduler/cjs/scheduler.production.min.js");
 } else {}
 
 
@@ -498,7 +498,7 @@ if (true) {
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(33353), __webpack_exec__(71561));
+var __webpack_exports__ = (__webpack_exec__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js"), __webpack_exec__("./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js"));
 
 }
 ]);

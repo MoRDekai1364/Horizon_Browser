@@ -469,12 +469,122 @@ public partial class MainWindow
         return tile;
     }
 
+    private static bool TryExtractClipboardUrl(string rawToken, out string url)
+    {
+        url = string.Empty;
+        if (string.IsNullOrWhiteSpace(rawToken)) return false;
+
+        string token = rawToken.Trim().Trim('<', '>', '"', '\'', '(', ')', '[', ']');
+        token = token.TrimEnd('.', ',', ';', '!', '?');
+        if (string.IsNullOrWhiteSpace(token) || token.IndexOfAny(new[] { ' ', '\t', '\r', '\n' }) >= 0)
+            return false;
+
+        if (token.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+            token.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            if (Uri.TryCreate(token, UriKind.Absolute, out var absUri) &&
+                (absUri.Scheme == Uri.UriSchemeHttp || absUri.Scheme == Uri.UriSchemeHttps) &&
+                !string.IsNullOrEmpty(absUri.Host))
+            {
+                url = token;
+                return true;
+            }
+            return false;
+        }
+
+        if (token.Contains('@')) return false;
+
+        int slashIdx = token.IndexOfAny(new[] { '/', '?', '#' });
+        string authority = slashIdx >= 0 ? token.Substring(0, slashIdx) : token;
+        int colonIdx = authority.IndexOf(':');
+        string host = colonIdx >= 0 ? authority.Substring(0, colonIdx) : authority;
+
+        if (string.IsNullOrEmpty(host) || host.StartsWith('.') || host.EndsWith('.') || host.Contains(".."))
+            return false;
+
+        int lastDot = host.LastIndexOf('.');
+        if (lastDot <= 0 || lastDot >= host.Length - 1)
+            return false;
+
+        string tld = host.Substring(lastDot + 1);
+        if (tld.Length < 2 || tld.Length > 15) return false;
+        foreach (char c in tld)
+        {
+            if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')))
+                return false;
+        }
+
+        if (token.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ||
+            Uri.CheckHostName(host) == UriHostNameType.Dns)
+        {
+            if (Uri.TryCreate("https://" + token, UriKind.Absolute, out _))
+            {
+                url = token;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static (bool hasAnyLink, string? firstElementLink, string? detectedLink) AnalyzeClipboardLinks()
+    {
+        string? raw = null;
+        try
+        {
+            raw = System.Windows.Clipboard.GetText();
+        }
+        catch (Exception ex)
+        {
+            LogService.Debug("urloverlay", () => $"clipboard read failed: {ex.Message}");
+            return (false, null, null);
+        }
+
+        if (string.IsNullOrWhiteSpace(raw))
+            return (false, null, null);
+
+        var lines = raw.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        string? firstElementLink = null;
+        string? detectedLink = null;
+        bool checkedFirst = false;
+
+        foreach (string rawLine in lines)
+        {
+            string line = rawLine.Trim();
+            if (line.Length == 0) continue;
+
+            var tokens = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (string token in tokens)
+            {
+                bool isUrl = TryExtractClipboardUrl(token, out string foundUrl);
+                if (!checkedFirst)
+                {
+                    checkedFirst = true;
+                    if (isUrl)
+                    {
+                        firstElementLink = foundUrl;
+                        detectedLink = foundUrl;
+                        return (true, firstElementLink, detectedLink);
+                    }
+                }
+                else if (isUrl && detectedLink == null)
+                {
+                    detectedLink = foundUrl;
+                    return (true, null, detectedLink);
+                }
+            }
+        }
+
+        return (false, null, null);
+    }
+
     private void ShowUrlOverlay()
     {
         if (_urlOverlayWindow != null) return;
         if (!IsLoaded || WindowState == WindowState.Minimized) return;
         string? url = GetOverlayShareUrl();
-        if (url == null) return;
+        var (hasAnyLink, firstElementLink, detectedLink) = AnalyzeClipboardLinks();
+        if (url == null && !hasAnyLink) return;
 
         var textBrush = SplitBrush("Brush_Text", Brushes.White);
         var mutedBrush = SplitBrush("Brush_MutedText", Brushes.Gray);
@@ -484,11 +594,11 @@ public partial class MainWindow
 
         var status = new TextBlock
         {
-            Text = new Uri(url).Host,
+            Text = url != null ? new Uri(url).Host : "Clipboard Link",
             FontSize = 12,
             Foreground = mutedBrush,
             TextTrimming = TextTrimming.CharacterEllipsis,
-            MaxWidth = 290,
+            MaxWidth = 380,
             Margin = new Thickness(10, 8, 10, 4)
         };
 
@@ -496,81 +606,166 @@ public partial class MainWindow
 
         var tiles = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
 
-        tiles.Children.Add(BuildUrlOverlayTile("\uE8C8", "Copy URL", textBrush, mutedBrush, fieldBrush, accentBrush, async (tile, icon, caption) =>
+        if (url != null)
         {
-            UrlOverlaySetClipboard(url);
-            status.Text = "Link copied";
-            caption.Text = "Copied!";
-            tile.BorderBrush = accentBrush;
-            await Task.Delay(650);
-            if (ReferenceEquals(_urlOverlayWindow, win)) CloseUrlOverlay();
-        }));
-
-        tiles.Children.Add(BuildUrlOverlayTile("\uE71B", "Shorten URL", textBrush, mutedBrush, fieldBrush, accentBrush, async (tile, icon, caption) =>
-        {
-            status.Text = "Shortening...";
-            caption.Text = "Working...";
-            tile.BorderBrush = accentBrush;
-            var (shortUrl, error) = await ShortenUrlAsync(url);
-            if (!ReferenceEquals(_urlOverlayWindow, win)) return;
-            if (shortUrl == null)
+            tiles.Children.Add(BuildUrlOverlayTile("\uE8C8", "Copy URL", textBrush, mutedBrush, fieldBrush, accentBrush, async (tile, icon, caption) =>
             {
-                status.Text = "Could not shorten: " + error;
-                caption.Text = "Failed";
-                return;
-            }
-            UrlOverlaySetClipboard(shortUrl);
-            status.Text = "Copied: " + shortUrl;
-            caption.Text = "Copied!";
-            await Task.Delay(1600);
-            if (ReferenceEquals(_urlOverlayWindow, win)) CloseUrlOverlay();
-        }));
+                UrlOverlaySetClipboard(url);
+                status.Text = "Link copied";
+                caption.Text = "Copied!";
+                tile.BorderBrush = accentBrush;
+                await Task.Delay(650);
+                if (ReferenceEquals(_urlOverlayWindow, win)) CloseUrlOverlay();
+            }));
 
-        tiles.Children.Add(BuildUrlOverlayTile("\uE72D", "Share", textBrush, mutedBrush, fieldBrush, accentBrush, (tile, icon, caption) =>
-        {
-            if (_isSharing) return Task.CompletedTask;
-            _isSharing = true;
-
-            // Stay calm & provide instant visual state change ("stay calm, change color")
-            tile.Background = accentBrush;
-            tile.BorderBrush = accentBrush;
-            icon.Foreground = Brushes.White;
-            caption.Foreground = Brushes.White;
-            caption.Text = "Sharing...";
-            status.Text = "Opening Windows Share...";
-            tile.IsEnabled = false;
-
-            // Clear keyboard focus from UrlInput so focus does not bounce and re-trigger Omnibox_UrlFocused
-            try { Keyboard.ClearFocus(); } catch { }
-
-            Rect? anchorRect = null;
-            try
+            tiles.Children.Add(BuildUrlOverlayTile("\uE71B", "Shorten URL", textBrush, mutedBrush, fieldBrush, accentBrush, async (tile, icon, caption) =>
             {
-                Point screenPt = tile.PointToScreen(new Point(0, 0));
-                double scaleX = 1.0, scaleY = 1.0;
-                var src = PresentationSource.FromVisual(tile);
-                if (src?.CompositionTarget != null)
+                status.Text = "Shortening...";
+                caption.Text = "Working...";
+                tile.BorderBrush = accentBrush;
+                var (shortUrl, error) = await ShortenUrlAsync(url);
+                if (!ReferenceEquals(_urlOverlayWindow, win)) return;
+                if (shortUrl == null)
                 {
-                    scaleX = src.CompositionTarget.TransformToDevice.M11;
-                    scaleY = src.CompositionTarget.TransformToDevice.M22;
+                    status.Text = "Could not shorten: " + error;
+                    caption.Text = "Failed";
+                    return;
                 }
-                anchorRect = new Rect(screenPt.X, screenPt.Y, tile.ActualWidth * scaleX, tile.ActualHeight * scaleY);
-            }
-            catch (Exception ex)
+                UrlOverlaySetClipboard(shortUrl);
+                status.Text = "Copied: " + shortUrl;
+                caption.Text = "Copied!";
+                await Task.Delay(1600);
+                if (ReferenceEquals(_urlOverlayWindow, win)) CloseUrlOverlay();
+            }));
+
+            tiles.Children.Add(BuildUrlOverlayTile("\uE72D", "Share", textBrush, mutedBrush, fieldBrush, accentBrush, (tile, icon, caption) =>
             {
-                LogService.Debug("urloverlay", () => $"PointToScreen failed: {ex.Message}");
-            }
+                if (_isSharing) return Task.CompletedTask;
+                _isSharing = true;
 
-            string? shareUrl = url ?? GetOverlayShareUrl();
-            string? shareTitle = CurrentBrowser?.MainWebView?.CoreWebView2?.DocumentTitle ?? CurrentTab?.Title;
+                // Stay calm & provide instant visual state change ("stay calm, change color")
+                tile.Background = accentBrush;
+                tile.BorderBrush = accentBrush;
+                icon.Foreground = Brushes.White;
+                caption.Foreground = Brushes.White;
+                caption.Text = "Sharing...";
+                status.Text = "Opening Windows Share...";
+                tile.IsEnabled = false;
 
-            ShowSystemShare(shareUrl, shareTitle, anchorRect);
-            return Task.CompletedTask;
-        }));
+                // Clear keyboard focus from UrlInput so focus does not bounce and re-trigger Omnibox_UrlFocused
+                try { Keyboard.ClearFocus(); } catch { }
+
+                Rect? anchorRect = null;
+                try
+                {
+                    Point screenPt = tile.PointToScreen(new Point(0, 0));
+                    double scaleX = 1.0, scaleY = 1.0;
+                    var src = PresentationSource.FromVisual(tile);
+                    if (src?.CompositionTarget != null)
+                    {
+                        scaleX = src.CompositionTarget.TransformToDevice.M11;
+                        scaleY = src.CompositionTarget.TransformToDevice.M22;
+                    }
+                    anchorRect = new Rect(screenPt.X, screenPt.Y, tile.ActualWidth * scaleX, tile.ActualHeight * scaleY);
+                }
+                catch (Exception ex)
+                {
+                    LogService.Debug("urloverlay", () => $"PointToScreen failed: {ex.Message}");
+                }
+
+                string? shareUrl = url ?? GetOverlayShareUrl();
+                string? shareTitle = CurrentBrowser?.MainWebView?.CoreWebView2?.DocumentTitle ?? CurrentTab?.Title;
+
+                ShowSystemShare(shareUrl, shareTitle, anchorRect);
+                return Task.CompletedTask;
+            }));
+        }
 
         var stack = new StackPanel();
         stack.Children.Add(status);
         stack.Children.Add(tiles);
+
+        if (hasAnyLink)
+        {
+            if (firstElementLink != null)
+            {
+                tiles.Children.Add(BuildUrlOverlayTile("\uE77F", "Insert link", textBrush, mutedBrush, fieldBrush, accentBrush, (_, _, _) =>
+                {
+                    OmniboxControl.UrlInput.Text = firstElementLink;
+                    OmniboxControl.UrlInput.Focus();
+                    OmniboxControl.UrlInput.CaretIndex = firstElementLink.Length;
+                    CloseUrlOverlay();
+                    return Task.CompletedTask;
+                }));
+            }
+            else if (detectedLink != null)
+            {
+                Grid? inlineRow = null;
+                TextBox? linkBox = null;
+
+                void CommitInlineLink()
+                {
+                    string text = linkBox?.Text.Trim() ?? string.Empty;
+                    if (!string.IsNullOrEmpty(text))
+                    {
+                        OmniboxControl.UrlInput.Text = text;
+                        OmniboxControl.UrlInput.Focus();
+                        OmniboxControl.UrlInput.CaretIndex = text.Length;
+                    }
+                    CloseUrlOverlay();
+                }
+
+                linkBox = new TextBox
+                {
+                    Style = Application.Current.TryFindResource("Style_GlassInput") as Style,
+                    Text = detectedLink,
+                    Height = 30,
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                    Margin = new Thickness(0, 0, 6, 0)
+                };
+                linkBox.KeyDown += (_, ke) =>
+                {
+                    if (ke.Key == Key.Enter)
+                    {
+                        ke.Handled = true;
+                        CommitInlineLink();
+                    }
+                };
+
+                var insertBtn = new Button
+                {
+                    Style = Application.Current.TryFindResource("Style_GlassPillButtonPrimary") as Style,
+                    Content = "Insert",
+                    Height = 30,
+                    Padding = new Thickness(14, 0, 14, 0),
+                    Cursor = Cursors.Hand
+                };
+                insertBtn.Click += (_, _) => CommitInlineLink();
+
+                inlineRow = new Grid
+                {
+                    Margin = new Thickness(6, 6, 6, 2),
+                    Visibility = Visibility.Collapsed
+                };
+                inlineRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                inlineRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                Grid.SetColumn(linkBox, 0);
+                Grid.SetColumn(insertBtn, 1);
+                inlineRow.Children.Add(linkBox);
+                inlineRow.Children.Add(insertBtn);
+                stack.Children.Add(inlineRow);
+
+                tiles.Children.Add(BuildUrlOverlayTile("\uE77F", "Insert link", textBrush, mutedBrush, fieldBrush, accentBrush, (tile, _, _) =>
+                {
+                    inlineRow.Visibility = Visibility.Visible;
+                    tile.BorderBrush = accentBrush;
+                    win?.Activate();
+                    linkBox.Focus();
+                    linkBox.CaretIndex = linkBox.Text.Length;
+                    return Task.CompletedTask;
+                }));
+            }
+        }
 
         var root = new Border
         {

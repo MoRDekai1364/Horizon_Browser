@@ -88,6 +88,11 @@ public partial class TabSwitcherWindow : Window
         WidgetSyncGuard.RegisterTextFit(TxtPreviewTitle, this, minFontSize: 10, maxFontSize: 13);
         InitGridMode();
 
+        OuterShadowMarginGrid.Opacity = 0;
+        OuterShadowMarginGrid.RenderTransformOrigin = new Point(0.5, 0.5);
+        OuterShadowMarginGrid.RenderTransform = new ScaleTransform(0.97, 0.97);
+        Loaded += (_, _) => AnimateEntry();
+
         if (_isPersistent)
         {
             TxtCtrlTabLabel.Text        = "TABS";
@@ -101,6 +106,53 @@ public partial class TabSwitcherWindow : Window
             _pollTimer.Tick += (_, _) => { if (!IsCtrlDown()) Commit(); };
             _pollTimer.Start();
         }
+    }
+
+    private bool _isAnimatingOut;
+    private bool _allowImmediateClose;
+
+    private void AnimateEntry()
+    {
+        var dur = TimeSpan.FromMilliseconds(140);
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+        double targetTop = Top;
+        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(targetTop - 14, targetTop, dur) { EasingFunction = ease });
+        OuterShadowMarginGrid.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, dur) { EasingFunction = ease });
+        if (OuterShadowMarginGrid.RenderTransform is ScaleTransform st)
+        {
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
+        }
+    }
+
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+    {
+        if (_allowImmediateClose)
+        {
+            base.OnClosing(e);
+            return;
+        }
+        e.Cancel = true;
+        if (_isAnimatingOut) return;
+        _isAnimatingOut = true;
+        IsHitTestVisible = false;
+
+        var dur = TimeSpan.FromMilliseconds(115);
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn };
+        double curTop = Top;
+        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(curTop, curTop - 12, dur) { EasingFunction = ease });
+        if (OuterShadowMarginGrid.RenderTransform is ScaleTransform st)
+        {
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
+        }
+        var fadeOut = new System.Windows.Media.Animation.DoubleAnimation(OuterShadowMarginGrid.Opacity, 0, dur) { EasingFunction = ease };
+        fadeOut.Completed += (_, _) =>
+        {
+            _allowImmediateClose = true;
+            try { Close(); } catch { }
+        };
+        OuterShadowMarginGrid.BeginAnimation(UIElement.OpacityProperty, fadeOut);
     }
 
     private void UpdateCardClip()

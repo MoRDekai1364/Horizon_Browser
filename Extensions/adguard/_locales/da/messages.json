@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Sådan forstærkes beskyttelsen"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Få systemniveaubeskyttelse",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Søg efter filteropdateringer"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Filter-tags"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Slået fra som ubrugt",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Gå tilbage"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Forsøg igen eller kontakt supporten"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL'en returnerede en webside i stedet for en filterliste. Angiv i stedet et direkte link til filterfilen."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Tilføj"
     },
@@ -147,20 +158,20 @@
         "message": "Hjemmeside:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Abonnér"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
         "message": "Uovertruffen adblock-udvidelse mod reklamer og pop op-vinduer. Blokerer annoncer på Facebook, YouTube og alle andre websteder.",
         "description": "TEXT MAX LENGTH: 132"
     },
     "popup_tooltip_protection_enabled": {
-        "message": "Beskyttelsen aktiveret"
+        "message": "Beskyttelse aktiveret"
     },
     "popup_tooltip_protection_disabled": {
         "message": "Beskyttelsen er deaktiveret"
@@ -181,7 +192,7 @@
         "message": "Hvidliste"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard blokerer ikke annoncer og trackere på websteder fra listen"
+        "message": "AdGuard blokerer ikke annoncer og trackere på webstder fra listen"
     },
     "options_allowlist_invert": {
         "message": "Invertér hvidlisten"
@@ -190,10 +201,16 @@
         "message": "Blokerer kun annoncer og trackere på hvidlistede websteder"
     },
     "options_allowlist_alert_invert": {
-        "message": "Hvidliste er inverteret. Adblocking sker kun på websteder, som tilføjes den. <a>Deaktivér</a>"
+        "message": "Hvidlisten er inverteret. Annoncer blokeres kun på websteder, som føjes til den."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Stop invertering</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Evt. ændringer til Hvidliste vil gå tabt"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "For at gemme, behold kun domæner eller URL'er. Disse skal rettes: %entries%"
     },
     "options_userfilter": {
         "message": "Brugerregler"
@@ -247,7 +264,13 @@
         "message": "Filtre"
     },
     "options_antibanner_rules_count": {
-        "message": "Filterregelantal: %rules_count%"
+        "message": "Regler: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Opdateret: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Sidst kontrolleret: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Tilpasset"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Gemt"
+    },
+    "options_editor_save_error": {
+        "message": "Mislykkedes at gemme ændringerne. Forsøg igen eller kontakt supporten"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Tillad AdGuard at ændre fortrolighedsrelaterede indstillinger for at importere denne indstillingsfil."
@@ -373,7 +399,7 @@
         "message": "CDN"
     },
     "popup_statistics_category_other": {
-        "message": "Andet"
+        "message": "Andre"
     },
     "popup_statistics_week_days_mon": {
         "message": "Man"
@@ -439,7 +465,7 @@
         "message": "Fejl under opdatering af filtre"
     },
     "options_popup_update_not_found": {
-        "message": "Ingen opdateringer fundet"
+        "message": "Filtrene er opdaterede"
     },
     "options_popup_update_error": {
         "message": "Kunne ikke hente opdateringer. Forsøg igen senere."
@@ -550,7 +576,7 @@
         "message": "Filtreringslog"
     },
     "filtering_log_search_string": {
-        "message": "Filtrér logposter"
+        "message": "Søg"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Søg i faner"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Opfrisk"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Opfrisk side"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Tilpas"
+    },
     "filtering_clear_log_events": {
         "message": "Ryd log"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Filtreringsloghandlinger"
     },
     "filtering_type_all": {
         "message": "Alle"
@@ -595,7 +630,7 @@
         "message": "Åbn detaljer"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Intet fundet. <reset>Deaktivér filtre</reset> eller <refresh>genindlæs siden</refresh> for at se logposter."
+        "message": "Intet fundet. <reset>Deaktivér filtre</reset> eller <refresh>genindlæs siden</refresh> for at se logposter"
     },
     "filtering_modal_info_title": {
         "message": "Anmod om detaljer"
@@ -604,10 +639,10 @@
         "message": "Forhåndsvisning"
     },
     "filtering_modal_type": {
-        "message": "Type:"
+        "message": "Type"
     },
     "filtering_modal_source": {
-        "message": "Kilde:"
+        "message": "Kilde"
     },
     "filtering_modal_rule": {
         "message": "Regel:"
@@ -616,10 +651,10 @@
         "message": "Regler:"
     },
     "filtering_modal_privacy": {
-        "message": "Sporingsbeskyttelse:"
+        "message": "Sporingsbeskyttelse"
     },
     "filtering_modal_filter": {
-        "message": "Filter:"
+        "message": "Filter"
     },
     "filtering_modal_block": {
         "message": "Blokér"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Fjern fra hvidlisten"
     },
-    "filtering_modal_add_title": {
-        "message": "Tilføjelse af en regel"
+    "filtering_modal_block_title": {
+        "message": "Tilføj blokeringsregel"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Tilføj tilladelsesregel"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Status:"
+        "message": "Status"
     },
     "filtering_modal_status_text_error": {
         "message": "Mislykkedes at indlæse forhåndsvisning. Forsøg igen"
@@ -652,19 +690,22 @@
         "message": "Indlæser..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Filtreringsstatus:"
+        "message": "Filtreringsstatus"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Regeltekst:"
+        "message": "Regel"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Mønstre:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Hvad skal blokeres"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Hvad bør tillades"
     },
     "filtering_modal_options_desc": {
-        "message": "Muligheder:"
+        "message": "Valgmuligheder"
     },
     "filtering_modal_apply_domains": {
-        "message": "Anvend reglen på alle websteder"
+        "message": "Anvend for alle websteder"
     },
     "filtering_modal_third_party": {
         "message": "Anvend kun på tredjepartsforespørgsler"
@@ -673,13 +714,13 @@
         "message": "Fjern forespørgselsparametre"
     },
     "filtering_modal_add_rule": {
-        "message": "Tilføj en regel"
+        "message": "Tilføj"
     },
     "filtering_modal_exception_title": {
         "message": "Tilføj en undtagelse"
     },
     "filtering_modal_open_in_new_tab": {
-        "message": "Åbn i en ny fane"
+        "message": "Åbn på ny fane"
     },
     "filtering_modal_show_full_url": {
         "message": "Vis komplet URL"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Registrerer sproget på webstedet og aktiverer passende filtre"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% er slået fra som ubrugt. Dette frigør plads til filtre, som bruges oftere",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% sprogfilter er slået fra som ubrugt. Dette frigør plads til filtre, om bruges oftere | %count% sprogfiltre er slået fra som ubrugte. Dette frigør plads til filtre, som brugers oftere",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Gennemgå",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Tema"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Eksportér indstillinger"
+    },
+    "options_share_settings": {
+        "message": "Del indstillinger"
     },
     "options_import_settings": {
         "message": "Importér indstillinger"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Importér"
     },
+    "options_user_rules_delete_all": {
+        "message": "Slet alle"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Slet alle?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Alle brugerregler slettes permanent"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Alle brugerregler slettet"
+    },
+    "options_user_rules_import_success": {
+        "message": "Brugerregler er importeret"
+    },
+    "options_user_rules_import_error": {
+        "message": "Import af brugerregler mislykkedes. Forsøg igen"
+    },
+    "options_user_rules_load_error": {
+        "message": "Indlæsning af prævisning mislykkedes. Forsøg igen"
+    },
+    "options_user_rules_menu": {
+        "message": "Brugerregelhandlinger"
+    },
+    "options_allowlist_menu": {
+        "message": "Hvidlistehandlinger"
+    },
     "options_userfilter_description_key": {
         "message": "Egne regler kan tilføjes her. Muligheden anbefales til avancerede brugere med kendskab til HTML/CSS. Læs i <a> filterregler-guiden</a> om, hvordan man selv skriver filterregler."
     },
     "options_userfilter_subtitle_key": {
         "message": "Muliggør at tilføje egne filtreringsregler"
+    },
+    "options_user_rules_description_key": {
+        "message": "Egne regler til blokering og afblokering af annoncer eller hele websteder"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Ingen regler endnu"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Søg"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Ryd søgning"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Opret regel"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Redigér regel"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Slet regel"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Gem regel"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Afbryd regelredigering"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Afbryd regeloprettelse"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Brugerregel slettet:"
+    },
+    "options_user_rules_undo": {
+        "message": "Fortryd"
+    },
+    "options_user_rules_no_match": {
+        "message": "Intet blev fundet"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Skift til editorvisning"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Skift til listevisning"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Fremhævning af regler…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Linjeskift"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Synes du om AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Bedøm den!"
+    "options_rate_us_cta": {
+        "message": "Bedøm den"
     },
     "options_miscellaneous_settings": {
         "message": "Yderligere indstillinger"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% af %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Browseren har ændret listen over aktive filtre"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Kvote opbrugt — nogle filtre er blevet deaktiveret"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Hvad skete der?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Her er, hvad der kan gøres"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Grænsen for aktive indbyggede regler blev overskredet efter en opdatering eller tilføjelse af en ny udvidelse. Iht. Manifest V3 reagerede Chrome-browseren ved at deaktivere alle udvidelsens indbyggede filtre undtagen standardfiltrene."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Fjern andre adblockere"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Aktive filtre før opdateringen"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Webbrowserudvidelser deler samme regelkvote. Fjernelse af andre adblockere kan give plads til flere regler til AdGuard Browser Extension"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Aktive filtre nu"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Håndtering af udvidelser"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "De mulige handlinger"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Gennemgå tilgængelige filtre"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Mulighed 1. Slet unødvendige adblockudvidelser fra webbrowseren. For at genaktivere filtre nævnt i afsnittet \"Filtre aktiveret før opdateringen\", klik på <a>Genaktivér filtre</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Aktivér de filtre, der er behov for. Sprogspecifikke og fortrolighedsfiltre kan anvende mange regler"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Mulighed 2. Installér AdGuard Ad Blocker-appen: Den har ingen filtreringsregelrestriktioner. <a>Hent AdGuard-appen</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Gå til filtre"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Mulighed 3. Er det aktuelt aktiverede standardfilter tilfredsstillende, <a>luk denne advarsel</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Installér computer-appen"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Mulighed 3. Er de aktuelt aktiverede standardfiltre tilfredsstillende, <a>luk denne advarsel</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Fjern regelkvoterne og få udvidet beskyttelse, der fungerer på tværs af alle webbrowsere"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Grænsen for aktive indbyggede regler er nået. Webbrowseren har ændret listen over aktive indbyggede filtre. Antallet af aktiverede filtre er ændret fra %expected% til %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Vis information om den fulde AdGuard-version"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Alle statistikker over dataforbrug slettes permanent"
     },
     "options_show_app_updated_notification": {
         "message": "Notificér om udvidelsesopdateringer"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Blokerer WebRTC, der kan lække den reelle IP-adresse selv ved brug af proxy eller VPN. Nogle messengere, streamingplatforme eller spil kan stoppe med at fungere ordentligt"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Forhindr IP-adresselækager via WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Får WebRTC til at anvende en striksere IP-adressepolitik med henblik på at holde den reelle IP-adresse skjult ved brug af proxy eller VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Fjern sporingsparametre fra URL'er"
     },
     "options_strip_tracking_params_description": {
         "message": "Fjerner sporingsparametre fra side-URL'er vha. AdGuard URL Tracking-filter"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Blokér fingerprinting"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Forhindrer websteder i at identificere webbrowseren og enheden ved at ændre skjulte billeder en smule"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Blokering af fingerprinting kræver en webbrowsertilladelse. Aktivér <b>Udviklertilstand</b> i webbrowserens <settings-link>udvidelsesindstillinger</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Blokering af fingerprinting kræver en webbrowsertilladelse. Aktivér <b>Tillad userscripts</b> i webbrowserens <settings-link>udvidelsesindstillinger</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Blokér trackere"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "Om"
     },
+    "options_adguard_products": {
+        "message": "AdGuard-produkter"
+    },
     "options_privacy_policy": {
         "message": "Fortrolighedspolitik"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Version"
+    },
+    "options_about_update_available": {
+        "message": "Version %version% er tilgængelig. Den downloades og installeres automatisk."
     },
     "options_about_libs": {
         "message": "Brugte biblioteker"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Sammenlign"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Udvidelsen beskytter kun webbrowseren"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Apps, såsom Spotify, Discord eller Zoom, kan stadig vise annoncer og spore aktiviteten"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Vores computer-app kan dog beskytte mod dem"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Få AdGuard til Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Få AdGuard til Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Få AdGuard til Linux"
     },
     "options_filters_search": {
         "message": "Søg"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Nulstil indstillinger?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Alle indstillinger nulstilles til deres standardværdier"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Nulstil"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Invertér hvidlisten?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Annoncer og trackere blokeres kun på websteder fra hvidlisten"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Invertér"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Afbryd"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Indstillingsimport"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "De importerede indstillinger erstatter de nuværende. Andre indstillinger påvirkes ikke"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Importér"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Importerer..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Erstatter aktuelle indstillinger med de importerede ditto. Filtrering er deaktiveret under importen"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Færdig"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Indstillinger er hermed importeret"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Luk"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Mislykkedes at importere indstillinger"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Tjek importlinket og forsøg igen. Hjælper dette ikke, kontakt supporten"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Luk"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Forskøn"
@@ -1290,7 +1514,7 @@
         "message": "Forsøg igen"
     },
     "filtering_log_tag_request_source": {
-        "message": "Forespørgselskilde"
+        "message": "Forespørgselsoprindelse"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Førstepartsforespørgsler"
@@ -1299,7 +1523,7 @@
         "message": "Tredjepartsforespørgsler"
     },
     "filtering_log_tag_request_status": {
-        "message": "Forespørgselsstatus"
+        "message": "Filtreringsstatus"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Forespørgsler behandlet uden filtrering"
@@ -1452,7 +1676,7 @@
         "message": "Forsøg igen"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Anvendt regel: | Anvendte regler:",
+        "message": "| Anvendt regel | Anvendte regler",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR-regel:"
+    },
+    "opera_search_permission_warning": {
+        "message": "For at blokere søgeannoncer, tillad adgang til søgesideresultater i webbrowserens indstillinger"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Gå til Indstillinger"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Vis ikke igen"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard-udvidelse migreret til Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Dine indstillinger, filtre og regler bevares. Browsere begrænser nu, hvad adblockere kan gøre. Annoncer og trackers er stadig blokeret, men færre regler kan anvendes"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Bruger du tilpassede filtre og brugerregler? For at de fortsat virker, slå <b>Tillad bruger-scripts</b> til i browserens <a>udvidelsesindstillinger</a>"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Fjern begrænsninger — få computer-appen"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Få 30%% rabat"
     }
 }

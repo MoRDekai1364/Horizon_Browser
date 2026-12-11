@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "保護機能を強化する方法"
     },
+    "popup_get_system_wide_protection": {
+        "message": "システム全体の保護機能をGET",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "フィルタの更新を確認する"
     },
@@ -51,7 +55,7 @@
         "message": "ファイル拡張子は %extension% になっている必要があります"
     },
     "popup_resume_protection_button": {
-        "message": "修正する"
+        "message": "再開する"
     },
     "popup_adguard_for_ios": {
         "message": "AdGuard for iOS"
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "フィルタタグ"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "未使用のためオフになりました",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "戻る"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "もう一度試すか、サポートにご連絡ください。"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URLはフィルタリストではなくウェブページを返しました。フィルタファイルへの直接リンクを指定してください。"
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "追加する"
     },
@@ -147,13 +158,13 @@
         "message": "ホームページ："
     },
     "options_popup_filter_url": {
-        "message": "URL："
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "サブスクライブする"
     },
     "name": {
-        "message": "AdGuard 広告ブロッカー MV2"
+        "message": "AdGuard 広告ブロッカー"
     },
     "description": {
         "message": "AdGuardは、広告やポップアップ対処には比類のない広告ブロック拡張機能です。Facebook、YouTubeやその他のサイトで広告をブロックします。",
@@ -184,16 +195,22 @@
         "message": "AdGuardはこのリストに入っているウェブサイトで広告やトラッカーをブロックしません"
     },
     "options_allowlist_invert": {
-        "message": "ホワイトリストを逆転する"
+        "message": "ホワイトリストを反転する"
     },
     "options_allowlist_invert_desc": {
-        "message": "ホワイトリストに登録されたウェブサイトのみで広告および追跡者をブロックします。"
+        "message": "ホワイトリストに登録されたウェブサイトでのみ広告とトラッカーをブロックします。"
     },
     "options_allowlist_alert_invert": {
-        "message": "ホワイトリスト逆転中（リストにあるサイトでのみ広告をブロック）。<a>逆転をオフにする</a>"
+        "message": "ホワイトリスト反転中。リストにあるウェブサイトでのみ、広告がブロックされます。"
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>反転をオフにする</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "ホワイトリストへの変更は失われます"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "保存するには、ドメインまたはURLのみを保持してください。これらは修正が必要です： %entries%"
     },
     "options_userfilter": {
         "message": "ユーザールール"
@@ -247,7 +264,13 @@
         "message": "フィルタ"
     },
     "options_antibanner_rules_count": {
-        "message": "フィルタルール数: %rules_count%"
+        "message": "ルール: %rules_count%件"
+    },
+    "options_antibanner_updated": {
+        "message": "最終更新日時: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "最終確認: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "カスタム"
@@ -291,6 +314,9 @@
     "options_editor_indicator_saved": {
         "message": "保存完了"
     },
+    "options_editor_save_error": {
+        "message": "変更の保存に失敗しました。再度お試しいただくか、 サポートまでご連絡ください。"
+    },
     "options_popup_import_error_required_privacy_permission": {
         "message": "この設定ファイルをインポートするには、AdGuardにプライバシー関連設定の変更を許可してください。"
     },
@@ -319,7 +345,7 @@
         "message": "保護機能を起動中…..."
     },
     "popup_site_filtering_state_enabled": {
-        "message": "保護が有効になっています"
+        "message": "保護は有効です。"
     },
     "popup_site_filtering_state_disabling": {
         "message": "保護機能を無効化中…"
@@ -439,7 +465,7 @@
         "message": "フィルタの更新中にエラーが発生しました"
     },
     "options_popup_update_not_found": {
-        "message": "アップデートはありません"
+        "message": "ご利用のフィルタは最新状態になっています。"
     },
     "options_popup_update_error": {
         "message": "アップデート失敗しました。しばらく経ってからもう一度試してください。"
@@ -550,7 +576,7 @@
         "message": "フィルタリングログ"
     },
     "filtering_log_search_string": {
-        "message": "ログ記録を絞り込む"
+        "message": "検索"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "タブで検索"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "更新する"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "ページを更新する"
+    },
+    "filtering_menu_open_filters": {
+        "message": "カスタマイズ"
+    },
     "filtering_clear_log_events": {
         "message": "ログをクリアする"
+    },
+    "filtering_log_actions_menu": {
+        "message": "フィルタリングログのアクションメニュー"
     },
     "filtering_type_all": {
         "message": "全て"
@@ -604,10 +639,10 @@
         "message": "プレビュー"
     },
     "filtering_modal_type": {
-        "message": "種類:"
+        "message": "種類"
     },
     "filtering_modal_source": {
-        "message": "発行元:"
+        "message": "ソース"
     },
     "filtering_modal_rule": {
         "message": "ルール:"
@@ -616,10 +651,10 @@
         "message": "ルール:"
     },
     "filtering_modal_privacy": {
-        "message": "トラッキング防止:"
+        "message": "トラッキング防止"
     },
     "filtering_modal_filter": {
-        "message": "フィルタ名:"
+        "message": "フィルタ"
     },
     "filtering_modal_block": {
         "message": "ブロックする"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "ホワイトリストから削除する"
     },
-    "filtering_modal_add_title": {
-        "message": "ルールの追加"
+    "filtering_modal_block_title": {
+        "message": "ブロックルールの追加"
+    },
+    "filtering_modal_allow_title": {
+        "message": "許可ルールの追加"
     },
     "filtering_modal_status_text_desc": {
-        "message": "ステータス:"
+        "message": "ステータス"
     },
     "filtering_modal_status_text_error": {
         "message": "プレビューを読み込めませんでした。もう一度お試しください。"
@@ -652,19 +690,22 @@
         "message": "読み込み中…"
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "フィルタリングステータス:"
+        "message": "フィルタリングステータス"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "ルールテキスト:"
+        "message": "ルール"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "パターン:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "ブロックされるべきもの"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "許可されるべきもの"
     },
     "filtering_modal_options_desc": {
-        "message": "オプション: "
+        "message": "オプション"
     },
     "filtering_modal_apply_domains": {
-        "message": "全てのウェブサイトにこのルールを適用"
+        "message": "全ウェブサイトに適用する"
     },
     "filtering_modal_third_party": {
         "message": "サードパーティのリクエストのみに適用"
@@ -673,7 +714,7 @@
         "message": "クエリパラメータを削除"
     },
     "filtering_modal_add_rule": {
-        "message": "ルールを追加する"
+        "message": "追加する"
     },
     "filtering_modal_exception_title": {
         "message": "例外の追加"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "ウェブサイトの言語を検出し、適切なフィルタを有効にします。"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% は未使用のためオフになりました。これにより、よく使うフィルタ用の空きが確保されます",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% 個の言語フィルタが未使用のためオフになりました。これにより、よく使うフィルタ用の空きが確保されます",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "確認する",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "カラーテーマ"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "設定をエクスポート"
+    },
+    "options_share_settings": {
+        "message": "設定を共有する"
     },
     "options_import_settings": {
         "message": "設定をインポート"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "インポート"
     },
+    "options_user_rules_delete_all": {
+        "message": "全部削除する"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "全部削除しますか？"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "すべてのユーザールールが完全に削除されます。"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "すべてのユーザールールが削除されました"
+    },
+    "options_user_rules_import_success": {
+        "message": "ユーザールールが正常にインポートされました。"
+    },
+    "options_user_rules_import_error": {
+        "message": "ユーザールールのインポートに失敗しました。もう一度お試しください"
+    },
+    "options_user_rules_load_error": {
+        "message": "ユーザールールの読み込みに失敗しました。もう一度お試しください"
+    },
+    "options_user_rules_menu": {
+        "message": "ユーザールールのアクションメニュー"
+    },
+    "options_allowlist_menu": {
+        "message": "ホワイトリストのアクションメニュー"
+    },
     "options_userfilter_description_key": {
         "message": "ここで独自のルールを追加することができます。このオプションは、HTML/CSSに精通した上級ユーザーにお勧めです。独自のフィルタールールの書き方を学ぶには<a>こちらのフィルタールール作成方法説明</a> を読んでください。"
     },
     "options_userfilter_subtitle_key": {
         "message": "独自のフィルタリングルールを追加できます。"
+    },
+    "options_user_rules_description_key": {
+        "message": "広告、要素、ウェブサイトごとのブロック・ブロック解除をご自身で設定できるルールです。"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "まだルールがありません"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "検索"
+    },
+    "options_user_rules_clear_search": {
+        "message": "検索をクリア"
+    },
+    "options_user_rules_create_rule": {
+        "message": "ルールを作成"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "ルールを編集"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "ルールを削除する"
+    },
+    "options_user_rules_save_rule": {
+        "message": "ルールを保存"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "ルールの編集をキャンセル"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "ルールの作成をキャンセル"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "以下のユーザールールが削除されました:"
+    },
+    "options_user_rules_undo": {
+        "message": "元に戻す"
+    },
+    "options_user_rules_no_match": {
+        "message": "何も見つかりません"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "エディタ表示に切り替える"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "リスト表示に切り替える"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "ルールをハイライトしています…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "改行"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "AdGuardを気に入っていますか？"
     },
-    "options_footer_like_us_cta": {
-        "message": "評価する！"
+    "options_rate_us_cta": {
+        "message": "評価をつける"
     },
     "options_miscellaneous_settings": {
         "message": "追加設定"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current%/%maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "ブラウザが、有効な組み込みフィルタのリストを変更しました。"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "上限に達したため、一部のフィルターが無効になりました"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "何が起きたのか"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "対処法は以下のとおりです："
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "アップデートまたは新しい拡張機能を追加した後に、有効な組み込みルール数の上限を超えました。Manifest V3 に従って、お使いのChromeブラウザは、拡張機能の組み込みフィルタ（デフォルトのフィルタを除く）を全て無効にすることで反応しました。"
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "他の広告ブロッカーを削除する"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "更新前に有効化されたフィルタ"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "ブラウザ拡張機能は複数でも同じルール上限の対象です。他の広告ブロッカーを削除すると、AdGuardブラウザ拡張機能でより多くのルールを利用できる可能性があります。"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "現在有効になっているフィルタ"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "拡張機能の管理へ"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "あなたにできること"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "有効になっているフィルタを確認する"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "オプション 1. ブラウザから不要な広告ブロック拡張機能を削除します。 「更新前に有効化されたフィルタ」セクションに記載されているフィルタを再度有効化するには、「<a>フィルタを再有効化</a>」をクリックします。"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "必要でないフィルタを無効にすることで、使用中のルールを減らすことができます。（なかでも、言語別フィルタやプライバシーフィルタがルール多いです。）"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "オプション 2. AdGuard アプリをインストールすることで、フィルタリングルールは無制限になります。。 <a>AdGuard アプリを入手する</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "フィルターを確認する"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "オプション 3. 現在有効になっているデフォルトフィルタで十分な場合は、 <a>この警告を閉じ</a>て結構です。"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "AdGuardアプリをインストールする"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "オプション 3. 現在有効になっているデフォルトフィルタで十分な場合は、 <a>この警告を閉じ</a>て結構です。"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "ルール制限なしですべてのブラウザで広告ブロックできます。"
     },
     "options_all_limits_exceeded_warning": {
         "message": "有効な組み込みルール数の上限に達しました。お使いのブラウザは有効な組み込みフィルタのリストを変更しました。有効になっているフィルタの数が %expected% から %current% に変更されました。"
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "AdGuardフルバージョンの情報を表示する"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "データ通信量の統計情報がすべて永久に削除されます。"
     },
     "options_show_app_updated_notification": {
         "message": "拡張機能のアップデートについて通知を受け取る"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "WebRTCをブロックします。WebRTCは、プロキシやVPNを使用していても実際のIPアドレスを漏らす可能性があります。※ブロックしますと、一部のメッセンジャー、ストリーミング・動画配信プラットフォーム、ゲームの機能に干渉する可能性があります。"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "WebRTC経由のIPアドレス漏洩を防ぐ"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "プロキシやVPNをご使用の際に実際のIPアドレスがしっかり隠されるよう、WebRTCにおいてより厳格なIPアドレスポリシーが使用されるようにします。"
+    },
     "options_strip_tracking_params_title": {
         "message": "URLからトラッキングパラメータを削除する"
     },
     "options_strip_tracking_params_description": {
         "message": "「AdGuard URL追跡防止フィルタ」を使ってページのURLから追跡パラメーターを取り除きます。"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "フィンガープリントをブロック"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "隠し画像をわずかに変更することで、ウェブサイトがお使いのブラウザやデバイスを特定するのを防ぎます"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "フィンガープリントのブロックにはブラウザの権限が必要です。<b>デベロッパモード</b>をオンにするには、ブラウザの<settings-link>拡張機能設定</settings-link>を開いてください",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "フィンガープリントのブロックにはブラウザの権限が必要です。<b>ユーザースクリプトを許可する</b>をオンにするには、ブラウザの<settings-link>拡張機能設定</settings-link>を開いてください",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "トラッカー（個人情報追跡）をブロックする"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "AdGuardについて"
     },
+    "options_adguard_products": {
+        "message": "他のAdGuard製品"
+    },
     "options_privacy_policy": {
         "message": "プライバシーポリシー"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "バージョン"
+    },
+    "options_about_update_available": {
+        "message": "バージョン %version% が利用可能です。自動的にダウンロード・インストールされます。"
     },
     "options_about_libs": {
         "message": "使用したライブラリ"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "比較を見る"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "拡張機能はブラウザのみを保護します"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Spotify、Discord、Zoomのようなアプリではそのまま広告が表示されたり、アクティビティが追跡されたりします。"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "デスクトップ版アプリなら、それらのアプリでもあなたを守れます。"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "AdGuard for Windows を手に入れる"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "AdGuard for Mac を手に入れる"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "AdGuard for Linux を手に入れる"
     },
     "options_filters_search": {
         "message": "検索"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "設定をリセット（初期化）しますか?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "すべてのアプリの設定がデフォルト値にリセットされます。"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "リセット"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "ホワイトリストを反転しますか？"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "広告とトラッカーはホワイトリストに入っているウェブサイトでのみブロックされるようになります。"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "反転"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "キャンセル"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "設定をインポート…"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "インポートされた設定は、現在の設定に置き換わります。その他の設定は影響を受けません。"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "インポート"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "インポート中..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "現在の設定をインポート設定に置き換え中です。※インポートしている間、フィルタリング（広告ブロック）は無効です。"
+    },
+    "options_import_configuration_success_title": {
+        "message": "完了"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "設定が正常にインポートされました。"
+    },
+    "options_import_configuration_success_button": {
+        "message": "閉じる"
+    },
+    "options_import_configuration_error_title": {
+        "message": "設定をインポートできませんでした"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "インポート用リンクをご確認の上、再度お試しください。それでも解決しない場合は、サポートまでご連絡ください。"
+    },
+    "options_import_configuration_error_button": {
+        "message": "閉じる"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "見やすくする"
@@ -1290,7 +1514,7 @@
         "message": "再試行する"
     },
     "filtering_log_tag_request_source": {
-        "message": "リクエストのソース"
+        "message": "リクエスト元"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "ファーストパーティリクエスト"
@@ -1299,7 +1523,7 @@
         "message": "サードパーティリクエスト"
     },
     "filtering_log_tag_request_status": {
-        "message": "リクエストステータス"
+        "message": "フィルタリングステータス"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "フィルタリングを適用せずに処理されたリクエスト"
@@ -1452,7 +1676,7 @@
         "message": "再試行する"
     },
     "filtering_modal_applied_rules": {
-        "message": "適用ルール: | 適用ルール:",
+        "message": "適用済みルール | 適用済みルール",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNRルール:"
+    },
+    "opera_search_permission_warning": {
+        "message": "検索広告をブロックするには、ブラウザの設定で検索結果ページへのアクセスを許可してください。"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "「設定」へ移動する"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "今後この通知を表示しない"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard拡張機能がManifest V3に移行しました"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "ご利用の設定、フィルタ、ルールは保持されています。この新仕様へのやむない移行の影響で、ブラウザは広告ブロッカーの性能を制限しています。広告やトラッカーは引き続きブロックされますが、適用できるルールの数が少なくなります。"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "【カスタムフィルタやユーザールールをお使いの場合】引き続き機能させるには、ブラウザの<a>拡張機能設定</a>で「<b>ユーザースクリプトを許可する</b>」をオンにしてください。"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "デスクトップアプリ版なら制限なしです"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "30%%OFFで手に入れる"
     }
 }

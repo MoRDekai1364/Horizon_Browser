@@ -257,7 +257,7 @@ public class TabViewModel : INotifyPropertyChanged, IDisposable
         {
             if (_isPinned == value) return;
             _isPinned = value;
-            if (value) _isCompact = true;
+            if (value) { _isCompact = true; _tabWidth = 38.0; }
             OnPropertyChanged();
             OnPropertyChanged(nameof(CompactIconVisibility));
             OnPropertyChanged(nameof(TabTextMaxWidth));
@@ -274,18 +274,17 @@ public class TabViewModel : INotifyPropertyChanged, IDisposable
     private double _tabWidth = 145.0;
     public double TabWidth
     {
-        get => _isPinned ? 38.0 : _tabWidth;
+        get => _tabWidth;
         set { _tabWidth = value; OnPropertyChanged(); OnPropertyChanged(nameof(TabTextMaxWidth)); }
     }
 
     private bool _isCompact;
     public bool IsCompact
     {
-        get => _isPinned || _isCompact;
+        get => _isCompact;
         set
         {
-            if (_isPinned) value = true;
-            else if (value && (HasEverPlayedAudio || HasEverDownloaded)) value = false;
+            if (value && (HasEverPlayedAudio || HasEverDownloaded)) value = false;
             if (_isCompact == value) return;
             _isCompact = value;
             OnPropertyChanged();

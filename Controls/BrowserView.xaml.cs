@@ -914,6 +914,7 @@ public partial class BrowserView : UserControl
                     WireViewModelEvents();
 
                 await HorizonEnvironment.ApplyStealthStrategies(MainWebView.CoreWebView2);
+                Services.NativeAdBlockService.Attach(MainWebView.CoreWebView2);
 
                 
                 try
@@ -943,7 +944,11 @@ public partial class BrowserView : UserControl
                 }
                 InjectRecoveryCookies();
                 if (!string.IsNullOrEmpty(WebAppId)) await LoadExtensionsAsync();
-                if (!_extensionsLoaded) _ = LoadExtensionsAsync();
+                else if (!_extensionsLoaded)
+                {
+                    var extLoadTask = LoadExtensionsAsync();
+                    await Task.WhenAny(extLoadTask, Task.Delay(800));
+                }
 
 
 
@@ -1155,7 +1160,15 @@ public partial class BrowserView : UserControl
                                             string.IsNullOrEmpty(rec?.LastLoadedVersion) ||
                                             string.Equals(item.manifestVersion, rec.LastLoadedVersion, StringComparison.Ordinal);
 
-                    if (reused != null && versionUnchanged)
+                    if (reused != null && item.folderName.Equals("adguard", StringComparison.OrdinalIgnoreCase) &&
+                    reused.Name.Contains("MV2", StringComparison.OrdinalIgnoreCase))
+                {
+                    LogService.Write("EXT", $"Removing legacy AdGuard MV2 ('{reused.Name}') before MV3 upgrade...");
+                    try { await reused.RemoveAsync(); } catch { }
+                    reused = null;
+                }
+
+                if (reused != null && versionUnchanged)
                     {
                         try { if (!reused.IsEnabled) await reused.EnableAsync(true); } catch { }
                         lock (allowedIds) allowedIds.Add(reused.Id);
@@ -1199,6 +1212,26 @@ public partial class BrowserView : UserControl
         {
             LogService.RecordCrash(ex, "BrowserView.LoadIsolatedWebAppExtensions");
         }
+    }
+
+    public static async Task SyncAdGuardExtensionStateAsync(bool enabled)
+    {
+        try
+        {
+            var mw = Application.Current?.MainWindow as MainWindow;
+            var profile = mw?.CurrentBrowser?.MainWebView?.CoreWebView2?.Profile;
+            if (profile == null) return;
+            var installed = await profile.GetBrowserExtensionsAsync();
+            foreach (var ext in installed)
+            {
+                if (!string.IsNullOrEmpty(ext.Name) && ext.Name.Contains("AdGuard", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (ext.IsEnabled != enabled)
+                        await ext.EnableAsync(enabled);
+                }
+            }
+        }
+        catch { }
     }
 
     private async Task LoadExtensionsAsync()
@@ -1345,6 +1378,14 @@ public partial class BrowserView : UserControl
                 bool versionUnchanged = string.IsNullOrEmpty(item.manifestVersion) ||
                                         string.IsNullOrEmpty(rec?.LastLoadedVersion) ||
                                         string.Equals(item.manifestVersion, rec.LastLoadedVersion, StringComparison.Ordinal);
+
+                if (reused != null && item.folderName.Equals("adguard", StringComparison.OrdinalIgnoreCase) &&
+                    reused.Name.Contains("MV2", StringComparison.OrdinalIgnoreCase))
+                {
+                    LogService.Write("EXT", $"Removing legacy AdGuard MV2 ('{reused.Name}') before MV3 upgrade...");
+                    try { await reused.RemoveAsync(); } catch { }
+                    reused = null;
+                }
 
                 if (reused != null && versionUnchanged)
                 {

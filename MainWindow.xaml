@@ -187,65 +187,7 @@
 
 
 
-            <!-- Global dark scrollbar thumb (applies to all ScrollViewers in the window) -->
 
-            <Style TargetType="ScrollBar">
-
-                <Setter Property="Width" Value="6"/>
-
-                <Setter Property="Background" Value="Transparent"/>
-
-                <Setter Property="Template">
-
-                    <Setter.Value>
-
-                        <ControlTemplate TargetType="ScrollBar">
-
-                            <Grid Background="Transparent">
-
-                                <Track x:Name="PART_Track" IsDirectionReversed="True">
-
-                                    <Track.DecreaseRepeatButton>
-
-                                        <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
-
-                                    </Track.DecreaseRepeatButton>
-
-                                    <Track.Thumb>
-
-                                        <Thumb>
-
-                                            <Thumb.Template>
-
-                                                <ControlTemplate TargetType="Thumb">
-
-                                                    <Border Background="#2E2E2E" CornerRadius="3" Margin="1,2"/>
-
-                                                </ControlTemplate>
-
-                                            </Thumb.Template>
-
-                                        </Thumb>
-
-                                    </Track.Thumb>
-
-                                    <Track.IncreaseRepeatButton>
-
-                                        <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
-
-                                    </Track.IncreaseRepeatButton>
-
-                                </Track>
-
-                            </Grid>
-
-                        </ControlTemplate>
-
-                    </Setter.Value>
-
-                </Setter>
-
-            </Style>
 
 
 
@@ -631,17 +573,17 @@
 
                         <Button x:Name="BtnBack" Content="&#x1F814;" Click="BtnBack_Click" MouseRightButtonUp="BtnBack_RightClick"
 
-                                Style="{StaticResource Style_StealthButton}" Width="42" Height="42" FontSize="20"
+                                Style="{StaticResource Style_StealthButton}" Width="42" Height="42" FontSize="24" FontWeight="Bold" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 
                                 ToolTip="Go Back (Alt + Left) · Right-click for history"/>
 
                         <Button x:Name="BtnForward" Content="&#x1F816;" Click="BtnForward_Click" MouseRightButtonUp="BtnForward_RightClick"
 
-                                Style="{StaticResource Style_StealthButton}" Width="42" Height="42" FontSize="20"
+                                Style="{StaticResource Style_StealthButton}" Width="42" Height="42" FontSize="24" FontWeight="Bold" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 
                                 ToolTip="Go Forward (Alt + Right) · Right-click for history"/>
 
-                        <Button x:Name="BtnReload" Content="&#x21BB;" Click="BtnReload_Click" Style="{StaticResource Style_StealthButton}" Width="42" Height="42" FontSize="20"
+                        <Button x:Name="BtnReload" Content="&#x21BB;" Click="BtnReload_Click" Style="{StaticResource Style_StealthButton}" Width="42" Height="42" FontSize="24" FontWeight="Bold" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 
                                 ToolTip="Reload (F5 / Ctrl + R)"/>
 
@@ -716,6 +658,23 @@
 
                         <TextBlock Text="&#xE71D;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 
+                    </Button>
+
+                    <Button x:Name="BtnPinnedTabsStack" Grid.Column="2"
+                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Width="36" Height="36" Margin="84,0,0,0"
+                            Style="{StaticResource Style_StealthButton}"
+                            Visibility="Collapsed"
+                            Click="BtnPinnedTabsStack_Click"
+                            ToolTip="Pinned Tabs">
+                        <Grid Width="26" Height="26">
+                            <TextBlock Text="&#x2605;" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtPinnedStackCount"
+                                       Text="0"
+                                       FontSize="9" FontWeight="Bold"
+                                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                       Margin="0,0,0,0"/>
+                        </Grid>
                     </Button>
 
 
@@ -2428,7 +2387,7 @@
 
                                 Style="{StaticResource Style_StealthButton}"
 
-                                Width="38" Height="38" FontSize="18"
+                                Width="38" Height="38" FontSize="22" FontWeight="Bold" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 
                                 ToolTip="Back"/>
 
@@ -2438,7 +2397,7 @@
 
                                 Style="{StaticResource Style_StealthButton}"
 
-                                Width="38" Height="38" FontSize="18"
+                                Width="38" Height="38" FontSize="22" FontWeight="Bold" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 
                                 ToolTip="Forward"/>
 
@@ -2446,7 +2405,7 @@
 
                                 Style="{StaticResource Style_StealthButton}"
 
-                                Width="38" Height="38" FontSize="18"
+                                Width="38" Height="38" FontSize="22" FontWeight="Bold" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
 
                                 ToolTip="Reload"/>
 
@@ -3445,55 +3404,40 @@
 
             <Grid x:Name="SidebarContainer" Grid.Row="3" Grid.Column="1" Panel.ZIndex="50" Width="0" Margin="-1,0,0,0" ClipToBounds="True">
                 <Grid x:Name="SidebarSlideHost" ClipToBounds="True">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
                     <Grid.RenderTransform>
                         <TranslateTransform x:Name="SidebarSlideTransform" X="0" Y="0"/>
                     </Grid.RenderTransform>
 
-                    <!-- External left-edge wide arrow glued outside the sidebar -->
-                    <Button x:Name="BtnWidenToMenu" Grid.Column="0" Panel.ZIndex="250"
-                            HorizontalAlignment="Right" VerticalAlignment="Center"
-                            Width="20" Height="60" Margin="0"
+                    <!-- External left-edge floating glass pill overlaid on the sidebar -->
+                    <Button x:Name="BtnWidenToMenu" Panel.ZIndex="250"
+                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Width="20" Height="52" Margin="4,0,0,0"
                             Cursor="Hand" ToolTip="Widen into full menu"
                             Click="BtnWidenToMenu_Click" MouseEnter="BtnWidenToMenu_MouseEnter">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
-                                <Border x:Name="Bd" BorderBrush="#55FFFFFF" BorderThickness="1,1,0,1"
-                                        CornerRadius="10,0,0,10">
-                                    <Border.Background>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="#DC434957" Offset="0"/>
-                                            <GradientStop Color="#D0353A46" Offset="1"/>
-                                        </LinearGradientBrush>
-                                    </Border.Background>
+                                <Border x:Name="Bd" BorderBrush="#35FFFFFF" BorderThickness="1"
+                                        CornerRadius="10" Background="#D912151E">
                                     <Border.Effect>
-                                        <DropShadowEffect Color="Black" BlurRadius="8" ShadowDepth="0" Opacity="0.35"/>
+                                        <DropShadowEffect Color="Black" BlurRadius="12" ShadowDepth="2" Opacity="0.45"/>
                                     </Border.Effect>
-                                    <Path x:Name="ArrowPath" Data="M 2,2 L 8,8 L 2,14"
-                                          Stroke="White" StrokeThickness="2"
+                                    <Path x:Name="ArrowPath" Data="M 8,2 L 2,8 L 8,14"
+                                          Stroke="#E5E7EB" StrokeThickness="2"
                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                          Width="8" Height="13" Stretch="Uniform"
+                                          Width="8" Height="12" Stretch="Uniform"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"
                                           Opacity="0.92"/>
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="Bd" Property="Background">
-                                            <Setter.Value>
-                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#EE586072" Offset="0"/>
-                                                    <GradientStop Color="#E6464D5C" Offset="1"/>
-                                                </LinearGradientBrush>
-                                            </Setter.Value>
-                                        </Setter>
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#99FFFFFF"/>
+                                        <Setter TargetName="Bd" Property="Background" Value="#E61E293B"/>
+                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#663B82F6"/>
+                                        <Setter TargetName="ArrowPath" Property="Stroke" Value="#93C5FD"/>
                                         <Setter TargetName="ArrowPath" Property="Opacity" Value="1"/>
                                     </Trigger>
                                     <Trigger Property="IsPressed" Value="True">
-                                        <Setter TargetName="Bd" Property="Background" Value="#FF2E333E"/>
+                                        <Setter TargetName="Bd" Property="Background" Value="#CC283B82"/>
+                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#8860A5FA"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -3527,10 +3471,10 @@
 
                 -->
 
-                <Grid x:Name="SidebarWallpaperGlass" Grid.Column="1" IsHitTestVisible="False" Visibility="Collapsed" ClipToBounds="True">
+                <Grid x:Name="SidebarWallpaperGlass" IsHitTestVisible="False" Visibility="Collapsed" ClipToBounds="True">
 
                     <Border x:Name="SidebarWallpaperGlassBlur" Margin="-48"/>
-                    <Border x:Name="SidebarOverlayTint" Background="#B812151E" BorderBrush="#26FFFFFF" BorderThickness="1,0,0,0" Visibility="Collapsed"/>
+                    <Border x:Name="SidebarOverlayTint" Visibility="Collapsed" Background="#8C0E0E0E" BorderBrush="#26FFFFFF" BorderThickness="1,0,0,0"/>
 
                 </Grid>
 
@@ -3556,7 +3500,7 @@
 
                 -->
 
-                <Grid x:Name="SidebarSiteGlow" Grid.Column="1" IsHitTestVisible="False" Visibility="Collapsed" ClipToBounds="True">
+                <Grid x:Name="SidebarSiteGlow" IsHitTestVisible="False" Visibility="Collapsed" ClipToBounds="True">
 
                     <Rectangle x:Name="SidebarSiteGlowFill" Margin="-60">
 
@@ -3567,12 +3511,13 @@
                         </Rectangle.Effect>
 
                     </Rectangle>
+                    <Border x:Name="SidebarSiteCommandTint" Background="#8C0E0E0E" BorderBrush="#26FFFFFF" BorderThickness="1,0,0,0"/>
 
                 </Grid>
 
 
 
-                <controls:FluxSidebar x:Name="RightSidebar" Grid.Column="1"/>
+                <controls:FluxSidebar x:Name="RightSidebar"/>
 
 
 

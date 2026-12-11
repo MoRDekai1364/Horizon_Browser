@@ -1,9 +1,9 @@
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["725"], {
-12820(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/@adguard+text-encoding@0.8.3/node_modules/@adguard/text-encoding/index.js"(module, __unused_webpack_exports, __webpack_require__) {
 // This is free and unencumbered software released into the public domain.
 // See LICENSE.md for more information.
 
-var encoding = __webpack_require__(41599);
+var encoding = __webpack_require__("./node_modules/.pnpm/@adguard+text-encoding@0.8.3/node_modules/@adguard/text-encoding/lib/encoding.js");
 
 module.exports = {
   TextEncoder: encoding.TextEncoder,
@@ -12,7 +12,7 @@ module.exports = {
 
 
 },
-71170(module) {
+"./node_modules/.pnpm/@adguard+text-encoding@0.8.3/node_modules/@adguard/text-encoding/lib/encoding-indexes.js"(module) {
 (function(global) {
   'use strict';
 
@@ -62,7 +62,7 @@ module.exports = {
 }(this || {}));
 
 },
-41599(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/@adguard+text-encoding@0.8.3/node_modules/@adguard/text-encoding/lib/encoding.js"(module, __unused_webpack_exports, __webpack_require__) {
 // This is free and unencumbered software released into the public domain.
 // See LICENSE.md for more information.
 
@@ -77,7 +77,7 @@ module.exports = {
   if ( true && module.exports &&
     !global["encoding-indexes"]) {
     global["encoding-indexes"] =
-      (__webpack_require__(71170)/* ["encoding-indexes"] */["encoding-indexes"]);
+      (__webpack_require__("./node_modules/.pnpm/@adguard+text-encoding@0.8.3/node_modules/@adguard/text-encoding/lib/encoding-indexes.js")/* ["encoding-indexes"] */["encoding-indexes"]);
   }
 
   //
@@ -3420,7 +3420,7 @@ module.exports = {
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(12820));
+var __webpack_exports__ = (__webpack_exec__("./node_modules/.pnpm/@adguard+text-encoding@0.8.3/node_modules/@adguard/text-encoding/index.js"));
 
 }
 ]);

@@ -11,27 +11,124 @@
 
             <local:FaviconConverter x:Key="FaviconConverter"/>
 
-            <SolidColorBrush x:Key="Brush.Neon" Color="#00FF00"/>
-            <SolidColorBrush x:Key="Brush.Alert" Color="#FF3333"/>
+            <SolidColorBrush x:Key="Brush.Accent" Color="#FF3B82F6"/>
+            <SolidColorBrush x:Key="Brush.Alert" Color="#FFEF4444"/>
+
+            <Style x:Key="Style.VaultSegmentButton" TargetType="Button">
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#9CA3AF"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="9"/>
+                                <Border x:Name="HoverBd" Background="#16FFFFFF" CornerRadius="9" Opacity="0"/>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="HoverBd" Property="Opacity" Value="1"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="HoverBd" Property="Opacity" Value="0.6"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="Style.VaultPillButton" TargetType="Button">
+                <Setter Property="Background" Value="#7810141C"/>
+                <Setter Property="BorderBrush" Value="#2CFFFFFF"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Foreground" Value="#F3F4F6"/>
+                <Setter Property="Padding" Value="6,0"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="8"/>
+                                <Border x:Name="StateBd" Background="#1AFFFFFF" CornerRadius="8" Opacity="0" IsHitTestVisible="False"/>
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="StateBd" Property="Opacity" Value="1"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="StateBd" Property="Background" Value="#28FFFFFF"/>
+                                    <Setter TargetName="StateBd" Property="Opacity" Value="1"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.38"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="Style.VaultGlassInput" TargetType="TextBox">
+                <Setter Property="Background" Value="#1AFFFFFF"/>
+                <Setter Property="BorderBrush" Value="#2AFFFFFF"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="CaretBrush" Value="White"/>
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="10,0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#FF3B82F6"/>
+                                    <Setter TargetName="Bd" Property="Background" Value="#22FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
             <Style x:Key="Style.StealthListItem" TargetType="ListBoxItem">
                 <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                 <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="Margin" Value="0,2"/>
+                <Setter Property="Margin" Value="0,3"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
-                            <Border x:Name="Bd" Background="#111" BorderBrush="#222" BorderThickness="1" CornerRadius="6" Padding="4">
+                            <Border x:Name="Bd" Background="#8C0E0E0E" BorderBrush="#24FFFFFF" BorderThickness="1" CornerRadius="8" Padding="6">
                                 <ContentPresenter/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Bd" Property="Background" Value="#1A1A1A"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#444"/>
+                                    <Setter TargetName="Bd" Property="Background" Value="#B3181A20"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#44FFFFFF"/>
                                 </Trigger>
                                 <Trigger Property="IsSelected" Value="True">
-                                    <Setter TargetName="Bd" Property="Background" Value="#222"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Neon}"/>
+                                    <Setter TargetName="Bd" Property="Background" Value="#283B82F6"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#553B82F6"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -40,23 +137,23 @@
             </Style>
 
             <DataTemplate x:Key="Template.VaultItem">
-                <Grid Margin="5,2">
+                <Grid Margin="4,2">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    
-                    <Border Width="20" Height="20" CornerRadius="3" Background="{DynamicResource Brush_HeaderButtonScrim}" Margin="0,0,10,0" VerticalAlignment="Center">
-                        <Image Source="{Binding Url, Converter={StaticResource FaviconConverter}}" Stretch="UniformToFill"/>
+
+                    <Border Width="24" Height="24" CornerRadius="6" Background="#1AFFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <Image Source="{Binding Url, Converter={StaticResource FaviconConverter}}" Stretch="UniformToFill" Margin="2"/>
                     </Border>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Title}" Foreground="#EEE" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                        <TextBlock Text="{Binding Url}" Foreground="#888" FontSize="9" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                        <TextBlock Text="{Binding Title}" Foreground="#F3F4F6" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Url}" Foreground="#9CA3AF" FontSize="9.5" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
                     </StackPanel>
 
-                    <TextBlock Grid.Column="2" Text="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" Foreground="#444" FontSize="10" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBlock Grid.Column="2" Text="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" Foreground="#6B7280" FontSize="10" VerticalAlignment="Center" Margin="10,0,2,0"/>
                 </Grid>
             </DataTemplate>
         </ResourceDictionary>
@@ -72,18 +169,18 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            
+            <Border Grid.Row="0" Background="#16FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="12" Padding="3" Margin="0,0,0,8">
+                <UniformGrid Rows="1" Columns="3">
+                    <Button x:Name="BtnTabLogins" Content="LOGINS" Click="BtnTabLogins_Click" Style="{StaticResource Style.VaultSegmentButton}" Background="#FF3B82F6" Foreground="White" Margin="0,0,2,0"/>
+                    <Button x:Name="BtnTabCards" Content="CARDS" Click="BtnTabCards_Click" Style="{StaticResource Style.VaultSegmentButton}" Background="Transparent" Foreground="#9CA3AF" Margin="1,0,1,0"/>
+                    <Button x:Name="BtnTabMember" Content="MEMBER" Click="BtnTabMember_Click" Style="{StaticResource Style.VaultSegmentButton}" Background="Transparent" Foreground="#9CA3AF" Margin="2,0,0,0"/>
+                </UniformGrid>
+            </Border>
 
-            <UniformGrid Grid.Row="0" Rows="1" Columns="3" Margin="0,0,0,8">
-                <Button x:Name="BtnTabLogins" Content="LOGINS" Click="BtnTabLogins_Click" Background="#112211" Foreground="{DynamicResource Brush.Neon}" BorderThickness="0" Height="26" FontSize="10" FontWeight="Bold" Margin="0,0,2,0"/>
-                <Button x:Name="BtnTabCards" Content="CARDS" Click="BtnTabCards_Click" Background="#111" Foreground="#888" BorderThickness="0" Height="26" FontSize="10" FontWeight="Bold" Margin="2,0,2,0"/>
-                <Button x:Name="BtnTabMember" Content="MEMBER" Click="BtnTabMember_Click" Background="#111" Foreground="#888" BorderThickness="0" Height="26" FontSize="10" FontWeight="Bold" Margin="2,0,0,0"/>
-            </UniformGrid>
-
-            <Border Grid.Row="1" Background="#111" CornerRadius="6" Padding="8,4" Margin="0,0,0,10" BorderBrush="#222" BorderThickness="1">
+            <Border Grid.Row="1" Background="#18FFFFFF" CornerRadius="12" Padding="10,6" Margin="0,0,0,10" BorderBrush="#28FFFFFF" BorderThickness="1">
                 <Grid>
-                    <TextBox x:Name="TxtSearch" Background="Transparent" Foreground="White" BorderThickness="0" CaretBrush="White" TextChanged="TxtSearch_TextChanged"/>
-                    <TextBlock IsHitTestVisible="False" Text="Search signal..." Foreground="#444" VerticalAlignment="Center" Margin="2,0,0,0">
+                    <TextBox x:Name="TxtSearch" Background="Transparent" Foreground="White" BorderThickness="0" CaretBrush="White" FontSize="11.5" VerticalContentAlignment="Center" TextChanged="TxtSearch_TextChanged"/>
+                    <TextBlock IsHitTestVisible="False" Text="Search vault..." Foreground="#788296" FontSize="11.5" VerticalAlignment="Center" Margin="2,0,0,0">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -123,25 +220,25 @@
                 </ListBox.ContextMenu>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Grid Margin="5,3">
+                        <Grid Margin="4,2">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <Grid Grid.Column="0" Width="34" Height="34" Margin="0,0,10,0" VerticalAlignment="Center">
-                                <Border Background="White" CornerRadius="6" BorderThickness="0,0,0,3" BorderBrush="{Binding AccentBrush}" Visibility="{Binding LogoVisibility}">
+                                <Border Background="White" CornerRadius="7" BorderThickness="0,0,0,3" BorderBrush="{Binding AccentBrush}" Visibility="{Binding LogoVisibility}">
                                     <Image Source="{Binding LogoSource}" Margin="3" Stretch="Uniform"/>
                                 </Border>
-                                <Border Background="{Binding AccentBrush}" CornerRadius="6" Visibility="{Binding InitialVisibility}">
+                                <Border Background="{Binding AccentBrush}" CornerRadius="7" Visibility="{Binding InitialVisibility}">
                                     <TextBlock Text="{Binding Initial}" Foreground="White" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Grid>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Name}" Foreground="#EEE" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{Binding Subtitle}" Foreground="#888" FontSize="9" FontFamily="Consolas" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                <TextBlock Text="{Binding Name}" Foreground="#F3F4F6" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Subtitle}" Foreground="#9CA3AF" FontSize="9.5" FontFamily="Consolas" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
                             </StackPanel>
-                            <TextBlock Grid.Column="2" Text="{Binding LockGlyph}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <TextBlock Grid.Column="2" Text="{Binding LockGlyph}" FontSize="12" VerticalAlignment="Center" Margin="10,0,2,0"/>
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -161,7 +258,7 @@
                 </ListBox.ContextMenu>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border Padding="10,8" CornerRadius="6" Background="{Binding BrandBrush}">
+                        <Border Padding="10,8" CornerRadius="8" Background="{Binding BrandBrush}">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
@@ -183,15 +280,15 @@
                 </ListBox.ItemTemplate>
             </ListBox>
 
-            <UniformGrid Grid.Row="3" Rows="1" Columns="5" Margin="0,10,0,5">
-                <Button Content="&#x2795;" Click="BtnAddNew_Click" Background="#112211" Foreground="#00AA00" BorderThickness="0" Height="30" Margin="0,0,2,0" ToolTip="Add New Credential"/>
-                <Button Content="&#x1F464;" Click="BtnCopyUser_Click" Background="#111" Foreground="#AAA" BorderThickness="0" Height="30" Margin="2,0,2,0" ToolTip="Copy Username"/>
-                <Button Content="&#x1F511;" Click="BtnCopyPass_Click" Background="#111" Foreground="#AAA" BorderThickness="0" Height="30" Margin="2,0,2,0" ToolTip="Copy Password"/>
-                <Button Content="&#x270E;" Click="BtnEdit_Click" Background="#111" Foreground="#AAA" BorderThickness="0" Height="30" Margin="2,0,2,0" ToolTip="Edit Entry"/>
-                <Button Content="&#x1F5D1;" Click="BtnDelete_Click" Background="#331111" Foreground="{DynamicResource Brush.Alert}" BorderThickness="0" Height="30" Margin="2,0,0,0" ToolTip="Delete Entry"/>
+            <UniformGrid Grid.Row="3" Rows="1" Columns="5" Margin="0,10,0,6">
+                <Button Content="&#x2795;" Click="BtnAddNew_Click" Style="{StaticResource Style.VaultPillButton}" Background="#283B82F6" BorderBrush="#553B82F6" Foreground="#93C5FD" Height="32" Margin="0,0,3,0" Padding="0" FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip="Add New Credential"/>
+                <Button Content="&#x1F464;" Click="BtnCopyUser_Click" Style="{StaticResource Style.VaultPillButton}" Height="32" Margin="2,0,2,0" Padding="0" FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip="Copy Username"/>
+                <Button Content="&#x1F511;" Click="BtnCopyPass_Click" Style="{StaticResource Style.VaultPillButton}" Height="32" Margin="2,0,2,0" Padding="0" FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip="Copy Password"/>
+                <Button Content="&#x270E;" Click="BtnEdit_Click" Style="{StaticResource Style.VaultPillButton}" Height="32" Margin="2,0,2,0" Padding="0" FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip="Edit Entry"/>
+                <Button Content="&#x1F5D1;" Click="BtnDelete_Click" Style="{StaticResource Style.VaultPillButton}" Background="#26EF4444" BorderBrush="#4DEF4444" Foreground="#FCA5A5" Height="32" Margin="3,0,0,0" Padding="0" FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip="Delete Entry"/>
             </UniformGrid>
 
-            <Grid Grid.Row="4" Margin="0,5,0,0">
+            <Grid Grid.Row="4" Margin="0,4,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -200,58 +297,61 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Button Grid.Row="0" Grid.Column="0" x:Name="BtnImportMain" Content="IMPORT" Click="BtnImport_Click" Style="{StaticResource Style_StealthButton}" Foreground="#888" FontSize="10" Margin="0,0,2,2"/>
-                <Button Grid.Row="0" Grid.Column="1" x:Name="BtnExportMain" Content="EXPORT" Click="BtnExport_Click" Style="{StaticResource Style_StealthButton}" Foreground="#888" FontSize="10" Margin="2,0,0,2"/>
-                <Button Grid.Row="1" Grid.Column="0" x:Name="BtnWipeMain" Content="WIPE + IMPORT" Click="BtnWipeImport_Click" Style="{StaticResource Style_StealthButton}" Foreground="#996633" FontSize="10" Margin="0,2,2,0"/>
-                <Button Grid.Row="1" Grid.Column="1" Content="LOCK" Click="BtnLockVault_Click" Style="{StaticResource Style_StealthButton}" Foreground="#663333" FontSize="10" Margin="2,2,0,0"/>
+                <Button Grid.Row="0" Grid.Column="0" x:Name="BtnImportMain" Content="IMPORT" Click="BtnImport_Click" Style="{StaticResource Style.VaultPillButton}" Foreground="#D1D5DB" FontSize="10" FontWeight="SemiBold" Height="28" Margin="0,0,3,3"/>
+                <Button Grid.Row="0" Grid.Column="1" x:Name="BtnExportMain" Content="EXPORT" Click="BtnExport_Click" Style="{StaticResource Style.VaultPillButton}" Foreground="#D1D5DB" FontSize="10" FontWeight="SemiBold" Height="28" Margin="3,0,0,3"/>
+                <Button Grid.Row="1" Grid.Column="0" x:Name="BtnWipeMain" Content="WIPE + IMPORT" Click="BtnWipeImport_Click" Style="{StaticResource Style.VaultPillButton}" Background="#22F59E0B" BorderBrush="#44F59E0B" Foreground="#FCD34D" FontSize="10" FontWeight="SemiBold" Height="28" Margin="0,3,3,0"/>
+                <Button Grid.Row="1" Grid.Column="1" Content="LOCK" Click="BtnLockVault_Click" Style="{StaticResource Style.VaultPillButton}" Background="#26EF4444" BorderBrush="#4DEF4444" Foreground="#FCA5A5" FontSize="10" FontWeight="SemiBold" Height="28" Margin="3,3,0,0"/>
             </Grid>
         </Grid>
 
-        <Grid x:Name="OverlayEdit" Background="#AA000000" Visibility="Collapsed">
-            <Border Background="#151515" BorderBrush="#333" BorderThickness="1" CornerRadius="8" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="12" Padding="16">
+        <Grid x:Name="OverlayEdit" Background="#990A0D14" Margin="0" Visibility="Collapsed">
+            <Border Background="#F012151E" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="14" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="12" Padding="18">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="6" Opacity="0.55"/>
+                </Border.Effect>
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <TextBlock x:Name="TxtOverlayHeader" Text="EDIT CREDENTIAL" Foreground="{DynamicResource Brush.Neon}" FontWeight="Bold" FontSize="10" Margin="0,0,0,15"/>
-                    
-                    <TextBlock Text="TITLE" Foreground="#555" FontSize="8" Margin="0,0,0,4"/>
-                    <TextBox x:Name="TxtEditTitle" Background="#222" Foreground="White" BorderThickness="0" Height="30" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,12"/>
+                    <StackPanel>
+                        <TextBlock x:Name="TxtOverlayHeader" Text="EDIT CREDENTIAL" Foreground="#60A5FA" FontWeight="Bold" FontSize="11" Margin="0,0,0,14"/>
 
-                    <TextBlock Text="SERVICE URL" Foreground="#555" FontSize="8" Margin="0,0,0,4"/>
-                    <TextBox x:Name="TxtEditUrl" Background="#222" Foreground="White" BorderThickness="0" Height="30" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,12"/>
-                    
-                    <TextBlock Text="USERNAME" Foreground="#555" FontSize="8" Margin="0,0,0,4"/>
-                    <TextBox x:Name="TxtEditUser" Background="#222" Foreground="White" BorderThickness="0" Height="30" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,12"/>
-                    
-                    <TextBlock Text="PASSWORD" Foreground="#555" FontSize="8" Margin="0,0,0,4"/>
-                    <TextBox x:Name="TxtEditPass" Background="#222" Foreground="White" BorderThickness="0" Height="30" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,20"/>
+                        <TextBlock Text="TITLE" Foreground="#9CA3AF" FontSize="9" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtEditTitle" Style="{StaticResource Style.VaultGlassInput}" Margin="0,0,0,12"/>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="CANCEL" Click="BtnCancelEdit_Click" Style="{StaticResource Style_StealthButton}" Height="35" Margin="0,0,5,0"/>
-                        <Button Grid.Column="1" Content="UPDATE" Click="BtnSaveEdit_Click" Background="{DynamicResource Brush.Neon}" Foreground="Black" FontWeight="Bold" Height="35" Margin="5,0,0,0">
-                            <Button.Template>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Button.Template>
-                        </Button>
-                    </Grid>
-                </StackPanel>
+                        <TextBlock Text="SERVICE URL" Foreground="#9CA3AF" FontSize="9" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtEditUrl" Style="{StaticResource Style.VaultGlassInput}" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="USERNAME" Foreground="#9CA3AF" FontSize="9" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtEditUser" Style="{StaticResource Style.VaultGlassInput}" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="PASSWORD" Foreground="#9CA3AF" FontSize="9" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtEditPass" Style="{StaticResource Style.VaultGlassInput}" Margin="0,0,0,18"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="CANCEL" Click="BtnCancelEdit_Click" Style="{StaticResource Style.VaultPillButton}" FontSize="10.5" FontWeight="SemiBold" Height="34" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Content="SAVE" Click="BtnSaveEdit_Click" Style="{StaticResource Style.VaultPillButton}" Background="#FF3B82F6" BorderBrush="#FF60A5FA" Foreground="White" FontSize="10.5" FontWeight="SemiBold" Height="34" Margin="5,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
                 </ScrollViewer>
             </Border>
         </Grid>
 
-        <Grid x:Name="OverlayLocked" Background="#0b0b0b" Visibility="Collapsed">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock Text="&#x1F512;" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,20" Opacity="0.3"/>
-                <TextBlock Text="VAULT ENCRYPTED" Foreground="#444" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
-                <Button Content="[ ACCESS SIGNAL ]" Click="BtnUnlock_Click" Style="{StaticResource Style_StealthButton}" Width="160" Height="40" Foreground="{DynamicResource Brush.Neon}"/>
-            </StackPanel>
+        <Grid x:Name="OverlayLocked" Background="#990A0D14" Margin="0" Visibility="Collapsed">
+            <Border Background="#F012151E" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="14" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="16" Padding="24,28">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="6" Opacity="0.55"/>
+                </Border.Effect>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Border Width="64" Height="64" CornerRadius="18" Background="#16FFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" HorizontalAlignment="Center" Margin="0,0,0,16">
+                        <TextBlock Text="&#x1F512;" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="VAULT ENCRYPTED" Foreground="#E5E7EB" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                    <TextBlock Text="Unlock to access saved logins and cards" Foreground="#9CA3AF" FontSize="10.5" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,22"/>
+                    <Button Content="UNLOCK VAULT" Click="BtnUnlock_Click" Style="{StaticResource Style.VaultPillButton}" Background="#FF3B82F6" BorderBrush="#FF60A5FA" Foreground="White" FontSize="11" FontWeight="SemiBold" Width="168" Height="36"/>
+                </StackPanel>
+            </Border>
         </Grid>
     </Grid>
 </UserControl>

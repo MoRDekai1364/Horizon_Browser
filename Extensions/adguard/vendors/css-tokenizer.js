@@ -1,9 +1,8 @@
 "use strict";
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["733"], {
-83747(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/@adguard+css-tokenizer@1.2.0/node_modules/@adguard/css-tokenizer/dist/csstokenizer.mjs"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 __webpack_require__.d(__webpack_exports__, {
   bZ: () => (getFormattedTokenName),
-  f0: () => (decodeIdent),
   jz: () => (tokenizeExtended),
   ks: () => (TokenType),
   y0: () => (hasToken)
@@ -1792,7 +1791,7 @@ const hasToken = (raw, tokens, tokenizer = tokenizeExtended) => {
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(83747));
+var __webpack_exports__ = (__webpack_exec__("./node_modules/.pnpm/@adguard+css-tokenizer@1.2.0/node_modules/@adguard/css-tokenizer/dist/csstokenizer.mjs"));
 
 }
 ]);

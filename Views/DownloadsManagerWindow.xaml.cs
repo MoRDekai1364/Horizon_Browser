@@ -85,6 +85,7 @@ public partial class DownloadsManagerWindow : Window
             ? initialPath
             : SettingsService.Current.DownloadsPath;
         InitializeComponent();
+        FullscreenGlassHelper.Attach(this, GlassBackdropHost);
 
         DownloadsBridge.Updated += OnDownloadsUpdated;
         Closed += (_, _) => DownloadsBridge.Updated -= OnDownloadsUpdated;

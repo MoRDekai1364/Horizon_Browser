@@ -125,21 +125,26 @@
                     SelectionChanged="TabsMain_SelectionChanged">
             <TabControl.Resources>
                 <Style TargetType="TabItem">
-                    <Setter Property="FontSize" Value="16.5"/>
+                    <Setter Property="FontSize" Value="15"/>
                     <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="Cursor" Value="Hand"/>
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="TabItem">
-                                <Border x:Name="TabBorder" Background="Transparent" CornerRadius="4"
-                                        Padding="12,6" Margin="0,0,4,0">
+                                <Border x:Name="TabBorder" Background="#16FFFFFF" BorderBrush="#25FFFFFF" BorderThickness="1" CornerRadius="8"
+                                        Padding="12,6" Margin="0,0,6,0">
                                     <ContentPresenter x:Name="TabHeaderContent" ContentSource="Header"
                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                      TextElement.Foreground="{DynamicResource Brush_SoftText}"/>
+                                                      TextElement.Foreground="#D1D5DB"/>
                                 </Border>
                                 <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="TabBorder" Property="Background" Value="#22FFFFFF"/>
+                                    </Trigger>
                                     <Trigger Property="IsSelected" Value="True">
-                                        <Setter TargetName="TabBorder" Property="Background" Value="{StaticResource Brush_Accent}"/>
-                                        <Setter TargetName="TabHeaderContent" Property="TextElement.Foreground" Value="Black"/>
+                                        <Setter TargetName="TabBorder" Property="Background" Value="#283B82F6"/>
+                                        <Setter TargetName="TabBorder" Property="BorderBrush" Value="#553B82F6"/>
+                                        <Setter TargetName="TabHeaderContent" Property="TextElement.Foreground" Value="White"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -169,37 +174,23 @@
                         <Grid>
     <TextBlock Text="Home Page" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center"/>
     <Button x:Name="BtnFeedback" Content="Feedback" Click="BtnFeedback_Click"
+            Style="{StaticResource Style_GlassPillButtonWarning}"
             HorizontalAlignment="Right" VerticalAlignment="Center"
-            Height="20" Margin="0,-4,0,-4" Padding="12,0"
-            FontSize="11" FontWeight="Bold" Foreground="Black" Cursor="Hand"
+            Height="22" Margin="0,-4,0,-4" Padding="12,0"
+            FontSize="11" FontWeight="Bold"
             local:SearchIndex.Label="Feedback" local:SearchIndex.Description="Open the feedback form to report a bug or suggest an improvement."
-            ToolTip="Send feedback about Horizon Browser">
-        <Button.Template>
-            <ControlTemplate TargetType="Button">
-                <Border x:Name="Bd" Background="#FFD600" CornerRadius="10" Padding="{TemplateBinding Padding}">
-                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                </Border>
-                <ControlTemplate.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter TargetName="Bd" Property="Background" Value="#FFEA4D"/>
-                    </Trigger>
-                    <Trigger Property="IsPressed" Value="True">
-                        <Setter TargetName="Bd" Property="Background" Value="#E6BF00"/>
-                    </Trigger>
-                </ControlTemplate.Triggers>
-            </ControlTemplate>
-        </Button.Template>
-    </Button>
+            ToolTip="Send feedback about Horizon Browser"/>
 </Grid>
-                        <TextBox x:Name="TxtHome" Height="30" Margin="0,5,0,8" Background="#222" Foreground="White" BorderThickness="0"
+                        <TextBox x:Name="TxtHome" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5,0,8"
                                  local:SearchIndex.Label="Home Page" local:SearchIndex.Description="The URL that loads when you open a new tab or the browser starts."
                                  ToolTip="The URL that loads when you open a new tab or the browser starts."/>
-                        <Button x:Name="BtnResetHome" Content="Reset to default (horizon://home)" HorizontalAlignment="Left" Padding="10,3" Margin="0,0,0,15"
+                        <Button x:Name="BtnResetHome" Content="Reset to default (horizon://home)"
+                                Style="{StaticResource Style_GlassPillButton}" HorizontalAlignment="Left" Height="28" Padding="10,3" Margin="0,0,0,15"
                                 local:SearchIndex.Label="Reset Home Page" local:SearchIndex.Description="Restore the home page to the built-in horizon://home."
                                 Click="BtnResetHome_Click"/>
                         
                         <TextBlock Text="Search Engine" Foreground="{StaticResource Brush_Text}"/>
-                        <ComboBox x:Name="CboSearch" Height="30" Margin="0,5,0,5"
+                        <ComboBox x:Name="CboSearch" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,5,0,5"
                                   local:SearchIndex.Label="Search Engine" local:SearchIndex.Description="The search provider used when entering non-URL text in the address bar."
                                   SelectionChanged="CboSearch_SelectionChanged"
                                   ToolTip="The search provider used when entering non-URL text in the address bar.">
@@ -213,14 +204,14 @@
                         </ComboBox>
                         <StackPanel x:Name="PanelCustomSearch" Visibility="Collapsed" Margin="0,0,0,5">
                             <TextBlock Text="Custom search URL (use {query} as placeholder):" Foreground="#888" FontSize="11" Margin="0,0,0,3"/>
-                            <TextBox x:Name="TxtCustomSearchUrl" Height="30" Background="#222" Foreground="White"
-                                     BorderThickness="0" Padding="8,5"
+                            <TextBox x:Name="TxtCustomSearchUrl" Style="{StaticResource Style_GlassInput}" Height="30"
+                                     Padding="8,5"
                                      ToolTip="e.g. https://example.com/search?q={query}"/>
                         </StackPanel>
                         <TextBlock Text=" " Margin="0,0,0,10"/>
 
                         <TextBlock Text="Default Google Account" Foreground="{StaticResource Brush_Text}"/>
-                        <ComboBox x:Name="CboDefaultGoogleAccount" Height="30" Margin="0,5,0,5"
+                        <ComboBox x:Name="CboDefaultGoogleAccount" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,5,0,5"
                                   local:SearchIndex.Label="Default Google Account" local:SearchIndex.Description="The Google account used by default on google.com pages."
                                   ToolTip="The Google account used by default on google.com pages."/>
                         <TextBlock x:Name="TblDefaultGoogleAccountHint" Text="No Google accounts detected. Visit google.com while logged in to populate this list."
@@ -253,18 +244,17 @@
                         <StackPanel Orientation="Horizontal">
                             <Button Content="BACKUP &amp; RESTORE" Click="BtnBackupUpdate_Click" 
                                     local:SearchIndex.Label="Backup &amp; Restore" local:SearchIndex.Description="Opens the native Backup &amp; Restore Manager to snapshot and restore your profile and settings."
-                                    Style="{StaticResource Style_StealthButton}" 
+                                    Style="{StaticResource Style_GlassPillButton}" 
                                     Height="35" HorizontalAlignment="Left" Width="200"
                                     ToolTip="Opens the native Backup &amp; Restore Manager to snapshot and restore your profile and settings."/>
                             <Button x:Name="BtnCheckForUpdates" Content="CHECK FOR UPDATES" Click="BtnCheckForUpdates_Click" 
                                     local:SearchIndex.Label="Check for Updates" local:SearchIndex.Description="Checks GitHub for a newer release matching your current update channel."
-                                    Style="{StaticResource Style_StealthButton}" 
+                                    Style="{StaticResource Style_GlassPillButtonAccent}" 
                                     Height="35" HorizontalAlignment="Left" Width="200" Margin="10,0,0,0"
                                     ToolTip="Checks GitHub for a newer release matching your current update channel."/>
                             <Button x:Name="BtnDetectedInstallations" Content="EXISTING INSTALLS" Click="BtnDetectedInstallations_Click" 
                                     local:SearchIndex.Label="Existing Installations" local:SearchIndex.Description="Opens detected existing Horizon installations dialog to review and migrate data."
-                                    Style="{StaticResource Style_StealthButton}" 
-                                    BorderBrush="#FFB800" Foreground="#FFB800"
+                                    Style="{StaticResource Style_GlassPillButtonWarning}" 
                                     Height="35" HorizontalAlignment="Left" Width="200" Margin="10,0,0,0"
                                     Visibility="Collapsed"
                                     ToolTip="Detected other Horizon Browser installations on your computer. Click to review and migrate profile data."/>
@@ -274,7 +264,7 @@
                                   ToolTip="Checks GitHub for updates in the background when Horizon starts. No popup unless an update is found."/>
                         <StackPanel Orientation="Horizontal" Margin="16,4,0,5">
                             <TextBlock Text="Check frequency:" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <ComboBox x:Name="CboUpdateFrequency" Width="200" Height="26" SelectionChanged="CboUpdateFrequency_SelectionChanged">
+                            <ComboBox x:Name="CboUpdateFrequency" Style="{StaticResource PillComboBoxStyle}" Width="200" Height="28" SelectionChanged="CboUpdateFrequency_SelectionChanged">
                                 <ComboBoxItem Content="Daily (Once a day)" Tag="Daily"/>
                                 <ComboBoxItem Content="Weekly (Once a week - Default)" Tag="Weekly"/>
                                 <ComboBoxItem Content="Monthly (Once a month)" Tag="Monthly"/>
@@ -286,16 +276,16 @@
                                   ToolTip="Downloads the matching update to your Downloads folder automatically. Requires silent check to be enabled."/>
                         <StackPanel Orientation="Horizontal" Margin="16,4,0,5">
                             <TextBlock Text="Target install directory:" Foreground="{StaticResource Brush_Text}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <TextBox x:Name="TxtAutoInstallDir" Width="260" Height="26" VerticalContentAlignment="Center" Background="#141B2B" Foreground="#00D9FF" BorderBrush="#2A3855" IsReadOnly="True" ToolTip="Directory where Horizon updates will be auto-installed."/>
-                            <Button Content="CHANGE" Click="BtnChangeInstallDir_Click" Style="{StaticResource Style_StealthButton}" Height="26" Padding="8,0" Margin="6,0,0,0" ToolTip="Select a custom target install directory"/>
-                            <Button Content="RESET" Click="BtnResetInstallDir_Click" Style="{StaticResource Style_StealthButton}" Height="26" Padding="8,0" Margin="4,0,0,0" ToolTip="Reset to auto-detected default directory"/>
+                            <TextBox x:Name="TxtAutoInstallDir" Style="{StaticResource Style_GlassInput}" Width="260" Height="28" Foreground="#93C5FD" IsReadOnly="True" ToolTip="Directory where Horizon updates will be auto-installed."/>
+                            <Button Content="CHANGE" Click="BtnChangeInstallDir_Click" Style="{StaticResource Style_GlassPillButton}" Height="28" Padding="8,0" Margin="6,0,0,0" ToolTip="Select a custom target install directory"/>
+                            <Button Content="RESET" Click="BtnResetInstallDir_Click" Style="{StaticResource Style_GlassPillButton}" Height="28" Padding="8,0" Margin="4,0,0,0" ToolTip="Reset to auto-detected default directory"/>
                         </StackPanel>
 
                         <TextBlock Text="PDF" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,15,0,5"/>
                         <TextBlock Text="Reset the remembered choice for how PDFs are opened." Foreground="#AAA" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,6"/>
                         <Button Content="RESET PDF OPEN PREFERENCE" Click="BtnResetPdfPref_Click"
                                 local:SearchIndex.Label="Reset PDF Open Preference" local:SearchIndex.Description="Clears the saved choice so you are asked again next time a PDF is opened."
-                                Style="{StaticResource Style_StealthButton}"
+                                Style="{StaticResource Style_GlassPillButton}"
                                 Height="35" HorizontalAlignment="Left" MinWidth="240" Padding="14,0"
                                 ToolTip="Clears the saved choice so you are asked again next time a PDF is opened."/>
 
@@ -303,23 +293,9 @@
                         <TextBlock Text="Register Horizon with Windows so it appears in Default Apps settings." Foreground="#AAA" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,6"/>
                         <Button Content="&#x1F310;  SET AS DEFAULT BROWSER" Click="BtnSetDefaultBrowser_Click"
                                 local:SearchIndex.Label="Set as Default Browser" local:SearchIndex.Description="Registers Horizon in the Windows registry and opens Default Apps settings."
-                                Background="#0D1A0D" Foreground="#00FF00"
-                                BorderBrush="#005500" BorderThickness="1"
-                                Height="35" HorizontalAlignment="Left" MinWidth="230" Padding="14,0" Cursor="Hand"
-                                ToolTip="Registers Horizon in the Windows registry and opens Default Apps settings.">
-                            <Button.Template>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" TextElement.FontWeight="Bold"/>
-                                    </Border>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Background" Value="#1A331A"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Button.Template>
-                        </Button>
+                                Style="{StaticResource Style_GlassPillButtonPrimary}"
+                                Height="35" HorizontalAlignment="Left" MinWidth="230" Padding="14,0"
+                                ToolTip="Registers Horizon in the Windows registry and opens Default Apps settings."/>
                         <Rectangle Height="1" Fill="#333" Margin="0,20,0,10"/>
                         <TextBlock Text="VPN" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,5,0,5"/>
                         <TextBlock Text="Routes browser traffic through a local relay to your chosen server. Other apps on this PC are not covered. Servers are stored encrypted for your Windows user."
@@ -345,10 +321,10 @@
                                   Foreground="{StaticResource Brush_Text}" Margin="0,5"
                                   local:SearchIndex.Label="VPN WebRTC Leak Protection" local:SearchIndex.Description="Prevents WebRTC from exposing your real IP outside the VPN. Restart required."/>
                         <TextBlock Text="Bypass list (semicolon separated; these hosts skip the VPN):" Foreground="{StaticResource Brush_Text}" Margin="0,10,0,4"/>
-                        <TextBox x:Name="TxtVpnBypass" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,0,0,10"
+                        <TextBox x:Name="TxtVpnBypass" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,0,0,10"
                                  ToolTip="Example: localhost;127.0.0.1;&lt;local&gt;;*.example.com"/>
 
-                        <Button x:Name="BtnOpenVpnControlCenter" Content="Open Full Control Center" HorizontalAlignment="Left" Padding="10,4" Margin="0,4,0,10" Click="BtnOpenVpnControlCenter_Click"/>
+                        <Button x:Name="BtnOpenVpnControlCenter" Content="Open Full Control Center" Style="{StaticResource Style_GlassPillButtonAccent}" HorizontalAlignment="Left" Height="30" Padding="12,4" Margin="0,4,0,10" Click="BtnOpenVpnControlCenter_Click"/>
 
                         <TextBlock Text="Quick Connect by Country" Foreground="{StaticResource Brush_Text}" FontWeight="Bold" Margin="0,5,0,4"/>
                         <Grid Margin="0,0,0,8">
@@ -356,13 +332,13 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="110"/>
                             </Grid.ColumnDefinitions>
-                            <ComboBox x:Name="CboVpnCountryPicker" Grid.Column="0" Height="28" Background="#222" Foreground="White" BorderThickness="0" Margin="0,0,8,0"
+                            <ComboBox x:Name="CboVpnCountryPicker" Style="{StaticResource PillComboBoxStyle}" Grid.Column="0" Height="28" Margin="0,0,8,0"
                                       local:SearchIndex.Label="VPN Quick Connect Country" local:SearchIndex.Description="Pick a country and connect to a matching saved server."/>
-                            <Button x:Name="BtnVpnQuickConnect" Grid.Column="1" Content="Connect" Height="28" Click="BtnVpnQuickConnect_Click"/>
+                            <Button x:Name="BtnVpnQuickConnect" Style="{StaticResource Style_GlassPillButtonPrimary}" Grid.Column="1" Content="Connect" Height="28" Click="BtnVpnQuickConnect_Click"/>
                         </Grid>
 
                         <TextBlock Text="Country Lookup" Foreground="{StaticResource Brush_Text}" FontWeight="Bold" Margin="0,10,0,4"/>
-                        <ComboBox x:Name="CboGeoLookupMode" Height="28" Background="#222" Foreground="White" BorderThickness="0" Margin="0,0,0,4"
+                        <ComboBox x:Name="CboGeoLookupMode" Style="{StaticResource PillComboBoxStyle}" Height="28" Margin="0,0,0,4"
                                   local:SearchIndex.Label="Geo Lookup Mode" local:SearchIndex.Description="Chooses how server countries are detected: offline database or live API.">
                             <ComboBoxItem Content="Local (offline database, default)" Tag="Local"/>
                             <ComboBoxItem Content="Api (online, on-demand)" Tag="Api"/>
@@ -385,11 +361,11 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="0,0,10,0">
                                 <TextBlock Text="Name" Foreground="#AAA" FontSize="11" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtVpnName" Height="28" Background="#222" Foreground="White" BorderThickness="0"/>
+                                <TextBox x:Name="TxtVpnName" Style="{StaticResource Style_GlassInput}" Height="28"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Type" Foreground="#AAA" FontSize="11" Margin="0,0,0,2"/>
-                                <ComboBox x:Name="CboVpnType" Height="28">
+                                <ComboBox x:Name="CboVpnType" Style="{StaticResource PillComboBoxStyle}" Height="28">
                                     <ComboBoxItem Content="SOCKS5" Tag="Socks5"/>
                                     <ComboBoxItem Content="HTTP proxy" Tag="Http"/>
                                 </ComboBox>
@@ -402,11 +378,11 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="0,0,10,0">
                                 <TextBlock Text="Host (name or IP, no scheme or port)" Foreground="#AAA" FontSize="11" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtVpnHost" Height="28" Background="#222" Foreground="White" BorderThickness="0"/>
+                                <TextBox x:Name="TxtVpnHost" Style="{StaticResource Style_GlassInput}" Height="28"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Port" Foreground="#AAA" FontSize="11" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtVpnPort" Height="28" Background="#222" Foreground="White" BorderThickness="0"/>
+                                <TextBox x:Name="TxtVpnPort" Style="{StaticResource Style_GlassInput}" Height="28"/>
                             </StackPanel>
                         </Grid>
                         <Grid Margin="0,0,0,6">
@@ -416,7 +392,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Country (2-letter code)" Foreground="#AAA" FontSize="11" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtVpnCountry" Height="28" MaxLength="2" CharacterCasing="Upper" Background="#222" Foreground="White" BorderThickness="0"
+                                <TextBox x:Name="TxtVpnCountry" Style="{StaticResource Style_GlassInput}" Height="28" MaxLength="2" CharacterCasing="Upper"
                                          ToolTip="Optional. ISO 3166-1 alpha-2 code, e.g. DE, US, NL."/>
                             </StackPanel>
                         </Grid>
@@ -427,7 +403,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="0,0,10,0">
                                 <TextBlock Text="Username (optional)" Foreground="#AAA" FontSize="11" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtVpnUser" Height="28" Background="#222" Foreground="White" BorderThickness="0"/>
+                                <TextBox x:Name="TxtVpnUser" Style="{StaticResource Style_GlassInput}" Height="28"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Password (optional)" Foreground="#AAA" FontSize="11" Margin="0,0,0,2"/>
@@ -436,13 +412,13 @@
                         </Grid>
 
                         <WrapPanel Margin="0,0,0,6">
-                            <Button Content="NEW" Click="BtnVpnNew_Click" Style="{StaticResource Style_StealthButton}" Width="80" Height="30" Margin="0,0,6,6"/>
-                            <Button Content="SAVE SERVER" Click="BtnVpnSaveServer_Click" Style="{StaticResource Style_StealthButton}" Width="110" Height="30" Margin="0,0,6,6"/>
-                            <Button x:Name="BtnVpnTest" Content="TEST" Click="BtnVpnTest_Click" Style="{StaticResource Style_StealthButton}" Width="80" Height="30" Margin="0,0,6,6"
+                            <Button Content="NEW" Click="BtnVpnNew_Click" Style="{StaticResource Style_GlassPillButton}" Width="80" Height="30" Margin="0,0,6,6"/>
+                            <Button Content="SAVE SERVER" Click="BtnVpnSaveServer_Click" Style="{StaticResource Style_GlassPillButtonAccent}" Width="110" Height="30" Margin="0,0,6,6"/>
+                            <Button x:Name="BtnVpnTest" Content="TEST" Click="BtnVpnTest_Click" Style="{StaticResource Style_GlassPillButton}" Width="80" Height="30" Margin="0,0,6,6"
                                     ToolTip="Connects through this server and shows the exit IP. Does not need saving first."/>
-                            <Button Content="USE THIS SERVER" Click="BtnVpnUse_Click" Style="{StaticResource Style_StealthButton}" Width="130" Height="30" Margin="0,0,6,6"
+                            <Button Content="USE THIS SERVER" Click="BtnVpnUse_Click" Style="{StaticResource Style_GlassPillButtonPrimary}" Width="130" Height="30" Margin="0,0,6,6"
                                     ToolTip="Marks the saved server as active. Press the main SAVE button to apply."/>
-                            <Button Content="DELETE" Click="BtnVpnDelete_Click" Style="{StaticResource Style_StealthButton}" Width="80" Height="30" Margin="0,0,6,6"/>
+                            <Button Content="DELETE" Click="BtnVpnDelete_Click" Style="{StaticResource Style_GlassPillButtonDanger}" Width="80" Height="30" Margin="0,0,6,6"/>
                         </WrapPanel>
                         <TextBlock x:Name="TxtVpnStatus" Foreground="#AAA" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,6"/>
                         <TextBlock Text="Free public proxies can log or alter your traffic. Only use servers you trust."
@@ -455,7 +431,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
                     <StackPanel Margin="10,10,20,10">
                         <TextBlock Text="Theme" Foreground="{StaticResource Brush_Text}"/>
-                        <ComboBox x:Name="CboTheme" Height="30" Margin="0,5,0,15"
+                        <ComboBox x:Name="CboTheme" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,5,0,15"
                                   local:SearchIndex.Label="Theme" local:SearchIndex.Description="Select the visual style of the browser interface."
                                   ToolTip="Select the visual style of the browser interface.">
                             <ComboBoxItem Content="Horizon (Dark)" Tag="Horizon"/>
@@ -465,7 +441,7 @@
 
                         <TextBlock Text="Tab Title Display" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,10,0,5"/>
                         <TextBlock Text="Controls what is shown on each tab label." Foreground="#AAA" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                        <ComboBox x:Name="CboTabTitleMode" Height="30" Margin="0,0,0,6"
+                        <ComboBox x:Name="CboTabTitleMode" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,6"
                                   local:SearchIndex.Label="Tab Title Display" local:SearchIndex.Description="Full Title shows the complete page title. Domain Only shows just the domain name."
                                   ToolTip="Full Title shows the complete page title. Domain Only shows just the domain name (e.g. youtube.com).">
                             <ComboBoxItem Content="Full Title"   Tag="Full"/>
@@ -478,9 +454,37 @@
                                   Foreground="{StaticResource Brush_Text}" Margin="0,0,0,10"
                                   ToolTip="On by default. Applies the next time the tab bar re-lays out (resize, open or close a tab)."/>
 
+                        <TextBlock Text="Pinned Tabs Behavior" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBlock Text="Controls how pinned tabs are displayed and stacked in the header." Foreground="#AAA" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="CboPinnedTabMode" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,6"
+                                  SelectionChanged="CboPinnedTabMode_SelectionChanged"
+                                  local:SearchIndex.Label="Pinned Tabs Behavior" local:SearchIndex.Description="Choose between hybrid floating preview with threshold stacking, floating preview only, always stacking in a toolbar button, or legacy inline expand.">
+                            <ComboBoxItem Content="Hybrid (Floating preview, stack at threshold)" Tag="Hybrid"/>
+                            <ComboBoxItem Content="Floating Preview Only (Stationary pinned icons)" Tag="FloatingTooltipOnly"/>
+                            <ComboBoxItem Content="Always Stack in Toolbar Button" Tag="AlwaysStackButton"/>
+                            <ComboBoxItem Content="Inline Expand on Hover (Legacy)" Tag="InlineExpand"/>
+                        </ComboBox>
+                        <TextBlock Text="Stack Threshold (Hybrid Mode)" Foreground="#AAA" FontSize="11" Margin="0,2,0,4"/>
+                        <ComboBox x:Name="CboPinnedTabThreshold" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,10"
+                                  local:SearchIndex.Label="Pinned Tabs Stack Threshold" local:SearchIndex.Description="Number of pinned tabs before they stack into the toolbar button in Hybrid mode.">
+                            <ComboBoxItem Content="2" Tag="2"/>
+                            <ComboBoxItem Content="3" Tag="3"/>
+                            <ComboBoxItem Content="4" Tag="4"/>
+                            <ComboBoxItem Content="5" Tag="5"/>
+                            <ComboBoxItem Content="6" Tag="6"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Tab Hover Preview" Foreground="#AAA" FontSize="11" Margin="0,2,0,4"/>
+                        <ComboBox x:Name="CboTabPreviewMode" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,10"
+                                  local:SearchIndex.Label="Tab Hover Preview" local:SearchIndex.Description="Choose whether hovering a tab shows a page snapshot card, a text-only card, or nothing.">
+                            <ComboBoxItem Content="Page snapshot + title (default)" Tag="Snapshot"/>
+                            <ComboBoxItem Content="Text only (title and domain)" Tag="TextOnly"/>
+                            <ComboBoxItem Content="Off" Tag="Off"/>
+                        </ComboBox>
+
                         <TextBlock Text="Split View" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,10,0,5"/>
                         <TextBlock Text="How the second tab is chosen when you start a split (Ctrl + Shift + S)." Foreground="#AAA" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                        <ComboBox x:Name="CboSplitPickMode" Height="30" Margin="0,0,0,10"
+                        <ComboBox x:Name="CboSplitPickMode" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,10"
                                   local:SearchIndex.Label="Split View" local:SearchIndex.Description="Choose between picking the second tab from a list of thumbnails or automatically using the most recently used tab."
                                   Foreground="{StaticResource Brush_Text}">
                             <ComboBoxItem Content="Pick from a list (like Windows 11 Snap Assist)" Tag="1"/>
@@ -500,7 +504,7 @@
 
                         <TextBlock Text="Visualizer Color Scheme" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,10,0,5"/>
                         <TextBlock Text="Source used for tab colors when media is playing." Foreground="#AAA" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                        <ComboBox x:Name="CboVisualizerScheme" Height="30" Margin="0,0,0,6"
+                        <ComboBox x:Name="CboVisualizerScheme" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,6"
                                   local:SearchIndex.Label="Visualizer Color Scheme" local:SearchIndex.Description="Favicon uses the website's icon. Thumbnail dynamically extracts colors from the active video."
                                   ToolTip="Favicon uses the website's icon. Thumbnail dynamically extracts colors from the active video.">
                             <ComboBoxItem Content="Website Favicon" Tag="Favicon"/>
@@ -565,7 +569,7 @@
                                   ToolTip="Plays a video from start_videos\ before the browser window opens. Click, Esc, Space or Enter skips it."/>
 
                         <Button x:Name="BtnManageMedia" Content="Manage Wallpapers &amp; Startup Video..." HorizontalAlignment="Left"
-                                Padding="10,4" Margin="0,2,0,6" Click="BtnManageMedia_Click"/>
+                                Style="{StaticResource Style_GlassPillButton}" Height="30" Padding="12,4" Margin="0,2,0,6" Click="BtnManageMedia_Click"/>
                         <StackPanel x:Name="PnlStartupVideoOptions" Margin="18,4,0,0" Visibility="Collapsed">
                             <Grid Margin="0,0,0,6">
                                 <Grid.ColumnDefinitions>
@@ -573,10 +577,12 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Button x:Name="BtnOpenVideosFolder" Grid.Column="0" Content="Open Videos Folder"
-                                        HorizontalAlignment="Left" Padding="10,4" Margin="0,0,8,0"
+                                        Style="{StaticResource Style_GlassPillButton}"
+                                        HorizontalAlignment="Left" Height="28" Padding="10,4" Margin="0,0,8,0"
                                         Click="BtnOpenVideosFolder_Click"/>
                                 <Button x:Name="BtnChangeStartupVideo" Grid.Column="1" Content="Add Video..."
-                                        HorizontalAlignment="Left" Padding="10,4"
+                                        Style="{StaticResource Style_GlassPillButtonAccent}"
+                                        HorizontalAlignment="Left" Height="28" Padding="10,4"
                                         Click="BtnChangeStartupVideo_Click"/>
                             </Grid>
 
@@ -584,7 +590,7 @@
                             <RadioButton x:Name="RbVideoModeFixed" Content="Fixed video" GroupName="StartupVideoMode"
                                          Foreground="{StaticResource Brush_Text}" Margin="0,0,0,4"
                                          Checked="VideoMode_Changed"/>
-                            <ComboBox x:Name="CboStartupVideoFile" Margin="18,0,0,8" Width="260" HorizontalAlignment="Left"
+                            <ComboBox x:Name="CboStartupVideoFile" Style="{StaticResource PillComboBoxStyle}" Margin="18,0,0,8" Width="260" Height="28" HorizontalAlignment="Left"
                                       SelectionChanged="CboStartupVideoFile_SelectionChanged"/>
 
                             <RadioButton x:Name="RbVideoModeRandom" Content="Random video every launch" GroupName="StartupVideoMode"
@@ -605,7 +611,7 @@
                             </ListBox>
 
                             <TextBlock Text="Custom selection order" Foreground="{StaticResource Brush_Text}" FontSize="11" Margin="18,0,0,2"/>
-                            <ComboBox x:Name="CboVideoPlayOrder" Margin="18,0,0,0" Width="150" HorizontalAlignment="Left"
+                            <ComboBox x:Name="CboVideoPlayOrder" Style="{StaticResource PillComboBoxStyle}" Margin="18,0,0,0" Width="150" Height="28" HorizontalAlignment="Left"
                                       SelectionChanged="CboVideoPlayOrder_SelectionChanged">
                                 <ComboBoxItem Content="Sequential" Tag="Sequential"/>
                                 <ComboBoxItem Content="Random" Tag="Random"/>
@@ -619,7 +625,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
                     <StackPanel Margin="10,10,20,10">
                         <TextBlock Text="Homepage configuration lives in its own settings window." Foreground="{StaticResource Brush_Text}" Margin="0,10,0,10"/>
-                        <Button x:Name="BtnOpenHomepageSettings" Content="Open Homepage Settings" HorizontalAlignment="Left" Padding="10,4"
+                        <Button x:Name="BtnOpenHomepageSettings" Content="Open Homepage Settings" Style="{StaticResource Style_GlassPillButtonAccent}" HorizontalAlignment="Left" Height="32" Padding="14,4"
                                 local:SearchIndex.Label="Homepage Settings" local:SearchIndex.Description="Open the dedicated Homepage configuration window."
                                 Click="BtnOpenHomepageSettings_Click"/>
                     </StackPanel>
@@ -642,7 +648,7 @@
                         <TextBlock Text="Browser Interface Language" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,5,0,5"/>
                         <TextBlock Text="Select the visual display language for Horizon Browser (menus, dialogs, homepage, settings)." 
                                    Foreground="#AAA" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,8"/>
-                        <ComboBox x:Name="CboAppLanguage" Height="30" Margin="0,0,0,5"
+                        <ComboBox x:Name="CboAppLanguage" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,5"
                                   ToolTip="Changes the browser user interface language immediately."/>
 
                         <Rectangle Height="1" Fill="#333" Margin="0,10"/>
@@ -653,7 +659,7 @@
                                   Foreground="{StaticResource Brush_Text}" Margin="0,5"
                                   ToolTip="Each tab independently tracks its language setting."/>
                         <TextBlock Text="Default language for new tabs:" Foreground="{StaticResource Brush_Text}" Margin="0,10,0,4"/>
-                        <ComboBox x:Name="CboDefaultLanguage" Height="30" Margin="0,0,0,5"
+                        <ComboBox x:Name="CboDefaultLanguage" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,5"
                                   ToolTip="Language applied to new tabs. Individual tabs can override this via right-click.">
                             <ComboBoxItem Content="Български"  Tag="bg"/>
                             <ComboBoxItem Content="English"    Tag="en"/>
@@ -693,7 +699,7 @@
                         <TextBlock Text="Tab Switcher (Ctrl + Tab)" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,5,0,5"/>
                         <TextBlock Text="Which tab Ctrl+Tab selects first. Shift+Ctrl+Tab goes the opposite direction."
                                    Foreground="#AAA" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,8"/>
-                        <ComboBox x:Name="CboTabSwitcherOrder" Height="30" Margin="0,0,0,5">
+                        <ComboBox x:Name="CboTabSwitcherOrder" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,5">
                             <ComboBoxItem Content="Most recently used tab" Tag="0"/>
                             <ComboBoxItem Content="Next tab in tab-bar order" Tag="1"/>
                         </ComboBox>
@@ -714,7 +720,7 @@
                         <CheckBox x:Name="ChkWebAppOffer" Content="Ask what to do when a link leaves a Web App's site" Foreground="{StaticResource Brush_Text}" Margin="0,10"
                                   ToolTip="Shows a bar offering to stay in the window, open in Horizon, or open in your default browser. Turn off to always use the default action below."/>
                         <TextBlock Text="Default action when asking is off" Foreground="{StaticResource Brush_Text}" Margin="0,6,0,0"/>
-                        <ComboBox x:Name="CboWebAppDefault" Height="30" Margin="0,5,0,5"
+                        <ComboBox x:Name="CboWebAppDefault" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,5,0,5"
                                   ToolTip="Used when a link leaves a Web App's site and the question is turned off.">
                             <ComboBoxItem Content="Stay in the window" Tag="0"/>
                             <ComboBoxItem Content="Open in Horizon" Tag="1"/>
@@ -735,14 +741,14 @@
                         </ListBox>
                         <DockPanel Margin="0,8,0,0">
                             <Button x:Name="BtnWebAppRename" DockPanel.Dock="Right" Content="Rename" Width="90" Height="28" Margin="8,0,0,0"
-                                    Style="{StaticResource Style_StealthButton}" Click="BtnWebAppRename_Click"/>
-                            <TextBox x:Name="TxtWebAppName" Height="28" VerticalContentAlignment="Center" MaxLength="40"/>
+                                    Style="{StaticResource Style_GlassPillButton}" Click="BtnWebAppRename_Click"/>
+                            <TextBox x:Name="TxtWebAppName" Style="{StaticResource Style_GlassInput}" Height="28" MaxLength="40"/>
                         </DockPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                            <Button Content="Open" Width="90" Height="28" Style="{StaticResource Style_StealthButton}" Click="BtnWebAppOpen_Click"/>
-                            <Button Content="Access..." Width="90" Height="28" Margin="8,0,0,0" Style="{StaticResource Style_StealthButton}" Click="BtnWebAppManage_Click"/>
-                            <Button Content="Recreate shortcuts" Width="140" Height="28" Margin="8,0,0,0" Style="{StaticResource Style_StealthButton}" Click="BtnWebAppShortcuts_Click"/>
-                            <Button Content="Uninstall" Width="90" Height="28" Margin="8,0,0,0" Style="{StaticResource Style_StealthButton}" Click="BtnWebAppUninstall_Click"/>
+                            <Button Content="Open" Width="90" Height="28" Style="{StaticResource Style_GlassPillButtonAccent}" Click="BtnWebAppOpen_Click"/>
+                            <Button Content="Access..." Width="90" Height="28" Margin="8,0,0,0" Style="{StaticResource Style_GlassPillButton}" Click="BtnWebAppManage_Click"/>
+                            <Button Content="Recreate shortcuts" Width="140" Height="28" Margin="8,0,0,0" Style="{StaticResource Style_GlassPillButton}" Click="BtnWebAppShortcuts_Click"/>
+                            <Button Content="Uninstall" Width="90" Height="28" Margin="8,0,0,0" Style="{StaticResource Style_GlassPillButtonDanger}" Click="BtnWebAppUninstall_Click"/>
                         </StackPanel>
                         <TextBlock x:Name="TxtWebAppStatus" Foreground="{DynamicResource Brush_SoftText}" Margin="0,8,0,0" TextWrapping="Wrap"/>
 
@@ -751,7 +757,7 @@
                         <CheckBox x:Name="ChkStealth" Content="Enable Stealth Mode (Anti-Fingerprinting)" Foreground="{StaticResource Brush_Text}" Margin="0,10"
                                   ToolTip="Randomizes fingerprinting metrics to reduce tracking."/>
                         <TextBlock Text="NextDNS ID (Optional)" Foreground="{StaticResource Brush_Text}" Margin="0,10,0,0"/>
-                        <TextBox x:Name="TxtDns" Height="30" Margin="0,5" Background="#222" Foreground="White" BorderThickness="0"
+                        <TextBox x:Name="TxtDns" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5"
                                  ToolTip="Enter your NextDNS ID to use encrypted DNS over HTTPS."/>
 
                         <Rectangle Height="1" Fill="#333" Margin="0,20"/>
@@ -790,8 +796,8 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Installed Extensions" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" VerticalAlignment="Center"/>
                             <Button Grid.Column="1" Content="&#x1F4C2; Folder" Click="BtnOpenExtensionsFolder_Click"
-                                    Background="#2a2a2a" Foreground="#CCC" BorderBrush="#555" BorderThickness="1"
-                                    Padding="8,4" Cursor="Hand" ToolTip="Open Extensions install folder in Explorer"/>
+                                    Style="{StaticResource Style_GlassPillButton}" Height="28"
+                                    Padding="10,4" ToolTip="Open Extensions install folder in Explorer"/>
                         </Grid>
 
                         <TextBlock Foreground="#999" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,10"
@@ -826,7 +832,7 @@
                         <TextBlock Text="Import bookmarks from your default browser (Chrome/Edge)." Foreground="#DDD" TextWrapping="Wrap" Margin="0,0,0,5"/>
                         <Button Content="IMPORT BOOKMARKS" Click="BtnImportBookmarks_Click" 
                                 local:SearchIndex.Label="Import Bookmarks" local:SearchIndex.Description="Import bookmarks from your default browser (Chrome/Edge)."
-                                Style="{StaticResource Style_StealthButton}" 
+                                Style="{StaticResource Style_GlassPillButtonAccent}" 
                                 Height="35" HorizontalAlignment="Left" Width="200"
                                 ToolTip="Scans default browser paths for bookmarks and adds them to the Bookmarks tab."/>
 
@@ -837,7 +843,7 @@
                         <TextBlock Text="&#x2022; Required File Type: .CSV" Foreground="Gray" FontSize="11" Margin="0,0,0,2"/>
                         <TextBlock Text="&#x2022; Format: url, username, password" Foreground="Gray" FontSize="11" Margin="0,0,0,10"/>
                         
-                        <Button Content="SELECT CSV FILE..." Click="BtnImport_Click" Style="{StaticResource Style_StealthButton}" Height="35" HorizontalAlignment="Left" Width="200"
+                        <Button Content="SELECT CSV FILE..." Click="BtnImport_Click" Style="{StaticResource Style_GlassPillButton}" Height="35" HorizontalAlignment="Left" Width="200"
                                 local:SearchIndex.Label="Import Passwords" local:SearchIndex.Description="Browse for a .csv file to import into your secure Vault."
                                 ToolTip="Browse for a .csv file to import into your secure Vault."/>
 
@@ -872,7 +878,7 @@
 
                         <Button x:Name="BtnSyncCookies" Content="SYNC NOW" Click="BtnSyncCookies_Click"
                                 local:SearchIndex.Label="Session Cookies Sync" local:SearchIndex.Description="Transfer logged-in sessions from Chrome or Edge."
-                                Style="{StaticResource Style_StealthButton}"
+                                Style="{StaticResource Style_GlassPillButtonAccent}"
                                 Height="35" HorizontalAlignment="Left" Width="140"
                                 ToolTip="Copy session cookies from the selected browser into Horizon. Cookies are saved and restored automatically on every restart."/>
 
@@ -888,7 +894,7 @@
 
                         <TextBlock Text="Microsoft Integration" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,0,0,10"/>
                         <TextBlock Text="Client ID" Foreground="{StaticResource Brush_Text}" FontSize="11" Margin="0,0,0,2"/>
-                        <TextBox x:Name="TxtMicrosoftClientId" Height="30" Margin="0,0,0,4" Background="#222" Foreground="White" BorderThickness="0" Padding="8,5" FontFamily="Consolas" FontSize="11"
+                        <TextBox x:Name="TxtMicrosoftClientId" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,0,0,4" Padding="8,5" FontFamily="Consolas" FontSize="11"
                                  local:SearchIndex.Label="Microsoft Client ID" local:SearchIndex.Description="From portal.azure.com. Needed for Calendar sync and OneNote."/>
                         <TextBlock Text="From portal.azure.com &#x2192; App registrations (no secret needed). Needed for Calendar sync and OneNote." Foreground="#999" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,20"/>
 
@@ -913,19 +919,19 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="0,0,5,0">
                                 <TextBlock Text="Default (px)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtTabDefaultWidth" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5" 
+                                <TextBox x:Name="TxtTabDefaultWidth" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5" 
                                          local:SearchIndex.Label="Tab Default Width" local:SearchIndex.Description="Standard tab width when the tab bar has room."
                                          ToolTip="Standard tab width when the tab bar has room. Range: 90&#x2013;400."/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="5,0">
                                 <TextBlock Text="Media Tab (px)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtTabMediaWidth" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5" 
+                                <TextBox x:Name="TxtTabMediaWidth" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5" 
                                          local:SearchIndex.Label="Media Tab Width" local:SearchIndex.Description="Minimum width granted to a tab that is playing audio."
                                          ToolTip="Minimum width granted to a tab that is playing audio. Range: 90&#x2013;400."/>
                             </StackPanel>
                             <StackPanel Grid.Column="2" Margin="5,0,0,0">
                                 <TextBlock Text="Download Tab (px)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtTabDownloadWidth" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5" 
+                                <TextBox x:Name="TxtTabDownloadWidth" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5" 
                                          local:SearchIndex.Label="Download Tab Width" local:SearchIndex.Description="Minimum width granted to a tab with an active download."
                                          ToolTip="Minimum width granted to a tab with an active download. Range: 90&#x2013;400."/>
                             </StackPanel>
@@ -937,13 +943,13 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="0,0,5,0">
                                 <TextBlock Text="Media Hover Width (px)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtTabMediaHoverWidth" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5" 
+                                <TextBox x:Name="TxtTabMediaHoverWidth" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5" 
                                          local:SearchIndex.Label="Media Hover Width" local:SearchIndex.Description="Width a media-playback tab expands to on mouse hover."
                                          ToolTip="Width a media-playback tab expands to on mouse hover. Range: 120&#x2013;500."/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="5,0,0,0">
                                 <TextBlock Text="Download Hover Width (px)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtTabDownloadHoverWidth" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5" 
+                                <TextBox x:Name="TxtTabDownloadHoverWidth" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5" 
                                          local:SearchIndex.Label="Download Hover Width" local:SearchIndex.Description="Width a download-mode tab expands to on mouse hover."
                                          ToolTip="Width a download-mode tab expands to on mouse hover. Range: 120&#x2013;500."/>
                             </StackPanel>
@@ -1014,19 +1020,19 @@
                             
                             <StackPanel Grid.Column="0" Margin="0,0,5,0">
                                 <TextBlock Text="Small File (MB)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtJanitorSmall" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5"
+                                <TextBox x:Name="TxtJanitorSmall" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5"
                                          local:SearchIndex.Label="Flux Janitor Small File (MB)" local:SearchIndex.Description="Threshold for small files to auto-delete."/>
                             </StackPanel>
                         
                             <StackPanel Grid.Column="1" Margin="5,0">
                                 <TextBlock Text="Large File (GB)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtJanitorLarge" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5"
+                                <TextBox x:Name="TxtJanitorLarge" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5"
                                          local:SearchIndex.Label="Flux Janitor Large File (GB)" local:SearchIndex.Description="Threshold for large files to auto-delete."/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2" Margin="5,0,0,0">
                                 <TextBlock Text="Retention (Min)" Foreground="{StaticResource Brush_Text}" FontSize="11"/>
-                                <TextBox x:Name="TxtJanitorTime" Height="30" Background="#222" Foreground="White" BorderThickness="0" Margin="0,5"
+                                <TextBox x:Name="TxtJanitorTime" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5"
                                          local:SearchIndex.Label="Flux Janitor Retention Time" local:SearchIndex.Description="Minutes to keep downloads before deletion."/>
                             </StackPanel>
                         </Grid>
@@ -1034,17 +1040,9 @@
                         <TextBlock Text="System Health" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,10,0,10"/>
                         <Button x:Name="BtnNuclear" Content="&#x26A0; EXECUTE PURGE" Click="BtnNuclear_Click" 
                                 local:SearchIndex.Label="System Health Purge" local:SearchIndex.Description="Forcefully releases RAM from all browser processes. May cause tabs to reload."
-                                Background="#330000" Foreground="#FF3333" BorderBrush="#FF3333" BorderThickness="1"
-                                Height="40" Cursor="Hand"
-                                ToolTip="Forcefully releases RAM from all browser processes. May cause tabs to reload.">
-                            <Button.Template>
-                                 <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.FontWeight="Bold"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Button.Template>
-                        </Button>
+                                Style="{StaticResource Style_GlassPillButtonDanger}"
+                                FontWeight="Bold" Height="40"
+                                ToolTip="Forcefully releases RAM from all browser processes. May cause tabs to reload."/>
                         <TextBlock Text="Forcefully clears Working Sets for all Browser processes." Foreground="Gray" FontSize="11" Margin="0,5"/>
 
                         </StackPanel>
@@ -1061,7 +1059,7 @@
 
                         <TextBlock Text="Update Channel" FontWeight="SemiBold" Margin="0,0,0,6"
                                    Foreground="{StaticResource Brush_Accent}"/>
-                        <ComboBox x:Name="CboUpdateChannel" Width="200" HorizontalAlignment="Left"
+                        <ComboBox x:Name="CboUpdateChannel" Style="{StaticResource PillComboBoxStyle}" Width="200" HorizontalAlignment="Left"
                                   SelectionChanged="CboUpdateChannel_SelectionChanged"
                                   Margin="0,0,0,18"
                                   ToolTip="Sets the channel written to version.txt. Determines which release asset matches on update check.">
@@ -1083,10 +1081,10 @@
                                 <StackPanel Orientation="Horizontal">
                                     <Button x:Name="BtnToggleDebugMode" Content="LAUNCH IN DEBUG MODE" Click="BtnToggleDebugMode_Click"
                                             local:SearchIndex.Label="Launch in Debug Mode" local:SearchIndex.Description="Restart Horizon Browser in dedicated Debug Mode with ultra-detailed logging."
-                                            Style="{StaticResource Style_StealthButton}" Height="34" Padding="14,0" Margin="0,0,10,0"
+                                            Style="{StaticResource Style_GlassPillButtonWarning}" Height="34" Padding="14,0" Margin="0,0,10,0"
                                             ToolTip="Restarts Horizon Browser in dedicated Debug Mode with automatic ultra-verbose logging."/>
                                     <Button Content="OPEN CURRENT LOG" Click="BtnOpenLog_Click"
-                                            Style="{StaticResource Style_StealthButton}" Height="34" Padding="14,0"
+                                            Style="{StaticResource Style_GlassPillButton}" Height="34" Padding="14,0"
                                             ToolTip="Opens the log file of this session."/>
                                 </StackPanel>
                             </StackPanel>
@@ -1100,11 +1098,11 @@
                         <StackPanel Orientation="Horizontal">
                             <Button Content="PROJECT MAP" Click="BtnMapProject_Click" 
                                     local:SearchIndex.Label="Generate Project Map" local:SearchIndex.Description="Runs start_mapper.bat to generate a new project structure report."
-                                    Style="{StaticResource Style_StealthButton}" Height="35" Width="140" Margin="0,0,10,0"
+                                    Style="{StaticResource Style_GlassPillButton}" Height="35" Width="140" Margin="0,0,10,0"
                                     ToolTip="Runs start_mapper.bat to generate a new project structure report."/>
                              <Button Content="OPEN CURRENT MAP" Click="BtnOpenMap_Click" 
                                     local:SearchIndex.Label="Open Current Map" local:SearchIndex.Description="Opens the most recently generated project_map text file."
-                                    Style="{StaticResource Style_StealthButton}" Height="35" Width="140"
+                                    Style="{StaticResource Style_GlassPillButton}" Height="35" Width="140"
                                     ToolTip="Opens the most recently generated project_map text file."/>
                         </StackPanel>
 
@@ -1113,7 +1111,7 @@
                         <TextBlock Text="WINDOW BEHAVIOR" Foreground="{StaticResource Brush_Accent}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
                         <TextBlock Text="Narrow Window Behavior" FontWeight="SemiBold" Margin="0,0,0,6"
                                    Foreground="{StaticResource Brush_Accent}"/>
-                        <ComboBox x:Name="CmbNarrowWindowMode" Width="280" HorizontalAlignment="Left"
+                        <ComboBox x:Name="CmbNarrowWindowMode" Style="{StaticResource PillComboBoxStyle}" Width="280" HorizontalAlignment="Left"
                                   local:SearchIndex.Label="Narrow Window Behavior" local:SearchIndex.Description="Determine how the header behaves when window is shrunk."
                                   SelectionChanged="CmbNarrowWindowMode_Changed">
                             <ComboBoxItem Content="Enforce minimum width (refuse to shrink)"/>
@@ -1123,11 +1121,11 @@
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                             <TextBlock Text="Width threshold (px):" VerticalAlignment="Center" Margin="0,0,8,0"
                                        Foreground="{StaticResource Brush_Text}"/>
-                            <TextBox x:Name="TxtNarrowThreshold" Width="80" Text="1270"
+                            <TextBox x:Name="TxtNarrowThreshold" Style="{StaticResource Style_GlassInput}" Width="80" Height="28" Text="1270"
                                      local:SearchIndex.Label="Narrow Window Width Threshold" local:SearchIndex.Description="Pixel threshold for mobile header layout."
                                      PreviewTextInput="NumericOnly_PreviewTextInput"
                                      LostFocus="TxtNarrowThreshold_LostFocus"
-                                     Background="#222" Foreground="White" BorderThickness="0" Padding="8,5"/>
+                                     Padding="8,4"/>
                             <TextBlock Text="  (default 1270 = 66% of 1920px)" Foreground="#999"
                                        VerticalAlignment="Center" FontSize="10"/>
                         </StackPanel>
@@ -1381,9 +1379,9 @@
                 <TextBlock x:Name="TxtResultsSummary" Grid.Column="0" Foreground="#AAA" FontSize="13" VerticalAlignment="Center"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <Button x:Name="BtnFilterAll" Content="ALL" Click="BtnFilterAll_Click"
-                            Style="{StaticResource Style_StealthButton}" Padding="12,4" Margin="0,0,6,0"/>
+                            Style="{StaticResource Style_GlassPillButton}" Height="28" Padding="12,4" Margin="0,0,6,0"/>
                     <Button x:Name="BtnFilterSettings" Content="SETTINGS" Click="BtnFilterSettings_Click"
-                            Style="{StaticResource Style_StealthButton}" Padding="12,4"/>
+                            Style="{StaticResource Style_GlassPillButton}" Height="28" Padding="12,4"/>
                 </StackPanel>
             </Grid>
 
@@ -1416,7 +1414,7 @@
                                                                    Foreground="#BBB" FontSize="12" TextWrapping="Wrap"/>
                                                     </StackPanel>
                                                     <Button Grid.Column="1" Content="GO TO SETTING" Tag="{Binding}" Click="BtnGoToSetting_Click"
-                                                            Style="{StaticResource Style_StealthButton}" Padding="10,6" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                                                            Style="{StaticResource Style_GlassPillButtonAccent}" Height="30" Padding="12,6" VerticalAlignment="Center" Margin="14,0,0,0"/>
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>
@@ -1438,28 +1436,20 @@
             <!-- Reset options (separate: Reset Settings vs Reset Browser Data) -->
             <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
                 <Button x:Name="BtnResetSettings" Content="RESET SETTINGS" Click="BtnResetSettings_Click"
-                        Style="{StaticResource Style_StealthButton}" MinWidth="110" Padding="12,0" Height="35" Margin="0,0,10,0"
+                        Style="{StaticResource Style_GlassPillButtonWarning}" MinWidth="110" Padding="12,0" Height="35" Margin="0,0,10,0"
                         ToolTip="Reset all browser settings and preferences to default values without deleting user data."/>
                 <Button x:Name="BtnResetData" Content="RESET BROWSER DATA" Click="BtnResetData_Click"
-                        Style="{StaticResource Style_StealthButton}" MinWidth="130" Padding="12,0" Height="35" Margin="0,0,10,0"
+                        Style="{StaticResource Style_GlassPillButtonDanger}" MinWidth="130" Padding="12,0" Height="35" Margin="0,0,10,0"
                         ToolTip="Clear accounts, API keys, tokens, session history, saved homepages, widget notes and favorites without resetting your settings."/>
             </WrapPanel>
 
             <!-- Menu exit & save actions (ALWAYS docked right and fully visible) -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <Button x:Name="BtnCancel" Content="CANCEL" Click="BtnCancel_Click"
-                        Style="{StaticResource Style_StealthButton}" MinWidth="100" Padding="12,0" Height="35" Margin="0,0,10,0"/>
+                        Style="{StaticResource Style_GlassPillButton}" MinWidth="100" Padding="12,0" Height="35" Margin="0,0,10,0"/>
                 <Button x:Name="BtnSave" Content="SAVE &amp; APPLY" Click="BtnSave_Click"
-                        Background="{StaticResource Brush_Accent}" Foreground="Black" FontWeight="Bold"
-                        MinWidth="120" Padding="14,0" Height="35">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="4">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
+                        Style="{StaticResource Style_GlassPillButtonPrimary}" FontWeight="Bold"
+                        MinWidth="120" Padding="14,0" Height="35"/>
             </StackPanel>
         </Grid>
     </Grid>

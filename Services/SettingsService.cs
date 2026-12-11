@@ -445,6 +445,9 @@ public class SettingsData
     public bool DisableBlurEffects           { get; set; } = false;
     public bool TabSwitcherGridMode          { get; set; } = false;
     public bool CompactTabsEnabled           { get; set; } = true;
+    public string PinnedTabMode              { get; set; } = "Hybrid";
+    public int PinnedTabStackThreshold       { get; set; } = 3;
+    public string TabPreviewMode             { get; set; } = "Snapshot";
     public bool ShowFullscreenOverlay        { get; set; } = true;
     public bool ShowSplitViewOverlay         { get; set; } = true;
     public Dictionary<string, bool> ExtensionShortcutPermissions { get; set; } = new(StringComparer.OrdinalIgnoreCase);

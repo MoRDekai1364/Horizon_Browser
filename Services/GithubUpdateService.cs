@@ -23,6 +23,8 @@ public class UpdateCheckResult
 
 public static class GithubUpdateService
 {
+    public const string DefaultRepoUrl = "https://github.com/MoRDekai1364/Horizon_Browser";
+
     public static event Action<string>? UpdateReadyToInstall;
 
     public static void NotifyUpdateReady(string installerPath)
@@ -108,18 +110,29 @@ public static class GithubUpdateService
         return null;
     }
 
-    public static async Task<UpdateCheckResult> CheckForUpdateAsync(string updateTxtPath, string versionTxtPath)
+    public static async Task<UpdateCheckResult> CheckForUpdateAsync(string? updateTxtPath, string? versionTxtPath)
     {
         var result = new UpdateCheckResult();
 
         try
         {
+            if (string.IsNullOrWhiteSpace(versionTxtPath) || !File.Exists(versionTxtPath))
+            {
+                result.ErrorMessage = "version.txt not found.";
+                return result;
+            }
+
             string localRaw = File.ReadAllText(versionTxtPath).Trim();
             var (localVersion, localChannel) = ParseLocalVersion(localRaw);
             result.CurrentVersion = localVersion;
             result.CurrentChannel = localChannel;
 
-            string repoUrl = File.ReadAllText(updateTxtPath).Trim();
+            string repoUrl = (!string.IsNullOrWhiteSpace(updateTxtPath) && File.Exists(updateTxtPath))
+                ? File.ReadAllText(updateTxtPath).Trim()
+                : DefaultRepoUrl;
+            if (string.IsNullOrWhiteSpace(repoUrl))
+                repoUrl = DefaultRepoUrl;
+
             string? ownerRepo = ExtractOwnerRepo(repoUrl);
             if (ownerRepo == null)
             {

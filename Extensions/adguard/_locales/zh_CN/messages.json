@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "如何加强保护"
     },
+    "popup_get_system_wide_protection": {
+        "message": "获取系统级防护",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "检查过滤器更新"
     },
@@ -71,8 +75,12 @@
     "options_filters_filter_tags": {
         "message": "过滤标签"
     },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "因未使用已关闭",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
+    },
     "options_filters_back_button": {
-        "message": "返回上一页"
+        "message": "返回"
     },
     "options_popup_version_update_disable_notification": {
         "message": "禁用通知"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "请重试或联系支持人员"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL 返回的是网页，而非过滤列表。请提供指向过滤文件的直接链接。"
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "添加"
     },
@@ -147,13 +158,13 @@
         "message": "主页："
     },
     "options_popup_filter_url": {
-        "message": "URL："
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "订阅"
     },
     "name": {
-        "message": "AdGuard 广告拦截器 MV2"
+        "message": "AdGuard 广告拦截器"
     },
     "description": {
         "message": "一款无与伦比的广告拦截扩展，用以对抗各式广告与弹窗。可以拦截 Facebook、YouTube 和其它所有网站的广告。",
@@ -181,7 +192,7 @@
         "message": "白名单"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard 不会拦截清单内网站的广告与跟踪器"
+        "message": "AdGuard 无法拦截列表中网站上的广告和跟踪器"
     },
     "options_allowlist_invert": {
         "message": "颠倒白名单"
@@ -190,10 +201,16 @@
         "message": "仅拦截白名单网站上的广告与跟踪器"
     },
     "options_allowlist_alert_invert": {
-        "message": "白名单已倒置。仅拦截添加到其中的网站上的广告。<a>禁用</a>"
+        "message": "白名单已反转。广告仅在添加到列表中的网站上被拦截。"
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>停止反转</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "白名单的更改将丢失"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "保存时，请仅保留域名或 URL。以下条目需要修复：%entries%"
     },
     "options_userfilter": {
         "message": "用户过滤器"
@@ -247,7 +264,13 @@
         "message": "过滤器"
     },
     "options_antibanner_rules_count": {
-        "message": "过滤规则计数：%rules_count%"
+        "message": "规则：%rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "已更新：%date%"
+    },
+    "options_filters_last_checked": {
+        "message": "上次检查时间：%date%"
     },
     "options_antibanner_custom_group": {
         "message": "自定义"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "已保存"
+    },
+    "options_editor_save_error": {
+        "message": "保存失败，请重试或联系客户支持。"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "要导入此设置文件，请允许 AdGuard 更改您的隐私相关设置。"
@@ -439,7 +465,7 @@
         "message": "更新过滤器错误"
     },
     "options_popup_update_not_found": {
-        "message": "未找到更新"
+        "message": "您的过滤器已是最新"
     },
     "options_popup_update_error": {
         "message": "获取更新失败。请稍后再试。"
@@ -550,7 +576,7 @@
         "message": "过滤日志"
     },
     "filtering_log_search_string": {
-        "message": "过滤日志记录"
+        "message": "搜索"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "在标签中搜索"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "刷新"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "刷新页面"
+    },
+    "filtering_menu_open_filters": {
+        "message": "自定义"
+    },
     "filtering_clear_log_events": {
         "message": "清除日志"
+    },
+    "filtering_log_actions_menu": {
+        "message": "过滤日志操作"
     },
     "filtering_type_all": {
         "message": "全部"
@@ -595,7 +630,7 @@
         "message": "打开详细信息"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "未找到。<reset>禁用过滤器</reset>或<refresh>重新加载页面</refresh>以查看日志记录。"
+        "message": "未找到任何内容。<reset>禁用过滤器</reset>或<refresh>重新加载页面</refresh>以查看日志记录。"
     },
     "filtering_modal_info_title": {
         "message": "请求详细信息"
@@ -604,10 +639,10 @@
         "message": "预览"
     },
     "filtering_modal_type": {
-        "message": "类型："
+        "message": "类型"
     },
     "filtering_modal_source": {
-        "message": "源："
+        "message": "来源"
     },
     "filtering_modal_rule": {
         "message": "规则："
@@ -616,10 +651,10 @@
         "message": "规则："
     },
     "filtering_modal_privacy": {
-        "message": "跟踪保护："
+        "message": "跟踪保护"
     },
     "filtering_modal_filter": {
-        "message": "过滤器："
+        "message": "过滤器"
     },
     "filtering_modal_block": {
         "message": "拦截"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "从白名单中移除"
     },
-    "filtering_modal_add_title": {
-        "message": "添加规则"
+    "filtering_modal_block_title": {
+        "message": "添加拦截规则"
+    },
+    "filtering_modal_allow_title": {
+        "message": "添加允许规则"
     },
     "filtering_modal_status_text_desc": {
-        "message": "状态:"
+        "message": "状态"
     },
     "filtering_modal_status_text_error": {
         "message": "无法加载预览。请重试。"
@@ -652,19 +690,22 @@
         "message": "正在加载…"
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "过滤状态："
+        "message": "过滤状态"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "规则文本："
+        "message": "规则"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "模式："
+    "filtering_modal_patterns_desc_block": {
+        "message": "什么应该被拦截"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "解除阻止的项目"
     },
     "filtering_modal_options_desc": {
-        "message": "选项："
+        "message": "选项"
     },
     "filtering_modal_apply_domains": {
-        "message": "应用规则到所有网站"
+        "message": "应用到所有网站"
     },
     "filtering_modal_third_party": {
         "message": "仅应用到第三方请求"
@@ -673,7 +714,7 @@
         "message": "移除查询参数"
     },
     "filtering_modal_add_rule": {
-        "message": "添加规则"
+        "message": "添加"
     },
     "filtering_modal_exception_title": {
         "message": "添加例外"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "检测网站的语言并激活对应的过滤器"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% 因未使用已关闭，从而为更常用的过滤器腾出空间",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% 个语言过滤器因未使用已关闭，从而为更常用的过滤器腾出空间",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "查看",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "主题"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "导出设置"
+    },
+    "options_share_settings": {
+        "message": "分享设置"
     },
     "options_import_settings": {
         "message": "导入设置"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "导入"
     },
+    "options_user_rules_delete_all": {
+        "message": "清除所有规则"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "清除所有规则?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "将永久删除所有用户规则"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "所有用户规则已删除"
+    },
+    "options_user_rules_import_success": {
+        "message": "用户规则导入成功"
+    },
+    "options_user_rules_import_error": {
+        "message": "用户规则导入失败。请重试。"
+    },
+    "options_user_rules_load_error": {
+        "message": "无法加载用户规则。请重试"
+    },
+    "options_user_rules_menu": {
+        "message": "用户规则操作"
+    },
+    "options_allowlist_menu": {
+        "message": "白名单操作"
+    },
     "options_userfilter_description_key": {
         "message": "您可以在这里添加自己的规则。建议熟悉 HTML/CSS 的高级用户使用此选项。阅读 <a>过滤器规则教程</a>来学习如何编写您自己的过滤器规则。"
     },
     "options_userfilter_subtitle_key": {
         "message": "允许添加自定义过滤规则"
+    },
+    "options_user_rules_description_key": {
+        "message": "您用于拦截和解除拦截广告或整个网站的规则"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "暂无规则"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "搜索"
+    },
+    "options_user_rules_clear_search": {
+        "message": "清除搜索"
+    },
+    "options_user_rules_create_rule": {
+        "message": "创建规则"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "编辑规则"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "移除规则"
+    },
+    "options_user_rules_save_rule": {
+        "message": "保存规则"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "取消规则编辑"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "取消规则创建"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "用户规则已删除："
+    },
+    "options_user_rules_undo": {
+        "message": "撤销"
+    },
+    "options_user_rules_no_match": {
+        "message": "没找到"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "切换到编辑器视图"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "切换到列表视图"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "正在高亮显示规则…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "换行"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "您喜欢 AdGuard 吗？"
     },
-    "options_footer_like_us_cta": {
-        "message": "给我们评分！"
+    "options_rate_us_cta": {
+        "message": "评分"
     },
     "options_miscellaneous_settings": {
         "message": "附加设置"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% 个，共 %maximum% 个"
     },
-    "options_rule_limits_warning_title": {
-        "message": "浏览器已修改活跃过滤器列表"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "已达上限，部分过滤器已停用。"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "出现了什么问题？"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "您可以采取以下措施"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "在更新或添加新扩展后，活跃的内置规则已超出限制。根据 Manifest V3，Chrome 浏览器已禁用除默认过滤器之外的所有扩展程序的内置过滤器。"
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "移除其他广告拦截程序"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "更新前启用的过滤器"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "浏览器扩展共享相同的规则上限。移除其他广告拦截程序可能为 AdGuard 浏览器扩展释放更多规则。"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "当前已启用的过滤器"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "管理扩展程序"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "您可以进行的操作"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "检查可用的过滤器"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "选项 1：从浏览器中删除不必要的广告拦截扩展。要重新激活「更新前启用的过滤器」部分中提到的过滤器，请单击「<a>重新激活过滤器</a>」。"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "启用所需的过滤器。特定语言和隐私过滤器可能使用大量规则。"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "选项 2：安装 AdGuard 广告拦截程序。该应用程序没有过滤规则的数量限制。<a>获取 AdGuard 广告拦截程序</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "转到过滤器"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "选项 3：如果您可以接受当前启用的默认过滤器，即可<a>关闭此警告</a>。"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "安装桌面应用"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "选项 3：如果您可以接受当前启用的默认过滤器，即可<a>关闭此警告</a>。"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "解除规则上限，获得适用于所有浏览器的增强保护。"
     },
     "options_all_limits_exceeded_warning": {
         "message": "您已达到内置规则激活上限。 浏览器已修改了内置规则过滤器列表。 启用的过滤器数量已从 %expected% 个更改为 %current% 个。"
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "显示关于 AdGuard 完整版本的信息"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "所有数据使用统计将被永久删除"
     },
     "options_show_app_updated_notification": {
         "message": "通知扩展更新"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "屏蔽可能导致真实 IP 地址泄露的 WebRTC 协议（即使您使用代理或 VPN 时）。\n部分即时通讯软件、流媒体平台或游戏可能因此无法正常运行。"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "通过 WebRTC 防止 IP 地址泄露"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "让 WebRTC 采用更严格的 IP 地址策略，帮助您在使用代理或 VPN 时隐藏真实 IP 地址。"
+    },
     "options_strip_tracking_params_title": {
         "message": "从 URL 中删除跟踪参数"
     },
     "options_strip_tracking_params_description": {
         "message": "使用「AdGuard URL 跟踪过滤器」删除页面 URL 中的跟踪参数"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "拦截指纹识别"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "通过轻微改变隐藏的图片，防止网站识别浏览器和设备"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "拦截指纹识别需要浏览器权限。请在浏览器的<settings-link>扩展设置</settings-link>中启用<b>开发者模式</b>。",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "拦截指纹识别需要浏览器权限。请在浏览器的<settings-link>扩展设置</settings-link>中启用<b>允许用户脚本</b>。",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "拦截跟踪器"
@@ -1184,8 +1339,11 @@
     "options_about": {
         "message": "关于"
     },
+    "options_adguard_products": {
+        "message": "AdGuard 产品"
+    },
     "options_privacy_policy": {
-        "message": "隐私策略"
+        "message": "隐私政策"
     },
     "options_acknowledgment": {
         "message": "致谢"
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "版本"
+    },
+    "options_about_update_available": {
+        "message": "版本 %version% 已发布，将自动下载并安装。"
     },
     "options_about_libs": {
         "message": "已使用的库"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "两者对比"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "扩展程序仅保护浏览器"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "像 Spotify、Discord 或 Zoom 这样的应用仍可能显示广告并跟踪您的活动。"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "我们的桌面应用可以保护您免受侵扰"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "获取 AdGuard Windows 版"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "获取 AdGuard Mac 版"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "获取 AdGuard Linux 版"
     },
     "options_filters_search": {
         "message": "搜索"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "重置设置?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "所有设置将重置为默认值"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "重置"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "反转白名单？"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "仅白名单中的网站会拦截广告和跟踪器"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "反转"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "取消"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "导入设置"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "导入的设置将取代您当前设置。其他设置不会受影响。"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "导入"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "导入中，请稍等..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "使用导入的设置替换当前设置。导入期间将禁用过滤。"
+    },
+    "options_import_configuration_success_title": {
+        "message": "一切完成"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "设置成功导入"
+    },
+    "options_import_configuration_success_button": {
+        "message": "关闭"
+    },
+    "options_import_configuration_error_title": {
+        "message": "设置导入失败"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "请检查导入链接并重试。如果没有帮助，请联系支持人员。"
+    },
+    "options_import_configuration_error_button": {
+        "message": "关闭"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "美化"
@@ -1290,7 +1514,7 @@
         "message": "重试"
     },
     "filtering_log_tag_request_source": {
-        "message": "请求来源"
+        "message": "请求源"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "第一方请求"
@@ -1299,7 +1523,7 @@
         "message": "第三方请求"
     },
     "filtering_log_tag_request_status": {
-        "message": "请求状态"
+        "message": "过滤状态"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "未经过滤处理的请求"
@@ -1452,7 +1676,7 @@
         "message": "重试"
     },
     "filtering_modal_applied_rules": {
-        "message": "应用的规则： | 应用的规则：",
+        "message": "已应用的规则 | 已应用的规则",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR 规则："
+    },
+    "opera_search_permission_warning": {
+        "message": "要拦截搜索广告，请在浏览器设置中允许访问搜索结果页面。"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "打开「设置」"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "不再显示"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard 扩展已迁移至 Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "您的设置、过滤器和规则均会保留。浏览器现在限制了广告拦截程序能做的事。广告和跟踪器仍会被拦截，但可应用的规则变少了。"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "想使用自定义过滤器和用户规则？为了让它们继续正常工作，请在浏览器的<a>扩展设置</a>中开启「<b>允许用户脚本</b>」"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "解除限制，获取桌面应用"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "立享 30%%OFF"
     }
 }

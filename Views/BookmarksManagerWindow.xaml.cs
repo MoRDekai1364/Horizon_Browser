@@ -69,6 +69,7 @@ public partial class BookmarksManagerWindow : Window
     {
         _mainWindow = mainWindow;
         InitializeComponent();
+        FullscreenGlassHelper.Attach(this, GlassBackdropHost);
         BookmarkService.OnUpdated += OnBookmarksUpdated;
         Closed += (_, _) => BookmarkService.OnUpdated -= OnBookmarksUpdated;
         Loaded += (_, _) =>

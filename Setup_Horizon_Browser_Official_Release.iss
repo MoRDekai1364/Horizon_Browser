@@ -53,6 +53,8 @@ OutputBaseFilename=Setup_Horizon_Browser_Official_Release
 SetupIconFile=D:\Programming\Personal_projects_D\Horizon_Browser\Horizon_Browser_official_release\src\Gemini_Generated_Image_version2.ico
 SolidCompression=yes
 WizardStyle=modern stellar
+CloseApplications=no
+RestartApplications=no
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"

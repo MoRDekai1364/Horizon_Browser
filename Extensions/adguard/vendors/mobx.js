@@ -1,6 +1,6 @@
 "use strict";
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["230"], {
-37350(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 __webpack_require__.d(__webpack_exports__, {
   $Z: () => (override),
   BQ: () => ($mobx),
@@ -5279,7 +5279,7 @@ if (typeof __MOBX_DEVTOOLS_GLOBAL_HOOK__ === "object") {
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(37350));
+var __webpack_exports__ = (__webpack_exec__("./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js"));
 
 }
 ]);

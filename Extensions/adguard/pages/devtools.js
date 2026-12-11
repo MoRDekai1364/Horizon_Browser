@@ -1,5 +1,5 @@
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["639"], {
-28467(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js"(module, __unused_webpack_exports, __webpack_require__) {
 /* module decorator */ module = __webpack_require__.nmd(module);
 (function (global, factory) {
   if (typeof define === "function" && define.amd) {
@@ -1222,11 +1222,11 @@
 
 
 },
-11424(__unused_webpack___webpack_module__, __unused_webpack___webpack_exports__, __webpack_require__) {
+"./Extension/pages/devtools/devtools.js"(__unused_webpack___webpack_module__, __unused_webpack___webpack_exports__, __webpack_require__) {
 "use strict";
-/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__(28467);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -1257,7 +1257,7 @@ createSidebarPane();
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(11424));
+var __webpack_exports__ = (__webpack_exec__("./Extension/pages/devtools/devtools.js"));
 
 }
 ]);

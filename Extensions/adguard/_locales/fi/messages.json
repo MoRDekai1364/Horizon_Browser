@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Kuinka parantaa suojausta"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Suojaa koko järjestelmä",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Tarkista suodatinpäivitykset"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Suodatin tunnisteet"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Poistettu käytöstä, koska sitä ei käytetä",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Palaa takaisin"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Yritä uudelleen tai ota yhteyttä asiakaspalveluun."
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL-osoite palautti verkkosivun suodatinluettelon sijaan. Anna suora linkki suodatintiedostoon."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Lisää"
     },
@@ -147,13 +158,13 @@
         "message": "Verkkosivusto:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL-osoite"
     },
     "options_popup_subscribe_button": {
         "message": "Tilaa"
     },
     "name": {
-        "message": "AdGuard Mainosesto MV2"
+        "message": "AdGuard Mainosesto"
     },
     "description": {
         "message": "Ylivertainen mainosestolaajennus mainontaa ja ponnahduksia vastaan. Estää mainoksia Facebookissa, YouTubessa ja muilla sivustoilla.",
@@ -190,10 +201,16 @@
         "message": "Estää mainokset ja seurantalaitteet vain sallittujen verkkosivustojen kohdalla"
     },
     "options_allowlist_alert_invert": {
-        "message": "Käänteinen sallittujen lista on käytössä. Mainokset estetään vain listalla olevilla sivustoilla. <a>Poista käytöstä</a>"
+        "message": "Sallittujen lista on käännetty päinvastaiseksi. Mainokset estetään vain sivustoilla, jotka on lisätty siihen."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Lopeta kääntäminen</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Muutokset sallittujen luetteloon menetetään"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Tallenna vain verkkotunnukset tai URL-osoitteet. Nämä täytyy korjata: %entries%"
     },
     "options_userfilter": {
         "message": "Käyttäjän säännöt"
@@ -247,7 +264,13 @@
         "message": "Suodattimet"
     },
     "options_antibanner_rules_count": {
-        "message": "Suodatussääntöjen määrä: %rules_count%"
+        "message": "Säännöt: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Päivitetty: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Viimeksi tarkistettu: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Mukautettu"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Säästetty"
+    },
+    "options_editor_save_error": {
+        "message": "Muutosten tallentaminen epäonnistui. Yritä uudelleen tai ota yhteyttä tukeen"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Tuodaksesi tämän asetustiedoston, salli AdGuardin muuttaa tietosuojaan liittyviä asetuksiasi."
@@ -439,7 +465,7 @@
         "message": "Virhe päivitettäessä suodattimia"
     },
     "options_popup_update_not_found": {
-        "message": "Päivityksiä ei löytynyt"
+        "message": "Suodattimesi ovat ajan tasalla"
     },
     "options_popup_update_error": {
         "message": "Päivtysten nouto epäonnistui. Yritä myöhemmin uudelleen."
@@ -550,7 +576,7 @@
         "message": "Suodatushistoria"
     },
     "filtering_log_search_string": {
-        "message": "Suodata lokitietoja"
+        "message": "Haku"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Etsi välilehdistä"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Päivitä"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Pävitä sivu"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Mukauta"
+    },
     "filtering_clear_log_events": {
         "message": "Tyhjennä historia"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Lokitoimintojen suodattaminen"
     },
     "filtering_type_all": {
         "message": "Kaikki"
@@ -595,7 +630,7 @@
         "message": "Avaa tiedot"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Ei löytynyt mitään. <reset>Poista käytöstä suodattimet</reset> tai <refresh>käynnistä sivu uudelleen</refresh> nähdäksesi lokimerkinnät."
+        "message": "Mitään ei löytynyt. <reset>Poista suodattimet käytöstä</reset> tai <refresh>lataa sivu uudelleen</refresh> nähdäksesi lokitietueet"
     },
     "filtering_modal_info_title": {
         "message": "Pyynnön tiedot"
@@ -604,10 +639,10 @@
         "message": "Preview"
     },
     "filtering_modal_type": {
-        "message": "Tyyppi:"
+        "message": "Tyyppi"
     },
     "filtering_modal_source": {
-        "message": "Lähde:"
+        "message": "Lähde"
     },
     "filtering_modal_rule": {
         "message": "Sääntö:"
@@ -616,10 +651,10 @@
         "message": "Säännöt:"
     },
     "filtering_modal_privacy": {
-        "message": "Seurannan esto:"
+        "message": "Seurantaesto"
     },
     "filtering_modal_filter": {
-        "message": "Suodatin:"
+        "message": "Suodatin"
     },
     "filtering_modal_block": {
         "message": "Estä"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Poistettu sallituista"
     },
-    "filtering_modal_add_title": {
-        "message": "Lisätään sääntöä"
+    "filtering_modal_block_title": {
+        "message": "Lisää estosääntö"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Lisää salliva sääntö"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Tila:"
+        "message": "Tila"
     },
     "filtering_modal_status_text_error": {
         "message": "Sovelluksen esikatselun lataaminen epäonnistui. Yritä uudelleen"
@@ -652,19 +690,22 @@
         "message": "Ladataan..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Suodatuksen tila:"
+        "message": "Suodatuksen tila"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Sääntöteksti:"
+        "message": "Sääntö"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Kaavat:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Mitä tulee estää"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Mitä tulee sallia"
     },
     "filtering_modal_options_desc": {
-        "message": "Valinnat:"
+        "message": "Valinnat"
     },
     "filtering_modal_apply_domains": {
-        "message": "Käytä kaikilla sivustoilla"
+        "message": "Käytä kaikille sivustoille"
     },
     "filtering_modal_third_party": {
         "message": "Käytä vain kolmansien osapuolten pyynnöille"
@@ -673,7 +714,7 @@
         "message": "Poista pyyntöparametrit"
     },
     "filtering_modal_add_rule": {
-        "message": "Lisää sääntö"
+        "message": "Lisää"
     },
     "filtering_modal_exception_title": {
         "message": "Lisää poikkeus"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Tunnistaa verkkosivuston kielen ja aktivoi asianmukaiset suodattimet"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% poistettiin käytöstä, koska sitä ei käytetty. Tämä vapauttaa tilaa suodattimille, joita käytät useammin",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% kielisuodatin poistettiin käytöstä, koska sitä ei käytetty. Tämä vapauttaa tilaa suodattimille, joita käytät useammin | %count% kielisuodattimet poistettiin käytöstä, koska niitä ei käytetty. Tämä vapauttaa tilaa suodattimille, joita käytät useammin",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Tarkastele",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Teema"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Vie asetukset"
+    },
+    "options_share_settings": {
+        "message": "Jaa asetuksesi"
     },
     "options_import_settings": {
         "message": "Tuo asetukset"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Tuo"
     },
+    "options_user_rules_delete_all": {
+        "message": "Poista kaikki"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Poistetaanko kaikki?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Kaikki käyttäjän säännöt poistetaan pysyvästi."
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Kaikki käyttäjän säännöt poistettiin"
+    },
+    "options_user_rules_import_success": {
+        "message": "Käyttäjän säännöt tuotiin onnistuneesti"
+    },
+    "options_user_rules_import_error": {
+        "message": "Käyttäjäsääntöjen tuonti epäonnistui. Yritä uudelleen"
+    },
+    "options_user_rules_load_error": {
+        "message": "Käyttäjäsääntöjen lataaminen epäonnistui. Yritä uudelleen"
+    },
+    "options_user_rules_menu": {
+        "message": "Käyttäjäsääntöjen toiminnot"
+    },
+    "options_allowlist_menu": {
+        "message": "Sallittujen luettelon toiminnot"
+    },
     "options_userfilter_description_key": {
         "message": "Tässä voit lisätä omia sääntöjäsi. Tämä vaihtoehto soveltuu edistyneille käyttäjille, jotka ymmärtävät HTML/CSS-ohjelmointikieliä. Lue <a>suodatussääntöjen opas</a> oppiaksesi miten luot omia sääntöjä."
     },
     "options_userfilter_subtitle_key": {
         "message": "Mahdollistaa omien suodatussääntöjen lisäämisen"
+    },
+    "options_user_rules_description_key": {
+        "message": "Omat sääntösi mainosten tai kokonaisien verkkosivujen estämiseen ja sallimiseen."
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Ei vielä sääntöjä"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Haku"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Tyhjennä haku"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Luo sääntö"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Muokkaa sääntöä"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Poista sääntö"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Tallenna sääntö"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Peruuta säännön muokkaus"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Peruuta säännön luominen"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Käyttäjäsääntö poistettu:"
+    },
+    "options_user_rules_undo": {
+        "message": "Kumoa"
+    },
+    "options_user_rules_no_match": {
+        "message": "Ei tuloksia"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Vaihda editori-näkymään"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Vaihda luettelonäkymään"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Sääntöjen korostaminen…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Rivinvaihto"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Pidätkö AdGuardista?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Arvioi se!"
+    "options_rate_us_cta": {
+        "message": "Arvostele tämä"
     },
     "options_miscellaneous_settings": {
         "message": "Muut asetukset"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current%/%maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Selain on muokannut aktiivisten suodattimien luetteloa"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Raja saavutettu — jotkut suodattimet poistettiin käytöstä"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Mitä tapahtui?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Voit toimia seuraavasti"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Aktiivisten sisäänrakennettujen sääntöjen raja ylittyi päivityksen tai uuden laajennuksen asennuksen jälkeen. Manifest V3 -määritysten mukaisesti Chrome-selaimesi reagoi poistamalla käytöstä oletussuodattimia lukuun ottamatta kaikki laajennuksen sisäänrakennetut suodattimet."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Poista muut mainosten estäjät"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Suodattimet, jotka olivat käytössä ennen päivitystä"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Selainlaajennukset jakavat saman sääntörajan. Muiden mainosten estäjien poistaminen voi vapauttaa lisää sääntöjä AdGuard-selainlaajennukselle"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Suodattimet, jotka ovat nyt käytössä"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Hallitse laajennuksia"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Mahdolliset toiminnot"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Tarkista käytettävissä olevat suodattimet"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Vaihtoehto 1. Poista tarpeettomat mainosestolaajennukset selaimestasi. Jos haluat palauttaa \"Suodattimet, jotka olivat käytössä ennen päivitystä\" -kohdassa mainitut suodattimet käyttöön, paina <a>aktivoi suodattimet uudelleen</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Ota tarvitsemasi suodattimet käyttöön. Kielikohtaisissa ja tietosuojasuodattimissa voi olla useita sääntöjä"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Vaihtoehto 2. Asenna AdGuard Ad Blocker -sovellus: sillä ei ole rajoituksia suodatussäännöille. <a>Hanki AdGuard-sovellus</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Siirry suodattimiin"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Vaihtoehto 3. Jos olet tyytyväinen tällä hetkellä käytössä oleviin oletussuodattimiin, <a>sulje tämä varoitus</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Asenna työpöytäsovellus"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Vaihtoehto 3. Jos olet tyytyväinen tällä hetkellä käytössä oleviin oletussuodattimiin, <a>sulje tämä varoitus</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Poista sääntöjen rajoitukset ja hanki laajennettu suojaus, joka toimii kaikissa selaimissa"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Olet saavuttanut aktiivisten sisäänrakennettujen sääntöjen rajan. Selaimesi on muokannut aktiivisten sisäänrakennettujen suodattimien luetteloa. Käytössä olevien suodattimien määrä on muuttunut arvosta %expected% arvoon %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Näytä tietoja AdGuardin täysversiosta"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Kaikki datan käyttöä koskevat tilastot poistetaan pysyvästi"
     },
     "options_show_app_updated_notification": {
         "message": "Ilmoita laajennuksen päivityksistä"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Estää WebRTC:n, joka voi vuotaa todellisen IP-osoitteesi, vaikka käyttäisit välityspalvelinta tai VPN: ää. Jotkut messengerit, suoratoistopalvelut tai pelit saattavat lakata toimimasta kunnolla"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Estä IP-osoitteiden vuodot WebRTC:n avulla"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Saa WebRTC:n käyttämään tiukempaa IP-osoitekäytäntöä pitämään todellisen IP-osoitteesi piilossa, kun käytät välityspalvelinta tai VPN: ää"
+    },
     "options_strip_tracking_params_title": {
         "message": "Poista seurantaparametrit URL-osoitteista"
     },
     "options_strip_tracking_params_description": {
         "message": "Poistaa seurantaparametrit sivujen URL-osoitteista AdGuardin URL-seurannanestosuodattimella."
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Estä sormenjälkien ottaminen"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Estää verkkosivustoja tunnistamasta selaimesi ja laitettasi muuttamalla piilokuvia hieman"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Sormenjälkien ottamisen estäminen vaatii selaimen käyttöoikeuden. Ota <b>kehittäjätila</b> käyttöön selaimesi <settings-link>laajennusasetuksissa</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Sormenjälkien ottamisen estäminen vaatii selaimen käyttöoikeuden. Ota käyttöön <b>Salli käyttäjän komentosarjat</b> selaimesi <settings-link>laajennusasetuksissa</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Estä seurannat"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "Tietoja"
     },
+    "options_adguard_products": {
+        "message": "AdGuard-tuotteet"
+    },
     "options_privacy_policy": {
         "message": "Tietosuojakäytäntö"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Versio"
+    },
+    "options_about_update_available": {
+        "message": "Versio %version% on saatavilla. Se ladataan ja asennetaan automaattisesti."
     },
     "options_about_libs": {
         "message": "Käytetyt kirjastot"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Vertaile"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Laajennus suojaa vain selainta"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Sovellukset kuten Spotify, Discord tai Zoom voivat edelleen näyttää mainoksia ja seurata aktiivisuuttasi"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Työpöytäsovelluksemme voi suojata sinua niiltä"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Hanki AdGuard Windowsille"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Hanki AdGuard Macille"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Hanki AdGuard Linuxille"
     },
     "options_filters_search": {
         "message": "Haku"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Palautetaanko asetukset?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Kaikki asetukset palautetaan oletusarvoihinsa"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Palauta"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Käänteinen sallittu lista?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Mainokset ja seurannat estetään vain sallittujen listassa olevilla verkkosivustoilla"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Käännä"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Peruuta"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Tuo asetukset"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Tuodut asetukset korvaavat nykyiset asetukset. Tämä ei vaikuta muihin asetuksiin"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Tuo"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Tuodaan..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Korvaa nykyiset asetukset tuoduilla asetuksilla. Suodatus on poistettu käytöstä tuonnin aikana"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Kaikki kunnossa"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Asetusten tuonti onnistui"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Sulje"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Asetusten tuonti epäonnistui"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Tarkista tuontilinkki ja yritä uudelleen. Jos se ei auta, ota yhteyttä asiakaspalveluun"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Sulje"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Kaunista"
@@ -1290,7 +1514,7 @@
         "message": "Yritä uudelleen"
     },
     "filtering_log_tag_request_source": {
-        "message": "Pyynnön lähde"
+        "message": "Pyynnön alkuperä"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Ensimmäisen osapuolen pyynnöt"
@@ -1299,7 +1523,7 @@
         "message": "Kolmannen osapuolen pyynnöt"
     },
     "filtering_log_tag_request_status": {
-        "message": "Pyynnön tila"
+        "message": "Suodatuksen tila"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Ilman suodatusta käsitellyt pyynnöt"
@@ -1452,7 +1676,7 @@
         "message": "Yritä uudelleen"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Sovellettu sääntö: | Sovelletut säännöt:",
+        "message": "| Sovellettu sääntö | Sovellettavat säännöt",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR sääntö:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Estääksesi hakumainoksia, salli pääsy hakusivun tuloksiin selaimen asetuksista"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Siirry asetuksiin"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Älä näytä uudelleen"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard-laajennus siirrettiin Manifest V3: een"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Asetuksesi, suodattimesi ja sääntösi säilyvät. Selaimet rajoittavat nyt mainostenestotoimintoja. Mainokset ja seurantaohjelmat estetään edelleen, mutta niihin voidaan soveltaa vähemmän sääntöjä"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Käytätkö omia suodattimia ja käyttäjäsääntöjä? Jotta ne toimivat jatkossakin, kytke <b>Salli käyttäjän skriptit</b> päälle selaimen <a>laajennuksen asetuksissa</a>"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Poista rajoitukset — hanki työpöytäsovellus"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Saat 30%% alennusta"
     }
 }

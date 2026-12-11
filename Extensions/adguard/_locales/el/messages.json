@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Πώς να ενισχύσετε την προστασία"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Προστατέψτε το σύστημα σας",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Έλεγχος για ενημερώσεις φίλτρων"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Ετικέτες φίλτρων"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Απενεργοποιήθηκε ως αχρησιμοποίητο",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Πηγαίνετε πίσω"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Παρακαλώ προσπαθήστε ξανά ή επικοινωνήστε με την υποστήριξη"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "Το URL επέστρεψε μια ιστοσελίδα αντί για μια λίστα φίλτρων. Παρακαλώ δώστε έναν άμεσο σύνδεσμο προς το αρχείο φίλτρου."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Προσθήκη"
     },
@@ -147,13 +158,13 @@
         "message": "Αρχική σελίδα:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Εγγραφή"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
         "message": "Απαράμιλλη επέκταση adblock που αποκλείει διαφημίσεις και αναδυόμενα σε Facebook, YouTube και άλλους ιστότοπους.",
@@ -181,7 +192,7 @@
         "message": "Επιτρεπόμενη λίστα"
     },
     "options_allowlist_desc": {
-        "message": "Η AdGuard δεν αποκλείει διαφημίσεις και ιχνηλάτες σε ιστοσελίδες από τη λίστα"
+        "message": "Το AdGuard δεν αποκλείει διαφημίσεις και ιχνηλάτες σε ιστοσελίδες από τη λίστα"
     },
     "options_allowlist_invert": {
         "message": "Αντιστροφή της λίστας επιτρεπόμενων"
@@ -190,10 +201,16 @@
         "message": "Αποκλείει διαφημίσεις και ιχνηλάτες μόνο σε ιστοσελίδες της λίστας επιτρεπομένων"
     },
     "options_allowlist_alert_invert": {
-        "message": "Η λίστα επιτρεπόμενων είναι ανεστραμμένη. Οι διαφημίσεις αποκλείονται μόνο σε ιστότοπους που προστίθενται εδώ. <a>Απενεργοποίηση</a>"
+        "message": "Η λίστα επιτρεπόμενων είναι ανεστραμμένη. Οι διαφημίσεις αποκλείονται μόνο σε ιστοσελίδες που έχουν προστεθεί σε αυτή."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Διακοπή αναστροφής</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Οι αλλαγές σας στη λίστα επιτρεπόμενων θα χαθούν"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Για αποθήκευση, διατηρήστε μόνο τομείς ή URL. Αυτά χρειάζονται διόρθωση: %entries%"
     },
     "options_userfilter": {
         "message": "Κανόνες χρήστη"
@@ -247,7 +264,13 @@
         "message": "Φίλτρα"
     },
     "options_antibanner_rules_count": {
-        "message": "Καταμέτρηση κανόνων φίλτρων: %rules_count%"
+        "message": "Κανόνες: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Ενημέρωση: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Τελευταίος έλεγχος: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Προσαρμοσμένα"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Αποθηκεύτηκε"
+    },
+    "options_editor_save_error": {
+        "message": "Αποτυχία αποθήκευσης αλλαγών. Προσπαθήστε ξανά ή επικοινωνήστε με την υποστήριξη"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Για να εισαγάγετε αυτό το αρχείο ρυθμίσεων, επιτρέψτε στο AdGuard να αλλάξει τις ρυθμίσεις σας που σχετίζονται με την ιδιωτικότητα."
@@ -439,7 +465,7 @@
         "message": "Σφάλμα κατά την ενημέρωση των φίλτρων"
     },
     "options_popup_update_not_found": {
-        "message": "Δε βρέθηκαν ενημερώσεις"
+        "message": "Τα φίλτρα σας είναι ενημερωμένα"
     },
     "options_popup_update_error": {
         "message": "Απέτυχε η λήψη ενημερώσεων. Παρακαλώ προσπαθήστε ξανά αργότερα."
@@ -550,7 +576,7 @@
         "message": "Αρχείο καταγραφής φιλτραρίσματος"
     },
     "filtering_log_search_string": {
-        "message": "Φίλτρο αρχείων καταγραφής"
+        "message": "Αναζήτηση"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Αναζήτηση σε καρτέλες"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Ανανέωση"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Ανανέωση σελίδας"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Προσαρμογή"
+    },
     "filtering_clear_log_events": {
         "message": "Εκκαθάριση καταγραφών"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Ενέργειες μητρώου φιλτραρίσματος"
     },
     "filtering_type_all": {
         "message": "Όλα"
@@ -595,7 +630,7 @@
         "message": "Άνοιγμα λεπτομερειών"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Δεν βρέθηκε τίποτα. <reset>Απενεργοποιήστε τα φίλτρα</reset> ή <refresh>ανανεώστε τη σελίδα</refresh> για να δείτε τις καταγραφές."
+        "message": "Δεν βρέθηκε τίποτα. <reset>Απενεργοποίηση φίλτρων</reset> ή <refresh>επαναφόρτωση της σελίδας</refresh> για προβολή εγγραφών αρχείου καταγραφής"
     },
     "filtering_modal_info_title": {
         "message": "Λεπτομέρειες σύνδεσης"
@@ -604,10 +639,10 @@
         "message": "Προεπισκόπηση"
     },
     "filtering_modal_type": {
-        "message": "Τύπος:"
+        "message": "Τύπος"
     },
     "filtering_modal_source": {
-        "message": "Πηγή:"
+        "message": "Πηγή"
     },
     "filtering_modal_rule": {
         "message": "Κανόνας:"
@@ -616,10 +651,10 @@
         "message": "Κανόνες:"
     },
     "filtering_modal_privacy": {
-        "message": "Προστασία από καταγραφή:"
+        "message": "Προστασία παρακολούθησης"
     },
     "filtering_modal_filter": {
-        "message": "Φίλτρο:"
+        "message": "Φίλτρο"
     },
     "filtering_modal_block": {
         "message": "Αποκλεισμός"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Αφαίρεση από την επιτρεπόμενη λίστα"
     },
-    "filtering_modal_add_title": {
-        "message": "Προσθήκη κανόνα"
+    "filtering_modal_block_title": {
+        "message": "Προσθήκη κανόνα αποκλεισμού"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Προσθήκη κανόνα αποδοχής"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Κατάσταση:"
+        "message": "Κατάσταση"
     },
     "filtering_modal_status_text_error": {
         "message": "Απέτυχε να φορτώσει την προεπισκόπηση. Παρακαλώ προσπαθήστε ξανά"
@@ -652,19 +690,22 @@
         "message": "Φόρτωση..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Κατάσταση φιλτραρίσματος:"
+        "message": "Κατάσταση φιλτραρίσματος"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Κείμενο κανόνα:"
+        "message": "Κανόνας"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Μοτίβα:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Τι πρέπει να αποκλειστεί"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Τι πρέπει να επιτραπεί"
     },
     "filtering_modal_options_desc": {
-        "message": "Επιλογές:"
+        "message": "Επιλογές"
     },
     "filtering_modal_apply_domains": {
-        "message": "Εφαρμογή του κανόνα σε όλες τις ιστοσελίδες"
+        "message": "Εφαρμογή σε όλους τους ιστοτόπους"
     },
     "filtering_modal_third_party": {
         "message": "Εφαρμογή μόνο σε αιτήσεις τρίτων"
@@ -673,7 +714,7 @@
         "message": "Κατάργηση παραμέτρων ερωτήματος"
     },
     "filtering_modal_add_rule": {
-        "message": "Προσθήκη κανόνα"
+        "message": "Προσθήκη"
     },
     "filtering_modal_exception_title": {
         "message": "Προσθέστε μια εξαίρεση"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Ανιχνεύει τη γλώσσα της ιστοσελίδας και ενεργοποιεί τα κατάλληλα φίλτρα"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "Το %filter_name% απενεργοποιήθηκε ως αχρησιμοποίητο. Αυτό ελευθερώνει χώρο για φίλτρα που χρησιμοποιείτε συχνότερα",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| Το %count% φίλτρο γλώσσας απενεργοποιήθηκε ως αχρησιμοποίητο. Αυτό ελευθερώνει χώρο για φίλτρα που χρησιμοποιείτε συχνότερα | Τα %count% φίλτρα γλώσσας απενεργοποιήθηκαν ως αχρησιμοποίητα. Αυτό ελευθερώνει χώρο για φίλτρα που χρησιμοποιείτε συχνότερα",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Προβολή",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Θέμα"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Εξαγωγή ρυθμίσεων"
+    },
+    "options_share_settings": {
+        "message": "Κοινή χρήση ρυθμίσεων"
     },
     "options_import_settings": {
         "message": "Εισαγωγή ρυθμίσεων"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Εισαγωγή"
     },
+    "options_user_rules_delete_all": {
+        "message": "Διαγραφή όλων"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Διαγραφή όλων;"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Όλοι οι κανόνες χρήστη θα διαγραφούν οριστικά"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Όλοι οι κανόνες χρήστη διαγράφηκαν"
+    },
+    "options_user_rules_import_success": {
+        "message": "Οι κανόνες χρήστη εισήχθησαν επιτυχώς"
+    },
+    "options_user_rules_import_error": {
+        "message": "Αποτυχία στο εισαγωγή κανόνων χρήστης. Παρακαλώ προσπαθήστε ξανά"
+    },
+    "options_user_rules_load_error": {
+        "message": "Αποτυχία φόρτωσης κανόνων χρήστη. Δοκιμάστε ξανά"
+    },
+    "options_user_rules_menu": {
+        "message": "Ενέργειες κανόνων χρήστη"
+    },
+    "options_allowlist_menu": {
+        "message": "Ενέργειες λίστας επιτρεπόμενων"
+    },
     "options_userfilter_description_key": {
         "message": "Μπορείτε να προσθέσετε τους δικούς σας κανόνες εδώ. Αυτή η επιλογή συνιστάται για προχωρημένους χρήστες εξοικειωμένους με HTML/CSS. Διαβάστε τον <a>οδηγό κανόνων φίλτρου</a> για να μάθετε πώς να γράφετε τους δικούς σας κανόνες φίλτρου."
     },
     "options_userfilter_subtitle_key": {
         "message": "Σας επιτρέπει να προσθέτετε τους δικούς σας κανόνες φιλτραρίσματος"
+    },
+    "options_user_rules_description_key": {
+        "message": "Οι κανόνες σας για αποκλεισμό και άρση αποκλεισμού διαφημίσεων ή ολόκληρων ιστοσελίδων"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Δεν υπάρχουν προς το παρόν κανόνες"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Αναζήτηση"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Εκκαθάριση αναζήτησης"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Δημιουργία κανόνα"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Επεξεργασία κανόνα"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Διαγραφή κανόνα"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Αποθήκευση κανόνα"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Ακύρωση επεξεργασίας κανόνα"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Ακύρωση δημιουργίας κανόνα"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Ο κανόνας χρήστη διαγράφηκε:"
+    },
+    "options_user_rules_undo": {
+        "message": "Αναίρεση"
+    },
+    "options_user_rules_no_match": {
+        "message": "Δεν βρέθηκε τίποτα"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Εναλλαγή σε προβολή επεξεργαστή"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Εναλλαγή σε προβολή λίστας"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Επισήμανση κανόνων…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Διακοπή γραμμής"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Σας αρέσει το AdGuard;"
     },
-    "options_footer_like_us_cta": {
-        "message": "Βαθμολογήστε το!"
+    "options_rate_us_cta": {
+        "message": "Βαθμολογήστε το"
     },
     "options_miscellaneous_settings": {
         "message": "Επιπρόσθετες ρυθμίσεις"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% από %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Το πρόγραμμα περιήγησης έχει τροποποιήσει τη λίστα των ενεργών φίλτρων"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Το όριο επιτεύχθηκε — ορισμένα φίλτρα απενεργοποιήθηκαν"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Τι συνέβη;"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Δείτε τι μπορείτε να κάνετε"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Έγινε υπέρβαση του ορίου των ενεργών ενσωματωμένων κανόνων μετά από μια ενημέρωση ή την προσθήκη μιας νέας επέκτασης. Σύμφωνα με το Manifest V3, το πρόγραμμα περιήγησης Chrome αντέδρασε απενεργοποιώντας όλα τα ενσωματωμένα φίλτρα της επέκτασης εκτός από τα προεπιλεγμένα."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Αφαίρεση άλλων αποκλεισμών διαφημίσεων"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Φίλτρα που ενεργοποιήθηκαν πριν από την ενημέρωση"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Οι επεκτάσεις προγράμματος περιήγησης μοιράζονται το ίδιο όριο κανόνων. Η αφαίρεση άλλων αποκλεισμών διαφημίσεων ενδέχεται να ελευθερώσει περισσότερους κανόνες για το AdGuard Browser Extension"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Τα φίλτρα ενεργοποιήθηκαν"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Διαχείριση επεκτάσεων"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Οι πιθανές σας ενέργειες"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Προβολή διαθέσιμων φίλτρων"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Επιλογή 1. Διαγράψτε τις περιττές επεκτάσεις αποκλεισμού διαφημίσεων από το πρόγραμμα περιήγησής σας. Για να επανενεργοποιήσετε τα φίλτρα που αναφέρθηκαν στην ενότητα \"Φίλτρα που ενεργοποιήθηκαν πριν από την ενημέρωση\", κάντε κλικ <a>επανενεργοποιήστε τα φίλτρα.</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Ενεργοποιήστε τα φίλτρα που χρειάζεστε. Τα φίλτρα ανά γλώσσα και τα φίλτρα απορρήτου ενδέχεται να χρησιμοποιούν πολλούς κανόνες"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Επιλογή 2. Εγκαταστήστε την εφαρμογή AdGuard Ad Blocker: δεν έχει περιορισμούς στους κανόνες φιλτραρίσματος. <a>Αποκτήστε την εφαρμογή AdGuard</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Μεταβείτε στα φίλτρα"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Επιλογή 3. Εάν είστε ικανοποιημένοι με το ενεργοποιημένο προεπιλεγμένο φίλτρο, <a>κλείστε αυτή την προειδοποίηση.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Εγκατάσταση εφαρμογής επιφάνειας εργασίας"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Επιλογή 3. Εάν είστε ικανοποιημένοι με τα ενεργοποιημένα προεπιλεγμένα φίλτρα, <a>κλείστε αυτή την προειδοποίηση.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Αφαιρέστε τα όρια κανόνων και αποκτήστε Εκτεταμένη προστασία που λειτουργεί σε όλα τα προγράμματα περιήγησης"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Έχετε φτάσει το όριο των ενεργών ενσωματωμένων κανόνων. Το πρόγραμμα περιήγησής σας έχει τροποποιήσει τη λίστα των ενεργών ενσωματωμένων φίλτρων. Ο αριθμός των ενεργοποιημένων φίλτρων έχει αλλάξει από %expected% σε %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Εμφάνιση πληροφοριών σχετικά με την πλήρη έκδοση του AdGuard"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Όλα τα στατιστικά σχετικά με τη χρήση δεδομένων θα διαγραφούν μόνιμα"
     },
     "options_show_app_updated_notification": {
         "message": "Ειδοποιήσεις για ενημερώσεις της επέκτασης"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Αποκλείει WebRTC που μπορεί να διαρρεύσει τη πραγματική σας Διεύθυνση IP ακόμα και αν χρησιμοποιείτε διακομιστή μεσολάβησης ή VPN. Ορισμένοι messengers, πλατφόρμες ροής ή παιχνίδια ενδέχεται να μη λειτουργούν σωστά"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Αποτροπή διαρροών διευθύνσεων IP μέσω WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Κάνει το WebRTC να χρησιμοποιεί μια αυστηρότερη πολιτική διευθύνσεων IP για να κρατήσει κρυφή την πραγματική σας διεύθυνση IP όταν χρησιμοποιείτε proxy ή VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Αφαιρεί τις παραμέτρους παρακολούθησης από τις διευθύνσεις URL"
     },
     "options_strip_tracking_params_description": {
         "message": "Αφαιρεί τις παραμέτρους παρακολούθησης από τις διευθύνσεις URL των σελίδων χρησιμοποιώντας το φίλτρο παρακολούθησης URL AdGuard"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Αποκλεισμός δακτυλικού αποτυπώματος"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Εμποδίζει τους ιστότοπους να αναγνωρίζουν το πρόγραμμα περιήγησης και τη συσκευή σας αλλάζοντας ελαφρώς κρυφές εικόνες"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Ο αποκλεισμός του δακτυλικού αποτυπώματος απαιτεί άδεια του προγράμματος περιήγησης. Ενεργοποιήστε τη <b>Λειτουργία προγραμματιστή</b> στις <settings-link>ρυθμίσεις επέκτασης</settings-link> του προγράμματος περιήγησής σας",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Ο αποκλεισμός του δακτυλικού αποτυπώματος απαιτεί άδεια του προγράμματος περιήγησης. Ενεργοποιήστε την <b>Επίτρεψη σεναρίων χρήστη</b> στις <settings-link>ρυθμίσεις επέκτασης</settings-link> του προγράμματος περιήγησής σας",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Αποκλεισμός γνωστών ιχνηλατών"
@@ -1184,8 +1339,11 @@
     "options_about": {
         "message": "Σχετικά με"
     },
+    "options_adguard_products": {
+        "message": "Προϊόντα AdGuard"
+    },
     "options_privacy_policy": {
-        "message": "Πολιτική Απορρήτου"
+        "message": "Πολιτική απορρήτου"
     },
     "options_acknowledgment": {
         "message": "Συνεισφορές"
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Έκδοση"
+    },
+    "options_about_update_available": {
+        "message": "Η έκδοση %version% είναι διαθέσιμη. Θα ληφθεί και θα εγκατασταθεί αυτόματα."
     },
     "options_about_libs": {
         "message": "Χρησιμοποιηθείσες βιβλιοθήκες"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Σύγκριση μεταξύ τους"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Η επέκταση προστατεύει μόνο το πρόγραμμα περιήγησης"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Εφαρμογές όπως το Spotify, το Discord ή το Zoom μπορούν ακόμα να εμφανίζουν διαφημίσεις και να παρακολουθούν τη δραστηριότητά σας"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Η εφαρμογή επιφάνειας εργασίας μας μπορεί να σας προστατεύσει από αυτά"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Αποκτήστε το AdGuard για Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Αποκτήστε το AdGuard για Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Αποκτήστε το AdGuard για Linux"
     },
     "options_filters_search": {
         "message": "Αναζήτηση"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Επαναφορά ρυθμίσεων;"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Όλες οι ρυθμίσεις θα επαναφερθούν στις προεπιλεγμένες τιμές τους"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Επαναφορά"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Αντιστροφή της λίστας επιτρεπόμενων;"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Οι διαφημίσεις και οι ιχνηλάτες θα μπλοκάρονται μόνο σε ιστοσελίδες από τη λίστα επιτρεπόμενων"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Αντιστροφή"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Άκυρο"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Εισαγωγή ρυθμίσεων"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Οι εισαγόμενες ρυθμίσεις θα αντικαταστήσουν τις τρέχουσες. Άλλες ρυθμίσεις δεν θα επηρεαστούν"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Εισαγωγή"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Εισαγωγή..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Αντικατάσταση των τρεχουσών ρυθμίσεών σας με τις εισαγόμενες. Το φιλτράρισμα είναι απενεργοποιημένο κατά την εισαγωγή."
+    },
+    "options_import_configuration_success_title": {
+        "message": "Όλα έτοιμα"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Οι ρυθμίσεις εισήχθησαν επιτυχώς"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Κλείσιμο"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Αποτυχία εισαγωγής ρυθμίσεων"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Ελέγξτε τον σύνδεσμο εισαγωγής και δοκιμάστε ξανά. Εάν δεν βοηθήσει, επικοινωνήστε με την υποστήριξη"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Κλείσιμο"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Καλλωπισμός"
@@ -1290,7 +1514,7 @@
         "message": "Δοκιμάστε ξανά"
     },
     "filtering_log_tag_request_source": {
-        "message": "Πηγή αίτησης"
+        "message": "Αίτημα προέλευσης"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Αιτήματα πρώτου μέρους"
@@ -1299,7 +1523,7 @@
         "message": "Αιτήματα τρίτου μέρους"
     },
     "filtering_log_tag_request_status": {
-        "message": "Κατάσταση αιτήματος"
+        "message": "Κατάσταση φιλτραρίσματος"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Αιτήματα που έχουν επεξεργαστεί χωρίς φιλτράρισμα"
@@ -1452,7 +1676,7 @@
         "message": "Δοκιμάστε ξανά"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Εφαρμοσμένος κανόνας: | Εφαρμοσμένοι κανόνες:",
+        "message": "| Εφαρμοσμένος κανόνας | Εφαρμοσμένοι κανόνες",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "Κανόνας DNR:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Για αποκλεισμό διαφημίσεων αναζήτησης, επιτρέψτε την πρόσβαση στα αποτελέσματα σελίδας αναζήτησης στις ρυθμίσεις του προγράμματος περιήγησης"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Μετάβαση στις Ρυθμίσεις"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Να μην γίνεται ξανά προβολή"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "Η επέκταση AdGuard μεταφέρθηκε στο Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Οι ρυθμίσεις, τα φίλτρα και οι κανόνες σας διατηρούνται. Τα προγράμματα περιήγησης πλέον περιορίζουν το τι μπορούν να κάνουν τα προγράμματα αποκλεισμού διαφημίσεων. Οι διαφημίσεις και οι ιχνηλάτες εξακολουθούν να αποκλείονται, αλλά μπορούν να εφαρμοστούν λιγότεροι κανόνες"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Χρησιμοποιείτε προσαρμοσμένα φίλτρα και κανόνες χρήστη; Για να συνεχίσουν να λειτουργούν, ενεργοποιήστε την επιλογή <b>Επίτρεψη σεναρίων χρήστη</b> στις <a>ρυθμίσεις της επέκτασης</a> του προγράμματος περιήγησης"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Αφαιρέστε τους περιορισμούς — αποκτήστε την εφαρμογή επιφάνειας εργασίας"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Λάβετε έκπτωση 30%%"
     }
 }

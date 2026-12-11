@@ -178,6 +178,7 @@ public partial class WebAppWindow : Window
         _coreHooked = true;
 
         var core = Browser.MainWebView.CoreWebView2;
+        Services.NativeAdBlockService.Attach(core);
         core.NavigationStarting += OnNavigationStarting;
         core.NavigationCompleted += OnNavigationCompletedForRestore;
         core.HistoryChanged += (_, _) => Dispatcher.BeginInvoke(UpdateNavButtons);
@@ -866,7 +867,7 @@ public partial class WebAppWindow : Window
             double width = RootGrid.ActualWidth;
             if (width <= 0 || bmp.PixelWidth <= 0) return;
             double scale = bmp.PixelWidth / width;
-            int h = Math.Clamp((int)Math.Ceiling(BarRoot.Height * scale), 1, bmp.PixelHeight);
+            int h = Math.Min(bmp.PixelHeight, (int)Math.Ceiling((BarRoot.Height + 32.0) * scale));
             var strip = new CroppedBitmap(bmp, new Int32Rect(0, 0, bmp.PixelWidth, h));
             strip.Freeze();
             BarGlassImage.Source = strip;

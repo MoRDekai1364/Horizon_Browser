@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "보호 강화 방법"
     },
+    "popup_get_system_wide_protection": {
+        "message": "시스템 전역 보호하기",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "필터 업데이트 확인"
     },
@@ -51,7 +55,7 @@
         "message": "파일 확장자가 %extension% 형식이어야만 합니다"
     },
     "popup_resume_protection_button": {
-        "message": "수리"
+        "message": "재개하기"
     },
     "popup_adguard_for_ios": {
         "message": "iOS용 AdGuard"
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "필터 태그"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "사용되지 않아 비활성화됨",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "뒤로가기"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "다시 시도하거나 고객 지원에 문의해 주세요."
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL이 필터 목록 대신 웹페이지를 반환했습니다. 필터 파일에 직접 접속하는 링크를 제공해 주세요."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "추가"
     },
@@ -147,20 +158,20 @@
         "message": "홈페이지:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "구독"
     },
     "name": {
-        "message": "AdGuard 광고차단기 MV2"
+        "message": "AdGuard 광고차단기"
     },
     "description": {
         "message": "광고, 팝업, Facebook이나 YouTube 등 사이트의 광고를 차단하는 타의 추종을 불허하는 광고 차단 확장 프로그램입니다.",
         "description": "TEXT MAX LENGTH: 132"
     },
     "popup_tooltip_protection_enabled": {
-        "message": "보호 활성화 됨"
+        "message": "보호가 활성화됨"
     },
     "popup_tooltip_protection_disabled": {
         "message": "보호 꺼짐"
@@ -181,7 +192,7 @@
         "message": "허용 목록"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard는 목록에 있는 웹사이트에서 광고와 추적기를 차단하지 않습니다."
+        "message": "AdGuard는 목록에 있는 웹사이트에서 광고와 추적기를 차단하지 않습니다."
     },
     "options_allowlist_invert": {
         "message": "허용 목록 반전"
@@ -190,10 +201,16 @@
         "message": "허용된 웹사이트에서만 광고 및 추적기를 차단합니다."
     },
     "options_allowlist_alert_invert": {
-        "message": "허용 목록이 반전되었습니다. 허용 목록에 추가된 웹 사이트에서만 광고가 차단됩니다. <a>비활성화</a>"
+        "message": "허용 목록이 반전되었습니다. 허용 목록에 추가된 웹사이트에서만 광고가 차단됩니다."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>반전 취소</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "허용 목록에 대한 변경 사항이 손실됩니다."
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "저장하려면 도메인 또는 URL만 남기세요. 수정이 필요한 항목: %entries%"
     },
     "options_userfilter": {
         "message": "사용자 규칙"
@@ -247,13 +264,19 @@
         "message": "필터"
     },
     "options_antibanner_rules_count": {
-        "message": "필터 규칙 개수: %rules_count%"
+        "message": "규칙: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "업데이트됨: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "마지막 확인: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "사용자 정의 필터"
     },
     "options_antibanner_custom_group_description": {
-        "message": "파일 또는 URL에서 필터를 추가할 수 있습니다."
+        "message": "파일이나 URL에서 필터를 추가할 수 있습니다."
     },
     "options_filters_enabled_per_group": {
         "message": "활성화됨: %current%/%total%"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "저장"
+    },
+    "options_editor_save_error": {
+        "message": "변경 사항을 저장하지 못했습니다. 다시 시도하거나 고객 지원팀에 문의하세요."
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "이 설정 파일을 불러오기 위해 AdGuard가 개인정보 보호 관련 설정을 변경하도록 허용하세요."
@@ -439,7 +465,7 @@
         "message": "필터 업데이트 오류"
     },
     "options_popup_update_not_found": {
-        "message": "업데이트 없음"
+        "message": "필터가 최신 버전입니다"
     },
     "options_popup_update_error": {
         "message": "업데이트에 실패했습니다. 나중에 다시 해주세요."
@@ -550,7 +576,7 @@
         "message": "필터링 로그"
     },
     "filtering_log_search_string": {
-        "message": "로그 기록 필터링"
+        "message": "검색"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "탭 검색"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "새로고침"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "페이지 새로고침"
+    },
+    "filtering_menu_open_filters": {
+        "message": "사용자 정의"
+    },
     "filtering_clear_log_events": {
         "message": "로그 비우기"
+    },
+    "filtering_log_actions_menu": {
+        "message": "필터링 로그 동작"
     },
     "filtering_type_all": {
         "message": "모두"
@@ -595,7 +630,7 @@
         "message": "세부 정보 열기"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "찾을 수 없습니다. 로그 기록을 보려면 <reset>필터를 비활성화</reset>하거나 <refresh>페이지를 새로 고침</refresh>하세요."
+        "message": "찾을 수 없습니다. 로그 기록을 보려면 <reset>필터를 비활성화</reset>하거나 <refresh>페이지를 새로고침</refresh>하세요."
     },
     "filtering_modal_info_title": {
         "message": "요청 세부 사항"
@@ -604,10 +639,10 @@
         "message": "미리 보기"
     },
     "filtering_modal_type": {
-        "message": "형식:"
+        "message": "유형"
     },
     "filtering_modal_source": {
-        "message": "출처:"
+        "message": "소스"
     },
     "filtering_modal_rule": {
         "message": "규칙:"
@@ -616,10 +651,10 @@
         "message": "규칙:"
     },
     "filtering_modal_privacy": {
-        "message": "추적 보호:"
+        "message": "추적 보호"
     },
     "filtering_modal_filter": {
-        "message": "필터:"
+        "message": "필터"
     },
     "filtering_modal_block": {
         "message": "차단"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "허용 목록에서 제거"
     },
-    "filtering_modal_add_title": {
-        "message": "규칙 추가"
+    "filtering_modal_block_title": {
+        "message": "차단 규칙 추가"
+    },
+    "filtering_modal_allow_title": {
+        "message": "허용 규칙 추가"
     },
     "filtering_modal_status_text_desc": {
-        "message": "상태:"
+        "message": "상태"
     },
     "filtering_modal_status_text_error": {
         "message": "미리보기를 로드하는 데 실패했습니다. 다시 시도해 주세요."
@@ -652,19 +690,22 @@
         "message": "로딩 중..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "필터링 상태:"
+        "message": "필터링 상태"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "규칙 텍스트:"
+        "message": "규칙"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "패턴:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "차단해야 할 항목"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "허용해야 할 항목"
     },
     "filtering_modal_options_desc": {
-        "message": "옵션:"
+        "message": "옵션"
     },
     "filtering_modal_apply_domains": {
-        "message": "모든 웹사이트에 이 규칙 적용"
+        "message": "모든 웹사이트에 적용"
     },
     "filtering_modal_third_party": {
         "message": "제3자 요청에만 적용"
@@ -673,13 +714,13 @@
         "message": "쿼리 매개 변수 제거"
     },
     "filtering_modal_add_rule": {
-        "message": "규칙 추가"
+        "message": "추가"
     },
     "filtering_modal_exception_title": {
         "message": "예외 추가"
     },
     "filtering_modal_open_in_new_tab": {
-        "message": "새 탭에서 링크 열기"
+        "message": "새 탭에서 열기"
     },
     "filtering_modal_show_full_url": {
         "message": "전체 URL 표시"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "웹사이트의 언어를 감지하여 적절한 필터를 활성화합니다."
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "사용하지 않는 %filter_name% 필터가 꺼졌습니다. 자주 사용하는 필터를 위한 공간이 확보됩니다.",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| 사용하지 않는 언어 필터 %count%개가 꺼졌습니다. 자주 사용하는 필터를 위한 공간이 확보됩니다.",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "검토",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "테마"
     },
@@ -777,11 +830,14 @@
     "options_export_settings": {
         "message": "설정 내보내기"
     },
+    "options_share_settings": {
+        "message": "설정 공유"
+    },
     "options_import_settings": {
         "message": "설정 불러오기"
     },
     "options_report_bug": {
-        "message": "버그 제보"
+        "message": "버그 신고"
     },
     "options_leave_feedback": {
         "message": "피드백 남기기"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "가져오기"
     },
+    "options_user_rules_delete_all": {
+        "message": "모두 삭제"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "모두 삭제하시겠습니까?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "모든 사용자 규칙이 영구적으로 삭제됩니다."
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "모든 사용자 규칙 삭제됨"
+    },
+    "options_user_rules_import_success": {
+        "message": "사용자 규칙을 성공적으로 가져왔습니다."
+    },
+    "options_user_rules_import_error": {
+        "message": "사용자 규칙을 가져오지 못했습니다. 다시 시도해 주세요."
+    },
+    "options_user_rules_load_error": {
+        "message": "사용자 규칙을 불러오지 못했습니다. 다시 시도해 주세요."
+    },
+    "options_user_rules_menu": {
+        "message": "사용자 규칙 동작"
+    },
+    "options_allowlist_menu": {
+        "message": "허용 목록 동작"
+    },
     "options_userfilter_description_key": {
         "message": "자신만의 규칙을 추가할 수 있습니다. 이 설정은 HTML/CSS에 익숙한 고급 사용자에게 권장합니다. <a>필터 규칙 튜토리얼</a>을 읽어보고 사용자 지정 필터 규칙을 어떻게 만드는지 알아보세요."
     },
     "options_userfilter_subtitle_key": {
         "message": "사용자 정의 필터링 규칙을 추가할 수 있습니다."
+    },
+    "options_user_rules_description_key": {
+        "message": "광고 또는 전체 웹사이트 차단 및 차단 해제에 대한 규칙"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "아직 규칙 없음"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "검색"
+    },
+    "options_user_rules_clear_search": {
+        "message": "검색 지우기"
+    },
+    "options_user_rules_create_rule": {
+        "message": "규칙 생성"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "규칙 편집"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "규칙 제거"
+    },
+    "options_user_rules_save_rule": {
+        "message": "규칙 저장"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "규칙 편집 취소"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "규칙 생성 취소"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "사용자 규칙 삭제됨:"
+    },
+    "options_user_rules_undo": {
+        "message": "되돌리기"
+    },
+    "options_user_rules_no_match": {
+        "message": "아무것도 찾을 수 없습니다"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "편집기로 전환"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "목록으로 전환"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "규칙 강조 중…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "줄 바꿈"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "AdGuard가 마음에 드시나요?"
     },
-    "options_footer_like_us_cta": {
-        "message": "평가해주세요!"
+    "options_rate_us_cta": {
+        "message": "평가해 주세요"
     },
     "options_miscellaneous_settings": {
         "message": "추가 설정"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%maximum%개 중 %current%개"
     },
-    "options_rule_limits_warning_title": {
-        "message": "브라우저에서 활성화된 필터 목록을 수정했습니다"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "제한 도달 — 일부 필터가 비활성화되었습니다"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "무슨 일이 발생했나요?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "시도해볼 수 있는 방법"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "새 확장 프로그램을 추가 또는 업데이트한 뒤 활성화된 내장 규칙 수의 제한을 초과했습니다. Chrome 브라우저가 매니페스트 V3에 따라 기본 필터를 제외한 확장 프로그램의 모든 내장 필터를 비활성화했습니다."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "다른 광고 차단기 제거"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "업데이트 전 활성화되었던 필터"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "브라우저 확장 프로그램은 동일한 규칙 제한을 공유합니다. 다른 광고 차단기를 제거하면 AdGuard 브라우저 확장 프로그램을 위한 규칙 수를 확보할 수 있습니다"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "현재 활성화된 필터"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "확장 프로그램 관리"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "할 수 있는 동작"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "사용 가능한 필터 검토"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "옵션 1. 브라우저에서 불필요한 광고 차단 확장 프로그램을 삭제하세요. '업데이트 전 활성화되었던 필터' 섹션에 언급된 필터를 다시 활성화하려면 <a>필터 다시 활성화</a>를 클릭하세요."
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "필요한 필터를 활성화하세요. 언어별 필터나 개인정보 필터는 여러 규칙을 사용할 수 있습니다"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "옵션 2. AdGuard 광고 차단기 앱을 설치하세요. 필터링 규칙에 제한이 없습니다. <a>AdGuard 앱 다운로드</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "필터 설정으로.."
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "옵션 3. 현재 활성화된 기본 필터에 만족하는 경우 <a>이 경고를 닫습니다.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "데스크톱 앱 설치"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "옵션 3. 현재 활성화된 기본 필터에 만족하는 경우 <a>이 경고를 닫습니다.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "규칙 제한 없이 모든 브라우저에서 동작하는 확장된 보호를 받으세요"
     },
     "options_all_limits_exceeded_warning": {
         "message": "활성 내장 규칙의 한도에 도달했습니다. 브라우저에서 활성 내장 필터 목록을 수정했습니다. 활성화된 필터 수가 %expected%에서 %current%로 변경되었습니다."
@@ -992,6 +1124,9 @@
     "options_show_adguard_full_version_title": {
         "message": "AdGuard 전체 버전 정보 보기"
     },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "데이터 사용량에 대한 모든 통계가 영구적으로 삭제됩니다."
+    },
     "options_show_app_updated_notification": {
         "message": "필터 업데이트 알림"
     },
@@ -1032,7 +1167,7 @@
         "message": "추적 보호"
     },
     "options_privacy_desc": {
-        "message": "웹 트래커로부터 온라인 활동 및 개인 데이터를 보호합니다."
+        "message": "웹 트래커로부터 온라인 활동과 개인 데이터를 보호합니다."
     },
     "options_hide_referrer_title": {
         "message": "제 3자로부터 리퍼러 숨기기"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "프록시 또는 VPN을 사용하더라도 실제 IP 주소가 유출될 수 있는 WebRTC를 차단합니다. 일부 메신저, 스트리밍 플랫폼 또는 게임이 제대로 작동하지 않을 수 있습니다."
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "WebRTC를 통한 IP 주소 유출 방지"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "프록시 또는 VPN을 사용할 때 실제 IP 주소를 계속 숨기는 데 도움이 되도록 WebRTC가 더 엄격한 IP 주소 정책을 사용하게 합니다."
+    },
     "options_strip_tracking_params_title": {
         "message": "URL에서 추적 매개변수 제거"
     },
     "options_strip_tracking_params_description": {
         "message": "AdGuard URL 추적 필터를 사용하여 페이지 URL에서 추적 매개변수를 제거합니다."
+    },
+    "options_block_fingerprinting_title": {
+        "message": "핑거프린팅 차단"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "숨겨진 이미지를 미세하게 변경하여 웹사이트가 브라우저와 기기를 식별하지 못하도록 차단합니다."
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "핑거프린팅을 차단하려면 브라우저 권한이 필요합니다. 브라우저의 <settings-link>확장 프로그램 설정</settings-link>에서 <b>개발자 모드</b>를 활성화하세요.",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "핑거프린팅을 차단하려면 브라우저 권한이 필요합니다. 브라우저의 <settings-link>확장 프로그램 설정</settings-link>에서 <b>사용자 스크립트 허용</b>을 활성화하세요.",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "추적기 차단"
@@ -1184,8 +1339,11 @@
     "options_about": {
         "message": "정보"
     },
+    "options_adguard_products": {
+        "message": "AdGuard 제품"
+    },
     "options_privacy_policy": {
-        "message": "개인정보취급방침"
+        "message": "개인정보처리방침"
     },
     "options_acknowledgment": {
         "message": "감사의 말"
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "버전"
+    },
+    "options_about_update_available": {
+        "message": "%version% 버전을 사용할 수 있습니다. 자동으로 다운로드 및 설치될 예정입니다."
     },
     "options_about_libs": {
         "message": "사용된 라이브러리"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "차이점 비교해보기"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "확장 프로그램은 브라우저만 보호합니다"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Spotify, Discord, Zoom 등의 앱은 여전히 광고를 표시하고 활동을 추적할 수 있습니다."
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "데스크탑 앱을 이용하면 이들로부터 보호받을 수 있습니다."
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Windows용 AdGuard 설치"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Mac용 AdGuard 설치"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Linux용 AdGuard 설치"
     },
     "options_filters_search": {
         "message": "검색"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "설정을 초기화하시겠습니까?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "모든 설정이 기본값으로 초기화됩니다"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "초기화"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "허용 목록을 반전합니까?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "광고와 추적기가 허용 목록에 있는 웹사이트에서만 차단됩니다"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "반전"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "취소"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "설정 불러오기"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "가져온 설정이 현재 설정을 대체합니다. 다른 설정은 영향을 받지 않습니다."
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "가져오기"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "가져오는 중..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "현재 설정을 가져온 설정으로 바꿉니다. 가져오기 중에는 필터링이 꺼집니다."
+    },
+    "options_import_configuration_success_title": {
+        "message": "모두 완료"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "설정을 성공적으로 가져왔습니다."
+    },
+    "options_import_configuration_success_button": {
+        "message": "닫기"
+    },
+    "options_import_configuration_error_title": {
+        "message": "설정을 가져오지 못했습니다."
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "링크를 확인하고 다시 시도해 보세요. 그래도 도움이 되지 않으면 지원팀에 문의하세요."
+    },
+    "options_import_configuration_error_button": {
+        "message": "닫기"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "가독성 향상"
@@ -1290,7 +1514,7 @@
         "message": "다시 시도"
     },
     "filtering_log_tag_request_source": {
-        "message": "요청 소스"
+        "message": "요청 출발지"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "퍼스트 파티 요청"
@@ -1299,7 +1523,7 @@
         "message": "써드 파티 요청"
     },
     "filtering_log_tag_request_status": {
-        "message": "요청 상태"
+        "message": "필터링 상태"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "필터링 없이 처리된 요청"
@@ -1452,7 +1676,7 @@
         "message": "다시 시도해보세요"
     },
     "filtering_modal_applied_rules": {
-        "message": "| 적용된 규칙:",
+        "message": "적용된 규칙 | 적용된 규칙",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR 규칙:"
+    },
+    "opera_search_permission_warning": {
+        "message": "검색 광고를 차단하려면 브라우저 설정에서 검색 페이지 결과에 접근하는 권한을 허용하세요."
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "설정으로 이동"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "다시 표시 안 함"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard 확장 프로그램의 Manifest V3 전환"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "설정, 필터, 규칙은 그대로 유지됩니다. 다만 브라우저가 광고 차단기의 동작을 제한하기 때문에, 광고와 추적기는 계속 차단되지만 적용할 수 있는 규칙 수는 줄어듭니다."
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "사용자 정의 필터나 사용자 규칙을 사용하고 계신가요? 계속 사용하려면 브라우저의 <a>확장 프로그램 설정</a>에서 <b>유저스크립트 허용</b>을 켜세요."
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "데스크톱 앱으로 제한 없이 광고를 차단하세요."
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "30%% 할인 받기"
     }
 }

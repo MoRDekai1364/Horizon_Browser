@@ -1,12 +1,56 @@
-"use strict";
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["384"], {
-46040(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/SavingButton/SavingErrorMessage.module.pcss"(module, __unused_webpack_exports, __webpack_require__) {
+// Imports
+var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
+var ___CSS_LOADER_API_IMPORT___ = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
+var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `.zSnHzYLA4F3n9fZO {
+    color: var(--text-links-error-link-default);
+    font-size: 16px;
+    margin: 25px 16px 0 16px;
+}
+`, ""]);
+// Exports
+___CSS_LOADER_EXPORT___.locals = {
+	"errorMessage": `zSnHzYLA4F3n9fZO`
+};
+module.exports = ___CSS_LOADER_EXPORT___;
+
+
+},
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Popover/popover.module.pcss"(module, __unused_webpack_exports, __webpack_require__) {
+// Imports
+var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
+var ___CSS_LOADER_API_IMPORT___ = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
+var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `.FxSzKrf4CiYWkg0n {
+    display: inline-block;
+}
+
+.P3MKD3zlTlQAJNJV {
+    cursor: help;
+    display: flex;
+}
+`, ""]);
+// Exports
+___CSS_LOADER_EXPORT___.locals = {
+	"popoverDefault": `FxSzKrf4CiYWkg0n`,
+	"popoverComingSoon": `P3MKD3zlTlQAJNJV`
+};
+module.exports = ___CSS_LOADER_EXPORT___;
+
+
+},
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/Loader/loader.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -55,13 +99,146 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.loader {
 
 
 },
-67197(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/Notification/notifications.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
+// Imports
+
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default()((_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default()));
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `@keyframes notify-show {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes notify-hide {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+.notifications {
+    position: fixed;
+    z-index: var(--z-idx-options-notifications);
+    bottom: 22px;
+    right: 22px;
+}
+
+@media (max-width: 640px) {
+
+.notifications {
+        bottom: 8px;
+        right: 8px;
+        left: 8px
+}
+    }
+
+.notification {
+    padding: 12px;
+    max-width: 360px;
+    display: flex;
+    align-items: flex-start;
+    border-radius: 4px;
+    background-color: var(--fills-snacks-mobile-snacks-default);
+    color: var(--text-buttons-primary-default);
+    animation: notify-show 0.3s ease-in;
+}
+
+@media (max-width: 640px) {
+
+.notification {
+        max-width: 100%
+}
+    }
+
+.notification--error > svg {
+        color: var(--stroke-icons-error-icon-default);
+    }
+
+.notification--success > svg {
+        color: var(--stroke-icons-product-icon-default);
+    }
+
+.notification--warning > svg {
+        color: var(--stroke-icons-attention-icon-default);
+    }
+
+.notification--close {
+        animation: notify-hide 1s ease-out;
+    }
+
+.notification__content,
+    .notification__content button {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.3;
+        text-align: left;
+    }
+
+.notification__content {
+        padding: 0 12px;
+        width: 100%;
+    }
+
+.notification__content p {
+            margin: 0;
+            word-break: break-word;
+        }
+
+.notification__content button {
+            padding: 0;
+            margin-top: 8px;
+            color: var(--text-links-link-default);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+.notification__btn-close {
+        cursor: pointer;
+        padding: 0;
+        background: transparent;
+        outline: none;
+        border: none;
+    }
+
+.notification + .notification {
+    margin-top: 16px;
+}
+`, ""]);
+// Exports
+/* export default */ const __rspack_default_export = (___CSS_LOADER_EXPORT___);
+
+
+},
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Checkbox/checkbox.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (__rspack_default_export)
+});
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -91,16 +268,13 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.checkbox {
                 background-color: var(--stroke-icons-product-icon-default);
             }
 
-    .checkbox__in:checked + .checkbox__label:before {
-                transform: translate(22px, 2px);
+    .checkbox__in:checked + .checkbox__label:where(.checkbox__label--inactive):after {
+                background-color: var(--gray-50);
             }
 
-    @media (min-width: 640px) {
-
     .checkbox__in:checked + .checkbox__label:before {
-                    transform: translate(38px, 18px)
+                transform: translate(38px, 18px);
             }
-                }
 
     .checkbox__label {
         cursor: pointer;
@@ -108,36 +282,20 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.checkbox {
         align-items: flex-start;
         justify-content: flex-end;
         position: relative;
-        width: 40px;
-        height: 20px;
+        width: 72px;
+        height: 100%;
         font-size: 0;
+        padding: 0 16px;
         border-radius: 8px;
         transition: 0.3s ease background-color;
     }
 
-    @media (min-width: 640px) {
-
-    .checkbox__label {
-            width: 72px;
-            height: 100%;
-            padding: 0 16px
-    }
-        }
-
-    .checkbox__label:hover {
-            background-color: var(--fills-backgrounds-page-background-hovered);
-        }
-
-    .checkbox__label--actions:hover {
-                background-color: transparent !important;
-            }
-
     .checkbox__label:before {
             content: "";
             position: absolute;
-            top: 0;
+            top: -16px;
             left: 0;
-            transform: translate(2px, 2px);
+            transform: translate(18px, 18px);
             z-index: 1;
             width: 16px;
             height: 16px;
@@ -145,14 +303,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.checkbox {
             background-color: var(--gray-0);
             transition: var(--t3) transform;
         }
-
-    @media (min-width: 640px) {
-
-    .checkbox__label:before {
-                top: -16px;
-                transform: translate(18px, 18px)
-        }
-            }
 
     .checkbox__label:after {
             content: "";
@@ -164,46 +314,43 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.checkbox {
             background-color: var(--fills-switch-dns-adg-switch-off-default);
             cursor: pointer;
         }
-`, ""]);
-// Exports
-/* export default */ const __rspack_default_export = (___CSS_LOADER_EXPORT___);
 
+@media (forced-colors: active) {
+            .checkbox__label:before {
+                forced-color-adjust: none;
+                background-color: CanvasText;
+                border: 1px solid Canvas;
+            }
 
-},
-91469(module, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  A: () => (__rspack_default_export)
-});
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
-// Imports
+            .checkbox__label:after {
+                forced-color-adjust: none;
+                background-color: Canvas;
+                border: 1px solid CanvasText;
+            }
+                .checkbox__in:checked + .checkbox__label:before {
+                    background-color: HighlightText;
+                    border-color: Highlight;
+                }
 
-
-var ___CSS_LOADER_EXPORT___ = _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default()((_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default()));
-// Module
-___CSS_LOADER_EXPORT___.push([module.id, `.popover {
-    display: inline-block;
+                .checkbox__in:checked + .checkbox__label:after {
+                    background-color: Highlight;
+                    border-color: Highlight;
+                }
 }
-
-    .popover--coming-soon {
-        cursor: help;
-        display: flex;
-    }
 `, ""]);
 // Exports
 /* export default */ const __rspack_default_export = (___CSS_LOADER_EXPORT___);
 
 
 },
-33965(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Tooltip/tooltip.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -245,137 +392,149 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.tooltip {
 
 
 },
-20304(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/buttons.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default()((_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `.button {
-    cursor: pointer;
-    text-decoration: none;
-    text-align: center;
-    display: inline-block;
-    border: 0;
-    background-color: transparent;
-    padding: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-    .button--l {
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 24px;
-        padding: 16px;
-        border-radius: 8px;
-        max-height: 56px;
-    }
-
-    @media (max-width: 640px) {
-
-    .button--l {
-            max-width: 100%
-    }
-        }
-
-    .button:disabled {
-        opacity: 0.5;
-        cursor: default;
-        /*
-         * Do not add "pointer-events: none;" to disabled buttons,
-         * otherwise button title will not be displayed on hover
-         * if button text is too long
-         */
-    }
-
-    .button--green-bg {
-        color: var(--text-buttons-primary-default);
-        background-color: var(--fills-buttons-main-button-default);
-        transition: 0.3s ease background-color;
-    }
-
-    .button--green-bg:hover {
-            background-color: var(--fills-buttons-main-button-hovered);
-        }
-
-    .button--green-bg:hover:disabled {
-                background-color: var(--fills-buttons-main-button-default);
-            }
-
-    .button--red-bg {
-        color: var(--text-buttons-primary-default);
-        background-color: var(--fills-buttons-danger-button-default);
-        transition: 0.3s ease background-color;
-    }
-
-    .button--red-bg:hover {
-            background-color: var(--fills-buttons-danger-button-hovered);
-        }
-
-    .button--transparent {
-        box-shadow: 0 0 0 1px var(--stroke-buttons-secondary-default);
-        color: var(--text-main-text-main-default);
+___CSS_LOADER_EXPORT___.push([module.id, `@layer components {
+    .button {
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+        border: 0;
         background-color: transparent;
-        transition: var(--t3) box-shadow, var(--t3) color;
+        padding: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 
-    .button--transparent:hover {
-            box-shadow: 0 0 0 1px var(--gray-50);
-            color: var(--gray-50);
+        .button--l {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+            padding: 16px;
+            border-radius: 8px;
+            max-height: 56px;
         }
 
-    .button--transparent:hover:disabled {
-                box-shadow: 0 0 0 1px var(--stroke-buttons-secondary-default);
-                color: var(--text-main-text-main-default);
+            @media (max-width: 640px) {
+
+        .button--l {
+                max-width: 100%
+        }
             }
 
-    .button--link {
-        overflow: visible;
-        font-size: inherit;
-        line-height: inherit;
+        .button:disabled {
+            opacity: 0.5;
+            cursor: default;
+            /*
+            * Do not add "pointer-events: none;" to disabled buttons,
+            * otherwise button title will not be displayed on hover
+            * if button text is too long
+            */
+        }
+
+        .button--green-bg {
+            color: var(--text-buttons-primary-default);
+            background-color: var(--fills-buttons-main-button-default);
+            transition: 0.3s ease background-color;
+        }
+
+            .button--green-bg:hover {
+                background-color: var(--fills-buttons-main-button-hovered);
+            }
+
+                .button--green-bg:hover:disabled {
+                    background-color: var(--fills-buttons-main-button-default);
+                }
+
+        .button--red-bg {
+            color: var(--text-buttons-primary-default);
+            background-color: var(--fills-buttons-danger-button-default);
+            transition: 0.3s ease background-color;
+        }
+
+            .button--red-bg:hover {
+                background-color: var(--fills-buttons-danger-button-hovered);
+            }
+
+        .button--transparent {
+            box-shadow: 0 0 0 1px var(--stroke-buttons-secondary-default);
+            color: var(--text-main-text-main-default);
+            background-color: transparent;
+            transition: var(--t3) box-shadow, var(--t3) color;
+        }
+
+            .button--transparent:hover {
+                box-shadow: 0 0 0 1px var(--gray-50);
+                color: var(--gray-50);
+            }
+
+                .button--transparent:hover:disabled {
+                    box-shadow: 0 0 0 1px var(--stroke-buttons-secondary-default);
+                    color: var(--text-main-text-main-default);
+                }
+
+        .button--link {
+            overflow: visible;
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+            .button--link--green {
+                color: var(--text-links-link-default);
+            }
+
+                .button--link--green:hover {
+                    color: var(--text-links-link-hovered);
+                }
+
+            .button--link--red {
+                color: var(--text-links-error-link-default);
+            }
+
+                .button--link--red:hover {
+                    color: var(--text-links-error-link-hovered);
+                }
+
+            .button--link--underlined {
+                text-decoration: underline;
+            }
+
+    @media (forced-colors: active) {
+            .button--l,
+            .button--m,
+            .button--s {
+                border: 1px solid CanvasText;
+            }
     }
-
-    .button--link--green {
-            color: var(--text-links-link-default);
-        }
-
-    .button--link--green:hover {
-                color: var(--text-links-link-hovered);
-            }
-
-    .button--link--red {
-            color: var(--text-links-error-link-default);
-        }
-
-    .button--link--red:hover {
-                color: var(--text-links-error-link-hovered);
-            }
-
-    .button--link--underlined {
-            text-decoration: underline;
-        }
+}
 `, ""]);
 // Exports
 /* export default */ const __rspack_default_export = (___CSS_LOADER_EXPORT___);
 
 
 },
-36959(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/fonts.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -395,13 +554,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `@font-face {
 
 
 },
-39003(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/icons.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -458,6 +618,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.icon {
         color: var(--stroke-icons-error-icon-default);
     }
 
+    .icon--orange-default {
+        color: var(--stroke-icons-warning-icon-default);
+    }
+
+    .icon--white {
+        color: var(--gray-0);
+    }
+
     .icon--loading {
         pointer-events: none;
         animation: loader-spin 1s infinite linear;
@@ -503,13 +671,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.icon {
 
 
 },
-9819(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/vars.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -519,6 +688,7 @@ var ___CSS_LOADER_EXPORT___ = _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_
 ___CSS_LOADER_EXPORT___.push([module.id, `:root {
     /* Other variables */
     --popup-width: 320px;
+    --popup-min-width: 320px;
     --popup-height: 600px;
     --popup-default-height: 600px; /* Size of popup in desktop browsers */
     --t3: 0.3s ease;
@@ -527,8 +697,19 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
     /* 4 reserved by Ace Editor */
     --z-idx-options-sidebar: 5;
     --z-idx-options-skip-to-content: 6;
+    --z-idx-options-menu-dropdown: 7;
     --z-idx-options-notifications: 10;
     --z-idx-options-modals: 11;
+
+    /* z-index filtering Log */
+    --z-idx-filtering-log-base: 1;
+    --z-idx-filtering-log-thead: 2;
+    --z-idx-filtering-log-content: 9;
+    --z-idx-filtering-log-actions: 10;
+    --z-idx-filtering-log-sidebar: 11;
+    --z-idx-filtering-log-modal: 12;
+    --z-idx-filtering-log-search: 20;
+    --z-idx-filtering-log-dropdown: 25;
 
     /* Shadows */
     --shadow-color: rgba(0, 0, 0, 0.1);
@@ -608,13 +789,16 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
     --stroke-buttons-secondary-green-default: var(--product-primary-50);
     --stroke-buttons-secondary-red-default: var(--red-50);
     --stroke-icons-attention-icon-default: var(--orange-50);
+    --fills-backgrounds-highlight-attention-default: #d5850033; /* --orange-50 at 20% */
     --stroke-icons-black-icons-disabled: var(--gray-50);
+    --stroke-icons-black-icons-default: var(--gray-80);
     --stroke-icons-error-icon-default: var(--red-50);
     --stroke-icons-error-icon-hovered: var(--red-60);
     --stroke-icons-error-icon-pressed: var(--red-70);
     --stroke-icons-product-icon-default: var(--product-primary-50);
     --stroke-icons-product-icon-hovered: var(--product-primary-60);
     --stroke-icons-product-icon-pressed: var(--product-primary-70);
+    --stroke-icons-warning-icon-default: var(--orange-50);
     --stroke-icons-product-tertiary-icon-default: var(--product-tertiary-50);
     --stroke-inputs-error-input-stroke-default: var(--red-50);
     --stroke-inputs-active-input-stroke-default: var(--gray-50);
@@ -629,7 +813,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
 
     /* vars that DO NOT change depend on the mode — same for light and dark mode (not specified in design) */
     --editor-comment: #338033;
-    --editor-highlight: #ffff00;
 
     /* vars that change depend on the mode */
     --fills-backgrounds-cards-background-default: var(--gray-0);
@@ -665,10 +848,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
     --text-lables-labels-default: var(--gray-70);
     --text-main-text-main-default: var(--gray-80);
     --text-placeholder-placeholder-disabled: var(--gray-40);
+    --text-placeholder-placeholder-default: var(--gray-50);
+    --text-user-rules-gray-default: var(--gray-60);
 
     /* vars that change depend on the mode (not specified in design) */
     --outline: #005ecc;
     --editor-selection: #b5d5ff;
+    --editor-highlight: #ffff00;
+    --editor-highlight-selected: #ff6a00cc;
     --editor-syntax-blue: #4141e2;
     --editor-syntax-yellow: #795e26;
     --editor-syntax-pink: #9e45b4;
@@ -705,16 +892,21 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
         --stroke-dividers-item-divider-default: var(--gray-70);
         --stroke-icons-gray-icons-default: var(--gray-40);
         --stroke-icons-gray-icons-disabled: var(--gray-70);
+        --stroke-icons-black-icons-default: var(--gray-20);
         --stroke-inputs-inactive-input-stroke-disabled: var(--gray-80);
         --stroke-inputs-inactive-input-stroke-default: var(--gray-70);
         --text-description-description-default: var(--gray-30);
         --text-lables-labels-default: var(--gray-30);
         --text-main-text-main-default: var(--gray-20);
         --text-placeholder-placeholder-disabled: var(--gray-60);
+        --text-placeholder-placeholder-default: var(--gray-40);
+        --text-user-rules-gray-default: var(--gray-40);
 
         /* This colors not specified in design */
         --outline: #99c9ff;
         --editor-selection: #556a86;
+        --editor-highlight: #ffd54f33;
+        --editor-highlight-selected: #ff980059;
         --editor-syntax-blue: #4093d6;
         --editor-syntax-yellow: #dbdb84;
         --editor-syntax-pink: #c46cbd;
@@ -752,16 +944,21 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
     --stroke-dividers-item-divider-default: var(--gray-70);
     --stroke-icons-gray-icons-default: var(--gray-40);
     --stroke-icons-gray-icons-disabled: var(--gray-70);
+    --stroke-icons-black-icons-default: var(--gray-20);
     --stroke-inputs-inactive-input-stroke-disabled: var(--gray-80);
     --stroke-inputs-inactive-input-stroke-default: var(--gray-70);
     --text-description-description-default: var(--gray-30);
     --text-lables-labels-default: var(--gray-30);
     --text-main-text-main-default: var(--gray-20);
     --text-placeholder-placeholder-disabled: var(--gray-60);
+    --text-placeholder-placeholder-default: var(--gray-40);
+    --text-user-rules-gray-default: var(--gray-40);
 
     /* This colors not specified in design */
     --outline: #99c9ff;
     --editor-selection: #556a86;
+    --editor-highlight: #ffd54f33;
+    --editor-highlight-selected: #ff980059;
     --editor-syntax-blue: #4093d6;
     --editor-syntax-yellow: #dbdb84;
     --editor-syntax-pink: #c46cbd;
@@ -804,10 +1001,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
     --text-lables-labels-default: var(--gray-70);
     --text-main-text-main-default: var(--gray-80);
     --text-placeholder-placeholder-disabled: var(--gray-40);
+    --text-placeholder-placeholder-default: var(--gray-50);
+    --text-user-rules-gray-default: var(--gray-60);
 
     /* This colors not specified in design */
     --outline: #005ecc;
     --editor-selection: #b5d5ff;
+    --editor-highlight: #ffff00;
+    --editor-highlight-selected: #ff6a00cc;
     --editor-syntax-blue: #4141e2;
     --editor-syntax-yellow: #795e26;
     --editor-syntax-pink: #9e45b4;
@@ -826,124 +1027,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root {
 
 
 },
-23599(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/components/UserRules/styles.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
-// Imports
-
-
-var ___CSS_LOADER_EXPORT___ = _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default()((_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default()));
-// Module
-___CSS_LOADER_EXPORT___.push([module.id, `@keyframes notify-show {
-    0% {
-        transform: translateY(-100%);
-        opacity: 0;
-    }
-
-    100% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-@keyframes notify-hide {
-    0% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(100%);
-        opacity: 0;
-    }
-}
-
-.notifications {
-    position: fixed;
-    z-index: var(--z-idx-options-notifications);
-    bottom: 68px;
-    right: 22px;
-}
-
-.notification {
-    padding: 12px;
-    max-width: 360px;
-    display: flex;
-    align-items: flex-start;
-    border-radius: 4px;
-    background-color: var(--fills-snacks-mobile-snacks-default);
-    color: var(--text-buttons-primary-default);
-    animation: notify-show 0.3s ease-in;
-}
-
-.notification--error > svg {
-        color: var(--stroke-icons-error-icon-default);
-    }
-
-.notification--success > svg {
-        color: var(--stroke-icons-product-icon-default);
-    }
-
-.notification--close {
-        animation: notify-hide 1s ease-out;
-    }
-
-.notification__content,
-    .notification__content button {
-        font-size: 16px;
-        font-weight: 400;
-        line-height: 1.3;
-        text-align: left;
-    }
-
-.notification__content {
-        padding: 0 12px;
-        width: 100%;
-    }
-
-.notification__content p {
-            margin: 0;
-            word-break: break-word;
-        }
-
-.notification__content button {
-            padding: 0;
-            margin-top: 8px;
-            color: var(--text-links-link-default);
-            background: transparent;
-            border: none;
-            cursor: pointer;
-        }
-
-.notification__btn-close {
-        cursor: pointer;
-        padding: 0;
-        background: transparent;
-        outline: none;
-        border: none;
-    }
-
-.notification + .notification {
-    margin-top: 16px;
-}
-`, ""]);
-// Exports
-/* export default */ const __rspack_default_export = (___CSS_LOADER_EXPORT___);
-
-
-},
-50091(module, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  A: () => (__rspack_default_export)
-});
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -1015,19 +1106,38 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.editor__label {
         margin-top: 24px;
         padding: 16px 48px;
     }
+
+.user-rules__switch-editor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.user-rules__switch-editor:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
 `, ""]);
 // Exports
 /* export default */ const __rspack_default_export = (___CSS_LOADER_EXPORT___);
 
 
 },
-52820(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/button.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -1082,13 +1192,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.button--s {
 
 
 },
-31181(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/common.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -1109,7 +1220,7 @@ html,
 }
 
 body {
-    font-family: 'Roboto Flex', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif;
+    font-family: 'Roboto Flex', system-ui;
     font-optical-sizing: none;
     margin: 0;
     height: 100%;
@@ -1190,7 +1301,7 @@ label.checkbox-label .custom-checkbox .icon {
 
 .content {
     position: relative;
-    padding: 40px 16px;
+    padding: 65px 0;
     width: 100%;
     max-width: 100%;
 }
@@ -1198,7 +1309,8 @@ label.checkbox-label .custom-checkbox .icon {
 @media (min-width: 640px) {
 
 .content {
-        max-width: 672px
+        max-width: 672px;
+        padding: 40px 16px
 }
     }
 
@@ -1257,18 +1369,46 @@ label.checkbox-label .custom-checkbox .icon {
         line-height: 21px;
         font-weight: 600;
         cursor: pointer;
+
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
     }
 
-.footer {
-    width: 100%;
-    flex: 0 0 auto;
-}
+@media (min-width: 640px) {
+
+.links-menu__item {
+            width: auto
+    }
+        }
 
 .disabled {
     opacity: .5;
     pointer-events: none;
     cursor: help;
 }
+
+.settings__group__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.settings__group__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings__group--editor-switch .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 0;
+        font-size: 16px;
+        font-weight: 400;
+    }
 
 .title {
     color: var(--text-main-text-main-default);
@@ -1284,22 +1424,21 @@ label.checkbox-label .custom-checkbox .icon {
         position: relative;
         display: flex;
         justify-content: space-between;
-        padding: 32px 16px 16px;
+        padding: 32px 16px 8px;
     }
 
-.title__container--sub > .title__inner {
-            padding-top: 0;
+.title__container--sub {
+            padding-top: 24px;
         }
 
 .title__container--control {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-rows: auto auto;
             border-radius: 8px;
             cursor: pointer;
             transition: var(--t3) background-color;
         }
-
-.title__container--control .checkbox__label:hover {
-                background-color: transparent;
-            }
 
 @media (hover: hover) {
 
@@ -1307,6 +1446,25 @@ label.checkbox-label .custom-checkbox .icon {
                     background-color: var(--fills-backgrounds-page-background-hovered)
             }
                 }
+
+.title__container--control .title__inner {
+                display: contents;
+            }
+
+.title__container--control .title {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+.title__container--control .title__desc {
+                grid-column: 1 / -1;
+                grid-row: 2;
+            }
+
+.title__container--control .setting__inline-control {
+                grid-column: 2;
+                grid-row: 1;
+            }
 
 .title__container--reversed {
             flex-direction: row-reverse;
@@ -1327,28 +1485,16 @@ label.checkbox-label .custom-checkbox .icon {
             }
 
             .title__container--back {
-                padding: 0 16px 16px 16px;
+                padding: 16px;
             }
-
-                .title__container--back .title__inner {
-                    padding-top: 16px;
-                }
 
                 .title__container--back .checkbox__in {
                     /* 16px (label padding) - 3px (default margin) */
                     top: 13px;
                 }
 
-                .title__container--back .checkbox__label {
-                    padding: 16px;
-                }
-
-                    .title__container--back .checkbox__label:before {
-                        top: 0;
-                    }
-
-            .title__container--sub > .title__inner {
-                padding-top: 0;
+            .title__container--sub {
+                padding-top: 48px;
             }
 
             .title__container--about {
@@ -1364,12 +1510,14 @@ label.checkbox-label .custom-checkbox .icon {
         font-size: 16px;
         font-weight: 400;
         line-height: 1.3;
-        padding-top: 12px;
+        padding-top: 16px;
         color: var(--text-description-description-default);
     }
 
 .title__desc--back {
             cursor: pointer;
+            padding-left: 0;
+            padding-top: 12px;
         }
 
 .title--back-btn {
@@ -1381,9 +1529,12 @@ label.checkbox-label .custom-checkbox .icon {
         cursor: pointer;
     }
 
+.title--back-btn--icon {
+            margin-top: 1px;
+        }
+
 .title--sub {
         font-size: 20px;
-        padding-top: 32px;
     }
 
 .subtitle {
@@ -1447,6 +1598,13 @@ label.checkbox-label .custom-checkbox .icon {
     align-items: center;
 }
 
+@media (max-width: 640px) {
+
+.actions {
+        padding-right: 16px
+}
+    }
+
 .actions--grid {
         display: grid;
         grid-gap: 16px;
@@ -1456,31 +1614,34 @@ label.checkbox-label .custom-checkbox .icon {
         grid-template-columns: 1fr 1fr 1fr;
     }
 
+@media (max-width: 640px) {
+
+.actions--buttons {
+            grid-template-columns: 1fr
+    }
+        }
+
 .actions--icons {
         grid-template-columns: 1fr 1fr;
     }
 
-.actions--allowlist {
-        width: 618px;
-    }
-
 @media (max-width: 640px) {
 
-.actions--allowlist {
-            width: 100%
+.actions--icons {
+            display: none
     }
         }
 
 .actions--user-rules {
         grid-gap: 32px;
-        grid-template-columns: 504px 64px;
+        grid-template-columns: 7.875fr 1fr;
     }
 
 @media (max-width: 640px) {
 
 .actions--user-rules {
             width: 100%;
-            grid-template-columns: 6fr 1fr
+            grid-template-columns: 1fr
     }
         }
 
@@ -1607,6 +1768,7 @@ select:focus {
 
 .custom-group-warning {
     font-size: 14px;
+    padding-top: 4px;
 }
 `, ""]);
 // Exports
@@ -1614,13 +1776,14 @@ select:focus {
 
 
 },
-33450(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/setting.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
 // Imports
 
@@ -1640,14 +1803,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
         padding: 16px;
     }
 
-    @media (min-width: 640px) {
-
-    .setting.group {
-            justify-content: flex-start;
-            padding: 0 16px 0 0
-    }
-        }
-
     .setting--disabled .input__in {
             pointer-events: none;
             cursor: default;
@@ -1659,7 +1814,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
         width: 80%;
         border: 0;
         border-radius: 8px;
-        padding: 2px 6px;
         cursor: pointer;
         outline: none;
         text-align: left;
@@ -1667,24 +1821,15 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
         transition: 0.3s ease background-color;
     }
 
-    @media (min-width: 640px) {
-
-    .setting__area {
-            padding: 16px 0 16px 16px
-    }
-
-            .setting__area_group {
-                flex-grow: 1;
-                border-radius: 8px;
-            }
+    .setting__area_group {
+            flex-grow: 1;
+            border-radius: 8px;
+            padding: 16px 0 16px 16px;
         }
-
-    @media (min-width: 640px) {
 
     .setting__area__custom-group-warning {
-                padding: 16px
+            padding: 16px;
         }
-            }
 
     .setting__area__custom-group-warning:hover {
                 cursor: default;
@@ -1708,14 +1853,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
                     /* 16px (label padding) - 3px (default margin) */
                     top: 13px;
                 }
-
-                .setting__inline-control_group .checkbox__label {
-                    padding: 16px;
-                }
-
-                    .setting__inline-control_group .checkbox__label:before {
-                        top: 0;
-                    }
         }
 
     .setting__container {
@@ -1764,7 +1901,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
         font-weight: 500;
         font-size: 16px;
         color: var(--text-main-text-main-default);
-        line-height: 24px;
+        line-height: 1.3;
         word-break: break-word;
     }
 
@@ -1797,6 +1934,17 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
 
     .setting__desc-item:last-child {
             margin-bottom: 0;
+        }
+
+    .setting__desc-counter {
+        display: none;
+    }
+
+    @media (min-width: 640px) {
+
+    .setting__desc-counter {
+            display: block
+    }
         }
 
     /* TODO: check if used, and remove if not */
@@ -1862,8 +2010,8 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
         background-color: var(--fills-backgrounds-page-background-hovered);
     }
 
-.setting-checkbox .checkbox__label:hover {
-        background-color: transparent;
+.group--disabled .setting__icon {
+        color: var(--stroke-icons-gray-icons-default);
     }
 `, ""]);
 // Exports
@@ -1871,21 +2019,22 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.setting {
 
 
 },
-22262(module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/styles.pcss"(module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__(40185);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/noSourceMaps.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__(34914);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/runtime/api.js");
 /* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_fonts_pcss__rspack_import_2 = __webpack_require__(36959);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_vars_pcss__rspack_import_3 = __webpack_require__(9819);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_icons_pcss__rspack_import_4 = __webpack_require__(39003);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_buttons_pcss__rspack_import_5 = __webpack_require__(20304);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_pcss__rspack_import_6 = __webpack_require__(31181);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_button_pcss__rspack_import_7 = __webpack_require__(52820);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_setting_pcss__rspack_import_8 = __webpack_require__(33450);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_fonts_pcss__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/fonts.pcss");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_vars_pcss__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/vars.pcss");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_icons_pcss__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/icons.pcss");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_buttons_pcss__rspack_import_5 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/buttons.pcss");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_pcss__rspack_import_6 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/common.pcss");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_button_pcss__rspack_import_7 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/button.pcss");
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_setting_pcss__rspack_import_8 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/setting.pcss");
 // Imports
 
 
@@ -1897,13 +2046,13 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_api_js__rspack_import_1_default()((_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_runtime_noSourceMaps_js__rspack_import_0_default()));
-___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_fonts_pcss__rspack_import_2/* ["default"] */.A);
-___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_vars_pcss__rspack_import_3/* ["default"] */.A);
-___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_icons_pcss__rspack_import_4/* ["default"] */.A);
-___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_buttons_pcss__rspack_import_5/* ["default"] */.A);
-___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_pcss__rspack_import_6/* ["default"] */.A);
-___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_button_pcss__rspack_import_7/* ["default"] */.A);
-___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_setting_pcss__rspack_import_8/* ["default"] */.A);
+___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_fonts_pcss__rspack_import_2/* ["default"] */.A);
+___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_vars_pcss__rspack_import_3/* ["default"] */.A);
+___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_icons_pcss__rspack_import_4/* ["default"] */.A);
+___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_styles_buttons_pcss__rspack_import_5/* ["default"] */.A);
+___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_common_pcss__rspack_import_6/* ["default"] */.A);
+___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_button_pcss__rspack_import_7/* ["default"] */.A);
+___CSS_LOADER_EXPORT___.i(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_setting_pcss__rspack_import_8/* ["default"] */.A);
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, `
 `, ""]);
@@ -1912,7 +2061,8 @@ ___CSS_LOADER_EXPORT___.push([module.id, `
 
 
 },
-99732(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/mobx-react@7.6.0_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react/dist/mobxreact.esm.js"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -1922,9 +2072,9 @@ __webpack_require__.d(__webpack_exports__, {
 // UNUSED EXPORTS: disposeOnUnmount, inject, PropTypes, MobXProviderContext, Provider
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js
-var mobx_esm = __webpack_require__(37350);
+var mobx_esm = __webpack_require__("./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/mobx-react-lite@3.4.3_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react-lite/es/utils/assertEnvironment.js
 
 
@@ -1936,7 +2086,7 @@ if (!mobx_esm/* .makeObservable */.Gn) {
 }
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js
-var react_dom = __webpack_require__(71561);
+var react_dom = __webpack_require__("./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js");
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/mobx-react-lite@3.4.3_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react-lite/es/utils/reactBatchedUpdates.js
 
 
@@ -3199,20 +3349,21 @@ if (!mobx_esm/* .observable */.sH) throw new Error("mobx-react requires mobx to 
 
 
 },
-95930(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0 = __webpack_require__(42604);
+"./Extension/src/pages/options/components/UserRules/styles.pcss"(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+"use strict";
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1 = __webpack_require__(91605);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2 = __webpack_require__(70103);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3 = __webpack_require__(11556);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4 = __webpack_require__(71712);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5 = __webpack_require__(16077);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6 = __webpack_require__(50091);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/components/UserRules/styles.pcss");
 
       
       
@@ -3232,29 +3383,30 @@ options.insert = _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1
 options.domAPI = (_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1_default());
 options.insertStyleElement = (_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4_default());
 
-var update = _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0_default()(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A, options);
+var update = _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0_default()(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A, options);
 
 
 
 
-       /* unused export default */ var __rspack_default_export = (_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A && _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals ? _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals : undefined);
+       /* unused export default */ var __rspack_default_export = (_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A && _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals ? _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals : undefined);
 
 
 },
-88323(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0 = __webpack_require__(42604);
+"./Extension/src/pages/options/styles/styles.pcss"(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+"use strict";
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1 = __webpack_require__(91605);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2 = __webpack_require__(70103);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertBySelector_js__rspack_import_2);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3 = __webpack_require__(11556);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_setAttributesWithoutAttributes_js__rspack_import_3);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4 = __webpack_require__(71712);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4);
-/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5 = __webpack_require__(16077);
+/* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5 = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
 /* import */ var _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5_default = /*#__PURE__*/__webpack_require__.n(_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleTagTransform_js__rspack_import_5);
-/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6 = __webpack_require__(22262);
+/* import */ var _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6 = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/styles/styles.pcss");
 
       
       
@@ -3274,23 +3426,79 @@ options.insert = _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1
 options.domAPI = (_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_styleDomAPI_js__rspack_import_1_default());
 options.insertStyleElement = (_node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_insertStyleElement_js__rspack_import_4_default());
 
-var update = _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0_default()(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A, options);
+var update = _node_modules_pnpm_style_loader_4_0_0_webpack_5_97_1_swc_core_1_11_21_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__rspack_import_0_default()(_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A, options);
 
 
 
 
-       /* unused export default */ var __rspack_default_export = (_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A && _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals ? _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_4_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals : undefined);
+       /* unused export default */ var __rspack_default_export = (_node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"] */.A && _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals ? _node_modules_pnpm_css_loader_7_1_2_rspack_core_1_6_6_webpack_5_97_1_swc_core_1_11_21_node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_5_use_1_node_modules_pnpm_postcss_loader_8_1_1_rspack_core_1_6_6_postcss_8_4_49_typescript_5_6_3_webpack_5_97_1_swc_core_1_11_21_node_modules_postcss_loader_dist_cjs_js_styles_pcss__rspack_import_6/* ["default"].locals */.A.locals : undefined);
 
 
 },
-37604(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/SavingButton/SavingErrorMessage.module.pcss"(module, __unused_webpack_exports, __webpack_require__) {
+
+      var API = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+      var domAPI = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
+      var insertFn = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
+      var setAttributes = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
+      var insertStyleElement = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
+      var styleTagTransformFn = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
+      var content = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/SavingButton/SavingErrorMessage.module.pcss");
+      
+      content = content.__esModule ? content.default : content;
+
+var options = {};
+
+options.styleTagTransform = styleTagTransformFn;
+options.setAttributes = setAttributes;
+options.insert = insertFn.bind(null, "head");
+options.domAPI = domAPI;
+options.insertStyleElement = insertStyleElement;
+
+var update = API(content, options);
+
+
+
+module.exports = content && content.locals || {};
+
+
+},
+"./Extension/src/pages/common/components/ui/Popover/popover.module.pcss"(module, __unused_webpack_exports, __webpack_require__) {
+
+      var API = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+      var domAPI = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
+      var insertFn = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
+      var setAttributes = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
+      var insertStyleElement = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
+      var styleTagTransformFn = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
+      var content = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Popover/popover.module.pcss");
+      
+      content = content.__esModule ? content.default : content;
+
+var options = {};
+
+options.styleTagTransform = styleTagTransformFn;
+options.setAttributes = setAttributes;
+options.insert = insertFn.bind(null, "head");
+options.domAPI = domAPI;
+options.insertStyleElement = insertStyleElement;
+
+var update = API(content, options);
+
+
+
+module.exports = content && content.locals || {};
+
+
+},
+"./Extension/src/background/schema/preprocessor.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
-  r: () => (CommonFilterUtils)
+  v: () => (SchemaPreprocessor)
 });
-/* import */ var _constants__rspack_import_1 = __webpack_require__(88819);
-/* import */ var _custom_filter_utils__rspack_import_0 = __webpack_require__(20862);
+/* import */ var zod__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/zod@3.24.4/node_modules/zod/lib/index.mjs");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3307,84 +3515,358 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ // types import from background does not affect on bundle size
-
-
+ */ 
 /**
- * Extracted to common helper class to avoid bundling of background filter api code
- * into pages where only this helper is used, e.g., fullscreen-user-rules.js.
- */ class CommonFilterUtils {
+ * In some cases we want to preprocessing input before validation
+ * For example, cast loaded filter metadata item id field from string to number before validation:
+ *
+ * { filterId: "1", ... } -> { filterId: 1, ... }.
+ */ class SchemaPreprocessor {
     /**
-     * Checks if filter is built-in: not custom, not user-rules, not allowlist
+     * Runtime {@link zod} validator with {@link SchemaPreprocessor.castStringToBoolean} preprocessor.
+     */ static booleanValidator = zod__rspack_import_0/* ["default"].preprocess */.Ay.preprocess(SchemaPreprocessor.castStringToBoolean, zod__rspack_import_0/* ["default"].boolean */.Ay.boolean());
+    /**
+     * Runtime {@link zod} validator with {@link SchemaPreprocessor.castStringToNumber} preprocessor.
+     */ static numberValidator = zod__rspack_import_0/* ["default"].preprocess */.Ay.preprocess(SchemaPreprocessor.castStringToNumber, zod__rspack_import_0/* ["default"].number */.Ay.number());
+    /**
+     * If {@link value} is string, cast it to number, else returns original value.
      *
-     * @param filterId Filter id.
+     * @param value Preprocessed value.
      *
-     * @returns True, if filter is common, else returns false.
-     */ static isCommonFilter(filterId) {
-        return !_custom_filter_utils__rspack_import_0/* .CustomFilterUtils.isCustomFilter */.D.isCustomFilter(filterId) && filterId !== _constants__rspack_import_1/* .AntiBannerFiltersId.UserFilterId */.j8.UserFilterId && filterId !== _constants__rspack_import_1/* .AntiBannerFiltersId.AllowlistFilterId */.j8.AllowlistFilterId;
+     * @returns Number value, if string passed, else returns original value.
+     */ static castStringToNumber(value) {
+        if (typeof value === 'string') {
+            return Number(JSON.parse(value));
+        }
+        return value;
     }
     /**
-     * Checks whether the filter is a regular filter.
+     * If {@link value} is string, cast it to boolean, else returns original value.
      *
-     * It is needed only for proper types checking instead of type castings.
+     * @param value Preprocessed value.
      *
-     * @param filter Filter metadata.
-     *
-     * @returns True if filter is a regular filter, false otherwise.
-     */ static isRegularFilterMetadata(filter) {
-        return CommonFilterUtils.isCommonFilter(filter.filterId);
+     * @returns Boolean value, if string passed, else returns original value.
+     */ static castStringToBoolean(value) {
+        if (typeof value === 'string') {
+            try {
+                return Boolean(JSON.parse(value));
+            } catch (e) {
+                return value;
+            }
+        }
+        return value;
     }
 }
 
 
 },
-88819(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/background/schema/settings/enum.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  G: () => (SettingOption)
+});
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ /**
+ * Separate file with only enum to exclude imports of zod to other files.
+ */ var SettingOption = /*#__PURE__*/ function(SettingOption) {
+    // General settings.
+    SettingOption["AppearanceTheme"] = "appearance-theme";
+    SettingOption["DisableShowPageStats"] = "disable-show-page-statistic";
+    SettingOption["DisableDetectFilters"] = "detect-filters-disabled";
+    SettingOption["DisableSafebrowsing"] = "safebrowsing-disabled";
+    SettingOption["FiltersUpdatePeriod"] = "filters-update-period";
+    // Is filtering disabled or not.
+    SettingOption["DisableFiltering"] = "adguard-disabled";
+    // Extension specific settings.
+    SettingOption["UseOptimizedFilters"] = "use-optimized-filters";
+    SettingOption["DisableCollectHits"] = "hits-count-disabled";
+    SettingOption["AllowAnonymizedUsageData"] = "allow-anonymized-usage-data";
+    SettingOption["DisableShowContextMenu"] = "context-menu-disabled";
+    // Flag used to show link to comparison of desktop and browser extension versions.
+    SettingOption["DisableShowAdguardPromoInfo"] = "show-info-about-adguard-disabled";
+    SettingOption["DisableShowAppUpdatedNotification"] = "show-app-updated-disabled";
+    SettingOption["HideRateBlock"] = "hide-rate-block";
+    SettingOption["UserRulesEditorWrap"] = "user-rules-editor-wrap";
+    // Allowlist section.
+    SettingOption["AllowlistDomains"] = "allowlist-domains";
+    SettingOption["InvertedAllowlistDomains"] = "block-list-domains";
+    SettingOption["AllowlistEnabled"] = "allowlist-enabled";
+    SettingOption["DefaultAllowlistMode"] = "default-allowlist-mode";
+    // Tracking protection (formerly Stealth mode).
+    SettingOption["DisableStealthMode"] = "stealth-disable-stealth-mode";
+    SettingOption["HideReferrer"] = "stealth-hide-referrer";
+    SettingOption["HideSearchQueries"] = "stealth-hide-search-queries";
+    SettingOption["SendDoNotTrack"] = "stealth-send-do-not-track";
+    SettingOption["RemoveXClientData"] = "stealth-remove-x-client";
+    SettingOption["BlockFingerprinting"] = "stealth-block-fingerprinting";
+    SettingOption["BlockWebRTC"] = "stealth-block-webrtc";
+    SettingOption["SelfDestructThirdPartyCookies"] = "stealth-block-third-party-cookies";
+    SettingOption["SelfDestructThirdPartyCookiesTime"] = "stealth-block-third-party-cookies-time";
+    SettingOption["SelfDestructFirstPartyCookies"] = "stealth-block-first-party-cookies";
+    SettingOption["SelfDestructFirstPartyCookiesTime"] = "stealth-block-first-party-cookies-time";
+    // Filters' statuses and states.
+    SettingOption["FiltersState"] = "filters-state";
+    SettingOption["FiltersVersion"] = "filters-version";
+    SettingOption["GroupsState"] = "groups-state";
+    SettingOption["UserFilterEnabled"] = "user-filter-enabled";
+    // Filters metadata.
+    SettingOption["Metadata"] = "filters-metadata";
+    SettingOption["I18nMetadata"] = "filters-i18n-metadata";
+    SettingOption["CustomFilters"] = "custom-filters";
+    // Preserve log.
+    SettingOption["PreserveLogEnabled"] = "preserve-log-enabled";
+    return SettingOption;
+}({});
+
+
+},
+"./Extension/src/background/schema/settings/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  GZ: () => (/* reexport safe */ _enum__rspack_import_1.G),
+  Tk: () => (/* reexport safe */ _main__rspack_import_0.T)
+});
+/* import */ var _main__rspack_import_0 = __webpack_require__("./Extension/src/background/schema/settings/main.ts");
+/* import */ var _enum__rspack_import_1 = __webpack_require__("./Extension/src/background/schema/settings/enum.ts");
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+},
+"./Extension/src/background/schema/settings/main.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  T: () => (appearanceValidator)
+});
+/* import */ var zod__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/zod@3.24.4/node_modules/zod/lib/index.mjs");
+/* import */ var _preprocessor__rspack_import_0 = __webpack_require__("./Extension/src/background/schema/preprocessor.ts");
+/* import */ var _common_constants__rspack_import_2 = __webpack_require__("./Extension/src/common/constants.ts");
+/* import */ var _enum__rspack_import_3 = __webpack_require__("./Extension/src/background/schema/settings/enum.ts");
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+const appearanceValidator = zod__rspack_import_1/* ["default"]["enum"] */.Ay["enum"]([
+    _common_constants__rspack_import_2/* .AppearanceTheme.System */.i0.System,
+    _common_constants__rspack_import_2/* .AppearanceTheme.Light */.i0.Light,
+    _common_constants__rspack_import_2/* .AppearanceTheme.Dark */.i0.Dark
+]);
+/**
+ * Setting options may be stringified, use preprocessors for correct type casting.
+ */ const settingsValidator = zod__rspack_import_1/* ["default"].object */.Ay.object({
+    // ----- General settings section -----
+    /**
+     * See {@link GeneralSettingsConfig[GeneralSettingsOption.AppearanceTheme]}.
+     */ [_enum__rspack_import_3/* .SettingOption.AppearanceTheme */.G.AppearanceTheme]: appearanceValidator,
+    /**
+     * See {@link GeneralSettingsConfig[GeneralSettingsOption.ShowBlockedAdsCount]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableShowPageStats */.G.DisableShowPageStats]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link GeneralSettingsConfig[GeneralSettingsOption.AutodetectFilters]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableDetectFilters */.G.DisableDetectFilters]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link GeneralSettingsConfig[GeneralSettingsOption.SafebrowsingEnabled]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableSafebrowsing */.G.DisableSafebrowsing]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link GeneralSettingsConfig[GeneralSettingsOption.FiltersUpdatePeriod]}.
+     */ [_enum__rspack_import_3/* .SettingOption.FiltersUpdatePeriod */.G.FiltersUpdatePeriod]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.numberValidator */.v.numberValidator,
+    // ----- General settings section -----
+    // ----- Extension specific settings section -----
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.UseOptimizedFilters]}.
+     */ [_enum__rspack_import_3/* .SettingOption.UseOptimizedFilters */.G.UseOptimizedFilters]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.CollectHitsCount]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableCollectHits */.G.DisableCollectHits]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.AllowAnonymizedUsageData]}.
+     */ [_enum__rspack_import_3/* .SettingOption.AllowAnonymizedUsageData */.G.AllowAnonymizedUsageData]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.ShowContextMenu]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableShowContextMenu */.G.DisableShowContextMenu]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.ShowInfoAboutAdguard]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableShowAdguardPromoInfo */.G.DisableShowAdguardPromoInfo]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.ShowAppUpdatedInfo]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableShowAppUpdatedNotification */.G.DisableShowAppUpdatedNotification]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.HideRateAdguard]}.
+     */ [_enum__rspack_import_3/* .SettingOption.HideRateBlock */.G.HideRateBlock]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link ExtensionSpecificSettingsConfig[ExtensionSpecificSettingsOption.UserRulesEditorWrap]}.
+     */ [_enum__rspack_import_3/* .SettingOption.UserRulesEditorWrap */.G.UserRulesEditorWrap]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    // ----- Extension specific settings section -----
+    // ----- Allowlist section -----
+    /**
+     * See {@link AllowlistConfig[AllowlistOption.Domains]}.
+     */ [_enum__rspack_import_3/* .SettingOption.AllowlistDomains */.G.AllowlistDomains]: zod__rspack_import_1/* ["default"].string */.Ay.string(),
+    /**
+     * See {@link AllowlistConfig[AllowlistOption.InvertedDomains]}.
+     */ [_enum__rspack_import_3/* .SettingOption.InvertedAllowlistDomains */.G.InvertedAllowlistDomains]: zod__rspack_import_1/* ["default"].string */.Ay.string(),
+    /**
+     * See {@link AllowlistConfig[AllowlistOption.Enabled]}.
+     */ [_enum__rspack_import_3/* .SettingOption.AllowlistEnabled */.G.AllowlistEnabled]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link AllowlistConfig[AllowlistOption.Inverted]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DefaultAllowlistMode */.G.DefaultAllowlistMode]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    // ----- Allowlist section -----
+    // ----- Stealth section -----
+    /**
+     * See {@link StealthConfig[StealthOption.DisableStealthMode]}.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableStealthMode */.G.DisableStealthMode]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.HideReferrer]}.
+     */ [_enum__rspack_import_3/* .SettingOption.HideReferrer */.G.HideReferrer]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.HideSearchQueries]}.
+     */ [_enum__rspack_import_3/* .SettingOption.HideSearchQueries */.G.HideSearchQueries]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.SendDoNotTrack]}.
+     */ [_enum__rspack_import_3/* .SettingOption.SendDoNotTrack */.G.SendDoNotTrack]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.BlockWebRTC]}.
+     */ [_enum__rspack_import_3/* .SettingOption.BlockWebRTC */.G.BlockWebRTC]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.RemoveXClientData]}.
+     */ [_enum__rspack_import_3/* .SettingOption.RemoveXClientData */.G.RemoveXClientData]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.BlockFingerprinting]}.
+     */ [_enum__rspack_import_3/* .SettingOption.BlockFingerprinting */.G.BlockFingerprinting]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.SelfDestructThirdPartyCookies]}.
+     */ [_enum__rspack_import_3/* .SettingOption.SelfDestructThirdPartyCookies */.G.SelfDestructThirdPartyCookies]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.SelfDestructThirdPartyCookiesTime]}.
+     */ [_enum__rspack_import_3/* .SettingOption.SelfDestructThirdPartyCookiesTime */.G.SelfDestructThirdPartyCookiesTime]: zod__rspack_import_1/* ["default"].number */.Ay.number(),
+    /**
+     * See {@link StealthConfig[StealthOption.SelfDestructFirstPartyCookies]}.
+     */ [_enum__rspack_import_3/* .SettingOption.SelfDestructFirstPartyCookies */.G.SelfDestructFirstPartyCookies]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link StealthConfig[StealthOption.SelfDestructFirstPartyCookiesTime]}.
+     */ [_enum__rspack_import_3/* .SettingOption.SelfDestructFirstPartyCookiesTime */.G.SelfDestructFirstPartyCookiesTime]: zod__rspack_import_1/* ["default"].number */.Ay.number(),
+    // ----- Stealth section -----
+    // ----- Statuses section -----
+    /**
+     * See {@link UserFilterConfig[UserFilterOption.Enabled]}.
+     */ [_enum__rspack_import_3/* .SettingOption.UserFilterEnabled */.G.UserFilterEnabled]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * See {@link FilterStateStorageData}.
+     */ [_enum__rspack_import_3/* .SettingOption.FiltersState */.G.FiltersState]: zod__rspack_import_1/* ["default"].string */.Ay.string().optional(),
+    /**
+     * See {@link FilterVersionStorageData}.
+     */ [_enum__rspack_import_3/* .SettingOption.FiltersVersion */.G.FiltersVersion]: zod__rspack_import_1/* ["default"].string */.Ay.string().optional(),
+    /**
+     * See {@link GroupStateStorageData}.
+     */ [_enum__rspack_import_3/* .SettingOption.GroupsState */.G.GroupsState]: zod__rspack_import_1/* ["default"].string */.Ay.string().optional(),
+    // ----- Statuses section -----
+    // ----- Metadata section -----
+    /**
+     * See {@link Metadata}.
+     */ [_enum__rspack_import_3/* .SettingOption.Metadata */.G.Metadata]: zod__rspack_import_1/* ["default"].string */.Ay.string().optional(),
+    /**
+     * See {@link I18nMetadata}.
+     */ [_enum__rspack_import_3/* .SettingOption.I18nMetadata */.G.I18nMetadata]: zod__rspack_import_1/* ["default"].string */.Ay.string().optional(),
+    /**
+     * See {@link CustomFilterMetadataStorageData}.
+     */ [_enum__rspack_import_3/* .SettingOption.CustomFilters */.G.CustomFilters]: zod__rspack_import_1/* ["default"].string */.Ay.string().optional(),
+    // ----- Metadata section -----
+    /**
+     * Is filtering enabled or not. Is needed for fast toggling filtering
+     * without reload entire extension.
+     */ [_enum__rspack_import_3/* .SettingOption.DisableFiltering */.G.DisableFiltering]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator,
+    /**
+     * Preserve log enabled setting for filtering log UI.
+     */ [_enum__rspack_import_3/* .SettingOption.PreserveLogEnabled */.G.PreserveLogEnabled]: _preprocessor__rspack_import_0/* .SchemaPreprocessor.booleanValidator */.v.booleanValidator
+});
+
+
+},
+"./Extension/src/common/constants.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   $1: () => (NavigationTag),
-  $2: () => (FILTERING_LOG_WINDOW_STATE),
-  $F: () => (SCHEMA_VERSION_KEY),
   Cb: () => (MIN_UPDATE_DISPLAY_DURATION_MS),
   DY: () => (NotifierType),
   Eg: () => (TOTAL_BLOCKED_STATS_GROUP_ID),
   FF: () => (BACKGROUND_TAB_ID),
-  Fr: () => (HIT_STATISTIC_KEY),
   Fx: () => (TRUSTED_TAG_KEYWORD),
   GE: () => (FiltersUpdateTime),
-  He: () => (SB_SUSPENDED_CACHE_KEY),
   JP: () => (NEWLINE_CHAR_UNIX),
-  Ke: () => (TRUSTED_DOCUMENTS_CACHE_KEY),
-  LT: () => (CONTENT_SCRIPT_INJECTION_FLAG),
-  Lf: () => (APP_SCHEMA_VERSION),
-  N3: () => (LAST_NOTIFICATION_TIME_KEY),
+  Nb: () => (WILDCARD_SUBDOMAIN_PREFIX),
   Nq: () => (RECOMMENDED_TAG_ID),
   SG: () => (CHROME_EXTENSIONS_SETTINGS_URL),
-  TR: () => (OPTIONS_PAGE),
-  Tx: () => (CUSTOM_FILTERS_GROUP_DISPLAY_NUMBER),
+  TK: () => (EDGE_EXTENSIONS_SETTINGS_URL),
   UA: () => (NOTIFICATION_TTL_MS),
-  Vx: () => (PAGE_STATISTIC_KEY),
+  Vv: () => (OPERA_EXTENSIONS_SETTINGS_URL),
   WC: () => (NEWLINE_CHAR_REGEX),
-  WT: () => (CLIENT_ID_KEY),
   Xu: () => (CUSTOM_FILTERS_START_ID),
-  Xy: () => (SEPARATE_ANNOYANCE_FILTER_IDS),
-  Zm: () => (ANNOYANCES_CONSENT_KEY),
-  a2: () => (TELEMETRY_SYNTHETIC_ID_KEY),
-  aX: () => (FILTER_LIST_EXTENSION),
+  fE: () => (DAYS_PER_WEEK),
+  gD: () => (ExtensionUpdateFSMState),
   gU: () => (SCROLLBAR_WIDTH),
   ge: () => (AntibannerGroupsId),
-  hd: () => (APP_VERSION_KEY),
   i0: () => (AppearanceTheme),
   iR: () => (WASTE_CHARACTERS),
   j8: () => (AntiBannerFiltersId),
-  j9: () => (RULES_LIMITS_KEY),
-  oW: () => (KEEP_ALIVE_PORT_NAME),
-  qj: () => (VIEWED_NOTIFICATIONS_KEY),
   rv: () => (USER_SCRIPTS_API_MIN_CHROME_VERSION_REQUIRED),
-  tj: () => (ADGUARD_SETTINGS_KEY),
-  vs: () => (SB_LRU_CACHE_KEY),
+  uw: () => (WILDCARD_TLD_SUFFIX),
   xG: () => (TRUSTED_TAG_ID)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3407,7 +3889,10 @@ __webpack_require__.d(__webpack_exports__, {
  * Schema version is used on extension version update.
  *
  * Note: Do not to be confused with the protocol version of the imported config.
- */ const APP_SCHEMA_VERSION = 14;
+ */ const APP_SCHEMA_VERSION = 16;
+/**
+ * Number of days in the week statistics window shown in the popup "Week" tab.
+ */ const DAYS_PER_WEEK = 7;
 const CLIENT_ID_KEY = 'client-id';
 const APP_VERSION_KEY = 'app-version';
 const SCHEMA_VERSION_KEY = 'schema-version';
@@ -3418,11 +3903,16 @@ const SB_LRU_CACHE_KEY = 'sb-lru-cache';
 const SB_SUSPENDED_CACHE_KEY = 'safebrowsing-suspended-from';
 const VIEWED_NOTIFICATIONS_KEY = 'viewed-notifications';
 const LAST_NOTIFICATION_TIME_KEY = 'viewed-notification-time';
-const FILTERING_LOG_WINDOW_STATE = 'filtering-log-window-state';
 const HIT_STATISTIC_KEY = 'filters-hit-count';
 const ANNOYANCES_CONSENT_KEY = 'annoyances-consent';
 const RULES_LIMITS_KEY = 'rules-limits';
 const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
+/**
+ * Marker key indicating that {@link MANUAL_EXTENSION_UPDATE_KEY} data
+ * has already been processed by handleReload and the target page was opened.
+ *
+ * Prevents re-opening the page on subsequent service worker restarts.
+ */ const MANUAL_EXTENSION_UPDATE_PAGE_OPENED_KEY = 'manual-extension-update-page-opened';
 /**
  * Storage key to prevent double injection of content scripts after extension update.
  * Set before extension reload, checked and cleared after reload.
@@ -3434,8 +3924,30 @@ const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
  * Storage key for auto-update configuration override, used only in MV3 for testing.
  */ const AUTO_UPDATE_CONFIG_KEY_MV3 = 'auto-update-config-mv3';
 /**
+ * Storage keys for the periodic extension update check service.
+ *
+ * - `timestamp`: Timestamp of the last successful check, used to determine if 24h has elapsed.
+ * - `availableVersion`: Version reported by the backend as available.
+ *   Absent/undefined means no update is available.
+ */ const EXTENSION_UPDATE_CHECK_KEYS = (/* unused pure expression or super */ null && ({
+    timestamp: 'extension-update-check-timestamp',
+    availableVersion: 'extension-update-available-version'
+}));
+/**
+ * Storage key for filtering log window state (position and size),
+ * persisted in browser.storage.local.
+ */ const FILTERING_LOG_WINDOW_STATE_KEY = 'filtering-log-window-state';
+/**
  * Storage key for telemetry synthetic ID.
  */ const TELEMETRY_SYNTHETIC_ID_KEY = 'telemetry-synthetic-id';
+/**
+ * Storage key for search page access state.
+ */ const SEARCH_PAGE_ACCESS_KEY = 'search-page-access-state';
+/**
+ * Storage key for the language filters auto-disable state: active day counter,
+ * last active day per language, active day of each filter's latest enable and
+ * pending notification filter IDs. Used only in MV2.
+ */ const AUTO_DISABLE_FILTERS_KEY = 'auto-disable-filters-state';
 /**
  * Filter ids used in the code on the background page and filtering log page.
  */ var AntiBannerFiltersId = /*#__PURE__*/ function(AntiBannerFiltersId) {
@@ -3464,13 +3976,13 @@ const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
  * AdGuard Annoyances filter has been splitted into 5 other filters:
  * Cookie Notices, Popups, Mobile App Banners, Other Annoyances
  * and Widgets - which we should enabled instead of the Annoyances filter.
- */ const SEPARATE_ANNOYANCE_FILTER_IDS = [
+ */ const SEPARATE_ANNOYANCE_FILTER_IDS = (/* unused pure expression or super */ null && ([
     18,
     19,
     20,
     21,
     22
-];
+]));
 /**
  * Group ids used in the code on the multiple entry points.
  */ var AntibannerGroupsId = /*#__PURE__*/ function(AntibannerGroupsId) {
@@ -3506,6 +4018,7 @@ const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
     NotifierType["SettingUpdated"] = "event.update.setting.value";
     NotifierType["FiltersUpdateCheckReady"] = "event.update.filters.check";
     NotifierType["ExtensionUpdateStateChange"] = "event.update.extension.state.change";
+    NotifierType["AvailableUpdateVersionChanged"] = "event.update.available.version.changed";
     // Filtering log events.
     NotifierType["TabAdded"] = "log.tab.added";
     NotifierType["TabClose"] = "log.tab.close";
@@ -3533,6 +4046,23 @@ var NavigationTag = /*#__PURE__*/ function(NavigationTag) {
 /**
  * Custom filters identifiers starts from this number
  */ const CUSTOM_FILTERS_START_ID = 1000;
+/**
+ * Custom filter download timeout, in milliseconds.
+ *
+ * Large custom filters, e.g. lists with more than 100,000 rules, can take longer
+ * than three seconds to download on a slow connection.
+ */ const CUSTOM_FILTER_DOWNLOAD_TIMEOUT_MS = (/* unused pure expression or super */ null && (15 * 1000));
+/**
+ * Time during which an in-flight custom filter download can be reused, in milliseconds.
+ *
+ * Must stay greater than {@link CUSTOM_FILTER_DOWNLOAD_TIMEOUT_MS}: after the
+ * caller-side timeout rejects, a retry must be able to join the download that is
+ * still in progress instead of starting it from scratch.
+ */ const CUSTOM_FILTER_IN_FLIGHT_TTL_MS = (/* unused pure expression or super */ null && (60 * 1000));
+/**
+ * Time during which a custom filter downloaded by `getFilterInfo` can be reused
+ * by `createFilter` without a second request, in milliseconds.
+ */ const CUSTOM_FILTER_INFO_CACHE_TTL_MS = (/* unused pure expression or super */ null && (60 * 1000));
 // Unnecessary characters that will be replaced
 const WASTE_CHARACTERS = /[.*+?^${}()|[\]\\]/g;
 // Custom scrollbar width
@@ -3552,7 +4082,7 @@ const TOTAL_BLOCKED_STATS_GROUP_ID = 'total';
     return FiltersUpdateTime;
 }({});
 const NEWLINE_CHAR_UNIX = '\n';
-const NEWLINE_CHAR_REGEX = /\r?\n/;
+const NEWLINE_CHAR_REGEX = /\r\n|\r|\n/;
 const OPTIONS_PAGE = 'pages/options.html';
 const FILTER_LIST_EXTENSION = '.txt';
 /**
@@ -3562,6 +4092,12 @@ const FILTER_LIST_EXTENSION = '.txt';
 /**
  * Chrome's extensions settings page url.
  */ const CHROME_EXTENSIONS_SETTINGS_URL = 'chrome://extensions';
+/**
+ * Edge's extensions settings page url.
+ */ const EDGE_EXTENSIONS_SETTINGS_URL = 'edge://extensions';
+/**
+ * Opera's extensions settings page url.
+ */ const OPERA_EXTENSIONS_SETTINGS_URL = 'opera://extensions';
 /**
  * Time-to-live for notifications in milliseconds.
  */ const NOTIFICATION_TTL_MS = 4000;
@@ -3592,7 +4128,7 @@ const FILTER_LIST_EXTENSION = '.txt';
  */ const USER_SCRIPTS_API_WARNING_RECHECK_DELAY_MS = 2000;
 /**
  * States for the extension update finite state machine (FSM).
- */ var ExtensionUpdateFSMState = /*#__PURE__*/ (/* unused pure expression or super */ null && (function(ExtensionUpdateFSMState) {
+ */ var ExtensionUpdateFSMState = /*#__PURE__*/ function(ExtensionUpdateFSMState) {
     /**
      * Idle state.
      */ ExtensionUpdateFSMState["Idle"] = "Idle";
@@ -3617,7 +4153,7 @@ const FILTER_LIST_EXTENSION = '.txt';
      * Update success state.
      */ ExtensionUpdateFSMState["Success"] = "Success";
     return ExtensionUpdateFSMState;
-}({})));
+}({});
 /**
  * Events for the extension update finite state machine (FSM).
  *
@@ -3657,56 +4193,24 @@ const FILTER_LIST_EXTENSION = '.txt';
     AppearanceTheme["Light"] = "light";
     return AppearanceTheme;
 }({});
+/**
+ * Wildcard prefix for subdomains matching.
+ */ const WILDCARD_SUBDOMAIN_PREFIX = '*.';
+/**
+ * Wildcard suffix for top-level domains matching.
+ */ const WILDCARD_TLD_SUFFIX = '.*';
 
 
 },
-20862(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/constants.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
-  D: () => (CustomFilterUtils)
-});
-/* import */ var _constants__rspack_import_0 = __webpack_require__(88819);
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-/**
- * Extracted to common helper class because it is used in background and options pages
- */ class CustomFilterUtils {
-    /**
-     * Check if filter is custom.
-     *
-     * @param filterId Filter id.
-     *
-     * @returns True, if filter is custom, else returns false.
-     */ static isCustomFilter(filterId) {
-        return filterId >= _constants__rspack_import_0/* .CUSTOM_FILTERS_START_ID */.Xu;
-    }
-}
-
-
-},
-29086(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  G: () => (MessageType),
-  z: () => (APP_MESSAGE_HANDLER_NAME)
+  Go: () => (MessageType),
+  Wd: () => (FULLSCREEN_STATE),
+  zk: () => (APP_MESSAGE_HANDLER_NAME)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3741,6 +4245,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["ApplySettingsJson"] = "applySettingsJson";
     MessageType["OpenFilteringLog"] = "openFilteringLog";
     MessageType["OpenFullscreenUserRules"] = "openFullscreenUserRules";
+    MessageType["CloseFullscreenUserRules"] = "closeFullscreenUserRules";
     MessageType["UpdateFullscreenUserRulesTheme"] = "updateFullscreenUserRulesTheme";
     MessageType["ResetBlockedAdsCount"] = "resetBlockedAdsCount";
     MessageType["ResetSettings"] = "resetSettings";
@@ -3749,10 +4254,12 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["GetAllowlistDomains"] = "getAllowlistDomains";
     MessageType["SaveAllowlistDomains"] = "saveAllowlistDomains";
     MessageType["CheckFiltersUpdate"] = "checkFiltersUpdate";
+    MessageType["GetCategoriesFilters"] = "getCategoriesFilters";
     MessageType["CheckExtensionUpdateMv3"] = "checkExtensionUpdateMv3";
     MessageType["UpdateExtensionMv3"] = "updateExtensionMv3";
     MessageType["DisableFiltersGroup"] = "disableFiltersGroup";
     MessageType["DisableFilter"] = "disableFilter";
+    MessageType["ClearUnusedFiltersStatus"] = "clearUnusedFiltersStatus";
     MessageType["LoadCustomFilterInfo"] = "loadCustomFilterInfo";
     MessageType["SubscribeToCustomFilter"] = "subscribeToCustomFilter";
     MessageType["RemoveAntiBannerFilter"] = "removeAntiBannerFilter";
@@ -3764,8 +4271,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["OpenAssistant"] = "openAssistant";
     MessageType["OpenAbuseTab"] = "openAbuseTab";
     MessageType["OpenSiteReportTab"] = "openSiteReportTab";
-    MessageType["OpenComparePage"] = "openComparePage";
-    MessageType["OpenChromeExtensionsSettingsPage"] = "openChromeExtensionsSettingsPage";
+    MessageType["OpenExtensionsSettingsPage"] = "openExtensionsSettingsPage";
     MessageType["OpenExtensionDetailsPage"] = "openExtensionDetailsPage";
     MessageType["ResetUserRulesForPage"] = "resetUserRulesForPage";
     MessageType["RemoveAllowlistDomain"] = "removeAllowlistDomain";
@@ -3786,6 +4292,8 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["NotifyListeners"] = "notifyListeners";
     MessageType["AddLongLivedConnection"] = "addLongLivedConnection";
     MessageType["GetOptionsData"] = "getOptionsData";
+    MessageType["GetAutoDisableNotifications"] = "getAutoDisableNotifications";
+    MessageType["AcknowledgeAutoDisableNotifications"] = "acknowledgeAutoDisableNotifications";
     MessageType["ChangeUserSettings"] = "changeUserSetting";
     MessageType["CheckRequestFilterReady"] = "checkRequestFilterReady";
     MessageType["OpenThankYouPage"] = "openThankYouPage";
@@ -3812,6 +4320,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["ShowRuleLimitsAlert"] = "showRuleLimitsAlert";
     MessageType["ShowAlertPopup"] = "showAlertPopup";
     MessageType["ShowVersionUpdatedPopup"] = "showVersionUpdatedPopup";
+    MessageType["ShowEdgeMv3MigrationPopup"] = "showEdgeMv3MigrationPopup";
     MessageType["UpdateListeners"] = "updateListeners";
     MessageType["SetConsentedFilters"] = "setConsentedFilters";
     MessageType["GetIsConsentedFilter"] = "getIsConsentedFilter";
@@ -3819,33 +4328,43 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["SendTelemetryPageViewEvent"] = "sendTelemetryPageViewEvent";
     MessageType["AddTelemetryOpenedPage"] = "addTelemetryOpenedPage";
     MessageType["RemoveTelemetryOpenedPage"] = "removeTelemetryOpenedPage";
+    MessageType["DismissSearchPageAccessNotification"] = "dismissSearchPageAccessNotification";
     MessageType["GetRulesLimitsCountersMv3"] = "getRulesLimitsCountersMv3";
     MessageType["CanEnableStaticFilterMv3"] = "canEnableStaticFilterMv3";
     MessageType["CanEnableStaticGroupMv3"] = "canEnableStaticGroupMv3";
     MessageType["ClearRulesLimitsWarningMv3"] = "clearRulesLimitsWarningMv3";
-    MessageType["RestoreFiltersMv3"] = "restoreFiltersMv3";
     MessageType["CurrentLimitsMv3"] = "currentLimitsMv3";
     MessageType["GetExtensionStatusForPopupMV3"] = "getExtensionStatusForPopupMV3";
+    MessageType["ImportConfiguration"] = "importConfiguration";
+    MessageType["IsPendingForImport"] = "isPendingForImport";
+    MessageType["GetPendingImportBlockWebrtc"] = "getPendingImportBlockWebrtc";
+    MessageType["ApplyImportConfiguration"] = "applyImportConfiguration";
+    MessageType["CancelImportConfiguration"] = "cancelImportConfiguration";
+    MessageType["GenerateShareUrl"] = "generateShareUrl";
+    MessageType["ReapplyCanvasProtection"] = "reapplyCanvasProtection";
     return MessageType;
 }({});
+const FULLSCREEN_STATE = 'fullscreen';
+/**
+ * Id of the link to the extension settings in the Edge MV3 migration popup.
+ * The background renders the link into `userScriptsText`, the content script handles its clicks.
+ */ const EDGE_MV3_MIGRATION_SETTINGS_LINK_ID = 'adguard-edge-mv3-migration-settings-link';
 
 
 },
-8115(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   Et: () => (/* reexport safe */ _message_handler__rspack_import_2.Et),
-  Go: () => (/* reexport safe */ _constants__rspack_import_0.G),
-  _z: () => (/* reexport safe */ _send_message__rspack_import_1._),
-  aC: () => (/* reexport safe */ _message_handler__rspack_import_2.aC),
-  hC: () => (/* reexport safe */ _send_message__rspack_import_1.h),
+  Go: () => (/* reexport safe */ _constants__rspack_import_0.Go),
   oL: () => (/* reexport safe */ _message_handler__rspack_import_2.oL),
-  zk: () => (/* reexport safe */ _constants__rspack_import_0.z)
+  zk: () => (/* reexport safe */ _constants__rspack_import_0.zk)
 });
-/* import */ var _constants__rspack_import_0 = __webpack_require__(29086);
-/* import */ var _send_message__rspack_import_1 = __webpack_require__(36083);
-/* import */ var _message_handler__rspack_import_2 = __webpack_require__(81125);
+/* import */ var _constants__rspack_import_0 = __webpack_require__("./Extension/src/common/messages/constants.ts");
+/* import */ var _send_message__rspack_import_1 = __webpack_require__("./Extension/src/common/messages/send-message.ts");
+/* import */ var _message_handler__rspack_import_2 = __webpack_require__("./Extension/src/common/messages/message-handler.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3871,19 +4390,16 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-81125(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/message-handler.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   Et: () => (messageHasTypeField),
-  aC: () => (MessageHandler),
   oL: () => (messageHasTypeAndDataFields)
 });
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0 = __webpack_require__(38796);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_error_cause_js__rspack_import_0);
-/* import */ var webextension_polyfill__rspack_import_1 = __webpack_require__(28467);
-/* import */ var webextension_polyfill__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_1);
-/* import */ var _constants__rspack_import_2 = __webpack_require__(29086);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3900,21 +4416,7 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 /**
  * Type guard for messages that have a 'type' field with possible {@link MessageType}.
@@ -3941,8 +4443,12 @@ __webpack_require__.d(__webpack_exports__, {
 /**
  * API for handling Messages via {@link browser.runtime.onMessage}
  */ class MessageHandler {
+    listeners = new Map();
+    constructor(){
+        this.handleMessage = this.handleMessage.bind(this);
+    }
     init() {
-        webextension_polyfill__rspack_import_1_default().runtime.onMessage.addListener(this.handleMessage);
+        browser.runtime.onMessage.addListener(this.handleMessage);
     }
     /**
      * Add message listener.
@@ -3982,26 +4488,18 @@ __webpack_require__.d(__webpack_exports__, {
      *
      * @returns True if the message is of type {@link Message}.
      */ static isValidMessageType(message) {
-        return message.handlerName === _constants__rspack_import_2/* .APP_MESSAGE_HANDLER_NAME */.z && 'type' in message;
-    }
-    constructor(){
-        _define_property(this, "listeners", new Map());
-        this.handleMessage = this.handleMessage.bind(this);
+        return message.handlerName === APP_MESSAGE_HANDLER_NAME && 'type' in message;
     }
 }
 
 
 },
-36083(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  _: () => (sendMessage),
-  h: () => (sendTabMessage)
-});
-/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__(28467);
+"./Extension/src/common/messages/send-message.ts"(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+"use strict";
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
-/* import */ var _constants__rspack_import_1 = __webpack_require__(29086);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4033,8 +4531,8 @@ __webpack_require__.d(__webpack_exports__, {
  * @returns message handler response
  */ async function sendMessage(message) {
     try {
-        return await webextension_polyfill__rspack_import_0_default().runtime.sendMessage({
-            handlerName: _constants__rspack_import_1/* .APP_MESSAGE_HANDLER_NAME */.z,
+        return await browser.runtime.sendMessage({
+            handlerName: APP_MESSAGE_HANDLER_NAME,
             ...message
         });
     } catch (e) {
@@ -4050,21 +4548,22 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * @returns tab message handler response
  */ async function sendTabMessage(tabId, message) {
-    return webextension_polyfill__rspack_import_0_default().tabs.sendMessage(tabId, {
-        handlerName: _constants__rspack_import_1/* .APP_MESSAGE_HANDLER_NAME */.z,
+    return browser.tabs.sendMessage(tabId, {
+        handlerName: APP_MESSAGE_HANDLER_NAME,
         ...message
     });
 }
 
 
 },
-13953(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/sleep-utils.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   pM: () => (addMinDurationTime),
   yy: () => (sleep)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4121,7 +4620,206 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-62112(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/telemetry.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  Jh: () => (TelemetryScreenName),
+  lr: () => (TelemetryEventName)
+});
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ /**
+ * UI theme.
+ */ var TelemetryTheme = /*#__PURE__*/ (/* unused pure expression or super */ null && (function(TelemetryTheme) {
+    TelemetryTheme["Light"] = "LIGHT";
+    TelemetryTheme["Dark"] = "DARK";
+    TelemetryTheme["System"] = "SYSTEM";
+    return TelemetryTheme;
+}({})));
+/**
+ * Filter update interval mode.
+ */ var TelemetryFilterUpdateIntervalMode = /*#__PURE__*/ (/* unused pure expression or super */ null && (function(TelemetryFilterUpdateIntervalMode) {
+    TelemetryFilterUpdateIntervalMode["SystemDefault"] = "SYSTEM_DEFAULT";
+    TelemetryFilterUpdateIntervalMode["Custom"] = "CUSTOM";
+    return TelemetryFilterUpdateIntervalMode;
+}({})));
+/**
+ * Telemetry screen name.
+ */ var TelemetryScreenName = /*#__PURE__*/ function(TelemetryScreenName) {
+    TelemetryScreenName["MainPage"] = "main_page";
+    TelemetryScreenName["SecurePage"] = "secure_page";
+    TelemetryScreenName["BlockElementScreen"] = "block_element_screen";
+    TelemetryScreenName["GeneralSettings"] = "general_settings";
+    TelemetryScreenName["FiltersScreen"] = "filters_screen";
+    TelemetryScreenName["TrackingProtectionScreen"] = "tracking_protection_screen";
+    TelemetryScreenName["WebsiteAllowListScreen"] = "website_allow_list_screen";
+    TelemetryScreenName["UserRulesScreen"] = "user_rules_screen";
+    TelemetryScreenName["UserRulesEmpty"] = "user_rules_empty";
+    TelemetryScreenName["AdditionalSettings"] = "additional_settings";
+    TelemetryScreenName["RulesLimits"] = "rules_limits";
+    TelemetryScreenName["RulesLimitsError"] = "rule_limits_error";
+    TelemetryScreenName["AboutScreen"] = "about_screen";
+    TelemetryScreenName["FilteringLogScreen"] = "filtering_log_screen";
+    return TelemetryScreenName;
+}({});
+/**
+ * Telemetry event name.
+ */ var TelemetryEventName = /*#__PURE__*/ function(TelemetryEventName) {
+    TelemetryEventName["CheckUpdatesClick"] = "check_updates_click";
+    TelemetryEventName["PauseClick"] = "pause_click";
+    TelemetryEventName["ProtectionSwitch"] = "protection_switch";
+    TelemetryEventName["StatisticsClick"] = "statistics_click";
+    TelemetryEventName["BlockManuallyClick"] = "block_manually_click";
+    TelemetryEventName["OpenLogClick"] = "open_log_click";
+    TelemetryEventName["ReportIssueClick"] = "report_issue_click";
+    TelemetryEventName["CheckSecurityClick"] = "check_security_click";
+    TelemetryEventName["AppleClick"] = "apple_click";
+    TelemetryEventName["AndroidClick"] = "android_click";
+    TelemetryEventName["UpdateAvailableClick"] = "update_available_click";
+    TelemetryEventName["BlockElementClick"] = "block_element_click";
+    TelemetryEventName["HowToEnhanceClick"] = "how_to_enhance_click";
+    TelemetryEventName["DeleteUserRulesClick"] = "delete_user_rules_click";
+    TelemetryEventName["FilterCheckUpdateClick"] = "filter_check_update_click";
+    TelemetryEventName["CustomClick"] = "custom_click";
+    TelemetryEventName["AllowlistSaveClick"] = "allowlist_save_click";
+    TelemetryEventName["AllowlistImportClick"] = "allowlist_import_click";
+    TelemetryEventName["UserRulesSaveClick"] = "user_rules_save_click";
+    TelemetryEventName["UserRulesImportClick"] = "user_rules_import_click";
+    TelemetryEventName["SwitchToListClick"] = "switch_to_list_click";
+    TelemetryEventName["EditorInNewWindowClick"] = "editor_in_new_window_click";
+    TelemetryEventName["UserRulesSwitchClick"] = "user_rules_switch_click";
+    TelemetryEventName["CheckboxClick"] = "checkbox_click";
+    TelemetryEventName["CreateRuleClick"] = "create_rule_click";
+    TelemetryEventName["UserRulesSearchClick"] = "user_rules_search_click";
+    TelemetryEventName["UserRulesMenuClick"] = "user_rules_menu_click";
+    TelemetryEventName["SwitchToEditorClick"] = "switch_to_editor_click";
+    TelemetryEventName["UserRuleEditClick"] = "user_rule_edit_click";
+    TelemetryEventName["UserRuleInlineSaveClick"] = "user_rule_inline_save_click";
+    TelemetryEventName["UserRuleInlineCancelClick"] = "user_rule_inline_cancel_click";
+    TelemetryEventName["CompareClick"] = "compare_click";
+    TelemetryEventName["CloseCompareClick"] = "close_compare_click";
+    TelemetryEventName["RateUsClick"] = "rate_us_click";
+    TelemetryEventName["CloseRateUsClick"] = "close_rate_us_click";
+    TelemetryEventName["TapEnableFilteringClick"] = "tap_enable_filtering_click";
+    TelemetryEventName["TapCheckWebsiteSecurityClick"] = "tap_check_website_security_click";
+    TelemetryEventName["TapReportIssueClick"] = "tap_report_issue_click";
+    TelemetryEventName["TapPauseClick"] = "tap_pause_click";
+    TelemetryEventName["TapFilteringLogClick"] = "tap_filtering_log_click";
+    TelemetryEventName["TapGeneralSettingsClick"] = "tap_general_settings_click";
+    TelemetryEventName["ExtensionSettingsClick"] = "extension_settings_click";
+    TelemetryEventName["MenuDisableFilteringClick"] = "menu_disable_filtering_click";
+    TelemetryEventName["MenuBlockAdsManuallyClick"] = "menu_block_ads_manually_click";
+    TelemetryEventName["MenuOptionsClick"] = "menu_options_click";
+    TelemetryEventName["ReactivateFiltersClick"] = "reactivate_filters_click";
+    TelemetryEventName["GetTheAppClick"] = "get_the_app_click";
+    TelemetryEventName["CloseWarningClick"] = "close_warning_click";
+    TelemetryEventName["ManageExtensionsClick"] = "manage_extensions_click";
+    TelemetryEventName["AdguardProductsClick"] = "adguard_products_click";
+    TelemetryEventName["UnusedFilterNotificationDisplayed"] = "unused_filter_notification_displayed";
+    TelemetryEventName["UnusedFilterReviewClick"] = "unused_filter_review_click";
+    TelemetryEventName["UnusedFilterCloseClick"] = "unused_filter_close_click";
+    TelemetryEventName["BlockFingerprintingClick"] = "block_fingerprinting_click";
+    return TelemetryEventName;
+}({});
+
+
+},
+"./Extension/src/common/utils/user-rules.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  C: () => (mergeImportedRules)
+});
+/* import */ var _constants__rspack_import_0 = __webpack_require__("./Extension/src/common/constants.ts");
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+/**
+ * Normalizes user rules line endings to Unix-style line feeds.
+ *
+ * @param rulesText User rules text.
+ *
+ * @returns User rules text with normalized line endings.
+ */ function normalizeUserRulesLineEndings(rulesText) {
+    return rulesText.split(NEWLINE_CHAR_REGEX).join(NEWLINE_CHAR_UNIX);
+}
+/**
+ * Parses raw imported rule text and merges only the genuinely-new, non-blank
+ * rules into the existing rules string.
+ *
+ * Centralised so the import/dedup algorithm cannot drift between callers
+ * (the header menu on the options page and the shared editor toolbar). Blank
+ * lines in the imported file are dropped — they carry no filtering value and
+ * only add noise to the stored list. Existing rules are preserved verbatim,
+ * including their blank lines.
+ *
+ * The caller is responsible for detecting an empty/whitespace-only import
+ * (`rawNewRules.trim().length === 0`) and surfacing the appropriate error
+ * notification, because that UI behaviour differs across callers (the menu
+ * shows an error toast; the editor silently skips).
+ *
+ * @param oldRulesString Current persisted or in-memory rules text.
+ * @param rawNewRules Raw imported file content (will be trimmed).
+ *
+ * @returns Merged rules string and the count of newly added rules.
+ */ function mergeImportedRules(oldRulesString, rawNewRules) {
+    const trimmedNew = rawNewRules.trim();
+    const oldRules = oldRulesString.split(_constants__rspack_import_0/* .NEWLINE_CHAR_REGEX */.WC);
+    const newRules = trimmedNew.split(_constants__rspack_import_0/* .NEWLINE_CHAR_REGEX */.WC);
+    // Pre-build a Set of trimmed old rules for O(1) duplicate lookup.
+    const oldRulesSet = new Set(oldRules.map((r)=>r.trim()));
+    const uniqNewRules = newRules.filter((rule)=>{
+        const trimmedRule = rule.trim();
+        if (trimmedRule.length === 0) {
+            return false;
+        }
+        return !oldRulesSet.has(trimmedRule);
+    });
+    const merged = [
+        ...oldRules,
+        ...uniqNewRules
+    ].join(_constants__rspack_import_0/* .NEWLINE_CHAR_UNIX */.JP).trim();
+    return {
+        merged,
+        addedCount: uniqNewRules.length
+    };
+}
+
+
+},
+"./Extension/src/pages/common/components/AttachmentPortal/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -4129,12 +4827,12 @@ __webpack_require__.d(__webpack_exports__, {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js
-var react_dom = __webpack_require__(71561);
+var react_dom = __webpack_require__("./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js");
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/AttachmentPortal/AttachmentPortal.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4168,7 +4866,7 @@ const AttachmentPortal = ({ rootId, position, children })=>{
     (0,react.useEffect)(()=>{
         const el = ref.current;
         el.setAttribute('style', getCssString(position, false));
-        parent === null || parent === void 0 ? void 0 : parent.appendChild(el);
+        parent?.appendChild(el);
         const rect = el.getBoundingClientRect();
         const offsetEdge = {
             top: rect.y,
@@ -4193,7 +4891,7 @@ const AttachmentPortal = ({ rootId, position, children })=>{
         }
         el.setAttribute('style', getCssString(nextPosition, true));
         return ()=>{
-            parent === null || parent === void 0 ? void 0 : parent.removeChild(el);
+            parent?.removeChild(el);
         };
     }, [
         ref,
@@ -4205,7 +4903,7 @@ const AttachmentPortal = ({ rootId, position, children })=>{
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/AttachmentPortal/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4226,19 +4924,19 @@ const AttachmentPortal = ({ rootId, position, children })=>{
 
 
 },
-12968(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/Editor/savingFSM.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A3: () => (SavingFSMState),
-  gq: () => (CURSOR_POSITION_AFTER_INSERT),
   s0: () => (createSavingService),
   xo: () => (SavingFSMEvent)
 });
-/* import */ var xstate__rspack_import_1 = __webpack_require__(19131);
-/* import */ var xstate__rspack_import_2 = __webpack_require__(50649);
-/* import */ var xstate__rspack_import_3 = __webpack_require__(92287);
-/* import */ var _common_logger__rspack_import_0 = __webpack_require__(42228);
+/* import */ var xstate__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/xstate.esm.js");
+/* import */ var xstate__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/actors/dist/xstate-actors.esm.js");
+/* import */ var xstate__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/raise-c17ec2bc.esm.js");
+/* import */ var _common_logger__rspack_import_0 = __webpack_require__("./Extension/src/common/logger.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4263,6 +4961,7 @@ __webpack_require__.d(__webpack_exports__, {
     SavingFSMState["Idle"] = "idle";
     SavingFSMState["Saving"] = "saving";
     SavingFSMState["Saved"] = "saved";
+    SavingFSMState["Error"] = "error";
     return SavingFSMState;
 }({});
 /**
@@ -4300,7 +4999,7 @@ const createSavingService = ({ id, services })=>{
                         target: "saved"
                     },
                     onError: {
-                        target: "saved",
+                        target: "error",
                         actions: ({ event })=>{
                             const { error } = event;
                             _common_logger__rspack_import_0/* .logger.error */.v.error('[ext.savingFSM]: failed to save data: ', error);
@@ -4311,6 +5010,11 @@ const createSavingService = ({ id, services })=>{
             ["saved"]: {
                 after: {
                     [SAVED_DISPLAY_TIMEOUT_MS]: "idle"
+                }
+            },
+            ["error"]: {
+                on: {
+                    ["save"]: "saving"
                 }
             }
         }
@@ -4324,16 +5028,11 @@ const createSavingService = ({ id, services })=>{
     });
     return actor.start();
 };
-/**
- * undefined, 0 - Select all
- * -1 - At the beginning
- * 1 - At the end
- * see https://ace.c9.io/api/classes/src_editor.Editor.html#setValue
- */ const CURSOR_POSITION_AFTER_INSERT = 1;
 
 
 },
-24316(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/Loader/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -4341,35 +5040,35 @@ __webpack_require__.d(__webpack_exports__, {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 // EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
-var translator = __webpack_require__(78466);
+var translator = __webpack_require__("./Extension/src/common/translators/translator.ts");
 // EXTERNAL MODULE: ./Extension/src/pages/common/components/AttachmentPortal/index.ts + 1 modules
-var AttachmentPortal = __webpack_require__(62112);
+var AttachmentPortal = __webpack_require__("./Extension/src/pages/common/components/AttachmentPortal/index.ts");
 // EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Icon.tsx
-var Icon = __webpack_require__(82006);
+var Icon = __webpack_require__("./Extension/src/pages/common/components/ui/Icon.tsx");
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
-var injectStylesIntoStyleTag = __webpack_require__(42604);
+var injectStylesIntoStyleTag = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
 var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js
-var styleDomAPI = __webpack_require__(91605);
+var styleDomAPI = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
 var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js
-var insertBySelector = __webpack_require__(70103);
+var insertBySelector = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
 var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
-var setAttributesWithoutAttributes = __webpack_require__(11556);
+var setAttributesWithoutAttributes = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
 var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js
-var insertStyleElement = __webpack_require__(71712);
+var insertStyleElement = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
 var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js
-var styleTagTransform = __webpack_require__(16077);
+var styleTagTransform = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
 var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
-// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/Loader/loader.pcss
-var loader = __webpack_require__(46040);
+// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/Loader/loader.pcss
+var loader = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/Loader/loader.pcss");
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/Loader/loader.pcss
 
       
@@ -4399,7 +5098,7 @@ var update = injectStylesIntoStyleTag_default()(loader/* ["default"] */.A, optio
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/Loader/Loader.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4444,7 +5143,7 @@ const Loader = ({ showLoader })=>{
                         children: [
                             /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
                                 id: "#loading",
-                                className: "icon--24",
+                                className: "icon--24 icon--green-default",
                                 animationCondition: showLoader,
                                 animationClassName: "icon--loading"
                             }),
@@ -4462,7 +5161,7 @@ const Loader = ({ showLoader })=>{
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/Loader/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4483,31 +5182,36 @@ const Loader = ({ showLoader })=>{
 
 
 },
-36132(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/Notification/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
-  v: () => (/* reexport */ SavingButton)
+  E: () => (/* reexport */ Notification)
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js
-var classnames = __webpack_require__(52996);
+var classnames = __webpack_require__("./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js");
 var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/Editor/savingFSM.ts
-var savingFSM = __webpack_require__(12968);
+// EXTERNAL MODULE: ./Extension/src/common/constants.ts
+var constants = __webpack_require__("./Extension/src/common/constants.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/constants.ts
+var common_constants = __webpack_require__("./Extension/src/pages/common/constants.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/CloseIcon.tsx
+var CloseIcon = __webpack_require__("./Extension/src/pages/common/components/ui/CloseIcon.tsx");
+// EXTERNAL MODULE: ./Extension/src/pages/common/types.ts
+var types = __webpack_require__("./Extension/src/pages/common/types.ts");
 // EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
-var translator = __webpack_require__(78466);
+var translator = __webpack_require__("./Extension/src/common/translators/translator.ts");
 // EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Icon.tsx
-var Icon = __webpack_require__(82006);
-// EXTERNAL MODULE: ./Extension/src/common/user-agent.ts
-var user_agent = __webpack_require__(27903);
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/SavingButton/SavingButton.tsx
+var Icon = __webpack_require__("./Extension/src/pages/common/components/ui/Icon.tsx");
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/Notification/Notification.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4531,52 +5235,114 @@ var user_agent = __webpack_require__(27903);
 
 
 
-const renderSavingState = (savingRulesState)=>{
-    const indicatorTextMap = {
-        [savingFSM/* .SavingFSMState.Idle */.A3.Idle]: null,
-        [savingFSM/* .SavingFSMState.Saved */.A3.Saved]: translator/* .translator.getMessage */.N.getMessage('options_editor_indicator_saved'),
-        [savingFSM/* .SavingFSMState.Saving */.A3.Saving]: translator/* .translator.getMessage */.N.getMessage('options_editor_indicator_saving')
-    };
-    const indicatorText = indicatorTextMap[savingRulesState];
-    if (!indicatorText) {
-        return null;
-    }
-    const indicatorClassnames = classnames_default()('editor__label', {
-        'editor__label--saved': savingRulesState === savingFSM/* .SavingFSMState.Saved */.A3.Saved
+
+
+/**
+ * Notification component.
+ *
+ * @param props Notification component props.
+ */ const Notification = (props)=>{
+    const [notificationIsClosed, setNotificationIsClosed] = (0,react.useState)(false);
+    const [shouldCloseOnTimeout, setShouldCloseOnTimeout] = (0,react.useState)(true);
+    const { id, text, type, buttons, closeManually, onClose, onRemove } = props;
+    (0,react.useEffect)(()=>{
+        if (closeManually) {
+            return undefined;
+        }
+        const closeTimeout = setTimeout(()=>{
+            if (shouldCloseOnTimeout) {
+                setNotificationIsClosed(true);
+            }
+        }, constants/* .NOTIFICATION_TTL_MS */.UA);
+        const removeTimeout = setTimeout(()=>{
+            if (shouldCloseOnTimeout) {
+                onRemove(id);
+            }
+        }, constants/* .NOTIFICATION_TTL_MS */.UA + common_constants/* .TIME_TO_REMOVE_NOTIFICATION_MS */.it);
+        return ()=>{
+            clearTimeout(closeTimeout);
+            clearTimeout(removeTimeout);
+        };
+    }, [
+        id,
+        onRemove,
+        shouldCloseOnTimeout,
+        closeManually
+    ]);
+    const notificationClassnames = classnames_default()(`notification notification--${type}`, {
+        'notification--close': notificationIsClosed
     });
+    const removeOnClickTimeoutRef = (0,react.useRef)();
+    (0,react.useEffect)(()=>{
+        return ()=>{
+            clearTimeout(removeOnClickTimeoutRef.current);
+        };
+    }, []);
+    /**
+     * Handles close button click:
+     * 1. marks notification as closed,
+     * 2. removes notification from UI store after a delay.
+     */ const handleCloseClick = ()=>{
+        setNotificationIsClosed(true);
+        removeOnClickTimeoutRef.current = window.setTimeout(()=>{
+            onRemove(id);
+        }, common_constants/* .TIME_TO_REMOVE_NOTIFICATION_MS */.it);
+    };
+    /**
+     * Handles close button click: closes the notification and notifies
+     * the owner that the user dismissed it.
+     */ const handleCloseButtonClick = ()=>{
+        handleCloseClick();
+        onClose?.();
+    };
+    /**
+     * Handles mouse over event which prevents notification from closing.
+     */ const handleMouseOver = ()=>{
+        setShouldCloseOnTimeout(false);
+    };
     return /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
-        className: indicatorClassnames,
+        className: notificationClassnames,
+        onMouseEnter: handleMouseOver,
         children: [
             /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
-                id: "#tick",
-                className: "icon--18 icon--green-default editor__icon",
+                id: type === types/* .NotificationType.Success */._.Success ? '#tick' : '#info',
+                className: "icon--24",
                 "aria-hidden": "true"
             }),
-            indicatorText
-        ]
-    });
-};
-const SavingButton = ({ onClick, savingState, contentChanged })=>{
-    return /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
-        className: "actions__saving",
-        children: [
-             true && renderSavingState(savingState),
+            /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
+                role: "status",
+                className: "notification__content",
+                "aria-live": "assertive",
+                children: [
+                    /*#__PURE__*/ (0,jsx_runtime.jsx)("p", {
+                        children: text
+                    }),
+                    buttons?.map((btn)=>/*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
+                            type: "button",
+                            role: "link",
+                            onClick: ()=>{
+                                handleCloseClick();
+                                btn.onClick();
+                            },
+                            title: btn.title,
+                            children: btn.title
+                        }, btn.title))
+                ]
+            }),
             /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
                 type: "button",
-                className: "button button--l button--green-bg actions__btn actions__btn--saving",
-                onClick: onClick,
-                title: translator/* .translator.getMessage */.N.getMessage('options_editor_save'),
-                disabled: !contentChanged,
-                "aria-keyshortcuts": user_agent/* .UserAgent.isMacOs */.B.isMacOs ? 'Meta+S' : 'Ctrl+S',
-                children: translator/* .translator.getMessage */.N.getMessage('options_editor_save')
+                className: "notification__btn-close",
+                onClick: handleCloseButtonClick,
+                "aria-label": translator/* .translator.getMessage */.N.getMessage('close_button_title'),
+                children: /*#__PURE__*/ (0,jsx_runtime.jsx)(CloseIcon/* .CloseIcon */.U, {})
             })
         ]
     });
 };
 
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/SavingButton/index.ts
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/Notification/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4597,14 +5363,1118 @@ const SavingButton = ({ onClick, savingState, contentChanged })=>{
 
 
 },
-33681(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/SavingButton/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  e: () => (/* reexport */ SavingErrorMessage),
+  v: () => (/* reexport */ SavingButton)
+});
+
+// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
+// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/Editor/savingFSM.ts
+var savingFSM = __webpack_require__("./Extension/src/pages/common/components/Editor/savingFSM.ts");
+// EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
+var translator = __webpack_require__("./Extension/src/common/translators/translator.ts");
+// EXTERNAL MODULE: ./Extension/src/common/user-agent.ts
+var user_agent = __webpack_require__("./Extension/src/common/user-agent.ts");
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/SavingButton/SavingButton.tsx
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+
+const SavingButton = ({ onClick, savingState, contentChanged })=>{
+    const indicatorTextMap = {
+        [savingFSM/* .SavingFSMState.Idle */.A3.Idle]: translator/* .translator.getMessage */.N.getMessage('options_editor_save'),
+        [savingFSM/* .SavingFSMState.Saved */.A3.Saved]: translator/* .translator.getMessage */.N.getMessage('options_editor_indicator_saved'),
+        [savingFSM/* .SavingFSMState.Saving */.A3.Saving]: translator/* .translator.getMessage */.N.getMessage('options_editor_indicator_saving'),
+        [savingFSM/* .SavingFSMState.Error */.A3.Error]: translator/* .translator.getMessage */.N.getMessage('options_editor_save')
+    };
+    const isSaving = savingState === savingFSM/* .SavingFSMState.Saving */.A3.Saving;
+    const indicatorText = indicatorTextMap[savingState];
+    /**
+     * Keeps the focus where it was when the button is clicked with the mouse,
+     * so that saving does not blur the editor and the caret is not lost.
+     * Keyboard users are not affected: the button is still focused by `Tab`
+     * and activated by `Enter` or `Space`.
+     *
+     * @param event Mouse down event.
+     */ const mouseDownHandler = (event)=>{
+        event.preventDefault();
+    };
+    return /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
+        className: "actions__saving",
+        children: /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
+            type: "button",
+            className: "button button--l button--green-bg actions__btn actions__btn--saving",
+            onClick: onClick,
+            onMouseDown: mouseDownHandler,
+            title: translator/* .translator.getMessage */.N.getMessage('options_editor_save'),
+            disabled: !contentChanged || isSaving,
+            "aria-keyshortcuts": user_agent/* .UserAgent.isMacOs */.B.isMacOs ? 'Meta+S' : 'Ctrl+S',
+            children: indicatorText
+        })
+    });
+};
+
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/SavingButton/SavingErrorMessage.module.pcss
+var SavingErrorMessage_module = __webpack_require__("./Extension/src/pages/common/components/SavingButton/SavingErrorMessage.module.pcss");
+var SavingErrorMessage_module_default = /*#__PURE__*/__webpack_require__.n(SavingErrorMessage_module);
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/SavingButton/SavingErrorMessage.tsx
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+
+/**
+ * Displays error message when saving fails.
+ * Returns null if not in error state.
+ *
+ * @param SavingErrorMessageProps Component props.
+ */ const SavingErrorMessage = ({ savingState })=>{
+    if (savingState === savingFSM/* .SavingFSMState.Error */.A3.Error) {
+        return /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
+            className: (SavingErrorMessage_module_default()).errorMessage,
+            children: translator/* .translator.getMessage */.N.getMessage('options_editor_save_error')
+        });
+    }
+    return null;
+};
+
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/SavingButton/index.ts
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+},
+"./Extension/src/pages/common/components/UserRulesEditor/UserRulesEditorStore.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  D: () => (userRulesEditorStore)
+});
+/* import */ var react__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
+/* import */ var mobx__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js");
+/* import */ var _services_messenger__rspack_import_1 = __webpack_require__("./Extension/src/pages/services/messenger/index.ts");
+/* import */ var _Editor_savingFSM__rspack_import_2 = __webpack_require__("./Extension/src/pages/common/components/Editor/savingFSM.ts");
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ function _ts_decorate(decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+}
+function _ts_metadata(k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+}
+
+
+
+
+/**
+ * Store of the user rules editor component.
+ */ class UserRulesEditorStore {
+    settings = null;
+    userRulesEditorContentChanged = false;
+    userRulesEditorWrap = null;
+    userRulesExportAvailable = false;
+    userRulesEditorPrefsDropped = false;
+    specificLimitWarningData = null;
+    selectionPosition = null;
+    savingService = (0,_Editor_savingFSM__rspack_import_2/* .createSavingService */.s0)({
+        id: 'userRules',
+        services: {
+            saveData: async ({ event })=>{
+                const { value, callback } = event;
+                await _services_messenger__rspack_import_1/* .messenger.saveUserRules */.ee.saveUserRules(value);
+                await callback();
+            }
+        }
+    });
+    savingUserRulesState = this.savingService.getSnapshot().value;
+    constructor(){
+        (0,mobx__rspack_import_3/* .makeObservable */.Gn)(this);
+        this.updateSetting = this.updateSetting.bind(this);
+        this.savingService.subscribe((state)=>{
+            (0,mobx__rspack_import_3/* .runInAction */.h5)(()=>{
+                this.savingUserRulesState = state.value;
+                if (state.value === _Editor_savingFSM__rspack_import_2/* .SavingFSMState.Saving */.A3.Saving) {
+                    this.userRulesEditorContentChanged = false;
+                }
+            });
+        });
+    }
+    /**
+     * Requests settings data and stores it.
+     */ async requestSettingsData() {
+        const data = await _services_messenger__rspack_import_1/* .messenger.getOptionsData */.ee.getOptionsData();
+        (0,mobx__rspack_import_3/* .runInAction */.h5)(()=>{
+            this.settings = data.settings;
+        });
+    }
+    setUserRulesEditorContentChangedState = (state)=>{
+        this.userRulesEditorContentChanged = state;
+    };
+    setUserRulesExportAvailableState = (state)=>{
+        this.userRulesExportAvailable = state;
+    };
+    setUserRulesEditorPrefsDropped = (state)=>{
+        this.userRulesEditorPrefsDropped = state;
+    };
+    setSelectionPosition = (position)=>{
+        this.selectionPosition = position;
+    };
+    /**
+     * Updates a setting and sends the change to the background.
+     *
+     * @param settingId Setting identifier
+     * @param value New setting value
+     */ async updateSetting(settingId, value) {
+        if (this.settings) {
+            this.settings.values[settingId] = value;
+        }
+        await _services_messenger__rspack_import_1/* .messenger.changeUserSetting */.ee.changeUserSetting(settingId, value);
+    }
+    /**
+     * Toggles the wrap mode and persists it in the settings.
+     */ async toggleUserRulesEditorWrapMode() {
+        this.userRulesEditorWrap = !this.userRulesEditorWrap;
+        if (this.settings) {
+            await this.updateSetting(this.settings.names.UserRulesEditorWrap, this.userRulesEditorWrap);
+        }
+    }
+    setUserRulesEditorWrapMode(value) {
+        this.userRulesEditorWrap = value;
+    }
+    get userRulesEditorWrapState() {
+        if (this.settings) {
+            this.setUserRulesEditorWrapMode(this.settings.values[this.settings.names.UserRulesEditorWrap]);
+        }
+        return this.userRulesEditorWrap;
+    }
+    get userFilterEnabledSettingId() {
+        if (!this.settings) {
+            return null;
+        }
+        return this.settings.names.UserFilterEnabled;
+    }
+    get userFilterEnabled() {
+        const settingId = this.userFilterEnabledSettingId;
+        if (this.settings && settingId !== null) {
+            return this.settings.values[settingId];
+        }
+        return false;
+    }
+    /**
+     * Returns the selection to restore after the editor content is replaced,
+     * for example while saving the user rules.
+     *
+     * @returns Selection to restore, or `null` when there is none.
+     */ getSelectionPosition() {
+        return this.selectionPosition;
+    }
+    /**
+     * Saves user rules via the saving state machine.
+     *
+     * @param value User rules content
+     */ saveUserRules(value) {
+        return new Promise((resolve, reject)=>{
+            try {
+                this.savingService.send({
+                    type: _Editor_savingFSM__rspack_import_2/* .SavingFSMEvent.Save */.xo.Save,
+                    value,
+                    callback: resolve
+                });
+            } catch (e) {
+                reject(e);
+            }
+        });
+    }
+}
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH,
+    _ts_metadata("design:type", Object)
+], UserRulesEditorStore.prototype, "settings", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH
+], UserRulesEditorStore.prototype, "userRulesEditorContentChanged", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH,
+    _ts_metadata("design:type", Object)
+], UserRulesEditorStore.prototype, "userRulesEditorWrap", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH
+], UserRulesEditorStore.prototype, "userRulesExportAvailable", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH
+], UserRulesEditorStore.prototype, "userRulesEditorPrefsDropped", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH,
+    _ts_metadata("design:type", Object)
+], UserRulesEditorStore.prototype, "specificLimitWarningData", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH,
+    _ts_metadata("design:type", Object)
+], UserRulesEditorStore.prototype, "selectionPosition", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .observable */.sH
+], UserRulesEditorStore.prototype, "savingUserRulesState", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", []),
+    _ts_metadata("design:returntype", Promise)
+], UserRulesEditorStore.prototype, "requestSettingsData", null);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI
+], UserRulesEditorStore.prototype, "setUserRulesEditorContentChangedState", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI
+], UserRulesEditorStore.prototype, "setUserRulesExportAvailableState", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI
+], UserRulesEditorStore.prototype, "setUserRulesEditorPrefsDropped", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI
+], UserRulesEditorStore.prototype, "setSelectionPosition", void 0);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", [
+        typeof T === "undefined" ? Object : T,
+        Object
+    ]),
+    _ts_metadata("design:returntype", Promise)
+], UserRulesEditorStore.prototype, "updateSetting", null);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", []),
+    _ts_metadata("design:returntype", Promise)
+], UserRulesEditorStore.prototype, "toggleUserRulesEditorWrapMode", null);
+_ts_decorate([
+    mobx__rspack_import_3/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", [
+        Boolean
+    ]),
+    _ts_metadata("design:returntype", void 0)
+], UserRulesEditorStore.prototype, "setUserRulesEditorWrapMode", null);
+_ts_decorate([
+    mobx__rspack_import_3/* .computed */.EW,
+    _ts_metadata("design:type", Object),
+    _ts_metadata("design:paramtypes", [])
+], UserRulesEditorStore.prototype, "userRulesEditorWrapState", null);
+_ts_decorate([
+    mobx__rspack_import_3/* .computed */.EW,
+    _ts_metadata("design:type", Object),
+    _ts_metadata("design:paramtypes", [])
+], UserRulesEditorStore.prototype, "userFilterEnabledSettingId", null);
+_ts_decorate([
+    mobx__rspack_import_3/* .computed */.EW,
+    _ts_metadata("design:type", Boolean),
+    _ts_metadata("design:paramtypes", [])
+], UserRulesEditorStore.prototype, "userFilterEnabled", null);
+const userRulesEditorStore = (0,react__rspack_import_0.createContext)(new UserRulesEditorStore());
+
+
+},
+"./Extension/src/pages/common/components/UserRulesEditor/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  u: () => (/* reexport */ UserRulesEditor)
+});
+
+// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
+// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
+// EXTERNAL MODULE: ./node_modules/.pnpm/mobx-react@7.6.0_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react/dist/mobxreact.esm.js + 14 modules
+var mobxreact_esm = __webpack_require__("./node_modules/.pnpm/mobx-react@7.6.0_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react/dist/mobxreact.esm.js");
+// EXTERNAL MODULE: ./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js
+var classnames = __webpack_require__("./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js");
+var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/Editor/index.ts + 2 modules
+var Editor = __webpack_require__("./Extension/src/pages/common/components/Editor/index.ts");
+// EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
+var translator = __webpack_require__("./Extension/src/common/translators/translator.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Checkbox/index.ts + 2 modules
+var Checkbox = __webpack_require__("./Extension/src/pages/common/components/ui/Checkbox/index.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/services/messenger/index.ts
+var messenger = __webpack_require__("./Extension/src/pages/services/messenger/index.ts");
+// EXTERNAL MODULE: ./Extension/src/common/telemetry.ts
+var telemetry = __webpack_require__("./Extension/src/common/telemetry.ts");
+// EXTERNAL MODULE: ./Extension/src/background/schema/settings/index.ts
+var settings = __webpack_require__("./Extension/src/background/schema/settings/index.ts");
+// EXTERNAL MODULE: ./Extension/src/common/constants.ts
+var constants = __webpack_require__("./Extension/src/common/constants.ts");
+// EXTERNAL MODULE: ./Extension/src/common/utils/user-rules.ts
+var user_rules = __webpack_require__("./Extension/src/common/utils/user-rules.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/utils/dom.ts
+var dom = __webpack_require__("./Extension/src/pages/common/utils/dom.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/helpers.ts
+var helpers = __webpack_require__("./Extension/src/pages/helpers.ts");
+// EXTERNAL MODULE: ./Extension/src/common/logger.ts
+var logger = __webpack_require__("./Extension/src/common/logger.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/utils/export.ts
+var utils_export = __webpack_require__("./Extension/src/pages/common/utils/export.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/helpers.ts
+var components_helpers = __webpack_require__("./Extension/src/pages/common/components/helpers.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/constants.ts
+var common_constants = __webpack_require__("./Extension/src/pages/common/constants.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/hooks/usePreventUnload.ts
+var usePreventUnload = __webpack_require__("./Extension/src/pages/common/hooks/usePreventUnload.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/types.ts
+var types = __webpack_require__("./Extension/src/pages/common/types.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/Editor/savingFSM.ts
+var savingFSM = __webpack_require__("./Extension/src/pages/common/components/Editor/savingFSM.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/SavingButton/index.ts + 2 modules
+var SavingButton = __webpack_require__("./Extension/src/pages/common/components/SavingButton/index.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Popover/index.ts
+var Popover = __webpack_require__("./Extension/src/pages/common/components/ui/Popover/index.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Icon.tsx
+var Icon = __webpack_require__("./Extension/src/pages/common/components/ui/Icon.tsx");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/UserRulesEditor/UserRulesEditorStore.ts
+var UserRulesEditorStore = __webpack_require__("./Extension/src/pages/common/components/UserRulesEditor/UserRulesEditorStore.ts");
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/ToggleWrapButton.jsx
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+
+
+
+
+/**
+ * This button is extracted in the separate file
+ * to stop editor re-renderings on wrap mode changes
+ */ const ToggleWrapButton = (0,mobxreact_esm/* .observer */.PA)(({ onClick })=>{
+    const store = (0,react.useContext)(UserRulesEditorStore/* .userRulesEditorStore */.D);
+    const lineBreakClassNames = classnames_default()('button actions__btn actions__btn--icon', {
+        'actions__btn--active': store.userRulesEditorWrapState
+    });
+    const iconId = store.userRulesEditorWrapState ? '#line-break-on' : '#line-break-off';
+    const tooltipText = store.userRulesEditorWrapState ? translator/* .translator.getMessage */.N.getMessage('options_userfilter_line_break_on') : translator/* .translator.getMessage */.N.getMessage('options_userfilter_line_break_off');
+    return /*#__PURE__*/ (0,jsx_runtime.jsx)(Popover/* .Popover */.A, {
+        text: tooltipText,
+        children: /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
+            type: "button",
+            role: "switch",
+            className: lineBreakClassNames,
+            onClick: onClick,
+            "aria-checked": store.userRulesEditorWrapState,
+            "aria-label": translator/* .translator.getMessage */.N.getMessage('options_userfilter_line_break'),
+            children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
+                id: iconId,
+                className: "icon--24 icon--gray-default",
+                "aria-hidden": "true"
+            })
+        })
+    });
+});
+
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/ToggleFullscreenButton.tsx
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+
+const ToggleFullscreenButton = ({ fullscreen, onClick })=>{
+    const iconId = fullscreen ? '#reduce' : '#extend';
+    const tooltipText = fullscreen ? translator/* .translator.getMessage */.N.getMessage('options_editor_close_fullscreen_button_tooltip') : translator/* .translator.getMessage */.N.getMessage('options_editor_open_fullscreen_button_tooltip');
+    return /*#__PURE__*/ (0,jsx_runtime.jsx)(Popover/* .Popover */.A, {
+        text: tooltipText,
+        children: /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
+            type: "button",
+            className: "button actions__btn actions__btn--icon",
+            onClick: onClick,
+            "aria-label": tooltipText,
+            children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
+                id: iconId,
+                className: "icon--24 icon--gray-default",
+                "aria-hidden": "true"
+            })
+        })
+    });
+};
+
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/UserRulesSavingButton.tsx
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+
+const UserRulesSavingButton = (0,mobxreact_esm/* .observer */.PA)(({ onClick })=>{
+    const store = (0,react.useContext)(UserRulesEditorStore/* .userRulesEditorStore */.D);
+    return /*#__PURE__*/ (0,jsx_runtime.jsx)(SavingButton/* .SavingButton */.v, {
+        onClick: onClick,
+        contentChanged: store.userRulesEditorContentChanged,
+        savingState: store.savingUserRulesState
+    });
+});
+
+// EXTERNAL MODULE: ./Extension/src/pages/common/styles/theme.ts
+var theme = __webpack_require__("./Extension/src/pages/common/styles/theme.ts");
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/UserRulesEditor.tsx
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const UserRulesEditor = (0,mobxreact_esm/* .observer */.PA)(({ fullscreen, setShowLoader, addNotification, updateSetting, checkLimitations, sendTelemetryCustomEvent, extraIcons = null })=>{
+    const store = (0,react.useContext)(UserRulesEditorStore/* .userRulesEditorStore */.D);
+    const editorRef = (0,react.useRef)(null);
+    const inputRef = (0,react.useRef)(null);
+    const actionsRef = (0,react.useRef)(null);
+    /**
+     * Generation counter for asynchronous content updates (initial load and
+     * event-driven updates).
+     */ const contentGenerationRef = (0,react.useRef)(0);
+    const getEditor = ()=>{
+        if (!editorRef.current) {
+            throw new Error('User rules editor is not initialized.');
+        }
+        return editorRef.current;
+    };
+    const switchId = store.userFilterEnabledSettingId ?? '';
+    const switchTitleId = `${switchId}-title`;
+    let shouldResetSize = false;
+    if (store.userRulesEditorPrefsDropped) {
+        store.setUserRulesEditorPrefsDropped(false);
+        shouldResetSize = true;
+    }
+    (0,react.useEffect)(()=>{
+        let removeListenerCallback = ()=>{};
+        (async ()=>{
+            await store.requestSettingsData();
+            const events = [
+                constants/* .NotifierType.SettingUpdated */.DY.SettingUpdated
+            ];
+            removeListenerCallback = await messenger/* .messenger.createEventListener */.ee.createEventListener(events, async (message)=>{
+                const { type } = message;
+                switch(type){
+                    // This event will be triggered when the user rules status is toggled.
+                    case constants/* .NotifierType.SettingUpdated */.DY.SettingUpdated:
+                        {
+                            await store.requestSettingsData();
+                            break;
+                        }
+                    default:
+                        {
+                            logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: undefined message type:', type);
+                            break;
+                        }
+                }
+            });
+        })();
+        return ()=>{
+            removeListenerCallback();
+        };
+    }, [
+        store
+    ]);
+    // Get initial storage content and set to the editor
+    (0,react.useEffect)(()=>{
+        (async ()=>{
+            contentGenerationRef.current += 1;
+            const generation = contentGenerationRef.current;
+            let editorContent = await messenger/* .messenger.getEditorStorageContent */.ee.getEditorStorageContent();
+            // clear editor content from storage after reading it
+            await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent('');
+            let resetInfoThatContentChanged = false;
+            if (!editorContent) {
+                const { content } = await messenger/* .messenger.getUserRules */.ee.getUserRules();
+                editorContent = content;
+                resetInfoThatContentChanged = true;
+            }
+            // Stale backend reads are discarded, but the unsaved storage handoff is always applied.
+            if (resetInfoThatContentChanged && generation !== contentGenerationRef.current) {
+                logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: discarding stale initial content load');
+                return;
+            }
+            if (editorRef.current) {
+                // Seed without adding the replacement to the undo history: the
+                // content is fetched after mount, so the `initialValue` prop
+                // cannot be used, and a plain `setValue` would let Ctrl/Cmd+Z
+                // right after opening clear the whole filter (and Ctrl+S then
+                // save it empty).
+                editorRef.current.resetValue(editorContent);
+            }
+            store.setUserRulesEditorContentChangedState(!resetInfoThatContentChanged);
+            // initial export button state
+            const { userRules } = await messenger/* .messenger.getUserRulesEditorData */.ee.getUserRulesEditorData();
+            if (generation !== contentGenerationRef.current) {
+                logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: discarding stale initial export state');
+                return;
+            }
+            store.setUserRulesExportAvailableState(userRules.trim().length > 0);
+        })();
+    }, [
+        store
+    ]);
+    /**
+     * One of the reasons for request filter to update
+     * may be adding user rules from other places like assistant and others
+     *
+     * @returns {Promise<void>}
+     */ const handleUserFilterUpdated = (0,react.useCallback)(async ()=>{
+        contentGenerationRef.current += 1;
+        const generation = contentGenerationRef.current;
+        const { userRules } = await messenger/* .messenger.getUserRulesEditorData */.ee.getUserRulesEditorData();
+        // A newer content update has started while this read was in flight —
+        // this snapshot is stale and must be discarded entirely, content and
+        // export state alike.
+        if (generation !== contentGenerationRef.current) {
+            logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: discarding stale content update');
+            return;
+        }
+        // disable or enable export button
+        store.setUserRulesExportAvailableState(userRules.trim().length > 0);
+        // Unsaved user edits are left untouched.
+        if (store.userRulesEditorContentChanged) {
+            return;
+        }
+        const editor = editorRef.current;
+        if (editor) {
+            // Saving the rules triggers this notification as well, and in that
+            // case the content is already up to date. Replacing the document
+            // with an identical value would move the caret to the end of the
+            // editor and reset the undo history, so only replace it when the
+            // content really differs.
+            if (editor.getValue() !== userRules) {
+                editor.setValue(userRules);
+            }
+            // The selection remembered by the save flow is restored: it belongs
+            // to the content that was just replaced.
+            const selectionPosition = store.getSelectionPosition();
+            if (selectionPosition) {
+                editor.setSelection(selectionPosition);
+                store.setSelectionPosition(null);
+            }
+        }
+        store.setUserRulesEditorContentChangedState(false);
+        await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent('');
+    }, [
+        store
+    ]);
+    // Append listeners
+    (0,react.useEffect)(()=>{
+        let removeListenerCallback = ()=>{};
+        (async ()=>{
+            // Subscribe to events of request filter update
+            // to have actual user rules in the editor
+            const events = [
+                constants/* .NotifierType.UserFilterUpdated */.DY.UserFilterUpdated
+            ];
+            removeListenerCallback = await messenger/* .messenger.createEventListener */.ee.createEventListener(events, async (message)=>{
+                const { type } = message;
+                switch(type){
+                    case constants/* .NotifierType.UserFilterUpdated */.DY.UserFilterUpdated:
+                        {
+                            await handleUserFilterUpdated();
+                            break;
+                        }
+                    default:
+                        {
+                            logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: undefined message type:', type);
+                            break;
+                        }
+                }
+            });
+        })();
+        return ()=>{
+            removeListenerCallback();
+        };
+    }, [
+        handleUserFilterUpdated
+    ]);
+    // save editor content to the storage after close of fullscreen
+    (0,react.useEffect)(()=>{
+        if (fullscreen) {
+            const beforeUnloadListener = async ()=>{
+                if (store.userRulesEditorContentChanged) {
+                    // send content to the storage only before switching editors
+                    const content = editorRef.current?.getValue();
+                    if (content !== undefined) {
+                        await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(content);
+                    }
+                }
+            };
+            window.addEventListener('beforeunload', beforeUnloadListener);
+            return ()=>{
+                window.removeEventListener('beforeunload', beforeUnloadListener);
+            };
+        }
+        return undefined;
+    }, [
+        store.userRulesEditorContentChanged,
+        fullscreen
+    ]);
+    // set initial wrap mode
+    (0,react.useEffect)(()=>{
+        editorRef.current?.setWrap(Boolean(store.userRulesEditorWrapState));
+    }, [
+        store.userRulesEditorWrapState
+    ]);
+    const isSaving = store.savingUserRulesState === savingFSM/* .SavingFSMState.Saving */.A3.Saving;
+    const hasUnsavedChanges = !isSaving && store.userRulesEditorContentChanged;
+    const unsavedChangesTitle = translator/* .translator.getMessage */.N.getMessage('options_editor_leave_title');
+    const unsavedChangesSubtitle = translator/* .translator.getMessage */.N.getMessage('options_userfilter_leave_subtitle');
+    (0,usePreventUnload/* .usePreventUnload */.D)(hasUnsavedChanges || isSaving, `${unsavedChangesTitle} ${unsavedChangesSubtitle}`);
+    /**
+     * Saves user rules.
+     *
+     * @param userRules User rules content.
+     */ const saveUserRules = async (userRules)=>{
+        sendTelemetryCustomEvent(telemetry/* .TelemetryEventName.UserRulesSaveClick */.lr.UserRulesSaveClick, telemetry/* .TelemetryScreenName.UserRulesScreen */.Jh.UserRulesScreen);
+        if (isSaving) {
+            return;
+        }
+        const editor = editorRef.current;
+        // Saving locks the editor (see the `readOnly` prop below), which blurs
+        // it, and the `UserFilterUpdated` notification may replace the document
+        // while the saving is in progress. The whole selection is remembered
+        // here to be restored afterwards, so that the caret, the selection and
+        // any additional cursors do not jump to the end of the editor.
+        const selection = editor?.getSelection() ?? null;
+        store.setSelectionPosition(selection);
+        setShowLoader(true);
+        try {
+            await store.saveUserRules(userRules);
+            await checkLimitations();
+        } finally{
+            setShowLoader(false);
+        }
+        store.setUserRulesEditorContentChangedState(false);
+        if (selection) {
+            editor?.setSelection(selection);
+        }
+        store.setSelectionPosition(null);
+    };
+    const inputChangeHandler = async (event)=>{
+        event.persist();
+        const [file] = event.target.files ?? [];
+        try {
+            if (!file) {
+                return;
+            }
+            const rawNewRules = await (0,helpers/* .handleFileUpload */.i_)(file, 'txt');
+            if (rawNewRules.trim().length === 0) {
+                return;
+            }
+            const oldRulesString = getEditor().getValue();
+            const { merged, addedCount } = (0,user_rules/* .mergeImportedRules */.C)(oldRulesString, rawNewRules);
+            if (addedCount > 0 && oldRulesString !== merged) {
+                getEditor().setValue(merged);
+                await saveUserRules(merged);
+            }
+        } catch (e) {
+            logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: import error:', e);
+            if (e instanceof Error && e.cause === common_constants/* .FILE_WRONG_EXTENSION_CAUSE */.VD) {
+                addNotification({
+                    type: types/* .NotificationType.Error */._.Error,
+                    text: e.message
+                });
+            } else {
+                addNotification({
+                    type: types/* .NotificationType.Error */._.Error,
+                    text: translator/* .translator.getMessage */.N.getMessage('options_popup_import_error_file_description')
+                });
+            }
+        }
+        // eslint-disable-next-line no-param-reassign
+        event.target.value = '';
+    };
+    const importClickHandler = (0,react.useCallback)((event)=>{
+        event.preventDefault();
+        sendTelemetryCustomEvent(telemetry/* .TelemetryEventName.UserRulesImportClick */.lr.UserRulesImportClick, telemetry/* .TelemetryScreenName.UserRulesScreen */.Jh.UserRulesScreen);
+        if (!inputRef.current) {
+            return;
+        }
+        inputRef.current.click();
+    }, [
+        sendTelemetryCustomEvent
+    ]);
+    const saveClickHandler = async ()=>{
+        if (!store.userRulesEditorContentChanged) {
+            return;
+        }
+        const value = getEditor().getValue();
+        await saveUserRules(value);
+    };
+    const editorChangeHandler = async ()=>{
+        const { content } = await messenger/* .messenger.getUserRules */.ee.getUserRules();
+        const current = editorRef.current?.getValue();
+        if (current === undefined) {
+            return;
+        }
+        store.setUserRulesEditorContentChangedState(content !== current);
+    };
+    const focusFirstEnabledAction = ()=>{
+        const actionsEl = actionsRef.current;
+        if (!actionsEl) {
+            return;
+        }
+        const firstNonDisabledButton = (0,dom/* .getFirstNonDisabledElement */.g)(actionsEl, '.actions__btn');
+        if (firstNonDisabledButton) {
+            // Before focusing on element we need to add info about shortcut
+            // so Screen Reader can tell user that editor can be closed with Escape
+            firstNonDisabledButton.ariaKeyShortcuts = 'Escape';
+            firstNonDisabledButton.focus();
+        }
+    };
+    const exportClickHandler = ()=>{
+        (0,utils_export/* .exportData */.Rz)(utils_export/* .ExportTypes.UserFilter */.m6.UserFilter);
+    };
+    // Wrap mode is applied in-place via the `useEffect` above using CM6 compartment
+    // reconfiguration, so the editor is not destroyed and unsaved content is preserved.
+    const toggleWrap = async ()=>{
+        await store.toggleUserRulesEditorWrapMode();
+        await checkLimitations();
+    };
+    const toggleFullscreen = async ()=>{
+        if (fullscreen) {
+            await closeEditorFullscreen();
+        } else {
+            await openEditorFullscreen();
+        }
+    };
+    const openEditorFullscreen = async ()=>{
+        sendTelemetryCustomEvent(telemetry/* .TelemetryEventName.EditorInNewWindowClick */.lr.EditorInNewWindowClick, telemetry/* .TelemetryScreenName.UserRulesScreen */.Jh.UserRulesScreen);
+        // send dirty content to the storage only before switching editors
+        if (store.userRulesEditorContentChanged) {
+            const content = getEditor().getValue();
+            await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(content);
+        }
+        await messenger/* .messenger.openFullscreenUserRules */.ee.openFullscreenUserRules();
+    };
+    const closeEditorFullscreen = async ()=>{
+        // send dirty content to the storage only before switching editors
+        if (store.userRulesEditorContentChanged) {
+            const content = getEditor().getValue();
+            await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(content);
+        }
+        window.close();
+    };
+    const updateSettingWithLimitCheck = async (settingId, value)=>{
+        await updateSetting(settingId, value);
+        await checkLimitations();
+    };
+    const handleUserRulesToggle = async ({ id, data })=>{
+        if (id !== settings/* .SettingOption.UserFilterEnabled */.GZ.UserFilterEnabled) {
+            logger/* .logger.error */.v.error('[ext.UserRulesEditor]: unsupported setting:', id);
+            return;
+        }
+        sendTelemetryCustomEvent(telemetry/* .TelemetryEventName.UserRulesSwitchClick */.lr.UserRulesSwitchClick, telemetry/* .TelemetryScreenName.UserRulesScreen */.Jh.UserRulesScreen);
+        await (0,components_helpers/* .addMinDelayLoader */.C)(setShowLoader, updateSettingWithLimitCheck)(id, data);
+    };
+    return /*#__PURE__*/ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+        children: [
+            /*#__PURE__*/ (0,jsx_runtime.jsx)(Editor/* .Editor */.K, {
+                name: "user-rules",
+                editorRef: editorRef,
+                fullscreen: fullscreen,
+                shouldResetSize: shouldResetSize,
+                onChange: editorChangeHandler,
+                onSave: saveClickHandler,
+                onExit: focusFirstEnabledAction,
+                highlightRules: true,
+                readOnly: isSaving,
+                captureFindShortcut: true
+            }),
+            !fullscreen && hasUnsavedChanges && /*#__PURE__*/ (0,jsx_runtime.jsx)(Editor/* .EditorLeaveModal */.S, {
+                title: unsavedChangesTitle,
+                subtitle: unsavedChangesSubtitle
+            }),
+            /*#__PURE__*/ (0,jsx_runtime.jsx)(SavingButton/* .SavingErrorMessage */.e, {
+                savingState: store.savingUserRulesState
+            }),
+            /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
+                ref: actionsRef,
+                className: classnames_default()('actions actions--grid', {
+                    'actions--fullscreen-user-rules': fullscreen,
+                    'actions--user-rules': !fullscreen
+                }),
+                children: [
+                    fullscreen && /*#__PURE__*/ (0,jsx_runtime.jsxs)("label", {
+                        className: "actions__label",
+                        htmlFor: switchId,
+                        children: [
+                            /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
+                                id: switchTitleId,
+                                className: "actions__title",
+                                "aria-hidden": "true",
+                                children: translator/* .translator.getMessage */.N.getMessage('fullscreen_user_rules_title')
+                            }),
+                            /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
+                                className: "actions__control",
+                                children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Checkbox/* .Checkbox */.S, {
+                                    id: switchId,
+                                    handler: handleUserRulesToggle,
+                                    value: store.userFilterEnabled,
+                                    label: "",
+                                    className: "checkbox__label--actions",
+                                    labelId: switchTitleId
+                                })
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
+                        className: "actions--grid actions--buttons",
+                        children: [
+                            /*#__PURE__*/ (0,jsx_runtime.jsx)(UserRulesSavingButton, {
+                                onClick: saveClickHandler
+                            }),
+                            fullscreen && /*#__PURE__*/ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+                                children: [
+                                    /*#__PURE__*/ (0,jsx_runtime.jsx)("input", {
+                                        type: "file",
+                                        accept: "text/plain",
+                                        ref: inputRef,
+                                        onChange: inputChangeHandler,
+                                        className: "actions__input-file"
+                                    }),
+                                    /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
+                                        type: "button",
+                                        className: classnames_default()('button button--l button--transparent actions__btn', theme/* ["default"].common.hideOnMobile */.A.common.hideOnMobile),
+                                        onClick: importClickHandler,
+                                        title: translator/* .translator.getMessage */.N.getMessage('options_userfilter_import'),
+                                        children: translator/* .translator.getMessage */.N.getMessage('options_userfilter_import')
+                                    }),
+                                    /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
+                                        type: "button",
+                                        className: classnames_default()('button button--l', 'button--transparent actions__btn', theme/* ["default"].common.hideOnMobile */.A.common.hideOnMobile),
+                                        onClick: exportClickHandler,
+                                        disabled: !store.userRulesExportAvailable,
+                                        title: translator/* .translator.getMessage */.N.getMessage('options_userfilter_export'),
+                                        children: translator/* .translator.getMessage */.N.getMessage('options_userfilter_export')
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
+                        className: "actions--grid actions--icons",
+                        children: [
+                            /*#__PURE__*/ (0,jsx_runtime.jsx)(ToggleWrapButton, {
+                                onClick: toggleWrap
+                            }),
+                            extraIcons,
+                            /*#__PURE__*/ (0,jsx_runtime.jsx)(ToggleFullscreenButton, {
+                                fullscreen: Boolean(fullscreen),
+                                onClick: toggleFullscreen
+                            })
+                        ]
+                    })
+                ]
+            })
+        ]
+    });
+});
+
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/index.ts
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+},
+"./Extension/src/pages/common/components/helpers.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   C: () => (addMinDelayLoader)
 });
-/* import */ var _common_sleep_utils__rspack_import_0 = __webpack_require__(13953);
-/* import */ var _constants__rspack_import_1 = __webpack_require__(81166);
+/* import */ var _common_sleep_utils__rspack_import_0 = __webpack_require__("./Extension/src/common/sleep-utils.ts");
+/* import */ var _constants__rspack_import_1 = __webpack_require__("./Extension/src/pages/common/constants.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4633,9 +6503,7 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * @returns Async callback with the loader showing for at least {@link MIN_LOADER_SHOWING_TIME_MS}.
  */ const addMinDelayLoader = (setShowLoaderCb, callback)=>{
-    if (true) {
-        return callback;
-    }
+    if (false) {}
     const callbackWithMinDuration = (0,_common_sleep_utils__rspack_import_0/* .addMinDurationTime */.pM)(callback, _constants__rspack_import_1/* .MIN_LOADER_SHOWING_TIME_MS */.kG);
     return async (...args)=>{
         setShowLoaderCb(true);
@@ -4652,46 +6520,45 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-62132(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/ui/Checkbox/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
   S: () => (/* reexport */ Checkbox)
 });
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.includes.js
-var es_array_includes = __webpack_require__(45403);
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js
-var classnames = __webpack_require__(52996);
+var classnames = __webpack_require__("./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js");
 var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
 // EXTERNAL MODULE: ./node_modules/.pnpm/@adguard+logger@2.0.0/node_modules/@adguard/logger/dist/es/index.mjs
-var es = __webpack_require__(44469);
+var es = __webpack_require__("./node_modules/.pnpm/@adguard+logger@2.0.0/node_modules/@adguard/logger/dist/es/index.mjs");
 // EXTERNAL MODULE: ./Extension/src/common/logger.ts
-var logger = __webpack_require__(42228);
+var logger = __webpack_require__("./Extension/src/common/logger.ts");
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
-var injectStylesIntoStyleTag = __webpack_require__(42604);
+var injectStylesIntoStyleTag = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
 var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js
-var styleDomAPI = __webpack_require__(91605);
+var styleDomAPI = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
 var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js
-var insertBySelector = __webpack_require__(70103);
+var insertBySelector = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
 var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
-var setAttributesWithoutAttributes = __webpack_require__(11556);
+var setAttributesWithoutAttributes = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
 var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js
-var insertStyleElement = __webpack_require__(71712);
+var insertStyleElement = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
 var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js
-var styleTagTransform = __webpack_require__(16077);
+var styleTagTransform = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
 var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
-// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Checkbox/checkbox.pcss
-var Checkbox_checkbox = __webpack_require__(67197);
+// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Checkbox/checkbox.pcss
+var Checkbox_checkbox = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Checkbox/checkbox.pcss");
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Checkbox/checkbox.pcss
 
       
@@ -4721,7 +6588,7 @@ var update = injectStylesIntoStyleTag_default()(Checkbox_checkbox/* ["default"] 
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Checkbox/Checkbox.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4739,7 +6606,6 @@ var update = injectStylesIntoStyleTag_default()(Checkbox_checkbox/* ["default"] 
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
  */ 
-
 
 
 
@@ -4819,7 +6685,7 @@ var update = injectStylesIntoStyleTag_default()(Checkbox_checkbox/* ["default"] 
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Checkbox/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4840,7 +6706,8 @@ var update = injectStylesIntoStyleTag_default()(Checkbox_checkbox/* ["default"] 
 
 
 },
-24085(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/ui/Icons.tsx"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -4848,29 +6715,29 @@ __webpack_require__.d(__webpack_exports__, {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
-var injectStylesIntoStyleTag = __webpack_require__(42604);
+var injectStylesIntoStyleTag = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
 var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js
-var styleDomAPI = __webpack_require__(91605);
+var styleDomAPI = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
 var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js
-var insertBySelector = __webpack_require__(70103);
+var insertBySelector = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
 var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
-var setAttributesWithoutAttributes = __webpack_require__(11556);
+var setAttributesWithoutAttributes = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
 var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js
-var insertStyleElement = __webpack_require__(71712);
+var insertStyleElement = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
 var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js
-var styleTagTransform = __webpack_require__(16077);
+var styleTagTransform = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
 var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
-// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/icons.pcss
-var icons = __webpack_require__(39003);
+// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/icons.pcss
+var icons = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/styles/icons.pcss");
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/styles/icons.pcss
 
       
@@ -4900,7 +6767,7 @@ var update = injectStylesIntoStyleTag_default()(icons/* ["default"] */.A, option
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Icons.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5103,6 +6970,30 @@ const Icons = ()=>{
                     })
                 ]
             }),
+            /*#__PURE__*/ (0,jsx_runtime.jsxs)("symbol", {
+                id: "more-vertical",
+                viewBox: "0 0 24 24",
+                children: [
+                    /*#__PURE__*/ (0,jsx_runtime.jsx)("path", {
+                        fillRule: "evenodd",
+                        clipRule: "evenodd",
+                        d: "M12 7C11.1716 7 10.5 6.32843 10.5 5.5C10.5 4.67157 11.1716 4 12 4C12.8284 4 13.5 4.67157 13.5 5.5C13.5 6.32843 12.8284 7 12 7Z",
+                        fill: "currentColor"
+                    }),
+                    /*#__PURE__*/ (0,jsx_runtime.jsx)("path", {
+                        fillRule: "evenodd",
+                        clipRule: "evenodd",
+                        d: "M12 13.5C11.1716 13.5 10.5 12.8284 10.5 12C10.5 11.1716 11.1716 10.5 12 10.5C12.8284 10.5 13.5 11.1716 13.5 12C13.5 12.8284 12.8284 13.5 12 13.5Z",
+                        fill: "currentColor"
+                    }),
+                    /*#__PURE__*/ (0,jsx_runtime.jsx)("path", {
+                        fillRule: "evenodd",
+                        clipRule: "evenodd",
+                        d: "M12 20C11.1716 20 10.5 19.3284 10.5 18.5C10.5 17.6716 11.1716 17 12 17C12.8284 17 13.5 17.6716 13.5 18.5C13.5 19.3284 12.8284 20 12 20Z",
+                        fill: "currentColor"
+                    })
+                ]
+            }),
             /*#__PURE__*/ (0,jsx_runtime.jsx)("symbol", {
                 id: "line-break-on",
                 viewBox: "0 0 24 24",
@@ -5205,7 +7096,7 @@ const Icons = ()=>{
                 })
             }),
             /*#__PURE__*/ (0,jsx_runtime.jsx)("symbol", {
-                id: "no-filters-found",
+                id: "no-search-match",
                 viewBox: "0 0 48 51",
                 children: /*#__PURE__*/ (0,jsx_runtime.jsxs)("g", {
                     fill: "none",
@@ -5262,7 +7153,7 @@ const Icons = ()=>{
                 viewBox: "0 0 24 24",
                 children: /*#__PURE__*/ (0,jsx_runtime.jsx)("path", {
                     fill: "none",
-                    stroke: "#67B279",
+                    stroke: "currentColor",
                     d: "M6.29054 5.04252c.11374-.09345.22981-.18417.34812-.27205M8.55511 3.68292c.2649-.10985.53619-.20741.81315-.29197.14206-.04337.28562-.08333.43057-.11976M12 3c4.9706 0 9 4.02944 9 9 0 4.9706-4.0294 9-9 9-2.48528 0-4.73528-1.0074-6.36396-2.636-.829-.829-1.49703-1.819-1.95318-2.9191"
                 })
             }),
@@ -5288,71 +7179,19 @@ const Icons = ()=>{
 
 
 },
-97294(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
+"./Extension/src/pages/common/components/ui/Popover/Popover.tsx"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
-  A: () => (/* binding */ Popover)
+  A: () => (Popover)
 });
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/AttachmentPortal/index.ts + 1 modules
-var AttachmentPortal = __webpack_require__(62112);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Tooltip/index.ts + 2 modules
-var Tooltip = __webpack_require__(14876);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
-var injectStylesIntoStyleTag = __webpack_require__(42604);
-var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js
-var styleDomAPI = __webpack_require__(91605);
-var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js
-var insertBySelector = __webpack_require__(70103);
-var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
-var setAttributesWithoutAttributes = __webpack_require__(11556);
-var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js
-var insertStyleElement = __webpack_require__(71712);
-var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js
-var styleTagTransform = __webpack_require__(16077);
-var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
-// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Popover/popover.pcss
-var popover = __webpack_require__(91469);
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Popover/popover.pcss
-
-      
-      
-      
-      
-      
-      
-      
-      
-      
-
-var options = {};
-
-options.styleTagTransform = (styleTagTransform_default());
-options.setAttributes = (setAttributesWithoutAttributes_default());
-options.insert = insertBySelector_default().bind(null, "head");
-options.domAPI = (styleDomAPI_default());
-options.insertStyleElement = (insertStyleElement_default());
-
-var update = injectStylesIntoStyleTag_default()(popover/* ["default"] */.A, options);
-
-
-
-
-       /* export default */ const Popover_popover = (popover/* ["default"] */.A && popover/* ["default"].locals */.A.locals ? popover/* ["default"].locals */.A.locals : undefined);
-
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Popover/Popover.tsx
+/* import */ var react_jsx_runtime__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
+/* import */ var react__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
+/* import */ var _AttachmentPortal__rspack_import_2 = __webpack_require__("./Extension/src/pages/common/components/AttachmentPortal/index.ts");
+/* import */ var _Tooltip__rspack_import_3 = __webpack_require__("./Extension/src/pages/common/components/ui/Tooltip/index.ts");
+/* import */ var _popover_module_pcss__rspack_import_4 = __webpack_require__("./Extension/src/pages/common/components/ui/Popover/popover.module.pcss");
+/* import */ var _popover_module_pcss__rspack_import_4_default = /*#__PURE__*/__webpack_require__.n(_popover_module_pcss__rspack_import_4);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5379,15 +7218,17 @@ var update = injectStylesIntoStyleTag_default()(popover/* ["default"] */.A, opti
  */ const POPOVER_SHOW_DELAY_MS = 500;
 /**
  * Wrap child container for handle tooltips rendering in overlay on hover
- */ const Popover = ({ text, delay, comingSoon, fixedWidth, children, ...props })=>{
+ *
+ * @param PopoverParams Component props.
+ */ const Popover = ({ text, delay, comingSoon, children, ...props })=>{
     const defaultTooltip = {
         visible: false,
         position: null
     };
-    const [tooltip, setTooltip] = (0,react.useState)(defaultTooltip);
-    const timer = (0,react.useRef)();
+    const [tooltip, setTooltip] = (0,react__rspack_import_1.useState)(defaultTooltip);
+    const timer = (0,react__rspack_import_1.useRef)();
     // clear timer on unmounting
-    (0,react.useEffect)(()=>{
+    (0,react__rspack_import_1.useEffect)(()=>{
         return ()=>{
             clearTimeout(timer.current);
         };
@@ -5411,17 +7252,17 @@ var update = injectStylesIntoStyleTag_default()(popover/* ["default"] */.A, opti
             position: null
         });
     };
-    const popoverClassName = comingSoon ? 'popover popover--coming-soon' : 'popover';
-    return /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
+    const popoverClassName = comingSoon ? (_popover_module_pcss__rspack_import_4_default().popoverComingSoon) : (_popover_module_pcss__rspack_import_4_default().popoverDefault);
+    return /*#__PURE__*/ (0,react_jsx_runtime__rspack_import_0.jsxs)("div", {
         className: popoverClassName,
         ...props,
         onMouseEnter: handleMouseEnter,
         onMouseLeave: handleMouseLeave,
         children: [
-            tooltip.visible && tooltip.position && /*#__PURE__*/ (0,jsx_runtime.jsx)(AttachmentPortal/* .AttachmentPortal */.c, {
+            tooltip.visible && tooltip.position && /*#__PURE__*/ (0,react_jsx_runtime__rspack_import_0.jsx)(_AttachmentPortal__rspack_import_2/* .AttachmentPortal */.c, {
                 rootId: "root-portal",
                 position: tooltip.position,
-                children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Tooltip/* .Tooltip */.m, {
+                children: /*#__PURE__*/ (0,react_jsx_runtime__rspack_import_0.jsx)(_Tooltip__rspack_import_3/* .Tooltip */.m, {
                     text: text,
                     visible: tooltip.visible,
                     fixedWidth: true
@@ -5434,13 +7275,14 @@ var update = injectStylesIntoStyleTag_default()(popover/* ["default"] */.A, opti
 
 
 },
-87757(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/ui/Popover/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (/* reexport safe */ _Popover__rspack_import_0.A)
 });
-/* import */ var _Popover__rspack_import_0 = __webpack_require__(97294);
+/* import */ var _Popover__rspack_import_0 = __webpack_require__("./Extension/src/pages/common/components/ui/Popover/Popover.tsx");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5461,7 +7303,8 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-14876(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/components/ui/Tooltip/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -5469,32 +7312,32 @@ __webpack_require__.d(__webpack_exports__, {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js
-var classnames = __webpack_require__(52996);
+var classnames = __webpack_require__("./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js");
 var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
-var injectStylesIntoStyleTag = __webpack_require__(42604);
+var injectStylesIntoStyleTag = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
 var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js
-var styleDomAPI = __webpack_require__(91605);
+var styleDomAPI = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
 var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js
-var insertBySelector = __webpack_require__(70103);
+var insertBySelector = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
 var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
-var setAttributesWithoutAttributes = __webpack_require__(11556);
+var setAttributesWithoutAttributes = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
 var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js
-var insertStyleElement = __webpack_require__(71712);
+var insertStyleElement = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
 var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
 // EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js
-var styleTagTransform = __webpack_require__(16077);
+var styleTagTransform = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
 var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
-// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Tooltip/tooltip.pcss
-var tooltip = __webpack_require__(33965);
+// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Tooltip/tooltip.pcss
+var tooltip = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/ui/Tooltip/tooltip.pcss");
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Tooltip/tooltip.pcss
 
       
@@ -5524,7 +7367,7 @@ var update = injectStylesIntoStyleTag_default()(tooltip/* ["default"] */.A, opti
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Tooltip/Tooltip.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5558,7 +7401,7 @@ const Tooltip = ({ text, visible, fixedWidth })=>{
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/common/components/ui/Tooltip/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5579,53 +7422,16 @@ const Tooltip = ({ text, visible, fixedWidth })=>{
 
 
 },
-81166(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  VD: () => (FILE_WRONG_EXTENSION_CAUSE),
-  it: () => (TIME_TO_REMOVE_NOTIFICATION_MS),
-  kG: () => (MIN_LOADER_SHOWING_TIME_MS),
-  ph: () => (MIN_USER_RULES_REMOVAL_DISPLAY_DURATION_MS)
-});
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ const MIN_USER_RULES_REMOVAL_DISPLAY_DURATION_MS = 1500;
-/**
- * Minimal delay for showing loader. Needed in mv3 for smoother user experience.
- */ const MIN_LOADER_SHOWING_TIME_MS = 500;
-/**
- * Error cause identifier for when a file has an incorrect extension.
- */ const FILE_WRONG_EXTENSION_CAUSE = 'fileWrongExtension';
-/**
- * Timeout for closing the notification, same as in the styles animation.
- */ const TIME_TO_REMOVE_NOTIFICATION_MS = 300;
-
-
-},
-17948(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/hooks/useAppearanceTheme.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   H: () => (useAppearanceTheme)
 });
-/* import */ var react__rspack_import_0 = __webpack_require__(33353);
-/* import */ var lodash_es__rspack_import_1 = __webpack_require__(69395);
-/* import */ var _common_constants__rspack_import_2 = __webpack_require__(88819);
+/* import */ var react__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
+/* import */ var lodash_es__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/throttle.js");
+/* import */ var _common_constants__rspack_import_2 = __webpack_require__("./Extension/src/common/constants.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5686,13 +7492,14 @@ const useAppearanceTheme = (appearanceTheme)=>{
 
 
 },
-67502(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/hooks/usePreventUnload.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   D: () => (usePreventUnload)
 });
-/* import */ var react__rspack_import_0 = __webpack_require__(33353);
+/* import */ var react__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5712,7 +7519,7 @@ __webpack_require__.d(__webpack_exports__, {
  */ 
 /**
  * The main use case for this hook is to trigger a browser-generated confirmation
- * dialog depending on `blockCondition` flag that asks users to confirm if they really
+ * dialog depending on `shouldPreventUnload` flag that asks users to confirm if they really
  * want to leave the page when they try to close or reload it,
  * or navigate somewhere else (by manually typing url in search bar).
  * This is intended to help prevent loss of unsaved data.
@@ -5727,7 +7534,6 @@ __webpack_require__.d(__webpack_exports__, {
             }
             e.preventDefault();
             e.returnValue = browserDialogMessage;
-            return browserDialogMessage;
         };
         window.addEventListener('beforeunload', onBeforeUnload);
         return ()=>{
@@ -5741,260 +7547,13 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-51169(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  F: () => (/* reexport */ TelemetryStore),
-  p: () => (/* reexport */ useTelemetryPageViewEvent)
-});
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js
-var mobx_esm = __webpack_require__(37350);
-// EXTERNAL MODULE: ./Extension/src/common/logger.ts
-var logger = __webpack_require__(42228);
-// EXTERNAL MODULE: ./Extension/src/pages/services/messenger/index.ts
-var messenger = __webpack_require__(32706);
-;// CONCATENATED MODULE: ./Extension/src/pages/common/telemetry/TelemetryStore.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-function _ts_decorate(decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-}
-function _ts_metadata(k, v) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-}
-
-
-
-/**
- * Telemetry store.
- *
- * This store is integrated into both popup and option page's
- * global stores. This is why it's located in the common folder.
- */ class TelemetryStore {
-    /**
-     * Gets whether anonymized usage data is allowed.
-     */ get isAnonymizedUsageDataAllowed() {
-        return this.allowAnonymizedUsageData;
-    }
-    constructor(){
-        /**
-     * Is anonymized usage data allowed.
-     */ _define_property(this, "allowAnonymizedUsageData", false);
-        /**
-     * ID of the current page.
-     */ _define_property(this, "pageId", null);
-        /**
-     * Sets the "is anonymized usage data allowed" setting.
-     *
-     * NOTE: This method should be called only on initialization
-     * and when value is changed from background, never call it directly.
-     *
-     * @param isAnonymizedUsageDataAllowed Is anonymized usage data allowed.
-     */ _define_property(this, "setIsAnonymizedUsageDataAllowed", (isAnonymizedUsageDataAllowed)=>{
-            this.allowAnonymizedUsageData = isAnonymizedUsageDataAllowed;
-        });
-        /**
-     * Sets the page ID.
-     *
-     * @param pageId Page ID.
-     */ _define_property(this, "setPageId", (pageId)=>{
-            // Guard against multiple calls, allow to set page ID only once or to `null`
-            if (this.pageId && pageId) {
-                logger/* .logger.error */.v.error(`[ext.TelemetryStore]: Cannot set page ID: already set to '${this.pageId}'`);
-                return;
-            }
-            this.pageId = pageId;
-        });
-        /**
-     * Removes previously added opened page from telemetry service.
-     *
-     * Note: This method should be called only from options page,
-     * for popup page we have separate handling based on background connection,
-     * since popup page does not fires unload event.
-     */ _define_property(this, "removeOpenedPage", async ()=>{
-            try {
-                if (!this.pageId) {
-                    return;
-                }
-                // Delete from store first to prevent race condition
-                const { pageId } = this;
-                (0,mobx_esm/* .runInAction */.h5)(()=>{
-                    this.pageId = null;
-                });
-                await messenger/* .messenger.removeTelemetryOpenedPage */.ee.removeTelemetryOpenedPage(pageId);
-            } catch (e) {
-                logger/* .logger.debug */.v.debug('[ext.TelemetryStore]: Failed to remove opened page from telemetry service', e);
-            }
-        });
-        /**
-     * Sends a message to the background to send a page view telemetry event if telemetry is enabled.
-     *
-     * NOTE: Do not await this function, as it is not necessary to wait for the response.
-     *
-     * @param screenName Name of the screen.
-     */ _define_property(this, "sendPageViewEvent", async (screenName)=>{
-            try {
-                if (!this.isAnonymizedUsageDataAllowed) {
-                    return;
-                }
-                if (!this.pageId) {
-                    logger/* .logger.error */.v.error(`[ext.TelemetryStore]: Cannot send page view telemetry event: missing page ID for screen '${screenName}'`);
-                    return;
-                }
-                await messenger/* .messenger.sendTelemetryPageViewEvent */.ee.sendTelemetryPageViewEvent(screenName, this.pageId);
-            } catch (e) {
-                logger/* .logger.debug */.v.debug('[ext.TelemetryStore]: Failed to send page view telemetry event', e);
-            }
-        });
-        /**
-     * Sends a message to the background to send a custom telemetry event if telemetry is enabled.
-     *
-     * NOTE: Do not await this function, as it is not necessary to wait for the response.
-     *
-     * @param eventName Name of the custom telemetry event.
-     * @param screenName Name of the screen where the event occurred.
-     */ _define_property(this, "sendCustomEvent", async (eventName, screenName)=>{
-            try {
-                if (!this.isAnonymizedUsageDataAllowed) {
-                    return;
-                }
-                await messenger/* .messenger.sendTelemetryCustomEvent */.ee.sendTelemetryCustomEvent(screenName, eventName);
-            } catch (e) {
-                logger/* .logger.debug */.v.debug('[ext.TelemetryStore]: Failed to send custom telemetry event', e);
-            }
-        });
-    }
-}
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], TelemetryStore.prototype, "allowAnonymizedUsageData", void 0);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Boolean),
-    _ts_metadata("design:paramtypes", [])
-], TelemetryStore.prototype, "isAnonymizedUsageDataAllowed", null);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], TelemetryStore.prototype, "pageId", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], TelemetryStore.prototype, "setIsAnonymizedUsageDataAllowed", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], TelemetryStore.prototype, "setPageId", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], TelemetryStore.prototype, "removeOpenedPage", void 0);
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
-;// CONCATENATED MODULE: ./Extension/src/pages/common/telemetry/useTelemetryPageViewEvent.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-/**
- * Hook that sends a page view telemetry event when the component is mounted.
- *
- * The event is sent once on component mount with the specified screen name.
- * The backend tracks screen navigation using pageId from the telemetry store.
- *
- * @param telemetryStore Telemetry store instance.
- * @param screenName Name of the screen to be logged in telemetry.
- */ function useTelemetryPageViewEvent(telemetryStore, screenName) {
-    (0,react.useEffect)(()=>{
-        if (!telemetryStore.pageId) {
-            return;
-        }
-        telemetryStore.sendPageViewEvent(screenName);
-    }, [
-        telemetryStore,
-        screenName,
-        telemetryStore.pageId,
-        telemetryStore.isAnonymizedUsageDataAllowed
-    ]);
-}
-
-;// CONCATENATED MODULE: ./Extension/src/pages/common/telemetry/index.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-},
-39046(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/types.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   _: () => (NotificationType)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6023,17 +7582,21 @@ __webpack_require__.d(__webpack_exports__, {
     /**
      * Notification type for error state.
      */ NotificationType["Error"] = "error";
+    /**
+     * Notification type for a warning with an information icon.
+     */ NotificationType["Warning"] = "warning";
     return NotificationType;
 }({});
 
 
 },
-48225(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/utils/dom.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   g: () => (getFirstNonDisabledElement)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6070,21 +7633,16 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-9899(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/utils/export.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   Rz: () => (exportData),
   m6: () => (ExportTypes)
 });
-/* import */ var core_js_modules_web_url_search_params_delete_js__rspack_import_0 = __webpack_require__(70279);
-/* import */ var core_js_modules_web_url_search_params_delete_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_url_search_params_delete_js__rspack_import_0);
-/* import */ var core_js_modules_web_url_search_params_has_js__rspack_import_1 = __webpack_require__(16786);
-/* import */ var core_js_modules_web_url_search_params_has_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_url_search_params_has_js__rspack_import_1);
-/* import */ var core_js_modules_web_url_search_params_size_js__rspack_import_2 = __webpack_require__(77269);
-/* import */ var core_js_modules_web_url_search_params_size_js__rspack_import_2_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_url_search_params_size_js__rspack_import_2);
-/* import */ var date_fns__rspack_import_4 = __webpack_require__(8129);
-/* import */ var _services_messenger__rspack_import_3 = __webpack_require__(32706);
+/* import */ var date_fns__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/format.js");
+/* import */ var _services_messenger__rspack_import_0 = __webpack_require__("./Extension/src/pages/services/messenger/index.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6103,9 +7661,6 @@ __webpack_require__.d(__webpack_exports__, {
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
  */ 
 
-
-
-
 /**
  * Export types.
  *
@@ -6120,17 +7675,17 @@ __webpack_require__.d(__webpack_exports__, {
 const exportMetadata = {
     ["user_filter"]: {
         name: 'user_rules',
-        getData: ()=>_services_messenger__rspack_import_3/* .messenger.getUserRules */.ee.getUserRules(),
+        getData: ()=>_services_messenger__rspack_import_0/* .messenger.getUserRules */.ee.getUserRules(),
         ext: 'txt'
     },
     ["allow_list"]: {
         name: 'allowlist',
-        getData: ()=>_services_messenger__rspack_import_3/* .messenger.getAllowlistDomains */.ee.getAllowlistDomains(),
+        getData: ()=>_services_messenger__rspack_import_0/* .messenger.getAllowlistDomains */.ee.getAllowlistDomains(),
         ext: 'txt'
     },
     ["settings"]: {
         name: 'settings',
-        getData: ()=>_services_messenger__rspack_import_3/* .messenger.loadSettingsJson */.ee.loadSettingsJson(),
+        getData: ()=>_services_messenger__rspack_import_0/* .messenger.loadSettingsJson */.ee.loadSettingsJson(),
         ext: 'json'
     }
 };
@@ -6144,7 +7699,7 @@ const exportMetadata = {
  */ const getExportedSettingsFilename = (type, appVersion)=>{
     const { name, ext } = exportMetadata[type];
     const product = `adg_ext_${name}`;
-    const currentTimeString = (0,date_fns__rspack_import_4/* .format */.GP)(Date.now(), 'ddMMyy-HHmmss');
+    const currentTimeString = (0,date_fns__rspack_import_1/* .format */.GP)(Date.now(), 'ddMMyy-HHmmss');
     return `${product}_${appVersion}_${currentTimeString}.${ext}`;
 };
 /**
@@ -6171,28 +7726,63 @@ const exportMetadata = {
 
 
 },
-91788(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/utils/notifications.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
-  Gt: () => (containsIgnoreCase),
-  K2: () => (updateFilterDescription),
-  UK: () => (isVerticalScroll),
-  WI: () => (measureTextWidth),
-  i_: () => (handleFileUpload),
-  lW: () => (copyToClipboard),
-  mJ: () => (getFilterName),
-  w5: () => (findChunks),
-  wh: () => (passiveEventSupported)
+  l: () => (isDuplicateNotification)
 });
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0 = __webpack_require__(38796);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_error_cause_js__rspack_import_0);
-/* import */ var core_js_modules_es_array_push_js__rspack_import_1 = __webpack_require__(75126);
-/* import */ var core_js_modules_es_array_push_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_push_js__rspack_import_1);
-/* import */ var _common_constants__rspack_import_5 = __webpack_require__(88819);
-/* import */ var _common_translators_translator__rspack_import_2 = __webpack_require__(78466);
-/* import */ var _common_constants__rspack_import_3 = __webpack_require__(81166);
-/* import */ var _common_types__rspack_import_4 = __webpack_require__(39046);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ /**
+ * Checks whether an existing notification is a duplicate of the one being added.
+ *
+ * Two notifications are considered duplicates when their `type` matches and:
+ * - either side provides a `dedupeKey`: compared by `dedupeKey` (required for
+ *   `ReactNode`/JSX text, which is never referentially equal); OR
+ * - neither provides a `dedupeKey`: falls back to `text` comparison (only
+ *   meaningful for plain-string notifications).
+ *
+ * @param existing Notification already present in the list.
+ * @param params Notification parameters about to be added.
+ *
+ * @returns `true` if `existing` is a duplicate of `params`.
+ */ const isDuplicateNotification = (existing, params)=>{
+    if (existing.type !== params.type) {
+        return false;
+    }
+    if (params.dedupeKey !== undefined || existing.dedupeKey !== undefined) {
+        return existing.dedupeKey === params.dedupeKey;
+    }
+    return existing.text === params.text;
+};
+
+
+},
+"./Extension/src/pages/common/utils/rules-limits-messages.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  $: () => (getDynamicWarningMessage),
+  E: () => (getStaticWarningMessage)
+});
+/* import */ var _common_translators_translator__rspack_import_0 = __webpack_require__("./Extension/src/common/translators/translator.ts");
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6210,7 +7800,111 @@ __webpack_require__.d(__webpack_exports__, {
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
  */ 
+/**
+ * Returns a warning message based on the data.
+ *
+ * @param data Result of limits check of static rules.
+ *
+ * @returns Warning message or null if the data is invalid.
+ */ const getStaticWarningMessage = (data)=>{
+    const { filtersCount, rulesCount, rulesRegexpsCount, rulesSessionCount } = data;
+    if (filtersCount) {
+        if (filtersCount.expected !== undefined && filtersCount.current !== undefined) {
+            return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_all_limits_exceeded_warning_browser', {
+                current: filtersCount.current,
+                expected: filtersCount.expected
+            });
+        }
+        if (filtersCount.maximum !== undefined && filtersCount.current !== undefined) {
+            return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_static_filters_browser', {
+                current: filtersCount.current,
+                maximum: filtersCount.maximum
+            });
+        }
+    }
+    if (rulesCount) {
+        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_static_rules_browser');
+    }
+    if (rulesSessionCount) {
+        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_static_rules', {
+            current: rulesSessionCount.current,
+            maximum: rulesSessionCount.maximum
+        });
+    }
+    if (rulesRegexpsCount) {
+        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_static_regex_rules_no_counter');
+    }
+    return null;
+};
+/**
+ * Returns a warning message based on the data.
+ *
+ * @param data Result of limits check of dynamic rules.
+ *
+ * @returns Warning message or null if the data is invalid.
+ */ const getDynamicWarningMessage = (data)=>{
+    const { rulesCount, rulesRegexpsCount, rulesUnsafeCount } = data;
+    if (rulesCount) {
+        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_dynamic_rules_hint', {
+            current: rulesCount.current,
+            maximum: rulesCount.maximum
+        });
+    }
+    if (rulesRegexpsCount) {
+        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_dynamic_regex_rules_hint', {
+            current: rulesRegexpsCount.current,
+            maximum: rulesRegexpsCount.maximum
+        });
+    }
+    if (rulesUnsafeCount) {
+        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_dynamic_unsafe_rules', {
+            current: rulesUnsafeCount.current,
+            maximum: rulesUnsafeCount.maximum
+        });
+    }
+    return null;
+};
 
+
+},
+"./Extension/src/pages/helpers.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  Gt: () => (containsIgnoreCase),
+  K2: () => (updateFilterDescription),
+  UK: () => (isVerticalScroll),
+  WI: () => (measureTextWidth),
+  i_: () => (handleFileUpload),
+  lW: () => (copyToClipboard),
+  mJ: () => (getFilterName),
+  w5: () => (findChunks),
+  wh: () => (passiveEventSupported)
+});
+/* import */ var core_js_modules_es_array_push_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js");
+/* import */ var core_js_modules_es_array_push_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_push_js__rspack_import_0);
+/* import */ var _common_constants__rspack_import_4 = __webpack_require__("./Extension/src/common/constants.ts");
+/* import */ var _common_translators_translator__rspack_import_1 = __webpack_require__("./Extension/src/common/translators/translator.ts");
+/* import */ var _common_constants__rspack_import_2 = __webpack_require__("./Extension/src/pages/common/constants.ts");
+/* import */ var _common_types__rspack_import_3 = __webpack_require__("./Extension/src/pages/common/types.ts");
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
 
 
 
@@ -6236,10 +7930,10 @@ const getFilenameExtension = (filename)=>{
  */ const handleFileUpload = (file, requiredExtension)=>{
     return new Promise((resolve, reject)=>{
         if (getFilenameExtension(file.name) !== requiredExtension) {
-            reject(new Error(_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_import_settings_wrong_file_ext', {
+            reject(new Error(_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_import_settings_wrong_file_ext', {
                 extension: requiredExtension
             }), {
-                cause: _common_constants__rspack_import_3/* .FILE_WRONG_EXTENSION_CAUSE */.VD
+                cause: _common_constants__rspack_import_2/* .FILE_WRONG_EXTENSION_CAUSE */.VD
             }));
         }
         const reader = new FileReader();
@@ -6251,7 +7945,7 @@ const getFilenameExtension = (filename)=>{
             }
         };
         reader.onerror = ()=>{
-            reject(new Error(_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_import_error_file_description')));
+            reject(new Error(_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_import_error_file_description')));
         };
     });
 };
@@ -6325,7 +8019,7 @@ const measureTextWidth = (text)=>{
         display: hidden;
         height: 0;
         white-space: nowrap;
-        font-family: Roboto, "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, Arial, sans-serif;
+        font-family: 'Roboto Flex', system-ui;
         font-size: 14px;
     `;
     document.body.appendChild(el);
@@ -6368,20 +8062,20 @@ const measureTextWidth = (text)=>{
  */ const updateFilterDescription = (updatedFilters)=>{
     if (!updatedFilters) {
         return {
-            type: _common_types__rspack_import_4/* .NotificationType.Error */._.Error,
-            text: _common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_error')
+            type: _common_types__rspack_import_3/* .NotificationType.Error */._.Error,
+            text: _common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_error')
         };
     }
     const filterNames = updatedFilters.map((filter)=>filter.name).join(', ');
     // no updated filters
-    let text = `${filterNames} ${_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_not_found')}`;
+    let text = `${filterNames} ${_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_not_found')}`;
     if (updatedFilters.length === 1) {
-        text = `${filterNames} ${_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_filter')}`;
+        text = `${filterNames} ${_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_filter')}`;
     } else if (updatedFilters.length > 1) {
-        text = `${filterNames} ${_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_filters')}`;
+        text = `${filterNames} ${_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_filters')}`;
     }
     return {
-        type: _common_types__rspack_import_4/* .NotificationType.Success */._.Success,
+        type: _common_types__rspack_import_3/* .NotificationType.Success */._.Success,
         text
     };
 };
@@ -6396,11 +8090,11 @@ const measureTextWidth = (text)=>{
     if (filterId === undefined || !filtersMetadata) {
         return null;
     }
-    if (filterId === _common_constants__rspack_import_5/* .AntiBannerFiltersId.UserFilterId */.j8.UserFilterId) {
-        return _common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_userfilter');
+    if (filterId === _common_constants__rspack_import_4/* .AntiBannerFiltersId.UserFilterId */.j8.UserFilterId) {
+        return _common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_userfilter');
     }
-    if (filterId === _common_constants__rspack_import_5/* .AntiBannerFiltersId.AllowlistFilterId */.j8.AllowlistFilterId) {
-        return _common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_allowlist');
+    if (filterId === _common_constants__rspack_import_4/* .AntiBannerFiltersId.AllowlistFilterId */.j8.AllowlistFilterId) {
+        return _common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_allowlist');
     }
     const filterMetadata = filtersMetadata.find((el)=>el.filterId === filterId);
     return filterMetadata ? filterMetadata.name : null;
@@ -6408,2285 +8102,17 @@ const measureTextWidth = (text)=>{
 
 
 },
-42384(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  WO: () => (sortFilters),
-  Yq: () => (formatDate),
-  eq: () => (updateGroups),
-  o7: () => (sortGroupsOnSearch),
-  vm: () => (updateFilters)
-});
-/* import */ var core_js_modules_es_array_push_js__rspack_import_0 = __webpack_require__(75126);
-/* import */ var core_js_modules_es_array_push_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_push_js__rspack_import_0);
-/* import */ var lodash_es__rspack_import_2 = __webpack_require__(99067);
-/* import */ var _common_common_filter_utils__rspack_import_1 = __webpack_require__(37604);
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-// but code import does, so only common code must be imported
-
-/**
- * Sorts filters by enabled status and displayNumber.
- * It also filters out deprecated filters.
- *
- * @param filters Filters to sort.
- *
- * @returns Sorted filters.
- */ const sortFilters = (filters)=>{
-    const sorted = [
-        ...filters
-    ].sort((a, b)=>{
-        // sort by enabled
-        const enabledA = !!a.enabled;
-        const enabledB = !!b.enabled;
-        if (enabledA !== enabledB) {
-            return Number(enabledB) - Number(enabledA);
-        }
-        // sort by groupId
-        if (a.groupId !== b.groupId) {
-            return a.groupId - b.groupId;
-        }
-        // sort by display number
-        if (a.displayNumber && b.displayNumber) {
-            return a.displayNumber - b.displayNumber;
-        }
-        if (a.displayNumber) {
-            return 1;
-        }
-        if (b.displayNumber) {
-            return -1;
-        }
-        return 0;
-    })// do not display deprecated filters
-    .filter((filter)=>{
-        // only _regular_ filters can be deprecated, not custom ones
-        return _common_common_filter_utils__rspack_import_1/* .CommonFilterUtils.isRegularFilterMetadata */.r.isRegularFilterMetadata(filter) ? !filter.deprecated : true;
-    });
-    return sorted;
-};
-/**
- * Updates filters state without changing order
- *
- * @param currentFilters
- * @param newFilters
- *
- * @returns Filters with updated state.
- */ const updateFilters = (currentFilters, newFilters)=>{
-    const updatedFilters = [
-        ...currentFilters
-    ];
-    newFilters.forEach((newFilter)=>{
-        const currentFilterIdx = currentFilters.findIndex((currentFilter)=>{
-            return currentFilter.filterId === newFilter.filterId;
-        });
-        if (currentFilterIdx < 0) {
-            updatedFilters.push(newFilter);
-        } else {
-            updatedFilters[currentFilterIdx] = newFilter;
-        }
-    });
-    return updatedFilters;
-};
-/**
- * Updates groups state without changing order
- *
- * @param currentGroups
- * @param newGroups
- *
- * @returns Groups with updated state.
- */ const updateGroups = (currentGroups, newGroups)=>{
-    const updatedGroups = [
-        ...currentGroups
-    ];
-    newGroups.forEach((newGroup)=>{
-        const currentGroupIdx = currentGroups.findIndex((currentGroup)=>{
-            return currentGroup.groupId === newGroup.groupId;
-        });
-        if (currentGroupIdx < 0) {
-            updatedGroups.push(newGroup);
-        } else {
-            updatedGroups[currentGroupIdx] = newGroup;
-        }
-    });
-    return updatedGroups;
-};
-const sortGroupsOnSearch = (groups)=>{
-    const sortedGroups = (0,lodash_es__rspack_import_2/* ["default"] */.A)(groups, 'displayNumber').sort((a, b)=>{
-        // enabled first
-        if (a.enabled && !b.enabled) {
-            return -1;
-        }
-        if (!a.enabled && b.enabled) {
-            return 1;
-        }
-        return 0;
-    });
-    return sortedGroups;
-};
-/**
- * Formats `date` to string.
- *
- * @param dateMs Date to format.
- *
- * @returns Formatted date.
- */ const formatDate = (dateMs)=>{
-    const dateObj = new Date(dateMs);
-    const formatOptions = {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    };
-    return dateObj.toLocaleDateString('default', formatOptions);
-};
-
-
-},
-33923(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  $: () => (/* reexport */ Notifications)
-});
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
-// EXTERNAL MODULE: ./node_modules/.pnpm/mobx-react@7.6.0_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react/dist/mobxreact.esm.js + 14 modules
-var mobxreact_esm = __webpack_require__(99732);
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
-// EXTERNAL MODULE: ./Extension/src/pages/options/stores/RootStore.ts + 3 modules
-var RootStore = __webpack_require__(67656);
-// EXTERNAL MODULE: ./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js
-var classnames = __webpack_require__(52996);
-var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
-// EXTERNAL MODULE: ./Extension/src/common/constants.ts
-var constants = __webpack_require__(88819);
-// EXTERNAL MODULE: ./Extension/src/pages/common/constants.ts
-var common_constants = __webpack_require__(81166);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Icon.tsx
-var Icon = __webpack_require__(82006);
-// EXTERNAL MODULE: ./Extension/src/pages/common/types.ts
-var types = __webpack_require__(39046);
-// EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
-var translator = __webpack_require__(78466);
-;// CONCATENATED MODULE: ./Extension/src/pages/options/components/Notifications/Notification.tsx
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-
-
-
-
-
-/**
- * Notification component.
- *
- * @param props Notification component props
- */ const Notification = (props)=>{
-    const [notificationIsClosed, setNotificationIsClosed] = (0,react.useState)(false);
-    const [shouldCloseOnTimeout, setShouldCloseOnTimeout] = (0,react.useState)(true);
-    const { uiStore } = (0,react.useContext)(RootStore/* .rootStore */.a);
-    const { id, text, type, button } = props;
-    (0,react.useEffect)(()=>{
-        const closeTimeout = setTimeout(()=>{
-            if (shouldCloseOnTimeout) {
-                setNotificationIsClosed(true);
-            }
-        }, constants/* .NOTIFICATION_TTL_MS */.UA);
-        const removeTimeout = setTimeout(()=>{
-            if (shouldCloseOnTimeout) {
-                uiStore.removeNotification(id);
-            }
-        }, constants/* .NOTIFICATION_TTL_MS */.UA + common_constants/* .TIME_TO_REMOVE_NOTIFICATION_MS */.it);
-        return ()=>{
-            clearTimeout(closeTimeout);
-            clearTimeout(removeTimeout);
-        };
-    }, [
-        id,
-        uiStore,
-        shouldCloseOnTimeout
-    ]);
-    const notificationClassnames = classnames_default()(`notification notification--${type}`, {
-        'notification--close': notificationIsClosed
-    });
-    const removeOnClickTimeoutRef = (0,react.useRef)();
-    (0,react.useEffect)(()=>{
-        return ()=>{
-            clearTimeout(removeOnClickTimeoutRef.current);
-        };
-    }, []);
-    /**
-     * Handles close button click:
-     * 1. marks notification as closed,
-     * 2. removes notification from UI store after a delay.
-     */ const handleCloseClick = ()=>{
-        setNotificationIsClosed(true);
-        removeOnClickTimeoutRef.current = window.setTimeout(()=>{
-            uiStore.removeNotification(id);
-        }, common_constants/* .TIME_TO_REMOVE_NOTIFICATION_MS */.it);
-    };
-    /**
-     * Handles mouse over event which prevents notification from closing.
-     */ const handleMouseOver = ()=>{
-        setShouldCloseOnTimeout(false);
-    };
-    return /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
-        className: notificationClassnames,
-        onMouseEnter: handleMouseOver,
-        children: [
-            /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
-                id: type === types/* .NotificationType.Success */._.Success ? '#tick' : '#info',
-                className: "icon--24",
-                "aria-hidden": "true"
-            }),
-            /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
-                role: "status",
-                className: "notification__content",
-                "aria-live": "assertive",
-                children: [
-                    /*#__PURE__*/ (0,jsx_runtime.jsx)("p", {
-                        children: text
-                    }),
-                    button && /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
-                        type: "button",
-                        role: "link",
-                        onClick: ()=>{
-                            handleCloseClick();
-                            button.onClick();
-                        },
-                        title: button.title,
-                        children: button.title
-                    })
-                ]
-            }),
-            /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
-                type: "button",
-                className: "notification__btn-close",
-                onClick: handleCloseClick,
-                "aria-label": translator/* .translator.getMessage */.N.getMessage('close_button_title'),
-                children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
-                    id: "#cross",
-                    className: "icon--24 icon--gray-default",
-                    "aria-hidden": "true"
-                })
-            })
-        ]
-    });
-};
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
-var injectStylesIntoStyleTag = __webpack_require__(42604);
-var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js
-var styleDomAPI = __webpack_require__(91605);
-var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js
-var insertBySelector = __webpack_require__(70103);
-var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
-var setAttributesWithoutAttributes = __webpack_require__(11556);
-var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js
-var insertStyleElement = __webpack_require__(71712);
-var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
-// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js
-var styleTagTransform = __webpack_require__(16077);
-var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
-// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/options/components/Notifications/notifications.pcss
-var Notifications_notifications = __webpack_require__(23599);
-;// CONCATENATED MODULE: ./Extension/src/pages/options/components/Notifications/notifications.pcss
-
-      
-      
-      
-      
-      
-      
-      
-      
-      
-
-var options = {};
-
-options.styleTagTransform = (styleTagTransform_default());
-options.setAttributes = (setAttributesWithoutAttributes_default());
-options.insert = insertBySelector_default().bind(null, "head");
-options.domAPI = (styleDomAPI_default());
-options.insertStyleElement = (insertStyleElement_default());
-
-var update = injectStylesIntoStyleTag_default()(Notifications_notifications/* ["default"] */.A, options);
-
-
-
-
-       /* export default */ const components_Notifications_notifications = (Notifications_notifications/* ["default"] */.A && Notifications_notifications/* ["default"].locals */.A.locals ? Notifications_notifications/* ["default"].locals */.A.locals : undefined);
-
-;// CONCATENATED MODULE: ./Extension/src/pages/options/components/Notifications/Notifications.tsx
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-
-
-const Notifications = (0,mobxreact_esm/* .observer */.PA)(()=>{
-    const { uiStore } = (0,react.useContext)(RootStore/* .rootStore */.a);
-    const { notifications } = uiStore;
-    if (notifications.length === 0) {
-        return null;
-    }
-    /**
-     * Reverse notifications to correct transition for change position
-     * of notification. If we use normal, not reversed order, new notification
-     * will push old notifications (up or down) on the Y axis without transition.
-     */ const reversedNotifications = notifications.slice().reverse();
-    return /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
-        className: "notifications",
-        children: reversedNotifications.map((notification)=>/*#__PURE__*/ (0,jsx_runtime.jsx)(Notification, {
-                ...notification
-            }, notification.id))
-    });
-});
-
-;// CONCATENATED MODULE: ./Extension/src/pages/options/components/Notifications/index.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-},
-85871(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  $: () => (getDynamicWarningMessage),
-  E: () => (getStaticWarningMessage)
-});
-/* import */ var _common_translators_translator__rspack_import_0 = __webpack_require__(78466);
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-/**
- * Returns a warning message based on the data.
- *
- * @param data Result of limits check of static rules.
- *
- * @returns Warning message or null if the data is invalid.
- */ const getStaticWarningMessage = (data)=>{
-    const { filtersCount, rulesCount, rulesRegexpsCount } = data;
-    if (filtersCount) {
-        if (filtersCount.expected !== undefined && filtersCount.current !== undefined) {
-            return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_all_limits_exceeded_warning_browser', {
-                current: filtersCount.current,
-                expected: filtersCount.expected
-            });
-        }
-        if (filtersCount.maximum !== undefined && filtersCount.current !== undefined) {
-            return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_static_filters_browser', {
-                current: filtersCount.current,
-                maximum: filtersCount.maximum
-            });
-        }
-    }
-    if (rulesCount) {
-        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_static_filters_browser', {
-            current: rulesCount.current,
-            maximum: rulesCount.maximum
-        });
-    }
-    if (rulesRegexpsCount) {
-        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_static_regex_rules_no_counter');
-    }
-    return null;
-};
-/**
- * Returns a warning message based on the data.
- *
- * @param data Result of limits check of dynamic rules.
- *
- * @returns Warning message or null if the data is invalid.
- */ const getDynamicWarningMessage = (data)=>{
-    const { rulesCount, rulesRegexpsCount, rulesUnsafeCount } = data;
-    if (rulesCount) {
-        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_dynamic_rules_hint', {
-            current: rulesCount.current,
-            maximum: rulesCount.maximum
-        });
-    }
-    if (rulesRegexpsCount) {
-        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_dynamic_regex_rules_hint', {
-            current: rulesRegexpsCount.current,
-            maximum: rulesRegexpsCount.maximum
-        });
-    }
-    if (rulesUnsafeCount) {
-        return _common_translators_translator__rspack_import_0/* .translator.getMessage */.N.getMessage('options_limits_warning_dynamic_unsafe_rules', {
-            current: rulesUnsafeCount.current,
-            maximum: rulesUnsafeCount.maximum
-        });
-    }
-    return null;
-};
-
-
-},
-75817(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  O: () => (/* binding */ optionsStorage)
-});
-
-// EXTERNAL MODULE: ./Extension/src/common/logger.ts
-var logger = __webpack_require__(42228);
-;// CONCATENATED MODULE: ./Extension/src/pages/options/options-storage/OptionsStorage.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-/**
- * Module used to keep options page settings, which do not need extension level persistence
- */ class OptionsStorage {
-    /**
-     * Set item to storage.
-     *
-     * @param key Key
-     * @param value Value
-     */ setItem(key, value) {
-        try {
-            this.storage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-            logger/* .logger.error */.v.error('[ext.OptionsStorage.setItem]: error: ', e);
-        }
-    }
-    /**
-     * Get item from storage.
-     *
-     * @param key Key
-     */ getItem(key) {
-        let storedValue = null;
-        const item = this.storage.getItem(key);
-        if (item !== null) {
-            try {
-                storedValue = JSON.parse(item);
-            } catch (e) {
-                logger/* .logger.error */.v.error('[ext.OptionsStorage.getItem]: error: ', e);
-            }
-        }
-        return storedValue === null ? this.DEFAULTS[key] : storedValue;
-    }
-    constructor(){
-        _define_property(this, "KEYS", {
-            /**
-         * Allowlist editor wrap setting
-         */ ALLOWLIST_EDITOR_WRAP: 'allowlist-editor-wrap',
-            /**
-         * Filtering log columns widths
-         */ COLUMNS_WIDTHS_PX: 'columns-widths-px',
-            /**
-         * Filtering log columns widths
-         */ COLUMNS_DATA: 'columns-data',
-            /**
-         * Request modal width
-         */ REQUEST_INFO_MODAL_WIDTH: 'request-info-modal-width',
-            /**
-         * Show preserve log modal state
-         */ SHOW_PRESERVE_LOG_MODAL: 'show-preserve-log-modal'
-        });
-        _define_property(this, "DEFAULTS", {
-            [this.KEYS.ALLOWLIST_EDITOR_WRAP]: false,
-            [this.KEYS.REQUEST_INFO_MODAL_WIDTH]: null,
-            [this.KEYS.COLUMNS_DATA]: {
-                status: {
-                    width: 260
-                },
-                url: {
-                    width: 260
-                },
-                type: {
-                    width: 100
-                },
-                rule: {
-                    width: 260
-                },
-                filter: {
-                    width: 260
-                },
-                source: {
-                    width: 200
-                }
-            },
-            [this.KEYS.SHOW_PRESERVE_LOG_MODAL]: true
-        });
-        /**
-     * Storage object
-     */ _define_property(this, "storage", void 0);
-        this.storage = localStorage;
-    }
-}
-
-;// CONCATENATED MODULE: ./Extension/src/pages/options/options-storage/index.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-const optionsStorage = new OptionsStorage();
-
-
-},
-67656(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  a: () => (/* binding */ RootStore_rootStore)
-});
-
-// UNUSED EXPORTS: RootStore
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
-// EXTERNAL MODULE: ./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js
-var mobx_esm = __webpack_require__(37350);
-// EXTERNAL MODULE: ./Extension/src/pages/services/messenger/index.ts
-var messenger = __webpack_require__(32706);
-// EXTERNAL MODULE: ./Extension/src/common/constants.ts
-var constants = __webpack_require__(88819);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.includes.js
-var es_array_includes = __webpack_require__(45403);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js
-var es_array_push = __webpack_require__(75126);
-// EXTERNAL MODULE: ./Extension/src/common/logger.ts
-var logger = __webpack_require__(42228);
-// EXTERNAL MODULE: ./Extension/src/common/sleep-utils.ts
-var sleep_utils = __webpack_require__(13953);
-// EXTERNAL MODULE: ./Extension/src/common/user-agent.ts
-var user_agent = __webpack_require__(27903);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/Editor/savingFSM.ts
-var savingFSM = __webpack_require__(12968);
-// EXTERNAL MODULE: ./Extension/src/pages/options/components/Filters/Search/constants.js
-var Search_constants = __webpack_require__(32102);
-// EXTERNAL MODULE: ./Extension/src/pages/options/components/Filters/helpers.ts
-var helpers = __webpack_require__(42384);
-// EXTERNAL MODULE: ./Extension/src/pages/options/options-storage/index.ts + 1 modules
-var options_storage = __webpack_require__(75817);
-;// CONCATENATED MODULE: ./Extension/src/pages/options/stores/SettingsStore/SettingsStore-common.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-function _ts_decorate(decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-}
-function _ts_metadata(k, v) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-/**
- * Sometimes the options page might be opened before the background page or
- * service worker is ready to provide data.
- *
- * In this case, we need to retry getting data from the background.
- * https://github.com/AdguardTeam/AdguardBrowserExtension/issues/2712
- *
- * @param fetchFunction Function to fetch data from
- * the background page or service worker.
- *
- * @returns Data for the options page from the background page.
- */ const fetchDataWithRetry = async (fetchFunction)=>{
-    /**
-     * Delay between retries in milliseconds
-     */ const RETRY_DELAY_MS = 500;
-    /**
-     * Total number of retries.
-     */ const TOTAL_RETRY_TIMES = 10;
-    /**
-     * Inner function to retry getting data from the background service.
-     *
-     * @param retryTimes - number of retries left
-     */ const innerRetry = async (retryTimes)=>{
-        if (retryTimes === 0) {
-            logger/* .logger.error */.v.error('[ext.SettingsStore-common]: failed to get from the background service.');
-            return null;
-        }
-        try {
-            const data = await fetchFunction();
-            if (!data) {
-                await (0,sleep_utils/* .sleep */.yy)(RETRY_DELAY_MS);
-                // eslint-disable-next-line @typescript-eslint/return-await
-                return innerRetry(retryTimes - 1);
-            }
-            return data;
-        } catch (e) {
-            logger/* .logger.warn */.v.warn('[ext.SettingsStore-common]: failed to get from the background service, will retry fetch. error: ', e);
-            await (0,sleep_utils/* .sleep */.yy)(RETRY_DELAY_MS);
-            return innerRetry(retryTimes - 1);
-        }
-    };
-    return innerRetry(TOTAL_RETRY_TIMES);
-};
-// Constants for filter-related setting keys
-const FILTER_SETTING_KEYS = {
-    ALLOW_ACCEPTABLE_ADS: 'allowAcceptableAds',
-    BLOCK_KNOWN_TRACKERS: 'blockKnownTrackers',
-    STRIP_TRACKING_PARAMETERS: 'stripTrackingParameters'
-};
-class SettingsStoreCommon {
-    async checkLimitations() {
-        const currentLimitsMv3 = await messenger/* .messenger.getCurrentLimits */.ee.getCurrentLimits();
-        this.uiStore.setStaticFiltersLimitsWarning(currentLimitsMv3.staticFiltersData);
-        this.uiStore.setDynamicRulesLimitsWarning(currentLimitsMv3.dynamicRulesData);
-        if (this.uiStore.dynamicRulesLimitsWarning) {
-            this.uiStore.addRuleLimitsNotification(this.uiStore.dynamicRulesLimitsWarning);
-        }
-        return currentLimitsMv3;
-    }
-    async getFullscreenUserRulesData() {
-        const { settings } = await messenger/* .messenger.getUserRulesEditorData */.ee.getUserRulesEditorData();
-        (0,mobx_esm/* .runInAction */.h5)(()=>{
-            this.settings = settings;
-        });
-    }
-    async requestOptionsData(firstRender) {
-        // do not re-render options page if the annoyances consent modal is open.
-        // it is needed to prevent switch disabling due to the actual state while the modal is shown
-        if (this.isAnnoyancesConsentModalOpen) {
-            return null;
-        }
-        let data = null;
-        if (firstRender) {
-            // on first render background service might not be ready to provide data, so we need to get it with retry
-            data = await fetchDataWithRetry(messenger/* .messenger.getOptionsData.bind */.ee.getOptionsData.bind(messenger/* .messenger */.ee));
-        } else {
-            data = await messenger/* .messenger.getOptionsData */.ee.getOptionsData();
-        }
-        if (!data) {
-            return null;
-        }
-        // telemetry
-        const anonymizedUsageDataAllowed = data.settings.values[data.settings.names.AllowAnonymizedUsageData];
-        this.telemetryStore.setIsAnonymizedUsageDataAllowed(anonymizedUsageDataAllowed);
-        this.applyOptionsData(data, firstRender);
-        return data;
-    }
-    /**
-     * Applies options data from the background to the options store state.
-     *
-     * @param data Options data payload for the page.
-     * @param firstRender Whether this is the first render.
-     */ applyOptionsData(data, firstRender) {
-        this.settings = data.settings;
-        // on first render we sort filters to show enabled on the top
-        // filter should remain on the same place event after being enabled or disabled
-        if (firstRender) {
-            this.setFilters((0,helpers/* .sortFilters */.WO)(data.filtersMetadata.filters));
-        } else {
-            // on the next filters updates, we update filters keeping order
-            /**
-             * TODO: Updating filters on background service response can cause filter enable
-             * state mismatch, because we toggle switches on frontend side first, but cannot determine when
-             * action in background service is completed and final result of user action.
-             * It seems that we need to use a new approach with atomic updates instead of global
-             * state synchronization to avoid this kind of problems. This task can be split into two parts:
-             * - Moving specific logic from the background to the settings page.
-             * - Integrate a transparent transaction model with simple collision resolution to prevent
-             * race conditions.
-             */ this.setFilters((0,helpers/* .updateFilters */.vm)(this.filters, data.filtersMetadata.filters));
-        }
-        // do not rerender groups on its turning on/off while searching
-        if (this.isSearching) {
-            this.setGroups((0,helpers/* .updateGroups */.eq)(this.categories, data.filtersMetadata.categories));
-        } else {
-            this.setGroups(data.filtersMetadata.categories);
-        }
-        this.appVersion = data.appVersion;
-        this.libVersions = data.libVersions;
-        this.setAllowAcceptableAds(data.filtersMetadata.filters);
-        this.setBlockKnownTrackers(data.filtersMetadata.filters);
-        this.setStripTrackingParameters(data.filtersMetadata.filters);
-        this.isChrome = data.environmentOptions.isChrome;
-        this.fullscreenUserRulesEditorIsOpen = data.fullscreenUserRulesEditorIsOpen;
-        this.optionsReadyToRender = true;
-    }
-    setSelectedGroupId(groupId) {
-        if (groupId === null) {
-            this.selectedGroupId = null;
-            return;
-        }
-        const groupExists = this.categories.find((category)=>category.groupId === groupId);
-        if (groupExists) {
-            this.selectedGroupId = groupId;
-        } else {
-            this.selectedGroupId = null;
-        }
-    }
-    async updateSetting(settingId, value, ignoreBackground = false) {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.updateSetting]: settings is not initialized yet');
-            return;
-        }
-        this.settings.values[settingId] = value;
-        if (!ignoreBackground) {
-            await messenger/* .messenger.changeUserSetting */.ee.changeUserSetting(settingId, value);
-        }
-    }
-    async setFilterRelatedSettingState(filterId, optionKey, enabled) {
-        const prevValue = this[optionKey];
-        this[optionKey] = enabled;
-        try {
-            const relatedFilter = this.filters.find((f)=>f.filterId === filterId);
-            if (!relatedFilter) {
-                logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.setFilterRelatedSettingState]: related filter not found');
-                return;
-            }
-            if (enabled) {
-                await messenger/* .messenger.enableFilter */.ee.enableFilter(filterId);
-                await this.updateGroupSetting(relatedFilter.groupId, enabled);
-            } else {
-                await messenger/* .messenger.disableFilter */.ee.disableFilter(filterId);
-            }
-            relatedFilter.enabled = enabled;
-            this.refreshFilter(relatedFilter);
-        } catch (e) {
-            (0,mobx_esm/* .runInAction */.h5)(()=>{
-                this[optionKey] = prevValue;
-            });
-        }
-    }
-    async setAllowAcceptableAdsState(enabled) {
-        await this.setFilterRelatedSettingState(constants/* .AntiBannerFiltersId.SearchAndSelfPromoFilterId */.j8.SearchAndSelfPromoFilterId, this.FILTER_SETTING_KEYS.ALLOW_ACCEPTABLE_ADS, !enabled);
-    }
-    async setBlockKnownTrackersState(enabled) {
-        await this.setFilterRelatedSettingState(constants/* .AntiBannerFiltersId.TrackingFilterId */.j8.TrackingFilterId, this.FILTER_SETTING_KEYS.BLOCK_KNOWN_TRACKERS, enabled);
-    }
-    async setStripTrackingParametersState(enabled) {
-        await this.setFilterRelatedSettingState(constants/* .AntiBannerFiltersId.UrlTrackingFilterId */.j8.UrlTrackingFilterId, this.FILTER_SETTING_KEYS.STRIP_TRACKING_PARAMETERS, enabled);
-    }
-    setSetting(filtersId, settingKey, filters) {
-        const relatedFilter = filters.find((f)=>f.filterId === filtersId);
-        this[settingKey] = !!(relatedFilter === null || relatedFilter === void 0 ? void 0 : relatedFilter.enabled);
-    }
-    setAllowAcceptableAds(filters) {
-        this.setSetting(constants/* .AntiBannerFiltersId.SearchAndSelfPromoFilterId */.j8.SearchAndSelfPromoFilterId, 'allowAcceptableAds', filters);
-    }
-    setBlockKnownTrackers(filters) {
-        this.setSetting(constants/* .AntiBannerFiltersId.TrackingFilterId */.j8.TrackingFilterId, 'blockKnownTrackers', filters);
-    }
-    setStripTrackingParameters(filters) {
-        this.setSetting(constants/* .AntiBannerFiltersId.UrlTrackingFilterId */.j8.UrlTrackingFilterId, 'stripTrackingParameters', filters);
-    }
-    isFilterEnabled(filterId) {
-        const filter = this.filters.find((f)=>f.filterId === filterId);
-        return (filter === null || filter === void 0 ? void 0 : filter.enabled) === true;
-    }
-    isCategoryEnabled(categoryId) {
-        const category = this.categories.find((c)=>c.groupId === categoryId);
-        return (category === null || category === void 0 ? void 0 : category.enabled) === true;
-    }
-    /**
-     * Checks whether the group is touched.
-     *
-     * @param groupId Group id.
-     *
-     * @returns True if the group is touched, false otherwise.
-     */ isGroupTouched(groupId) {
-        return this.categories.some((c)=>c.groupId === groupId && c.touched);
-    }
-    /**
-     * List of annoyances filters.
-     */ get annoyancesFilters() {
-        const annoyancesGroup = this.categories.find((group)=>{
-            return group.groupId === constants/* .AntibannerGroupsId.AnnoyancesFiltersGroupId */.ge.AnnoyancesFiltersGroupId;
-        });
-        return (annoyancesGroup === null || annoyancesGroup === void 0 ? void 0 : annoyancesGroup.filters) || [];
-    }
-    /**
-     * List of recommended annoyances filters
-     * which are only AdGuard annoyances filters.
-     */ get recommendedAnnoyancesFilters() {
-        return this.annoyancesFilters.filter((filter)=>{
-            return filter.tags.includes(constants/* .RECOMMENDED_TAG_ID */.Nq);
-        });
-    }
-    async updateGroupSetting(groupId, enabled) {
-        const recommendedFiltersIds = await messenger/* .messenger.updateGroupStatus */.ee.updateGroupStatus(groupId, enabled);
-        (0,mobx_esm/* .runInAction */.h5)(()=>{
-            if (groupId === constants/* .AntibannerGroupsId.OtherFiltersGroupId */.ge.OtherFiltersGroupId && this.isFilterEnabled(constants/* .AntiBannerFiltersId.SearchAndSelfPromoFilterId */.j8.SearchAndSelfPromoFilterId)) {
-                this.allowAcceptableAds = enabled;
-            } else if (groupId === constants/* .AntibannerGroupsId.PrivacyFiltersGroupId */.ge.PrivacyFiltersGroupId) {
-                if (this.isFilterEnabled(constants/* .AntiBannerFiltersId.TrackingFilterId */.j8.TrackingFilterId)) {
-                    this.blockKnownTrackers = enabled;
-                }
-                if (this.isFilterEnabled(constants/* .AntiBannerFiltersId.UrlTrackingFilterId */.j8.UrlTrackingFilterId)) {
-                    this.stripTrackingParameters = enabled;
-                }
-            }
-            this.categories.forEach((group)=>{
-                if (group.groupId === groupId) {
-                    group.enabled = enabled;
-                }
-            });
-            if (Array.isArray(recommendedFiltersIds)) {
-                recommendedFiltersIds.forEach((id)=>{
-                    this.setFilterEnabledState(id, true);
-                });
-            }
-        });
-    }
-    updateGroupStateUI(groupId, enabled) {
-        this.categories.forEach((category)=>{
-            if (category.groupId === groupId) {
-                category.enabled = enabled;
-            }
-        });
-    }
-    updateFilterStateUI(filterId, enabled) {
-        this.filters.forEach((filter)=>{
-            if (filter.filterId === filterId) {
-                filter.enabled = enabled;
-            }
-        });
-    }
-    setFiltersToGetConsentFor(filters) {
-        this.filtersToGetConsentFor = filters;
-    }
-    refreshFilters(updatedFilters) {
-        if (updatedFilters && updatedFilters.length) {
-            updatedFilters.forEach((filter)=>this.refreshFilter(filter));
-        }
-    }
-    refreshFilter(filter) {
-        if (!filter || typeof filter.filterId !== 'number') {
-            return;
-        }
-        const idx = this.filters.findIndex((f)=>f.filterId === filter.filterId);
-        if (idx === -1) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.refreshFilter]: filter not found', filter);
-            return;
-        }
-        const targetFilter = this.filters[idx];
-        if (!targetFilter) {
-            return;
-        }
-        SettingsStoreCommon.updateObjectProperties(targetFilter, filter);
-    }
-    /**
-     * Core logic for updating filter setting.
-     * Sends request to backend, updates related states and UI.
-     *
-     * @param filterId Target filter id.
-     * @param enabled Desired enabled state.
-     *
-     * @returns True if update was successful, false otherwise.
-     */ async updateFilterSettingCore(filterId, enabled) {
-        try {
-            const groupId = enabled ? await messenger/* .messenger.enableFilter */.ee.enableFilter(filterId) : await messenger/* .messenger.disableFilter */.ee.disableFilter(filterId);
-            // update allow acceptable ads setting
-            if (filterId === constants/* .AntiBannerFiltersId.SearchAndSelfPromoFilterId */.j8.SearchAndSelfPromoFilterId) {
-                this.allowAcceptableAds = enabled;
-            } else if (filterId === constants/* .AntiBannerFiltersId.TrackingFilterId */.j8.TrackingFilterId) {
-                this.blockKnownTrackers = enabled;
-            } else if (filterId === constants/* .AntiBannerFiltersId.UrlTrackingFilterId */.j8.UrlTrackingFilterId) {
-                this.stripTrackingParameters = enabled;
-            }
-            if (groupId) {
-                const group = this.categories.find((group)=>group.groupId === groupId);
-                if (group) {
-                    group.enabled = true;
-                    // if any filter in group is enabled, the group is considered as touched
-                    group.touched = true;
-                }
-            }
-            return true;
-        } catch (e) {
-            logger/* .logger.error */.v.error('[ext.SettingsStoreCommon.updateFilterSettingCore]: failed to update filter setting: ', e);
-            this.setFilterEnabledState(filterId, !enabled);
-            return false;
-        }
-    }
-    /**
-     * Adds a custom filter but does not enable it.
-     *
-     * @param {CustomFilterSubscriptionData} filter Custom filter data.
-     *
-     * @returns {Promise<number>} Custom filter id.
-     */ async addCustomFilter(filter) {
-        const newFilter = await messenger/* .messenger.addCustomFilter */.ee.addCustomFilter(filter);
-        if (!newFilter) {
-            return;
-        }
-        (0,mobx_esm/* .runInAction */.h5)(()=>{
-            /**
-             * This was added because sometimes the filter might already be in the list.
-             * It happens in the case where a filter was added and the engine fired an
-             * event that it was updated and the options page already fetched options data.
-             */ if (!this.filters.some((f)=>f.filterId === newFilter.filterId)) {
-                this.filters.push(newFilter);
-            }
-            if (this.searchSelect !== Search_constants/* .SEARCH_FILTERS.ALL */.F.ALL) {
-                this.setSearchSelect(Search_constants/* .SEARCH_FILTERS.ALL */.F.ALL);
-            }
-        });
-        return newFilter.filterId;
-    }
-    async removeCustomFilter(filterId) {
-        await messenger/* .messenger.removeCustomFilter */.ee.removeCustomFilter(filterId);
-        (0,mobx_esm/* .runInAction */.h5)(()=>{
-            this.setFilters(this.filters.filter((filter)=>filter.filterId !== filterId));
-            this.setVisibleFilters(this.visibleFilters.filter((filter)=>{
-                return filter.filterId !== filterId;
-            }));
-        });
-    }
-    get isSearching() {
-        return this.searchSelect !== Search_constants/* .SEARCH_FILTERS.ALL */.F.ALL || this.searchInput;
-    }
-    get filtersToRender() {
-        const searchInputString = this.searchInput.replace(constants/* .WASTE_CHARACTERS */.iR, '\\$&');
-        const searchQuery = new RegExp(searchInputString, 'ig');
-        let selectedFilters;
-        if (this.isSearching) {
-            selectedFilters = this.visibleFilters;
-        } else {
-            selectedFilters = this.filters;
-        }
-        return selectedFilters.filter((filter)=>{
-            // If selected group of filters, prevent showing filters from
-            // other groups.
-            if (Number.isInteger(this.selectedGroupId) && filter.groupId !== this.selectedGroupId) {
-                return false;
-            }
-            const nameIsMatching = filter.name.match(searchQuery);
-            if (nameIsMatching) {
-                return true;
-            }
-            if (filter.tagsDetails) {
-                const tagKeywordIsMatching = filter.tagsDetails.some((tag)=>`#${tag.keyword}`.match(searchQuery));
-                if (tagKeywordIsMatching) {
-                    return true;
-                }
-            }
-            // AG-10491
-            if ('trusted' in filter && filter.trusted) {
-                const trustedTagMatching = `#${constants/* .TRUSTED_TAG_KEYWORD */.Fx}`.match(searchQuery);
-                if (trustedTagMatching) {
-                    return true;
-                }
-            }
-            return false;
-        });
-    }
-    get appearanceTheme() {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.appearanceTheme]: settings is not initialized yet');
-            return null;
-        }
-        return this.settings.values[this.settings.names.AppearanceTheme];
-    }
-    get showAdguardPromoInfo() {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.showAdguardPromoInfo]: settings is not initialized yet');
-            return null;
-        }
-        return !this.settings.values[this.settings.names.DisableShowAdguardPromoInfo];
-    }
-    async hideAdguardPromoInfo() {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.hideAdguardPromoInfo]: settings is not initialized yet');
-            return;
-        }
-        await this.updateSetting(this.settings.names.DisableShowAdguardPromoInfo, true);
-    }
-    get allowlistEditorWrapState() {
-        if (this.allowlistEditorWrap === null) {
-            this.allowlistEditorWrap = options_storage/* .optionsStorage.getItem */.O.getItem(options_storage/* .optionsStorage.KEYS.ALLOWLIST_EDITOR_WRAP */.O.KEYS.ALLOWLIST_EDITOR_WRAP);
-        }
-        return this.allowlistEditorWrap;
-    }
-    toggleAllowlistEditorWrap() {
-        this.allowlistEditorWrap = !this.allowlistEditorWrap;
-        options_storage/* .optionsStorage.setItem */.O.setItem(options_storage/* .optionsStorage.KEYS.ALLOWLIST_EDITOR_WRAP */.O.KEYS.ALLOWLIST_EDITOR_WRAP, this.allowlistEditorWrap);
-    }
-    get footerRateShowState() {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.footerRateShowState]: settings is not initialized yet');
-            return false;
-        }
-        return !this.settings.values[this.settings.names.HideRateBlock];
-    }
-    async hideFooterRateShow() {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.hideFooterRateShow]: settings is not initialized yet');
-            return;
-        }
-        await this.updateSetting(this.settings.names.HideRateBlock, true);
-    }
-    setFullscreenUserRulesEditorState(isOpen) {
-        this.fullscreenUserRulesEditorIsOpen = isOpen;
-    }
-    get isFullscreenUserRulesEditorOpen() {
-        return this.fullscreenUserRulesEditorIsOpen;
-    }
-    get userFilterEnabledSettingId() {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.userFilterEnabledSettingId]: settings is not initialized yet');
-            return null;
-        }
-        return this.settings.names.UserFilterEnabled;
-    }
-    get userFilterEnabled() {
-        if (!this.settings || !this.userFilterEnabledSettingId) {
-            logger/* .logger.debug */.v.debug('[ext.SettingsStoreCommon.userFilterEnabled]: settings is not initialized yet');
-            return null;
-        }
-        return this.settings.values[this.userFilterEnabledSettingId];
-    }
-    setAllowlistSizeReset(value) {
-        this.allowlistSizeReset = value;
-    }
-    get isUpdateFiltersButtonActive() {
-        return this.filters.some((filter)=>filter.enabled && this.isCategoryEnabled(filter.groupId));
-    }
-    get shouldShowFilterPolicy() {
-        if (this.filterIdSelectedForConsent) {
-            return this.recommendedAnnoyancesFilters.some((f)=>f.filterId === this.filterIdSelectedForConsent);
-        }
-        // consent modal for group
-        return true;
-    }
-    /**
-     * Type-safe method to update object properties for MobX reactivity.
-     * Updates each property individually to ensure MobX observers are triggered.
-     */ static updateObjectProperties(target, source) {
-        const keys = Object.keys(source);
-        keys.forEach((key)=>{
-            const value = source[key];
-            if (value !== undefined) {
-                target[key] = value;
-            }
-        });
-    }
-    constructor(rootStore){
-        _define_property(this, "FILTER_SETTING_KEYS", FILTER_SETTING_KEYS);
-        _define_property(this, "rootStore", void 0);
-        _define_property(this, "uiStore", void 0);
-        _define_property(this, "telemetryStore", void 0);
-        _define_property(this, "savingAllowlistService", (0,savingFSM/* .createSavingService */.s0)({
-            id: 'allowlist',
-            services: {
-                saveData: async ({ event })=>{
-                    /**
-                 * If saveAllowlist executes faster than MIN_EXECUTION_TIME_REQUIRED_MS we increase
-                 * execution time for smoother user experience.
-                 *
-                 * TODO: Can we remove this and set minDelayLoader when we call
-                 * saveAllowlist as in the user rules section?
-                 */ const MIN_EXECUTION_TIME_REQUIRED_MS = 500;
-                    const { value, callback } = event;
-                    const start = Date.now();
-                    await messenger/* .messenger.saveAllowlist */.ee.saveAllowlist(value);
-                    const end = Date.now();
-                    const timePassed = end - start;
-                    if (timePassed < MIN_EXECUTION_TIME_REQUIRED_MS) {
-                        // TODO: consider using sleepIfNecessary
-                        await (0,sleep_utils/* .sleep */.yy)(MIN_EXECUTION_TIME_REQUIRED_MS - timePassed);
-                    }
-                    await callback();
-                }
-            }
-        }));
-        _define_property(this, "settings", null);
-        _define_property(this, "optionsReadyToRender", false);
-        _define_property(this, "appVersion", null);
-        _define_property(this, "libVersions", null);
-        _define_property(this, "filters", []);
-        _define_property(this, "categories", []);
-        _define_property(this, "visibleFilters", []);
-        _define_property(this, "allowAcceptableAds", null);
-        _define_property(this, "blockKnownTrackers", null);
-        _define_property(this, "stripTrackingParameters", null);
-        _define_property(this, "allowlist", '');
-        _define_property(this, "savingAllowlistState", this.savingAllowlistService.getSnapshot().value);
-        _define_property(this, "selectedGroupId", null);
-        _define_property(this, "isChrome", null);
-        _define_property(this, "currentChromeVersion", user_agent/* .UserAgent.isChromium */.B.isChromium ? Number(user_agent/* .UserAgent.version */.B.version) : null);
-        _define_property(this, "searchInput", '');
-        _define_property(this, "searchSelect", Search_constants/* .SEARCH_FILTERS.ALL */.F.ALL);
-        _define_property(this, "allowlistEditorContentChanged", false);
-        _define_property(this, "allowlistEditorWrap", null);
-        _define_property(this, "fullscreenUserRulesEditorIsOpen", false);
-        _define_property(this, "allowlistSizeReset", false);
-        _define_property(this, "filtersToGetConsentFor", []);
-        _define_property(this, "isAnnoyancesConsentModalOpen", false);
-        _define_property(this, "filterIdSelectedForConsent", null);
-        _define_property(this, "setFilterEnabledState", (filterId, enabled)=>{
-            this.filters.forEach((filter)=>{
-                if (filter.filterId === filterId) {
-                    filter.enabled = !!enabled;
-                }
-            });
-            this.visibleFilters.forEach((filter)=>{
-                if (filter.filterId === filterId) {
-                    filter.enabled = !!enabled;
-                }
-            });
-        });
-        _define_property(this, "setAllowlist", (allowlist)=>{
-            this.allowlist = allowlist;
-        });
-        _define_property(this, "getAllowlist", async ()=>{
-            try {
-                const { content } = await messenger/* .messenger.getAllowlist */.ee.getAllowlist();
-                this.setAllowlist(content);
-            } catch (e) {
-                logger/* .logger.error */.v.error('[ext.SettingsStoreCommon]: failed to get allowlist: ', e);
-            }
-        });
-        _define_property(this, "saveAllowlist", async (value)=>{
-            return new Promise((resolve, reject)=>{
-                try {
-                    this.savingAllowlistService.send({
-                        type: savingFSM/* .SavingFSMEvent.Save */.xo.Save,
-                        value,
-                        callback: resolve
-                    });
-                } catch (e) {
-                    reject(e);
-                }
-            });
-        });
-        _define_property(this, "setAllowlistEditorContentChangedState", (state)=>{
-            this.allowlistEditorContentChanged = state;
-        });
-        _define_property(this, "setSearchInput", (value)=>{
-            this.searchInput = value;
-            this.sortFilters();
-            this.sortSearchGroups();
-            this.selectVisibleFilters();
-        });
-        _define_property(this, "setSearchSelect", (value)=>{
-            this.searchSelect = value;
-            this.sortFilters();
-            this.sortSearchGroups();
-            this.selectVisibleFilters();
-        });
-        /**
-     * We do not sort filters on every filters data update for better UI experience
-     * Filters sort happens when user exits from filters group, or changes search filters
-     */ _define_property(this, "sortFilters", ()=>{
-            this.setFilters((0,helpers/* .sortFilters */.WO)(this.filters));
-        });
-        _define_property(this, "setFilters", (filters)=>{
-            this.filters = filters;
-        });
-        _define_property(this, "setVisibleFilters", (visibleFilters)=>{
-            this.visibleFilters = visibleFilters;
-        });
-        /**
-     * We do not sort groups while search on every groups data update for better UI experience
-     * Groups sort happens only when user changes search filters
-     */ _define_property(this, "sortSearchGroups", ()=>{
-            this.setGroups((0,helpers/* .sortGroupsOnSearch */.o7)(this.categories));
-        });
-        _define_property(this, "setGroups", (categories)=>{
-            this.categories = categories;
-        });
-        /**
-     * We use visibleFilters for better UI experience, in order not to hide filter
-     * when user enables/disables filter when he has chosen search filters
-     * We update visibleFilters when search filters are updated
-     *
-     */ _define_property(this, "selectVisibleFilters", ()=>{
-            this.visibleFilters = this.filters.filter((filter)=>{
-                let searchMod;
-                switch(this.searchSelect){
-                    case Search_constants/* .SEARCH_FILTERS.ENABLED */.F.ENABLED:
-                        searchMod = filter.enabled;
-                        break;
-                    case Search_constants/* .SEARCH_FILTERS.DISABLED */.F.DISABLED:
-                        searchMod = !filter.enabled;
-                        break;
-                    default:
-                        searchMod = true;
-                }
-                return searchMod;
-            });
-        });
-        _define_property(this, "setIsAnnoyancesConsentModalOpen", (value)=>{
-            this.isAnnoyancesConsentModalOpen = value;
-        });
-        _define_property(this, "setFilterIdSelectedForConsent", (filterId)=>{
-            this.filterIdSelectedForConsent = filterId;
-            this.updateFilterStateUI(filterId, true);
-        });
-        _define_property(this, "handleFilterConsentCancel", ()=>{
-            if (this.filterIdSelectedForConsent) {
-                this.updateFilterStateUI(this.filterIdSelectedForConsent, false);
-                this.filterIdSelectedForConsent = null;
-                return;
-            }
-            // handle modal for group
-            this.updateGroupStateUI(constants/* .AntibannerGroupsId.AnnoyancesFiltersGroupId */.ge.AnnoyancesFiltersGroupId, false);
-        });
-        _define_property(this, "handleFilterConsentConfirm", async ()=>{
-            if (this.filterIdSelectedForConsent) {
-                await this.updateFilterSetting(this.filterIdSelectedForConsent, true);
-                await messenger/* .messenger.setConsentedFilters */.ee.setConsentedFilters([
-                    this.filterIdSelectedForConsent
-                ]);
-                this.filterIdSelectedForConsent = null;
-                return;
-            }
-            // handle consent modal for group
-            await this.updateGroupSetting(constants/* .AntibannerGroupsId.AnnoyancesFiltersGroupId */.ge.AnnoyancesFiltersGroupId, true);
-            await messenger/* .messenger.setConsentedFilters */.ee.setConsentedFilters(this.recommendedAnnoyancesFilters.map((f)=>f.filterId));
-        });
-        (0,mobx_esm/* .makeObservable */.Gn)(this);
-        this.rootStore = rootStore;
-        this.uiStore = rootStore.uiStore;
-        this.telemetryStore = rootStore.telemetryStore;
-        this.updateSetting = this.updateSetting.bind(this);
-        this.updateFilterSetting = this.updateFilterSetting.bind(this);
-        this.updateGroupSetting = this.updateGroupSetting.bind(this);
-        this.setAllowAcceptableAdsState = this.setAllowAcceptableAdsState.bind(this);
-        this.savingAllowlistService.subscribe((state)=>{
-            (0,mobx_esm/* .runInAction */.h5)(()=>{
-                this.savingAllowlistState = state.value;
-                if (state.value === savingFSM/* .SavingFSMState.Saving */.A3.Saving) {
-                    this.allowlistEditorContentChanged = false;
-                }
-            });
-        });
-    }
-}
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "settings", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "optionsReadyToRender", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "appVersion", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "libVersions", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Array)
-], SettingsStoreCommon.prototype, "filters", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Array)
-], SettingsStoreCommon.prototype, "categories", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Array)
-], SettingsStoreCommon.prototype, "visibleFilters", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "allowAcceptableAds", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "blockKnownTrackers", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "stripTrackingParameters", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "allowlist", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", typeof SavingFSMStateType === "undefined" ? Object : SavingFSMStateType)
-], SettingsStoreCommon.prototype, "savingAllowlistState", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "selectedGroupId", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "isChrome", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "currentChromeVersion", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "searchInput", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "searchSelect", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "allowlistEditorContentChanged", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "allowlistEditorWrap", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "fullscreenUserRulesEditorIsOpen", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "allowlistSizeReset", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Array)
-], SettingsStoreCommon.prototype, "filtersToGetConsentFor", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStoreCommon.prototype, "isAnnoyancesConsentModalOpen", void 0);
-_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    _ts_metadata("design:type", Object)
-], SettingsStoreCommon.prototype, "filterIdSelectedForConsent", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", []),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "checkLimitations", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", []),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "getFullscreenUserRulesData", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "requestOptionsData", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        typeof GetOptionsDataResponse === "undefined" ? Object : GetOptionsDataResponse,
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "applyOptionsData", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Object
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "setSelectedGroupId", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        typeof T === "undefined" ? Object : T,
-        Object,
-        void 0
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "updateSetting", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "setAllowAcceptableAdsState", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "setBlockKnownTrackersState", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "setStripTrackingParametersState", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Array
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "setAllowAcceptableAds", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Array
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "setBlockKnownTrackers", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Array
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "setStripTrackingParameters", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Array),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "annoyancesFilters", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Array),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "recommendedAnnoyancesFilters", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Number,
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "updateGroupSetting", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Number,
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "updateGroupStateUI", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Number,
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "updateFilterStateUI", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Array
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "setFiltersToGetConsentFor", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Array
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "refreshFilters", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        typeof Partial === "undefined" ? Object : Partial
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "refreshFilter", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setFilterEnabledState", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Number,
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "updateFilterSettingCore", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        typeof CustomFilterSubscriptionData === "undefined" ? Object : CustomFilterSubscriptionData
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "addCustomFilter", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Number
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "removeCustomFilter", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setAllowlist", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "getAllowlist", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setAllowlistEditorContentChangedState", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setSearchInput", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setSearchSelect", void 0);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "isSearching", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "sortFilters", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setFilters", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setVisibleFilters", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "sortSearchGroups", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setGroups", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "selectVisibleFilters", void 0);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "filtersToRender", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Object),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "appearanceTheme", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Object),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "showAdguardPromoInfo", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", []),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "hideAdguardPromoInfo", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "allowlistEditorWrapState", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", []),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "toggleAllowlistEditorWrap", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Boolean),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "footerRateShowState", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", []),
-    _ts_metadata("design:returntype", Promise)
-], SettingsStoreCommon.prototype, "hideFooterRateShow", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "setFullscreenUserRulesEditorState", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Boolean),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "isFullscreenUserRulesEditorOpen", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Object),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "userFilterEnabledSettingId", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Object),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "userFilterEnabled", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        Boolean
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], SettingsStoreCommon.prototype, "setAllowlistSizeReset", null);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "isUpdateFiltersButtonActive", null);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setIsAnnoyancesConsentModalOpen", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "setFilterIdSelectedForConsent", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "handleFilterConsentCancel", void 0);
-_ts_decorate([
-    mobx_esm/* .action */.XI
-], SettingsStoreCommon.prototype, "handleFilterConsentConfirm", void 0);
-_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], SettingsStoreCommon.prototype, "shouldShowFilterPolicy", null);
-
-;// CONCATENATED MODULE: ./Extension/src/pages/options/stores/SettingsStore/SettingsStore-mv2.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function SettingsStore_mv2_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-function SettingsStore_mv2_ts_decorate(decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-}
-function SettingsStore_mv2_ts_metadata(k, v) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-}
-
-
-
-
-class SettingsStore extends SettingsStoreCommon {
-    /**
-     * @inheritdoc
-     */ applyOptionsData(data, firstRender) {
-        super.applyOptionsData(data, firstRender);
-        this.rulesCount = data.filtersInfo.rulesCount;
-    }
-    /**
-     * Triggers filters update and refreshes local filters metadata.
-     */ async updateFilters() {
-        this.setFiltersUpdating(true);
-        try {
-            const filtersUpdates = await messenger/* .messenger.updateFilters */.ee.updateFilters();
-            this.refreshFilters(filtersUpdates);
-            setTimeout(()=>{
-                this.setFiltersUpdating(false);
-            }, constants/* .MIN_UPDATE_DISPLAY_DURATION_MS */.Cb);
-            return filtersUpdates;
-        } catch (error) {
-            this.setFiltersUpdating(false);
-            throw error;
-        }
-    }
-    /**
-     * @inheritdoc
-     */ async updateFilterSetting(filterId, enabled) {
-        this.setFilterEnabledState(filterId, enabled);
-        await this.updateFilterSettingCore(filterId, enabled);
-    }
-    /**
-     * Used to display the last check time under all rules count.
-     *
-     * @returns {number} the latest check time of all filters.
-     */ get latestCheckTime() {
-        return Math.max(...this.filters.map(({ lastScheduledCheckTime, lastCheckTime })=>Math.max(lastScheduledCheckTime || 0, lastCheckTime || 0)));
-    }
-    setFiltersUpdating(value) {
-        this.filtersUpdating = value;
-    }
-    constructor(rootStore){
-        super(rootStore), /**
-     * Whether filters are currently being updated.
-     * Used to show loading state during filter updates.
-     */ SettingsStore_mv2_define_property(this, "filtersUpdating", false), /**
-     * Total count of active filtering rules.
-     * Updated after each options data request.
-     */ SettingsStore_mv2_define_property(this, "rulesCount", 0);
-        (0,mobx_esm/* .makeObservable */.Gn)(this);
-    }
-}
-SettingsStore_mv2_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStore.prototype, "filtersUpdating", void 0);
-SettingsStore_mv2_ts_decorate([
-    mobx_esm/* .observable */.sH
-], SettingsStore.prototype, "rulesCount", void 0);
-SettingsStore_mv2_ts_decorate([
-    mobx_esm/* .override */.$Z,
-    SettingsStore_mv2_ts_metadata("design:type", Function),
-    SettingsStore_mv2_ts_metadata("design:paramtypes", [
-        typeof GetOptionsDataResponse === "undefined" ? Object : GetOptionsDataResponse,
-        Boolean
-    ]),
-    SettingsStore_mv2_ts_metadata("design:returntype", void 0)
-], SettingsStore.prototype, "applyOptionsData", null);
-SettingsStore_mv2_ts_decorate([
-    mobx_esm/* .action */.XI,
-    SettingsStore_mv2_ts_metadata("design:type", Function),
-    SettingsStore_mv2_ts_metadata("design:paramtypes", []),
-    SettingsStore_mv2_ts_metadata("design:returntype", Promise)
-], SettingsStore.prototype, "updateFilters", null);
-SettingsStore_mv2_ts_decorate([
-    mobx_esm/* .action */.XI,
-    SettingsStore_mv2_ts_metadata("design:type", Function),
-    SettingsStore_mv2_ts_metadata("design:paramtypes", [
-        Number,
-        Boolean
-    ]),
-    SettingsStore_mv2_ts_metadata("design:returntype", Promise)
-], SettingsStore.prototype, "updateFilterSetting", null);
-SettingsStore_mv2_ts_decorate([
-    mobx_esm/* .computed */.EW,
-    SettingsStore_mv2_ts_metadata("design:type", void 0),
-    SettingsStore_mv2_ts_metadata("design:paramtypes", [])
-], SettingsStore.prototype, "latestCheckTime", null);
-SettingsStore_mv2_ts_decorate([
-    mobx_esm/* .action */.XI,
-    SettingsStore_mv2_ts_metadata("design:type", Function),
-    SettingsStore_mv2_ts_metadata("design:paramtypes", [
-        Boolean
-    ]),
-    SettingsStore_mv2_ts_metadata("design:returntype", void 0)
-], SettingsStore.prototype, "setFiltersUpdating", null);
-
-// EXTERNAL MODULE: ./Extension/src/pages/common/telemetry/index.ts + 2 modules
-var telemetry = __webpack_require__(51169);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.error.cause.js
-var es_error_cause = __webpack_require__(38796);
-// EXTERNAL MODULE: ./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js
-var index_browser = __webpack_require__(6500);
-// EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
-var translator = __webpack_require__(78466);
-// EXTERNAL MODULE: ./Extension/src/pages/common/types.ts
-var types = __webpack_require__(39046);
-// EXTERNAL MODULE: ./Extension/src/pages/options/components/Warnings/messages.ts
-var messages = __webpack_require__(85871);
-;// CONCATENATED MODULE: ./Extension/src/pages/options/stores/UiStore.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function UiStore_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-function UiStore_ts_decorate(decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-}
-function UiStore_ts_metadata(k, v) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-}
-
-
-
-
-
-
-
-// TODO: Maybe not import from components folder here?
-
-class UiStore {
-    addNotification(params) {
-        const isNotificationAlreadyPresent = this.notifications.some((notification)=>{
-            return notification.type === params.type && notification.text === params.text;
-        });
-        if (isNotificationAlreadyPresent) {
-            return null;
-        }
-        const id = (0,index_browser/* .nanoid */.Ak)();
-        this.notifications.push({
-            id,
-            ...params
-        });
-        return id;
-    }
-    /**
-     * Adds an error notification about rule limits exceeded.
-     *
-     * The notification will have a button to open the rules limits tab.
-     *
-     * @param text Notification text.
-     */ addRuleLimitsNotification(text) {
-        const button = {
-            title: translator/* .translator.getMessage */.N.getMessage('options_rule_limits'),
-            onClick: messenger/* .messenger.openRulesLimitsTab */.ee.openRulesLimitsTab
-        };
-        this.addNotification({
-            type: types/* .NotificationType.Error */._.Error,
-            text,
-            button
-        });
-    }
-    removeNotification(id) {
-        this.notifications = this.notifications.filter((notification)=>notification.id !== id);
-    }
-    /**
-     * Sets the loader visibility state. **Used for mv3**
-     *
-     * @param value Loader visibility state. Default value is false.
-     */ setShowLoader(value = false) {
-        this.showLoader = value;
-    }
-    /**
-     * Sets a specific limit warning message to be displayed about static filters.
-     *
-     * @param data Result of limits check of static rules.
-     *
-     * @throws Error if the warning type is incorrect.
-     */ setStaticFiltersLimitsWarning(data) {
-        if (!data) {
-            this.staticFiltersLimitsWarning = null;
-            return;
-        }
-        if (data.type !== 'static') {
-            throw new Error('Incorrect warning type');
-        }
-        this.staticFiltersLimitsWarning = (0,messages/* .getStaticWarningMessage */.E)(data);
-    }
-    /**
-     * Sets a specific limit warning message to be displayed about dynamic section with user rules.
-     *
-     * @param data Result of limits check of dynamic rules.
-     *
-     * @throws Error if the warning type is incorrect.
-     */ setDynamicRulesLimitsWarning(data) {
-        if (!data) {
-            this.dynamicRulesLimitsWarning = null;
-            return;
-        }
-        if (data.type !== 'dynamic') {
-            throw new Error('Incorrect warning type');
-        }
-        this.dynamicRulesLimitsWarning = (0,messages/* .getDynamicWarningMessage */.$)(data);
-    }
-    constructor(rootStore){
-        /**
-     * Root store instance. Added in advance, even though it is not used.
-     */ UiStore_define_property(this, "rootStore", void 0);
-        /**
-     * Notifications list
-     */ UiStore_define_property(this, "notifications", []);
-        /**
-     * Loader visibility state. **Used for mv3**.
-     */ UiStore_define_property(this, "showLoader", false);
-        /**
-     * Specific limits warning message to be displayed about static filters.
-     */ UiStore_define_property(this, "staticFiltersLimitsWarning", null);
-        /**
-     * Specific limits warning message to be displayed about dynamic section with user rules.
-     */ UiStore_define_property(this, "dynamicRulesLimitsWarning", null);
-        /**
-     * Sidebar visibility state. **Used only on mobile**.
-     */ UiStore_define_property(this, "isSidebarOpen", false);
-        /**
-     * Opens the sidebar.
-     */ UiStore_define_property(this, "openSidebar", ()=>{
-            this.isSidebarOpen = true;
-        });
-        /**
-     * Closes the sidebar.
-     */ UiStore_define_property(this, "closeSidebar", ()=>{
-            this.isSidebarOpen = false;
-        });
-        this.rootStore = rootStore;
-        (0,mobx_esm/* .makeObservable */.Gn)(this);
-        this.setShowLoader = this.setShowLoader.bind(this);
-        this.setStaticFiltersLimitsWarning = this.setStaticFiltersLimitsWarning.bind(this);
-        this.setDynamicRulesLimitsWarning = this.setDynamicRulesLimitsWarning.bind(this);
-    }
-}
-UiStore_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    UiStore_ts_metadata("design:type", Array)
-], UiStore.prototype, "notifications", void 0);
-UiStore_ts_decorate([
-    mobx_esm/* .observable */.sH
-], UiStore.prototype, "showLoader", void 0);
-UiStore_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    UiStore_ts_metadata("design:type", Object)
-], UiStore.prototype, "staticFiltersLimitsWarning", void 0);
-UiStore_ts_decorate([
-    mobx_esm/* .observable */.sH,
-    UiStore_ts_metadata("design:type", Object)
-], UiStore.prototype, "dynamicRulesLimitsWarning", void 0);
-UiStore_ts_decorate([
-    mobx_esm/* .observable */.sH
-], UiStore.prototype, "isSidebarOpen", void 0);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI,
-    UiStore_ts_metadata("design:type", Function),
-    UiStore_ts_metadata("design:paramtypes", [
-        typeof NotificationParams === "undefined" ? Object : NotificationParams
-    ]),
-    UiStore_ts_metadata("design:returntype", void 0)
-], UiStore.prototype, "addNotification", null);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI,
-    UiStore_ts_metadata("design:type", Function),
-    UiStore_ts_metadata("design:paramtypes", [
-        String
-    ]),
-    UiStore_ts_metadata("design:returntype", void 0)
-], UiStore.prototype, "addRuleLimitsNotification", null);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI,
-    UiStore_ts_metadata("design:type", Function),
-    UiStore_ts_metadata("design:paramtypes", [
-        String
-    ]),
-    UiStore_ts_metadata("design:returntype", void 0)
-], UiStore.prototype, "removeNotification", null);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI,
-    UiStore_ts_metadata("design:type", Function),
-    UiStore_ts_metadata("design:paramtypes", [
-        void 0
-    ]),
-    UiStore_ts_metadata("design:returntype", void 0)
-], UiStore.prototype, "setShowLoader", null);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI,
-    UiStore_ts_metadata("design:type", Function),
-    UiStore_ts_metadata("design:paramtypes", [
-        Object
-    ]),
-    UiStore_ts_metadata("design:returntype", void 0)
-], UiStore.prototype, "setStaticFiltersLimitsWarning", null);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI,
-    UiStore_ts_metadata("design:type", Function),
-    UiStore_ts_metadata("design:paramtypes", [
-        Object
-    ]),
-    UiStore_ts_metadata("design:returntype", void 0)
-], UiStore.prototype, "setDynamicRulesLimitsWarning", null);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI
-], UiStore.prototype, "openSidebar", void 0);
-UiStore_ts_decorate([
-    mobx_esm/* .action */.XI
-], UiStore.prototype, "closeSidebar", void 0);
-/* export default */ const stores_UiStore = (UiStore);
-
-;// CONCATENATED MODULE: ./Extension/src/pages/options/stores/RootStore.ts
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function RootStore_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
-
-
-
-// Do not allow property change outside of store actions
-(0,mobx_esm/* .configure */.jK)({
-    enforceActions: 'observed'
-});
-class RootStore {
-    constructor(){
-        RootStore_define_property(this, "uiStore", void 0);
-        RootStore_define_property(this, "settingsStore", void 0);
-        RootStore_define_property(this, "telemetryStore", void 0);
-        // uiStore and telemetryStore should be initialized before settingsStore
-        // because settingsStore uses these stores
-        this.uiStore = new stores_UiStore(this);
-        this.telemetryStore = new telemetry/* .TelemetryStore */.F();
-        this.settingsStore = new SettingsStore(this);
-    }
-}
-const RootStore_rootStore = (0,react.createContext)(new RootStore());
-
-
-},
-32706(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/services/messenger/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   YW: () => (/* reexport safe */ _messenger_common__rspack_import_1.Y),
   e0: () => (/* reexport safe */ _messenger_common__rspack_import_1.H),
   ee: () => (/* reexport safe */ messenger__rspack_import_0.N)
 });
-/* import */ var messenger__rspack_import_0 = __webpack_require__(70579);
-/* import */ var _messenger_common__rspack_import_1 = __webpack_require__(28339);
+/* import */ var messenger__rspack_import_0 = __webpack_require__("./Extension/src/pages/services/messenger/messenger-mv3.ts");
+/* import */ var _messenger_common__rspack_import_1 = __webpack_require__("./Extension/src/pages/services/messenger/messenger-common.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -8708,20 +8134,19 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-28339(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/services/messenger/messenger-common.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   H: () => (MessengerCommon),
   Y: () => (Page)
 });
-/* import */ var core_js_modules_es_array_includes_js__rspack_import_0 = __webpack_require__(45403);
-/* import */ var core_js_modules_es_array_includes_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_includes_js__rspack_import_0);
-/* import */ var webextension_polyfill__rspack_import_1 = __webpack_require__(28467);
-/* import */ var webextension_polyfill__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_1);
-/* import */ var nanoid__rspack_import_4 = __webpack_require__(6500);
-/* import */ var _common_logger__rspack_import_2 = __webpack_require__(42228);
-/* import */ var _common_messages__rspack_import_3 = __webpack_require__(8115);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
+/* import */ var nanoid__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js");
+/* import */ var _common_logger__rspack_import_1 = __webpack_require__("./Extension/src/common/logger.ts");
+/* import */ var _common_messages__rspack_import_2 = __webpack_require__("./Extension/src/common/messages/index.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -8738,21 +8163,7 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 
 
@@ -8766,6 +8177,7 @@ var Page = /*#__PURE__*/ function(Page) {
  * MessengerCommon class, used to communicate with the background page from the UI.
  * Actually, it's a wrapper around the browser.runtime.sendMessage method.
  */ class MessengerCommon {
+    onMessage = (webextension_polyfill__rspack_import_0_default().runtime.onMessage);
     /**
      * Sends a message to the background page.
      *
@@ -8780,16 +8192,81 @@ var Page = /*#__PURE__*/ function(Page) {
      * to see all possible message types and their responses.
      */ // eslint-disable-next-line class-methods-use-this
     async sendMessage(type, data) {
-        const response = await webextension_polyfill__rspack_import_1_default().runtime.sendMessage({
-            handlerName: _common_messages__rspack_import_3/* .APP_MESSAGE_HANDLER_NAME */.zk,
+        const response = await webextension_polyfill__rspack_import_0_default().runtime.sendMessage({
+            handlerName: _common_messages__rspack_import_2/* .APP_MESSAGE_HANDLER_NAME */.zk,
             type,
             data
         });
         return response;
     }
-    constructor(){
-        _define_property(this, "onMessage", (webextension_polyfill__rspack_import_1_default().runtime.onMessage));
-        /**
+    /**
+     * Creates long-lived connections between an extension page and the background page.
+     *
+     * @param page Page name.
+     * @param events List of events to which subscribe.
+     * @param callback Callback called when event fires.
+     *
+     * @returns Object with onUnload callback and portId.
+     */ static createLongLivedConnection = (page, events, callback)=>{
+        let port;
+        let forceDisconnected = false;
+        const portId = `${page}_${(0,nanoid__rspack_import_3/* .nanoid */.Ak)()}`;
+        const connect = ()=>{
+            port = webextension_polyfill__rspack_import_0_default().runtime.connect({
+                name: portId
+            });
+            port.postMessage({
+                type: _common_messages__rspack_import_2/* .MessageType.AddLongLivedConnection */.Go.AddLongLivedConnection,
+                data: {
+                    events
+                }
+            });
+            port.onMessage.addListener((message)=>{
+                if (!(0,_common_messages__rspack_import_2/* .messageHasTypeField */.Et)(message)) {
+                    _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createLongLivedConnection has no type field:', message);
+                    return;
+                }
+                if (message.type === _common_messages__rspack_import_2/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
+                    if (!(0,_common_messages__rspack_import_2/* .messageHasTypeAndDataFields */.oL)(message)) {
+                        _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
+                        return;
+                    }
+                    const castedMessage = message;
+                    const [type, ...data] = castedMessage.data;
+                    callback({
+                        type,
+                        data
+                    });
+                }
+            });
+            port.onDisconnect.addListener(()=>{
+                if ((webextension_polyfill__rspack_import_0_default().runtime.lastError)) {
+                    _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received error on disconnect:', (webextension_polyfill__rspack_import_0_default().runtime.lastError.message));
+                }
+                // we try to connect again if the background page was terminated
+                if (!forceDisconnected) {
+                    connect();
+                }
+            });
+        };
+        connect();
+        const onUnload = ()=>{
+            if (port) {
+                forceDisconnected = true;
+                port.disconnect();
+            }
+        };
+        // `pagehide` instead of `beforeunload`: `beforeunload` fires before the
+        // browser's leave confirmation, so tearing the connection down there
+        // would disconnect the page even when the user chooses to stay.
+        window.addEventListener('pagehide', onUnload);
+        window.addEventListener('unload', onUnload);
+        return {
+            onUnload,
+            portId
+        };
+    };
+    /**
      * Method subscribes to notifier module events.
      *
      * @param events List of events to which subscribe.
@@ -8797,438 +8274,452 @@ var Page = /*#__PURE__*/ function(Page) {
      * @param onUnloadCallback Callback used to remove listener on unload.
      *
      * @returns Function to remove listener on unload.
-     */ _define_property(this, "createEventListener", async (events, callback, onUnloadCallback)=>{
-            let listenerId;
-            const response = await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
+     */ createEventListener = async (events, callback, onUnloadCallback)=>{
+        let listenerId;
+        const response = await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
+            events
+        });
+        listenerId = response.listenerId;
+        const onUpdateListeners = async ()=>{
+            const updatedResponse = await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
                 events
             });
-            listenerId = response.listenerId;
-            const onUpdateListeners = async ()=>{
-                const updatedResponse = await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
-                    events
-                });
-                listenerId = updatedResponse.listenerId;
-            };
-            const messageHandler = (message)=>{
-                if (!(0,_common_messages__rspack_import_3/* .messageHasTypeField */.Et)(message)) {
-                    _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createEventListener has no type field:', message);
+            listenerId = updatedResponse.listenerId;
+        };
+        const messageHandler = (message)=>{
+            if (!(0,_common_messages__rspack_import_2/* .messageHasTypeField */.Et)(message)) {
+                _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createEventListener has no type field:', message);
+                return undefined;
+            }
+            if (message.type === _common_messages__rspack_import_2/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
+                if (!(0,_common_messages__rspack_import_2/* .messageHasTypeAndDataFields */.oL)(message)) {
+                    _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
                     return undefined;
                 }
-                if (message.type === _common_messages__rspack_import_3/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
-                    if (!(0,_common_messages__rspack_import_3/* .messageHasTypeAndDataFields */.oL)(message)) {
-                        _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
-                        return undefined;
-                    }
-                    const castedMessage = message;
-                    const [type, ...data] = castedMessage.data;
-                    if (events.includes(type)) {
-                        callback({
-                            type,
-                            data
-                        });
-                    }
+                const castedMessage = message;
+                const [type, ...data] = castedMessage.data;
+                if (events.includes(type)) {
+                    callback({
+                        type,
+                        data
+                    });
                 }
-                if (message.type === _common_messages__rspack_import_3/* .MessageType.UpdateListeners */.Go.UpdateListeners) {
-                    onUpdateListeners();
-                }
-            };
-            const onUnload = ()=>{
-                if (!listenerId) {
-                    return;
-                }
-                webextension_polyfill__rspack_import_1_default().runtime.onMessage.removeListener(messageHandler);
-                window.removeEventListener('beforeunload', onUnload);
-                window.removeEventListener('unload', onUnload);
-                this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveListener */.Go.RemoveListener, {
-                    listenerId
-                });
-                listenerId = null;
-                if (typeof onUnloadCallback === 'function') {
-                    onUnloadCallback();
-                }
-            };
-            webextension_polyfill__rspack_import_1_default().runtime.onMessage.addListener(messageHandler);
-            window.addEventListener('beforeunload', onUnload);
-            window.addEventListener('unload', onUnload);
-            return onUnload;
-        });
-        /**
+            }
+            if (message.type === _common_messages__rspack_import_2/* .MessageType.UpdateListeners */.Go.UpdateListeners) {
+                onUpdateListeners();
+            }
+        };
+        const onUnload = ()=>{
+            if (!listenerId) {
+                return;
+            }
+            webextension_polyfill__rspack_import_0_default().runtime.onMessage.removeListener(messageHandler);
+            window.removeEventListener('pagehide', onUnload);
+            window.removeEventListener('unload', onUnload);
+            this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveListener */.Go.RemoveListener, {
+                listenerId
+            });
+            listenerId = null;
+            if (typeof onUnloadCallback === 'function') {
+                onUnloadCallback();
+            }
+        };
+        webextension_polyfill__rspack_import_0_default().runtime.onMessage.addListener(messageHandler);
+        // `pagehide` instead of `beforeunload`: `beforeunload` fires before the
+        // browser's leave confirmation, so unsubscribing there would drop the
+        // page's listeners even when the user chooses to stay.
+        window.addEventListener('pagehide', onUnload);
+        window.addEventListener('unload', onUnload);
+        return onUnload;
+    };
+    /**
      * Sends a message from background page to update listeners on the UI.
      *
      * @returns Promise that resolves when the message is sent.
-     */ _define_property(this, "updateListeners", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.UpdateListeners */.Go.UpdateListeners);
-        });
-        /**
+     */ updateListeners = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.UpdateListeners */.Go.UpdateListeners);
+    };
+    /**
      * Sends a message to the background page to get the settings data for
      * the options page with some additional info.
      *
      * @returns Promise that resolves with the settings data for
      * the options page with some additional info.
-     */ _define_property(this, "getOptionsData", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetOptionsData */.Go.GetOptionsData);
-        });
-        /**
+     */ getOptionsData = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetOptionsData */.Go.GetOptionsData);
+    };
+    /**
+     * Sends a message to the background page to get all filters
+     * with current version timestamps and state data.
+     * Lightweight alternative to {@link getOptionsData} for refreshing
+     * only filter timestamps.
+     *
+     * @returns Promise that resolves with the list of filters.
+     */ getCategoriesFilters = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetCategoriesFilters */.Go.GetCategoriesFilters);
+    };
+    /**
      * Sends a message to the background page to change the user setting.
      *
      * @param settingId Setting identifier.
      * @param value Setting value.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "changeUserSetting", async (settingId, value)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ChangeUserSettings */.Go.ChangeUserSettings, {
-                key: settingId,
-                value
-            });
+     */ changeUserSetting = async (settingId, value)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ChangeUserSettings */.Go.ChangeUserSettings, {
+            key: settingId,
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the extension store.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openExtensionStore", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenExtensionStore */.Go.OpenExtensionStore);
-        });
-        /**
-     * Sends a message to the background page to open the compare page.
+     */ openExtensionStore = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenExtensionStore */.Go.OpenExtensionStore);
+    };
+    /**
+     * Sends a message to the background page to open the extensions settings page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openComparePage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenComparePage */.Go.OpenComparePage);
-        });
-        /**
-     * Sends a message to the background page to open the Chrome extensions settings page.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openChromeExtensionsPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenChromeExtensionsSettingsPage */.Go.OpenChromeExtensionsSettingsPage);
-        });
-        /**
+     */ openExtensionsSettingsPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenExtensionsSettingsPage */.Go.OpenExtensionsSettingsPage);
+    };
+    /**
      * Sends a message to the background page to open the extension details page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openExtensionDetailsPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenExtensionDetailsPage */.Go.OpenExtensionDetailsPage);
-        });
-        /**
+     */ openExtensionDetailsPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenExtensionDetailsPage */.Go.OpenExtensionDetailsPage);
+    };
+    /**
      * Sends a message to the background page to enable a filter by filter id.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "enableFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddAndEnableFilter */.Go.AddAndEnableFilter, {
-                filterId
-            });
+     */ enableFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddAndEnableFilter */.Go.AddAndEnableFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to disable a filter by filter id.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "disableFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.DisableFilter */.Go.DisableFilter, {
-                filterId
-            });
+     */ disableFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.DisableFilter */.Go.DisableFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to apply settings from a JSON object.
      *
      * @param json JSON object representing the settings to apply.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "applySettingsJson", async (json)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ApplySettingsJson */.Go.ApplySettingsJson, {
-                json
-            });
+     */ applySettingsJson = async (json)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ApplySettingsJson */.Go.ApplySettingsJson, {
+            json
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the filtering log.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openFilteringLog", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenFilteringLog */.Go.OpenFilteringLog);
+     */ openFilteringLog = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenFilteringLog */.Go.OpenFilteringLog);
+    };
+    /**
+     * Sends a message to the background page to save filtering log window state.
+     *
+     * @param windowState Window state (position and size) to save.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ saveFilteringLogWindowState = async (windowState)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetFilteringLogWindowState */.Go.SetFilteringLogWindowState, {
+            windowState
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to reset the blocked ads statistics.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "resetStatistics", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ResetBlockedAdsCount */.Go.ResetBlockedAdsCount);
-        });
-        /**
-     * Sends a message to the background page to set the filtering log window state.
-     *
-     * @param windowState State of the filtering log window.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setFilteringLogWindowState", async (windowState)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetFilteringLogWindowState */.Go.SetFilteringLogWindowState, {
-                windowState
-            });
-        });
-        /**
+     */ resetStatistics = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ResetBlockedAdsCount */.Go.ResetBlockedAdsCount);
+    };
+    /**
      * Sends a message to the background page to reset the settings.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "resetSettings", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ResetSettings */.Go.ResetSettings);
-        });
-        /**
+     */ resetSettings = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ResetSettings */.Go.ResetSettings);
+    };
+    /**
      * Sends a message to the background page to get the user rules.
      *
      * @returns Promise that resolves with the user rules.
-     */ _define_property(this, "getUserRules", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetUserRules */.Go.GetUserRules);
-        });
-        /**
+     */ getUserRules = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetUserRules */.Go.GetUserRules);
+    };
+    /**
      * Sends a message to the background page to save user rules.
      *
      * @param value User rules value to save.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "saveUserRules", async (value)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SaveUserRules */.Go.SaveUserRules, {
-                value
-            });
+     */ saveUserRules = async (value)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SaveUserRules */.Go.SaveUserRules, {
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open user rules editor in fullscreen.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openFullscreenUserRules", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenFullscreenUserRules */.Go.OpenFullscreenUserRules);
-        });
-        /**
+     */ openFullscreenUserRules = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenFullscreenUserRules */.Go.OpenFullscreenUserRules);
+    };
+    /**
+     * Sends a message to the background page to close the fullscreen user rules
+     * editor window if it is open.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ closeFullscreenUserRules = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CloseFullscreenUserRules */.Go.CloseFullscreenUserRules);
+    };
+    /**
      * Sends a message to the background page to get the allowlist domains.
      *
      * @returns Promise that resolves with the list of allowlist domains.
-     */ _define_property(this, "getAllowlist", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
-        });
-        /**
+     */ getAllowlist = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
+    };
+    /**
      * Sends a message to the background page to save the allowlist domains.
      *
      * @param value Allowlist domains value to save.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "saveAllowlist", async (value)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SaveAllowlistDomains */.Go.SaveAllowlistDomains, {
-                value
-            });
+     */ saveAllowlist = async (value)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SaveAllowlistDomains */.Go.SaveAllowlistDomains, {
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to mark a notification as viewed.
      *
      * @param withDelay Whether the notification should be marked as viewed after a delay.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setNotificationViewed", async (withDelay)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetNotificationViewed */.Go.SetNotificationViewed, {
-                withDelay
-            });
+     */ setNotificationViewed = async (withDelay)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetNotificationViewed */.Go.SetNotificationViewed, {
+            withDelay
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to update the status of a filter group.
      *
      * @param groupId Group identifier.
      * @param enabled Whether the group should be enabled or disabled.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "updateGroupStatus", async (groupId, enabled)=>{
-            const type = enabled ? _common_messages__rspack_import_3/* .MessageType.EnableFiltersGroup */.Go.EnableFiltersGroup : _common_messages__rspack_import_3/* .MessageType.DisableFiltersGroup */.Go.DisableFiltersGroup;
-            return this.sendMessage(type, {
-                groupId
-            });
+     */ updateGroupStatus = async (groupId, enabled)=>{
+        const type = enabled ? _common_messages__rspack_import_2/* .MessageType.EnableFiltersGroup */.Go.EnableFiltersGroup : _common_messages__rspack_import_2/* .MessageType.DisableFiltersGroup */.Go.DisableFiltersGroup;
+        return this.sendMessage(type, {
+            groupId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to set consented filters.
      *
      * @param filterIds List of filter identifiers.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setConsentedFilters", async (filterIds)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetConsentedFilters */.Go.SetConsentedFilters, {
-                filterIds
-            });
+     */ setConsentedFilters = async (filterIds)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetConsentedFilters */.Go.SetConsentedFilters, {
+            filterIds
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if a filter is consented.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves with the result of the check.
-     */ _define_property(this, "getIsConsentedFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetIsConsentedFilter */.Go.GetIsConsentedFilter, {
-                filterId
-            });
+     */ getIsConsentedFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetIsConsentedFilter */.Go.GetIsConsentedFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check a custom filter URL.
      *
      * @param url Custom filter URL.
      *
      * @returns Promise that resolves with the result of the check.
-     */ _define_property(this, "checkCustomUrl", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.LoadCustomFilterInfo */.Go.LoadCustomFilterInfo, {
-                url
-            });
+     */ checkCustomUrl = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.LoadCustomFilterInfo */.Go.LoadCustomFilterInfo, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add a custom filter.
      *
      * @param {CustomFilterSubscriptionData} filter Custom filter data.
      *
      * @returns {Promise<CustomFilterMetadata>} Custom filter metadata.
-     */ _define_property(this, "addCustomFilter", async (filter)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SubscribeToCustomFilter */.Go.SubscribeToCustomFilter, {
-                filter
-            });
+     */ addCustomFilter = async (filter)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SubscribeToCustomFilter */.Go.SubscribeToCustomFilter, {
+            filter
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to remove a custom filter.
      *
      * @param filterId Custom filter ID.
      *
      * @returns Promise that resolves after the filter is removed.
-     */ _define_property(this, "removeCustomFilter", async (filterId)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveAntiBannerFilter */.Go.RemoveAntiBannerFilter, {
-                filterId
-            });
+     */ removeCustomFilter = async (filterId)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveAntiBannerFilter */.Go.RemoveAntiBannerFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if the application is initialized.
      *
      * @returns Promise that resolves to a boolean value:
      * true if the application is initialized, false otherwise.
-     */ _define_property(this, "getIsAppInitialized", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetIsAppInitialized */.Go.GetIsAppInitialized);
-        });
-        /**
+     */ getIsAppInitialized = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetIsAppInitialized */.Go.GetIsAppInitialized);
+    };
+    /**
      * Sends a message to the background to get the tab info for the popup.
      *
      * @param tabId Tab ID.
      *
      * @returns Promise that resolves with the tab info or undefined.
-     */ _define_property(this, "getTabInfoForPopup", async (tabId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetTabInfoForPopup */.Go.GetTabInfoForPopup, {
-                tabId
-            });
+     */ getTabInfoForPopup = async (tabId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetTabInfoForPopup */.Go.GetTabInfoForPopup, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to change application filtering state.
      *
      * @param state Application filtering state.
      *
      * @returns Promise that resolves after the state is changed.
-     */ _define_property(this, "changeApplicationFilteringPaused", async (state)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ChangeApplicationFilteringPaused */.Go.ChangeApplicationFilteringPaused, {
-                state
-            });
+     */ changeApplicationFilteringPaused = async (state)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ChangeApplicationFilteringPaused */.Go.ChangeApplicationFilteringPaused, {
+            state
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to update the theme of the fullscreen user rules.
      *
      * @param theme Theme to set.
      *
      * @returns Promise that resolves after the theme is updated.
-     */ _define_property(this, "updateFullscreenUserRulesTheme", async (theme)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.UpdateFullscreenUserRulesTheme */.Go.UpdateFullscreenUserRulesTheme, {
-                theme
-            });
+     */ updateFullscreenUserRulesTheme = async (theme)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.UpdateFullscreenUserRulesTheme */.Go.UpdateFullscreenUserRulesTheme, {
+            theme
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the rules limits tab.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ _define_property(this, "openRulesLimitsTab", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenRulesLimitsTab */.Go.OpenRulesLimitsTab);
-        });
-        /**
+     */ openRulesLimitsTab = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenRulesLimitsTab */.Go.OpenRulesLimitsTab);
+    };
+    /**
      * Sends a message to the background page to open the settings tab.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ _define_property(this, "openSettingsTab", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenSettingsTab */.Go.OpenSettingsTab);
-        });
-        /**
+     */ openSettingsTab = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenSettingsTab */.Go.OpenSettingsTab);
+    };
+    /**
      * Sends a message to the background page to open the assistant.
      *
      * @returns Promise that resolves after the assistant is opened.
-     */ _define_property(this, "openAssistant", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenAssistant */.Go.OpenAssistant);
-        });
-        /**
+     */ openAssistant = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenAssistant */.Go.OpenAssistant);
+    };
+    /**
      * Sends a message to the background page to open the abuse reporting tab for a site.
      *
      * @param url The URL of the site to report abuse for.
      * @param from The source of the request.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ _define_property(this, "openAbuseSite", async (url, from)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenAbuseTab */.Go.OpenAbuseTab, {
-                url,
-                from
-            });
+     */ openAbuseSite = async (url, from)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenAbuseTab */.Go.OpenAbuseTab, {
+            url,
+            from
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check site security.
      *
      * @param url The URL of the site to check.
      * @param from The source of the request.
      *
      * @returns Promise that resolves with the site security info.
-     */ _define_property(this, "checkSiteSecurity", async (url, from)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenSiteReportTab */.Go.OpenSiteReportTab, {
-                url,
-                from
-            });
+     */ checkSiteSecurity = async (url, from)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenSiteReportTab */.Go.OpenSiteReportTab, {
+            url,
+            from
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to reset user rules for a specific page.
      *
      * @param url The URL of the page.
      *
      * @returns Promise that resolves after the user rules are reset.
-     */ _define_property(this, "resetUserRulesForPage", async (url)=>{
-            const [currentTab] = await webextension_polyfill__rspack_import_1_default().tabs.query({
-                active: true,
-                currentWindow: true
-            });
-            if (!(currentTab === null || currentTab === void 0 ? void 0 : currentTab.id)) {
-                _common_logger__rspack_import_2/* .logger.warn */.v.warn('[ext.MessengerCommon]: cannot get current tab id');
-                return;
-            }
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ResetUserRulesForPage */.Go.ResetUserRulesForPage, {
-                url,
-                tabId: currentTab === null || currentTab === void 0 ? void 0 : currentTab.id
-            });
+     */ resetUserRulesForPage = async (url)=>{
+        const [currentTab] = await webextension_polyfill__rspack_import_0_default().tabs.query({
+            active: true,
+            currentWindow: true
         });
-        /**
+        if (!currentTab?.id) {
+            _common_logger__rspack_import_1/* .logger.warn */.v.warn('[ext.MessengerCommon]: cannot get current tab id');
+            return;
+        }
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ResetUserRulesForPage */.Go.ResetUserRulesForPage, {
+            url,
+            tabId: currentTab?.id
+        });
+    };
+    /**
      * Sends a message to the background page to remove an allowlist domain.
      *
      * @param tabId The ID of the tab.
      * @param tabRefresh Whether the tab should be refreshed.
      *
      * @returns Promise that resolves after the domain is removed.
-     */ _define_property(this, "removeAllowlistDomain", async (tabId, tabRefresh)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveAllowlistDomain */.Go.RemoveAllowlistDomain, {
-                tabId,
-                tabRefresh
-            });
+     */ removeAllowlistDomain = async (tabId, tabRefresh)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveAllowlistDomain */.Go.RemoveAllowlistDomain, {
+            tabId,
+            tabRefresh
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add an allowlist domain for a specific tab.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves after the domain is added.
-     */ _define_property(this, "addAllowlistDomainForTabId", async (tabId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddAllowlistDomainForTabId */.Go.AddAllowlistDomainForTabId, {
-                tabId
-            });
+     */ addAllowlistDomainForTabId = async (tabId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddAllowlistDomainForTabId */.Go.AddAllowlistDomainForTabId, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add an allowlist domain for a specific URL.
      *
      * Please note that after adding an allowlist domain, the tab will not be reloaded,
@@ -9237,133 +8728,133 @@ var Page = /*#__PURE__*/ function(Page) {
      * @param url The URL of the page.
      *
      * @returns Promise that resolves after the domain is added.
-     */ _define_property(this, "addAllowlistDomainForUrl", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddAllowlistDomainForUrl */.Go.AddAllowlistDomainForUrl, {
-                url
-            });
+     */ addAllowlistDomainForUrl = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddAllowlistDomainForUrl */.Go.AddAllowlistDomainForUrl, {
+            url
         });
-        /**
+    };
+    /**
      * Works only in MV2, since MV3 doesn't support filtering log yet.
      *
      * @returns Promise that resolves after the filtering log page is opened.
-     */ _define_property(this, "onOpenFilteringLogPage", async ()=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OnOpenFilteringLogPage */.Go.OnOpenFilteringLogPage);
-        });
-        /**
+     */ onOpenFilteringLogPage = async ()=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OnOpenFilteringLogPage */.Go.OnOpenFilteringLogPage);
+    };
+    /**
      * Sends a message to the background page to get filtering log data.
      *
      * @returns Promise that resolves with filtering log data.
-     */ _define_property(this, "getFilteringLogData", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetFilteringLogData */.Go.GetFilteringLogData);
-        });
-        /**
+     */ getFilteringLogData = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetFilteringLogData */.Go.GetFilteringLogData);
+    };
+    /**
      * Sends a message to the background page to close the filtering log page.
      *
      * @returns Promise that resolves after the page is closed.
-     */ _define_property(this, "onCloseFilteringLogPage", async ()=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OnCloseFilteringLogPage */.Go.OnCloseFilteringLogPage);
-        });
-        /**
+     */ onCloseFilteringLogPage = async ()=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OnCloseFilteringLogPage */.Go.OnCloseFilteringLogPage);
+    };
+    /**
      * Sends a message to the background page to get filtering info by tab ID.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves with filtering info about the tab.
-     */ _define_property(this, "getFilteringInfoByTabId", async (tabId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetFilteringInfoByTabId */.Go.GetFilteringInfoByTabId, {
-                tabId
-            });
+     */ getFilteringInfoByTabId = async (tabId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetFilteringInfoByTabId */.Go.GetFilteringInfoByTabId, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to synchronize the list of open tabs.
      *
      * @returns Promise that resolves with an array of filtering info about open tabs.
-     */ _define_property(this, "synchronizeOpenTabs", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SynchronizeOpenTabs */.Go.SynchronizeOpenTabs);
-        });
-        /**
+     */ synchronizeOpenTabs = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SynchronizeOpenTabs */.Go.SynchronizeOpenTabs);
+    };
+    /**
      * Sends a message to the background page to clear events by tab ID.
      *
      * @param tabId The ID of the tab.
      * @param ignorePreserveLog Optional flag to ignore the preserve log state.
      *
      * @returns Promise that resolves after the events are cleared.
-     */ _define_property(this, "clearEventsByTabId", async (tabId, ignorePreserveLog)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ClearEventsByTabId */.Go.ClearEventsByTabId, {
-                tabId,
-                ignorePreserveLog
-            });
+     */ clearEventsByTabId = async (tabId, ignorePreserveLog)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ClearEventsByTabId */.Go.ClearEventsByTabId, {
+            tabId,
+            ignorePreserveLog
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to refresh the current page by tab ID.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves after the page is refreshed.
-     */ _define_property(this, "refreshPage", async (tabId)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RefreshPage */.Go.RefreshPage, {
-                tabId
-            });
+     */ refreshPage = async (tabId)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RefreshPage */.Go.RefreshPage, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add a user rule.
      *
      * @param ruleText User rule text to be added.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "addUserRule", async (ruleText)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddUserRule */.Go.AddUserRule, {
-                ruleText
-            });
+     */ addUserRule = async (ruleText)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddUserRule */.Go.AddUserRule, {
+            ruleText
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to remove a user rule.
      *
      * @param ruleText User rule text to be removed.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "removeUserRule", async (ruleText)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveUserRule */.Go.RemoveUserRule, {
-                ruleText
-            });
+     */ removeUserRule = async (ruleText)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveUserRule */.Go.RemoveUserRule, {
+            ruleText
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to set the preserve log state.
      *
      * @param state State indicating whether to preserve the log.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setPreserveLogState", async (state)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetPreserveLogState */.Go.SetPreserveLogState, {
-                state
-            });
+     */ setPreserveLogState = async (state)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetPreserveLogState */.Go.SetPreserveLogState, {
+            state
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the editor storage content.
      *
      * @returns Promise that resolves with the editor storage content.
-     */ _define_property(this, "getEditorStorageContent", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetEditorStorageContent */.Go.GetEditorStorageContent);
-        });
-        /**
+     */ getEditorStorageContent = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetEditorStorageContent */.Go.GetEditorStorageContent);
+    };
+    /**
      * Sends a message to the background page to set the editor storage content.
      *
      * @param content Content to be stored in the editor.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setEditorStorageContent", async (content)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetEditorStorageContent */.Go.SetEditorStorageContent, {
-                content
-            });
+     */ setEditorStorageContent = async (content)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetEditorStorageContent */.Go.SetEditorStorageContent, {
+            content
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the rules limits counters for MV3.
      *
      * @returns Promise that resolves with the rules limits counters for MV3.
-     */ _define_property(this, "getRulesLimitsCounters", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetRulesLimitsCountersMv3 */.Go.GetRulesLimitsCountersMv3);
-        });
-        /**
+     */ getRulesLimitsCounters = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetRulesLimitsCountersMv3 */.Go.GetRulesLimitsCountersMv3);
+    };
+    /**
      * Sends a message to the background page to check if it is possible to enable a static filter.
      *
      * @param filterId Filter ID to check.
@@ -9371,234 +8862,215 @@ var Page = /*#__PURE__*/ function(Page) {
      * @returns Promise that resolves with the result of the static filter check.
      *
      * @throws Error If the filter is not static.
-     */ _define_property(this, "canEnableStaticFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CanEnableStaticFilterMv3 */.Go.CanEnableStaticFilterMv3, {
-                filterId
-            });
+     */ canEnableStaticFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CanEnableStaticFilterMv3 */.Go.CanEnableStaticFilterMv3, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if all dynamic rules for a user rules' group can be enabled.
      *
      * @param groupId Group identifier to check.
      *
      * @returns Promise that resolves with the result of the static group check.
-     */ _define_property(this, "canEnableStaticGroup", async (groupId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CanEnableStaticGroupMv3 */.Go.CanEnableStaticGroupMv3, {
-                groupId
-            });
+     */ canEnableStaticGroup = async (groupId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CanEnableStaticGroupMv3 */.Go.CanEnableStaticGroupMv3, {
+            groupId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the current static filters limits.
      *
      * @returns Promise that resolves with the current static filters limits.
-     */ _define_property(this, "getCurrentLimits", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CurrentLimitsMv3 */.Go.CurrentLimitsMv3);
-        });
-        /**
+     */ getCurrentLimits = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CurrentLimitsMv3 */.Go.CurrentLimitsMv3);
+    };
+    /**
      * Sends a message to the background page to check if the request filter is ready.
      *
      * @returns Promise that resolves to a boolean indicating if the request filter is ready.
-     */ _define_property(this, "checkRequestFilterReady", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CheckRequestFilterReady */.Go.CheckRequestFilterReady);
-        });
-        /**
+     */ checkRequestFilterReady = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CheckRequestFilterReady */.Go.CheckRequestFilterReady);
+    };
+    /**
      * Sends a message to the background page to add a URL to the trusted list.
      *
      * @param url URL to be added to the trusted list.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "addUrlToTrusted", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddUrlToTrusted */.Go.AddUrlToTrusted, {
-                url
-            });
+     */ addUrlToTrusted = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddUrlToTrusted */.Go.AddUrlToTrusted, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get user rules editor data.
      *
      * @returns Promise that resolves with the user rules editor data.
-     */ _define_property(this, "getUserRulesEditorData", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetUserRulesEditorData */.Go.GetUserRulesEditorData);
-        });
-        /**
-     * Sends a message to the background page to restore filters in MV3.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "restoreFiltersMv3", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RestoreFiltersMv3 */.Go.RestoreFiltersMv3);
-        });
-        /**
+     */ getUserRulesEditorData = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetUserRulesEditorData */.Go.GetUserRulesEditorData);
+    };
+    /**
      * Sends a message to the background page to clear the rules limits warning in MV3.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "clearRulesLimitsWarningMv3", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ClearRulesLimitsWarningMv3 */.Go.ClearRulesLimitsWarningMv3);
-        });
-        /**
+     */ clearRulesLimitsWarningMv3 = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ClearRulesLimitsWarningMv3 */.Go.ClearRulesLimitsWarningMv3);
+    };
+    /**
      * Sends a message to the background page to get the allowlist domains.
      *
      * @returns Promise that resolves with the allowlist domains.
-     */ _define_property(this, "getAllowlistDomains", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
-        });
-        /**
+     */ getAllowlistDomains = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
+    };
+    /**
      * Sends a message to the background page to load the settings JSON.
      *
      * @returns Promise that resolves with the loaded settings JSON.
-     */ _define_property(this, "loadSettingsJson", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.LoadSettingsJson */.Go.LoadSettingsJson);
-        });
-        /**
+     */ loadSettingsJson = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.LoadSettingsJson */.Go.LoadSettingsJson);
+    };
+    /**
+     * Sends a message to the background to generate a share settings URL.
+     *
+     * @returns Promise that resolves with the share URL string.
+     */ generateShareUrl = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GenerateShareUrl */.Go.GenerateShareUrl);
+    };
+    /**
+     * Sends a message to the background to re-apply the stored canvas
+     * protection setting.
+     *
+     * @returns Promise that resolves after the message is handled.
+     */ reapplyCanvasProtection = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ReapplyCanvasProtection */.Go.ReapplyCanvasProtection);
+    };
+    /**
      * Sends a message to the background page to open the thank you page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openThankYouPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenThankYouPage */.Go.OpenThankYouPage);
-        });
-        /**
+     */ openThankYouPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenThankYouPage */.Go.OpenThankYouPage);
+    };
+    /**
      * Sends a message to the background page to initialize the frame script.
      *
      * @returns Promise that resolves with the initialization data for the frame script.
-     */ _define_property(this, "initializeFrameScript", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.InitializeFrameScript */.Go.InitializeFrameScript);
-        });
-        /**
+     */ initializeFrameScript = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.InitializeFrameScript */.Go.InitializeFrameScript);
+    };
+    /**
      * Sends a message to the background page to initialize the blocking page script.
      *
      * @returns Promise that resolves with the initialization data for the blocking page script.
-     */ _define_property(this, "initializeBlockingPageScript", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.InitializeBlockingPageScript */.Go.InitializeBlockingPageScript);
-        });
-        /**
+     */ initializeBlockingPageScript = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.InitializeBlockingPageScript */.Go.InitializeBlockingPageScript);
+    };
+    /**
      * Sends a message to the background page to mark url as trusted and ignore
      * safebrowsing checks for it.
      *
+     * @param url URL to mark as trusted.
+     *
      * @returns Promise that resolves with the initialization data for the frame script.
-     */ _define_property(this, "openSafebrowsingTrusted", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenSafebrowsingTrusted */.Go.OpenSafebrowsingTrusted, {
-                url
-            });
+     */ openSafebrowsingTrusted = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenSafebrowsingTrusted */.Go.OpenSafebrowsingTrusted, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to send a telemetry page view event.
      *
      * @param screenName Screen name of the page.
      * @param pageId Page ID of the page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "sendTelemetryPageViewEvent", async (screenName, pageId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SendTelemetryPageViewEvent */.Go.SendTelemetryPageViewEvent, {
-                screenName,
-                pageId
-            });
+     */ sendTelemetryPageViewEvent = async (screenName, pageId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SendTelemetryPageViewEvent */.Go.SendTelemetryPageViewEvent, {
+            screenName,
+            pageId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to send a telemetry custom event.
      *
      * @param screenName Screen name of the page.
      * @param eventName Name of the event.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "sendTelemetryCustomEvent", async (screenName, eventName)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SendTelemetryCustomEvent */.Go.SendTelemetryCustomEvent, {
-                screenName,
-                eventName
-            });
+     */ sendTelemetryCustomEvent = async (screenName, eventName)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SendTelemetryCustomEvent */.Go.SendTelemetryCustomEvent, {
+            screenName,
+            eventName
         });
-        /**
+    };
+    /**
      * Adds opened page to telemetry tracking.
      *
      * @returns Promise that resolves with the page ID.
-     */ _define_property(this, "addTelemetryOpenedPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddTelemetryOpenedPage */.Go.AddTelemetryOpenedPage);
-        });
-        /**
+     */ addTelemetryOpenedPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddTelemetryOpenedPage */.Go.AddTelemetryOpenedPage);
+    };
+    /**
      * Removes opened page from telemetry tracking.
      *
      * @param pageId Page ID to remove.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "removeTelemetryOpenedPage", async (pageId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveTelemetryOpenedPage */.Go.RemoveTelemetryOpenedPage, {
-                pageId
-            });
+     */ removeTelemetryOpenedPage = async (pageId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveTelemetryOpenedPage */.Go.RemoveTelemetryOpenedPage, {
+            pageId
         });
-    }
+    };
+    /**
+     * Dismisses the search page access notification permanently.
+     *
+     * @returns Promise that resolves after the notification is dismissed.
+     */ dismissSearchPageAccessNotification = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.DismissSearchPageAccessNotification */.Go.DismissSearchPageAccessNotification);
+    };
+    /**
+     * Checks whether there is a pending import configuration in the background.
+     *
+     * @returns `true` if there is a pending import config, `false` otherwise.
+     */ isPendingForImport = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.IsPendingForImport */.Go.IsPendingForImport);
+    };
+    /**
+     * Returns whether the pending import configuration requests WebRTC blocking.
+     *
+     * @returns `true` if the pending config sets `blockWebrtc` to `true`.
+     */ getPendingImportBlockWebrtc = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetPendingImportBlockWebrtc */.Go.GetPendingImportBlockWebrtc);
+    };
+    /**
+     * Applies the pending import configuration.
+     *
+     * @returns `true` if the import succeeded, `false` otherwise.
+     */ applyImportConfiguration = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ApplyImportConfiguration */.Go.ApplyImportConfiguration);
+    };
+    /**
+     * Cancels and discards the pending import configuration.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ cancelImportConfiguration = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CancelImportConfiguration */.Go.CancelImportConfiguration);
+    };
 }
-/**
-     * Creates long-lived connections between an extension page and the background page.
-     *
-     * @param page Page name.
-     * @param events List of events to which subscribe.
-     * @param callback Callback called when event fires.
-     *
-     * @returns Object with onUnload callback and portId.
-     */ _define_property(MessengerCommon, "createLongLivedConnection", (page, events, callback)=>{
-    let port;
-    let forceDisconnected = false;
-    const portId = `${page}_${(0,nanoid__rspack_import_4/* .nanoid */.Ak)()}`;
-    const connect = ()=>{
-        port = webextension_polyfill__rspack_import_1_default().runtime.connect({
-            name: portId
-        });
-        port.postMessage({
-            type: _common_messages__rspack_import_3/* .MessageType.AddLongLivedConnection */.Go.AddLongLivedConnection,
-            data: {
-                events
-            }
-        });
-        port.onMessage.addListener((message)=>{
-            if (!(0,_common_messages__rspack_import_3/* .messageHasTypeField */.Et)(message)) {
-                _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createLongLivedConnection has no type field:', message);
-                return;
-            }
-            if (message.type === _common_messages__rspack_import_3/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
-                if (!(0,_common_messages__rspack_import_3/* .messageHasTypeAndDataFields */.oL)(message)) {
-                    _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
-                    return;
-                }
-                const castedMessage = message;
-                const [type, ...data] = castedMessage.data;
-                callback({
-                    type,
-                    data
-                });
-            }
-        });
-        port.onDisconnect.addListener(()=>{
-            if ((webextension_polyfill__rspack_import_1_default().runtime.lastError)) {
-                _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received error on disconnect:', (webextension_polyfill__rspack_import_1_default().runtime.lastError.message));
-            }
-            // we try to connect again if the background page was terminated
-            if (!forceDisconnected) {
-                connect();
-            }
-        });
-    };
-    connect();
-    const onUnload = ()=>{
-        if (port) {
-            forceDisconnected = true;
-            port.disconnect();
-        }
-    };
-    window.addEventListener('beforeunload', onUnload);
-    window.addEventListener('unload', onUnload);
-    return {
-        onUnload,
-        portId
-    };
-});
 
 
 },
-70579(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/services/messenger/messenger-mv3.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   N: () => (messenger)
 });
-/* import */ var _common_messages__rspack_import_0 = __webpack_require__(8115);
-/* import */ var _messenger_common__rspack_import_1 = __webpack_require__(28339);
+/* import */ var _common_messages__rspack_import_0 = __webpack_require__("./Extension/src/common/messages/index.ts");
+/* import */ var _messenger_common__rspack_import_1 = __webpack_require__("./Extension/src/pages/services/messenger/messenger-common.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -9615,264 +9087,1073 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
+ */ 
 
 class Messenger extends _messenger_common__rspack_import_1/* .MessengerCommon */.H {
-    constructor(...args){
-        super(...args), /**
-     * Sends a message to the background page to update filters.
+    /**
+     * Sends a message to the background page to check for extension updates.
+     */ checkUpdates = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.CheckExtensionUpdateMv3 */.Go.CheckExtensionUpdateMv3);
+    };
+    /**
+     * Sends a message to the background page to update extension.
      *
-     * @returns Promise that resolves with the list of filters.
-     */ _define_property(this, "updateFilters", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.CheckFiltersUpdate */.Go.CheckFiltersUpdate);
+     * @param UpdateExtensionMessageMv3Data Message data with from field.
+     */ updateExtension = async ({ from })=>{
+        return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.UpdateExtensionMv3 */.Go.UpdateExtensionMv3, {
+            from
         });
-    }
+    };
+    /**
+     * Sends a message to the background page to get extension status for popup.
+     *
+     * @returns Promise that resolves with extension status
+     */ getExtensionStatusForPopup = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.GetExtensionStatusForPopupMV3 */.Go.GetExtensionStatusForPopupMV3);
+    };
 }
 const messenger = new Messenger();
 
 
 },
-84811(module, __unused_webpack_exports, __webpack_require__) {
-
-var DESCRIPTORS = __webpack_require__(15144);
-var isArray = __webpack_require__(51076);
-
-var $TypeError = TypeError;
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-
-// Safari < 13 does not throw an error in this case
-var SILENT_ON_NON_WRITABLE_LENGTH_SET = DESCRIPTORS && !function () {
-  // makes no sense without proper strict mode support
-  if (this !== undefined) return true;
-  try {
-    // eslint-disable-next-line es/no-object-defineproperty -- safe
-    Object.defineProperty([], 'length', { writable: false }).length = 1;
-  } catch (error) {
-    return error instanceof TypeError;
-  }
-}();
-
-module.exports = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function (O, length) {
-  if (isArray(O) && !getOwnPropertyDescriptor(O, 'length').writable) {
-    throw new $TypeError('Cannot set read only .length');
-  } return O.length = length;
-} : function (O, length) {
-  return O.length = length;
-};
-
-
-},
-68785(module) {
-
-var $TypeError = TypeError;
-var MAX_SAFE_INTEGER = 0x1FFFFFFFFFFFFF; // 2 ** 53 - 1 == 9007199254740991
-
-module.exports = function (it) {
-  if (it > MAX_SAFE_INTEGER) throw $TypeError('Maximum allowed index exceeded');
-  return it;
-};
-
-
-},
-51076(module, __unused_webpack_exports, __webpack_require__) {
-
-var classof = __webpack_require__(70788);
-
-// `IsArray` abstract operation
-// https://tc39.es/ecma262/#sec-isarray
-// eslint-disable-next-line es/no-array-isarray -- safe
-module.exports = Array.isArray || function isArray(argument) {
-  return classof(argument) === 'Array';
-};
-
-
-},
-8888(module) {
-
-var $TypeError = TypeError;
-
-module.exports = function (passed, required) {
-  if (passed < required) throw new $TypeError('Not enough arguments');
-  return passed;
-};
-
-
-},
-75126(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-
-var $ = __webpack_require__(3234);
-var toObject = __webpack_require__(76945);
-var lengthOfArrayLike = __webpack_require__(69290);
-var setArrayLength = __webpack_require__(84811);
-var doesNotExceedSafeInteger = __webpack_require__(68785);
-var fails = __webpack_require__(63195);
-
-var INCORRECT_TO_LENGTH = fails(function () {
-  return [].push.call({ length: 0x100000000 }, 1) !== 4294967297;
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/addLeadingZeros.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  F: () => (addLeadingZeros)
 });
+function addLeadingZeros(number, targetLength) {
+  const sign = number < 0 ? "-" : "";
+  const output = Math.abs(number).toString().padStart(targetLength, "0");
+  return sign + output;
+}
 
-// V8 <= 121 and Safari <= 15.4; FF < 23 throws InternalError
-// https://bugs.chromium.org/p/v8/issues/detail?id=12681
-var properErrorOnNonWritableLength = function () {
-  try {
-    // eslint-disable-next-line es/no-object-defineproperty -- safe
-    Object.defineProperty([], 'length', { writable: false }).push();
-  } catch (error) {
-    return error instanceof TypeError;
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/defaultOptions.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  q: () => (getDefaultOptions)
+});
+let defaultOptions = {};
+
+function getDefaultOptions() {
+  return defaultOptions;
+}
+
+function setDefaultOptions(newOptions) {
+  defaultOptions = newOptions;
+}
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/formatters.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  _: () => (formatters)
+});
+/* import */ var _getDayOfYear_js__rspack_import_6 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getDayOfYear.js");
+/* import */ var _getISOWeek_js__rspack_import_5 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getISOWeek.js");
+/* import */ var _getISOWeekYear_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getISOWeekYear.js");
+/* import */ var _getWeek_js__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getWeek.js");
+/* import */ var _getWeekYear_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getWeekYear.js");
+/* import */ var _addLeadingZeros_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/addLeadingZeros.js");
+/* import */ var _lightFormatters_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/lightFormatters.js");
+
+
+
+
+
+
+
+
+
+const dayPeriodEnum = {
+  am: "am",
+  pm: "pm",
+  midnight: "midnight",
+  noon: "noon",
+  morning: "morning",
+  afternoon: "afternoon",
+  evening: "evening",
+  night: "night",
+};
+
+/*
+ * |     | Unit                           |     | Unit                           |
+ * |-----|--------------------------------|-----|--------------------------------|
+ * |  a  | AM, PM                         |  A* | Milliseconds in day            |
+ * |  b  | AM, PM, noon, midnight         |  B  | Flexible day period            |
+ * |  c  | Stand-alone local day of week  |  C* | Localized hour w/ day period   |
+ * |  d  | Day of month                   |  D  | Day of year                    |
+ * |  e  | Local day of week              |  E  | Day of week                    |
+ * |  f  |                                |  F* | Day of week in month           |
+ * |  g* | Modified Julian day            |  G  | Era                            |
+ * |  h  | Hour [1-12]                    |  H  | Hour [0-23]                    |
+ * |  i! | ISO day of week                |  I! | ISO week of year               |
+ * |  j* | Localized hour w/ day period   |  J* | Localized hour w/o day period  |
+ * |  k  | Hour [1-24]                    |  K  | Hour [0-11]                    |
+ * |  l* | (deprecated)                   |  L  | Stand-alone month              |
+ * |  m  | Minute                         |  M  | Month                          |
+ * |  n  |                                |  N  |                                |
+ * |  o! | Ordinal number modifier        |  O  | Timezone (GMT)                 |
+ * |  p! | Long localized time            |  P! | Long localized date            |
+ * |  q  | Stand-alone quarter            |  Q  | Quarter                        |
+ * |  r* | Related Gregorian year         |  R! | ISO week-numbering year        |
+ * |  s  | Second                         |  S  | Fraction of second             |
+ * |  t! | Seconds timestamp              |  T! | Milliseconds timestamp         |
+ * |  u  | Extended year                  |  U* | Cyclic year                    |
+ * |  v* | Timezone (generic non-locat.)  |  V* | Timezone (location)            |
+ * |  w  | Local week of year             |  W* | Week of month                  |
+ * |  x  | Timezone (ISO-8601 w/o Z)      |  X  | Timezone (ISO-8601)            |
+ * |  y  | Year (abs)                     |  Y  | Local week-numbering year      |
+ * |  z  | Timezone (specific non-locat.) |  Z* | Timezone (aliases)             |
+ *
+ * Letters marked by * are not implemented but reserved by Unicode standard.
+ *
+ * Letters marked by ! are non-standard, but implemented by date-fns:
+ * - `o` modifies the previous token to turn it into an ordinal (see `format` docs)
+ * - `i` is ISO day of week. For `i` and `ii` is returns numeric ISO week days,
+ *   i.e. 7 for Sunday, 1 for Monday, etc.
+ * - `I` is ISO week of year, as opposed to `w` which is local week of year.
+ * - `R` is ISO week-numbering year, as opposed to `Y` which is local week-numbering year.
+ *   `R` is supposed to be used in conjunction with `I` and `i`
+ *   for universal ISO week-numbering date, whereas
+ *   `Y` is supposed to be used in conjunction with `w` and `e`
+ *   for week-numbering date specific to the locale.
+ * - `P` is long localized date format
+ * - `p` is long localized time format
+ */
+
+const formatters = {
+  // Era
+  G: function (date, token, localize) {
+    const era = date.getFullYear() > 0 ? 1 : 0;
+    switch (token) {
+      // AD, BC
+      case "G":
+      case "GG":
+      case "GGG":
+        return localize.era(era, { width: "abbreviated" });
+      // A, B
+      case "GGGGG":
+        return localize.era(era, { width: "narrow" });
+      // Anno Domini, Before Christ
+      case "GGGG":
+      default:
+        return localize.era(era, { width: "wide" });
+    }
+  },
+
+  // Year
+  y: function (date, token, localize) {
+    // Ordinal number
+    if (token === "yo") {
+      const signedYear = date.getFullYear();
+      // Returns 1 for 1 BC (which is year 0 in JavaScript)
+      const year = signedYear > 0 ? signedYear : 1 - signedYear;
+      return localize.ordinalNumber(year, { unit: "year" });
+    }
+
+    return _lightFormatters_js__rspack_import_0/* .lightFormatters.y */.C.y(date, token);
+  },
+
+  // Local week-numbering year
+  Y: function (date, token, localize, options) {
+    const signedWeekYear = (0,_getWeekYear_js__rspack_import_1/* .getWeekYear */.h)(date, options);
+    // Returns 1 for 1 BC (which is year 0 in JavaScript)
+    const weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
+
+    // Two digit year
+    if (token === "YY") {
+      const twoDigitYear = weekYear % 100;
+      return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(twoDigitYear, 2);
+    }
+
+    // Ordinal number
+    if (token === "Yo") {
+      return localize.ordinalNumber(weekYear, { unit: "year" });
+    }
+
+    // Padding
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(weekYear, token.length);
+  },
+
+  // ISO week-numbering year
+  R: function (date, token) {
+    const isoWeekYear = (0,_getISOWeekYear_js__rspack_import_3/* .getISOWeekYear */.p)(date);
+
+    // Padding
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(isoWeekYear, token.length);
+  },
+
+  // Extended year. This is a single number designating the year of this calendar system.
+  // The main difference between `y` and `u` localizers are B.C. years:
+  // | Year | `y` | `u` |
+  // |------|-----|-----|
+  // | AC 1 |   1 |   1 |
+  // | BC 1 |   1 |   0 |
+  // | BC 2 |   2 |  -1 |
+  // Also `yy` always returns the last two digits of a year,
+  // while `uu` pads single digit years to 2 characters and returns other years unchanged.
+  u: function (date, token) {
+    const year = date.getFullYear();
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(year, token.length);
+  },
+
+  // Quarter
+  Q: function (date, token, localize) {
+    const quarter = Math.ceil((date.getMonth() + 1) / 3);
+    switch (token) {
+      // 1, 2, 3, 4
+      case "Q":
+        return String(quarter);
+      // 01, 02, 03, 04
+      case "QQ":
+        return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(quarter, 2);
+      // 1st, 2nd, 3rd, 4th
+      case "Qo":
+        return localize.ordinalNumber(quarter, { unit: "quarter" });
+      // Q1, Q2, Q3, Q4
+      case "QQQ":
+        return localize.quarter(quarter, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      // 1, 2, 3, 4 (narrow quarter; could be not numerical)
+      case "QQQQQ":
+        return localize.quarter(quarter, {
+          width: "narrow",
+          context: "formatting",
+        });
+      // 1st quarter, 2nd quarter, ...
+      case "QQQQ":
+      default:
+        return localize.quarter(quarter, {
+          width: "wide",
+          context: "formatting",
+        });
+    }
+  },
+
+  // Stand-alone quarter
+  q: function (date, token, localize) {
+    const quarter = Math.ceil((date.getMonth() + 1) / 3);
+    switch (token) {
+      // 1, 2, 3, 4
+      case "q":
+        return String(quarter);
+      // 01, 02, 03, 04
+      case "qq":
+        return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(quarter, 2);
+      // 1st, 2nd, 3rd, 4th
+      case "qo":
+        return localize.ordinalNumber(quarter, { unit: "quarter" });
+      // Q1, Q2, Q3, Q4
+      case "qqq":
+        return localize.quarter(quarter, {
+          width: "abbreviated",
+          context: "standalone",
+        });
+      // 1, 2, 3, 4 (narrow quarter; could be not numerical)
+      case "qqqqq":
+        return localize.quarter(quarter, {
+          width: "narrow",
+          context: "standalone",
+        });
+      // 1st quarter, 2nd quarter, ...
+      case "qqqq":
+      default:
+        return localize.quarter(quarter, {
+          width: "wide",
+          context: "standalone",
+        });
+    }
+  },
+
+  // Month
+  M: function (date, token, localize) {
+    const month = date.getMonth();
+    switch (token) {
+      case "M":
+      case "MM":
+        return _lightFormatters_js__rspack_import_0/* .lightFormatters.M */.C.M(date, token);
+      // 1st, 2nd, ..., 12th
+      case "Mo":
+        return localize.ordinalNumber(month + 1, { unit: "month" });
+      // Jan, Feb, ..., Dec
+      case "MMM":
+        return localize.month(month, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      // J, F, ..., D
+      case "MMMMM":
+        return localize.month(month, {
+          width: "narrow",
+          context: "formatting",
+        });
+      // January, February, ..., December
+      case "MMMM":
+      default:
+        return localize.month(month, { width: "wide", context: "formatting" });
+    }
+  },
+
+  // Stand-alone month
+  L: function (date, token, localize) {
+    const month = date.getMonth();
+    switch (token) {
+      // 1, 2, ..., 12
+      case "L":
+        return String(month + 1);
+      // 01, 02, ..., 12
+      case "LL":
+        return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(month + 1, 2);
+      // 1st, 2nd, ..., 12th
+      case "Lo":
+        return localize.ordinalNumber(month + 1, { unit: "month" });
+      // Jan, Feb, ..., Dec
+      case "LLL":
+        return localize.month(month, {
+          width: "abbreviated",
+          context: "standalone",
+        });
+      // J, F, ..., D
+      case "LLLLL":
+        return localize.month(month, {
+          width: "narrow",
+          context: "standalone",
+        });
+      // January, February, ..., December
+      case "LLLL":
+      default:
+        return localize.month(month, { width: "wide", context: "standalone" });
+    }
+  },
+
+  // Local week of year
+  w: function (date, token, localize, options) {
+    const week = (0,_getWeek_js__rspack_import_4/* .getWeek */.N)(date, options);
+
+    if (token === "wo") {
+      return localize.ordinalNumber(week, { unit: "week" });
+    }
+
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(week, token.length);
+  },
+
+  // ISO week of year
+  I: function (date, token, localize) {
+    const isoWeek = (0,_getISOWeek_js__rspack_import_5/* .getISOWeek */.s)(date);
+
+    if (token === "Io") {
+      return localize.ordinalNumber(isoWeek, { unit: "week" });
+    }
+
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(isoWeek, token.length);
+  },
+
+  // Day of the month
+  d: function (date, token, localize) {
+    if (token === "do") {
+      return localize.ordinalNumber(date.getDate(), { unit: "date" });
+    }
+
+    return _lightFormatters_js__rspack_import_0/* .lightFormatters.d */.C.d(date, token);
+  },
+
+  // Day of year
+  D: function (date, token, localize) {
+    const dayOfYear = (0,_getDayOfYear_js__rspack_import_6/* .getDayOfYear */.F)(date);
+
+    if (token === "Do") {
+      return localize.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
+    }
+
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(dayOfYear, token.length);
+  },
+
+  // Day of week
+  E: function (date, token, localize) {
+    const dayOfWeek = date.getDay();
+    switch (token) {
+      // Tue
+      case "E":
+      case "EE":
+      case "EEE":
+        return localize.day(dayOfWeek, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      // T
+      case "EEEEE":
+        return localize.day(dayOfWeek, {
+          width: "narrow",
+          context: "formatting",
+        });
+      // Tu
+      case "EEEEEE":
+        return localize.day(dayOfWeek, {
+          width: "short",
+          context: "formatting",
+        });
+      // Tuesday
+      case "EEEE":
+      default:
+        return localize.day(dayOfWeek, {
+          width: "wide",
+          context: "formatting",
+        });
+    }
+  },
+
+  // Local day of week
+  e: function (date, token, localize, options) {
+    const dayOfWeek = date.getDay();
+    const localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
+    switch (token) {
+      // Numerical value (Nth day of week with current locale or weekStartsOn)
+      case "e":
+        return String(localDayOfWeek);
+      // Padded numerical value
+      case "ee":
+        return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(localDayOfWeek, 2);
+      // 1st, 2nd, ..., 7th
+      case "eo":
+        return localize.ordinalNumber(localDayOfWeek, { unit: "day" });
+      case "eee":
+        return localize.day(dayOfWeek, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      // T
+      case "eeeee":
+        return localize.day(dayOfWeek, {
+          width: "narrow",
+          context: "formatting",
+        });
+      // Tu
+      case "eeeeee":
+        return localize.day(dayOfWeek, {
+          width: "short",
+          context: "formatting",
+        });
+      // Tuesday
+      case "eeee":
+      default:
+        return localize.day(dayOfWeek, {
+          width: "wide",
+          context: "formatting",
+        });
+    }
+  },
+
+  // Stand-alone local day of week
+  c: function (date, token, localize, options) {
+    const dayOfWeek = date.getDay();
+    const localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
+    switch (token) {
+      // Numerical value (same as in `e`)
+      case "c":
+        return String(localDayOfWeek);
+      // Padded numerical value
+      case "cc":
+        return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(localDayOfWeek, token.length);
+      // 1st, 2nd, ..., 7th
+      case "co":
+        return localize.ordinalNumber(localDayOfWeek, { unit: "day" });
+      case "ccc":
+        return localize.day(dayOfWeek, {
+          width: "abbreviated",
+          context: "standalone",
+        });
+      // T
+      case "ccccc":
+        return localize.day(dayOfWeek, {
+          width: "narrow",
+          context: "standalone",
+        });
+      // Tu
+      case "cccccc":
+        return localize.day(dayOfWeek, {
+          width: "short",
+          context: "standalone",
+        });
+      // Tuesday
+      case "cccc":
+      default:
+        return localize.day(dayOfWeek, {
+          width: "wide",
+          context: "standalone",
+        });
+    }
+  },
+
+  // ISO day of week
+  i: function (date, token, localize) {
+    const dayOfWeek = date.getDay();
+    const isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
+    switch (token) {
+      // 2
+      case "i":
+        return String(isoDayOfWeek);
+      // 02
+      case "ii":
+        return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(isoDayOfWeek, token.length);
+      // 2nd
+      case "io":
+        return localize.ordinalNumber(isoDayOfWeek, { unit: "day" });
+      // Tue
+      case "iii":
+        return localize.day(dayOfWeek, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      // T
+      case "iiiii":
+        return localize.day(dayOfWeek, {
+          width: "narrow",
+          context: "formatting",
+        });
+      // Tu
+      case "iiiiii":
+        return localize.day(dayOfWeek, {
+          width: "short",
+          context: "formatting",
+        });
+      // Tuesday
+      case "iiii":
+      default:
+        return localize.day(dayOfWeek, {
+          width: "wide",
+          context: "formatting",
+        });
+    }
+  },
+
+  // AM or PM
+  a: function (date, token, localize) {
+    const hours = date.getHours();
+    const dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
+
+    switch (token) {
+      case "a":
+      case "aa":
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      case "aaa":
+        return localize
+          .dayPeriod(dayPeriodEnumValue, {
+            width: "abbreviated",
+            context: "formatting",
+          })
+          .toLowerCase();
+      case "aaaaa":
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "narrow",
+          context: "formatting",
+        });
+      case "aaaa":
+      default:
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "wide",
+          context: "formatting",
+        });
+    }
+  },
+
+  // AM, PM, midnight, noon
+  b: function (date, token, localize) {
+    const hours = date.getHours();
+    let dayPeriodEnumValue;
+    if (hours === 12) {
+      dayPeriodEnumValue = dayPeriodEnum.noon;
+    } else if (hours === 0) {
+      dayPeriodEnumValue = dayPeriodEnum.midnight;
+    } else {
+      dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
+    }
+
+    switch (token) {
+      case "b":
+      case "bb":
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      case "bbb":
+        return localize
+          .dayPeriod(dayPeriodEnumValue, {
+            width: "abbreviated",
+            context: "formatting",
+          })
+          .toLowerCase();
+      case "bbbbb":
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "narrow",
+          context: "formatting",
+        });
+      case "bbbb":
+      default:
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "wide",
+          context: "formatting",
+        });
+    }
+  },
+
+  // in the morning, in the afternoon, in the evening, at night
+  B: function (date, token, localize) {
+    const hours = date.getHours();
+    let dayPeriodEnumValue;
+    if (hours >= 17) {
+      dayPeriodEnumValue = dayPeriodEnum.evening;
+    } else if (hours >= 12) {
+      dayPeriodEnumValue = dayPeriodEnum.afternoon;
+    } else if (hours >= 4) {
+      dayPeriodEnumValue = dayPeriodEnum.morning;
+    } else {
+      dayPeriodEnumValue = dayPeriodEnum.night;
+    }
+
+    switch (token) {
+      case "B":
+      case "BB":
+      case "BBB":
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "abbreviated",
+          context: "formatting",
+        });
+      case "BBBBB":
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "narrow",
+          context: "formatting",
+        });
+      case "BBBB":
+      default:
+        return localize.dayPeriod(dayPeriodEnumValue, {
+          width: "wide",
+          context: "formatting",
+        });
+    }
+  },
+
+  // Hour [1-12]
+  h: function (date, token, localize) {
+    if (token === "ho") {
+      let hours = date.getHours() % 12;
+      if (hours === 0) hours = 12;
+      return localize.ordinalNumber(hours, { unit: "hour" });
+    }
+
+    return _lightFormatters_js__rspack_import_0/* .lightFormatters.h */.C.h(date, token);
+  },
+
+  // Hour [0-23]
+  H: function (date, token, localize) {
+    if (token === "Ho") {
+      return localize.ordinalNumber(date.getHours(), { unit: "hour" });
+    }
+
+    return _lightFormatters_js__rspack_import_0/* .lightFormatters.H */.C.H(date, token);
+  },
+
+  // Hour [0-11]
+  K: function (date, token, localize) {
+    const hours = date.getHours() % 12;
+
+    if (token === "Ko") {
+      return localize.ordinalNumber(hours, { unit: "hour" });
+    }
+
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(hours, token.length);
+  },
+
+  // Hour [1-24]
+  k: function (date, token, localize) {
+    let hours = date.getHours();
+    if (hours === 0) hours = 24;
+
+    if (token === "ko") {
+      return localize.ordinalNumber(hours, { unit: "hour" });
+    }
+
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(hours, token.length);
+  },
+
+  // Minute
+  m: function (date, token, localize) {
+    if (token === "mo") {
+      return localize.ordinalNumber(date.getMinutes(), { unit: "minute" });
+    }
+
+    return _lightFormatters_js__rspack_import_0/* .lightFormatters.m */.C.m(date, token);
+  },
+
+  // Second
+  s: function (date, token, localize) {
+    if (token === "so") {
+      return localize.ordinalNumber(date.getSeconds(), { unit: "second" });
+    }
+
+    return _lightFormatters_js__rspack_import_0/* .lightFormatters.s */.C.s(date, token);
+  },
+
+  // Fraction of second
+  S: function (date, token) {
+    return _lightFormatters_js__rspack_import_0/* .lightFormatters.S */.C.S(date, token);
+  },
+
+  // Timezone (ISO-8601. If offset is 0, output is always `'Z'`)
+  X: function (date, token, _localize) {
+    const timezoneOffset = date.getTimezoneOffset();
+
+    if (timezoneOffset === 0) {
+      return "Z";
+    }
+
+    switch (token) {
+      // Hours and optional minutes
+      case "X":
+        return formatTimezoneWithOptionalMinutes(timezoneOffset);
+
+      // Hours, minutes and optional seconds without `:` delimiter
+      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+      // so this token always has the same output as `XX`
+      case "XXXX":
+      case "XX": // Hours and minutes without `:` delimiter
+        return formatTimezone(timezoneOffset);
+
+      // Hours, minutes and optional seconds with `:` delimiter
+      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+      // so this token always has the same output as `XXX`
+      case "XXXXX":
+      case "XXX": // Hours and minutes with `:` delimiter
+      default:
+        return formatTimezone(timezoneOffset, ":");
+    }
+  },
+
+  // Timezone (ISO-8601. If offset is 0, output is `'+00:00'` or equivalent)
+  x: function (date, token, _localize) {
+    const timezoneOffset = date.getTimezoneOffset();
+
+    switch (token) {
+      // Hours and optional minutes
+      case "x":
+        return formatTimezoneWithOptionalMinutes(timezoneOffset);
+
+      // Hours, minutes and optional seconds without `:` delimiter
+      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+      // so this token always has the same output as `xx`
+      case "xxxx":
+      case "xx": // Hours and minutes without `:` delimiter
+        return formatTimezone(timezoneOffset);
+
+      // Hours, minutes and optional seconds with `:` delimiter
+      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+      // so this token always has the same output as `xxx`
+      case "xxxxx":
+      case "xxx": // Hours and minutes with `:` delimiter
+      default:
+        return formatTimezone(timezoneOffset, ":");
+    }
+  },
+
+  // Timezone (GMT)
+  O: function (date, token, _localize) {
+    const timezoneOffset = date.getTimezoneOffset();
+
+    switch (token) {
+      // Short
+      case "O":
+      case "OO":
+      case "OOO":
+        return "GMT" + formatTimezoneShort(timezoneOffset, ":");
+      // Long
+      case "OOOO":
+      default:
+        return "GMT" + formatTimezone(timezoneOffset, ":");
+    }
+  },
+
+  // Timezone (specific non-location)
+  z: function (date, token, _localize) {
+    const timezoneOffset = date.getTimezoneOffset();
+
+    switch (token) {
+      // Short
+      case "z":
+      case "zz":
+      case "zzz":
+        return "GMT" + formatTimezoneShort(timezoneOffset, ":");
+      // Long
+      case "zzzz":
+      default:
+        return "GMT" + formatTimezone(timezoneOffset, ":");
+    }
+  },
+
+  // Seconds timestamp
+  t: function (date, token, _localize) {
+    const timestamp = Math.trunc(+date / 1000);
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(timestamp, token.length);
+  },
+
+  // Milliseconds timestamp
+  T: function (date, token, _localize) {
+    return (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(+date, token.length);
+  },
+};
+
+function formatTimezoneShort(offset, delimiter = "") {
+  const sign = offset > 0 ? "-" : "+";
+  const absOffset = Math.abs(offset);
+  const hours = Math.trunc(absOffset / 60);
+  const minutes = absOffset % 60;
+  if (minutes === 0) {
+    return sign + String(hours);
+  }
+  return sign + String(hours) + delimiter + (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(minutes, 2);
+}
+
+function formatTimezoneWithOptionalMinutes(offset, delimiter) {
+  if (offset % 60 === 0) {
+    const sign = offset > 0 ? "-" : "+";
+    return sign + (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(Math.abs(offset) / 60, 2);
+  }
+  return formatTimezone(offset, delimiter);
+}
+
+function formatTimezone(offset, delimiter = "") {
+  const sign = offset > 0 ? "-" : "+";
+  const absOffset = Math.abs(offset);
+  const hours = (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(Math.trunc(absOffset / 60), 2);
+  const minutes = (0,_addLeadingZeros_js__rspack_import_2/* .addLeadingZeros */.F)(absOffset % 60, 2);
+  return sign + hours + delimiter + minutes;
+}
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/lightFormatters.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  C: () => (lightFormatters)
+});
+/* import */ var _addLeadingZeros_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/addLeadingZeros.js");
+
+
+/*
+ * |     | Unit                           |     | Unit                           |
+ * |-----|--------------------------------|-----|--------------------------------|
+ * |  a  | AM, PM                         |  A* |                                |
+ * |  d  | Day of month                   |  D  |                                |
+ * |  h  | Hour [1-12]                    |  H  | Hour [0-23]                    |
+ * |  m  | Minute                         |  M  | Month                          |
+ * |  s  | Second                         |  S  | Fraction of second             |
+ * |  y  | Year (abs)                     |  Y  |                                |
+ *
+ * Letters marked by * are not implemented but reserved by Unicode standard.
+ */
+
+const lightFormatters = {
+  // Year
+  y(date, token) {
+    // From http://www.unicode.org/reports/tr35/tr35-31/tr35-dates.html#Date_Format_tokens
+    // | Year     |     y | yy |   yyy |  yyyy | yyyyy |
+    // |----------|-------|----|-------|-------|-------|
+    // | AD 1     |     1 | 01 |   001 |  0001 | 00001 |
+    // | AD 12    |    12 | 12 |   012 |  0012 | 00012 |
+    // | AD 123   |   123 | 23 |   123 |  0123 | 00123 |
+    // | AD 1234  |  1234 | 34 |  1234 |  1234 | 01234 |
+    // | AD 12345 | 12345 | 45 | 12345 | 12345 | 12345 |
+
+    const signedYear = date.getFullYear();
+    // Returns 1 for 1 BC (which is year 0 in JavaScript)
+    const year = signedYear > 0 ? signedYear : 1 - signedYear;
+    return (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(token === "yy" ? year % 100 : year, token.length);
+  },
+
+  // Month
+  M(date, token) {
+    const month = date.getMonth();
+    return token === "M" ? String(month + 1) : (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(month + 1, 2);
+  },
+
+  // Day of the month
+  d(date, token) {
+    return (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(date.getDate(), token.length);
+  },
+
+  // AM or PM
+  a(date, token) {
+    const dayPeriodEnumValue = date.getHours() / 12 >= 1 ? "pm" : "am";
+
+    switch (token) {
+      case "a":
+      case "aa":
+        return dayPeriodEnumValue.toUpperCase();
+      case "aaa":
+        return dayPeriodEnumValue;
+      case "aaaaa":
+        return dayPeriodEnumValue[0];
+      case "aaaa":
+      default:
+        return dayPeriodEnumValue === "am" ? "a.m." : "p.m.";
+    }
+  },
+
+  // Hour [1-12]
+  h(date, token) {
+    return (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(date.getHours() % 12 || 12, token.length);
+  },
+
+  // Hour [0-23]
+  H(date, token) {
+    return (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(date.getHours(), token.length);
+  },
+
+  // Minute
+  m(date, token) {
+    return (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(date.getMinutes(), token.length);
+  },
+
+  // Second
+  s(date, token) {
+    return (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(date.getSeconds(), token.length);
+  },
+
+  // Fraction of second
+  S(date, token) {
+    const numberOfDigits = token.length;
+    const milliseconds = date.getMilliseconds();
+    const fractionalSeconds = Math.trunc(
+      milliseconds * Math.pow(10, numberOfDigits - 3),
+    );
+    return (0,_addLeadingZeros_js__rspack_import_0/* .addLeadingZeros */.F)(fractionalSeconds, token.length);
+  },
+};
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/longFormatters.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  m: () => (longFormatters)
+});
+const dateLongFormatter = (pattern, formatLong) => {
+  switch (pattern) {
+    case "P":
+      return formatLong.date({ width: "short" });
+    case "PP":
+      return formatLong.date({ width: "medium" });
+    case "PPP":
+      return formatLong.date({ width: "long" });
+    case "PPPP":
+    default:
+      return formatLong.date({ width: "full" });
   }
 };
 
-var FORCED = INCORRECT_TO_LENGTH || !properErrorOnNonWritableLength();
-
-// `Array.prototype.push` method
-// https://tc39.es/ecma262/#sec-array.prototype.push
-$({ target: 'Array', proto: true, arity: 1, forced: FORCED }, {
-  // eslint-disable-next-line no-unused-vars -- required for `.length`
-  push: function push(item) {
-    var O = toObject(this);
-    var len = lengthOfArrayLike(O);
-    var argCount = arguments.length;
-    doesNotExceedSafeInteger(len + argCount);
-    for (var i = 0; i < argCount; i++) {
-      O[len] = arguments[i];
-      len++;
-    }
-    setArrayLength(O, len);
-    return len;
+const timeLongFormatter = (pattern, formatLong) => {
+  switch (pattern) {
+    case "p":
+      return formatLong.time({ width: "short" });
+    case "pp":
+      return formatLong.time({ width: "medium" });
+    case "ppp":
+      return formatLong.time({ width: "long" });
+    case "pppp":
+    default:
+      return formatLong.time({ width: "full" });
   }
+};
+
+const dateTimeLongFormatter = (pattern, formatLong) => {
+  const matchResult = pattern.match(/(P+)(p+)?/) || [];
+  const datePattern = matchResult[1];
+  const timePattern = matchResult[2];
+
+  if (!timePattern) {
+    return dateLongFormatter(pattern, formatLong);
+  }
+
+  let dateTimeFormat;
+
+  switch (datePattern) {
+    case "P":
+      dateTimeFormat = formatLong.dateTime({ width: "short" });
+      break;
+    case "PP":
+      dateTimeFormat = formatLong.dateTime({ width: "medium" });
+      break;
+    case "PPP":
+      dateTimeFormat = formatLong.dateTime({ width: "long" });
+      break;
+    case "PPPP":
+    default:
+      dateTimeFormat = formatLong.dateTime({ width: "full" });
+      break;
+  }
+
+  return dateTimeFormat
+    .replace("{{date}}", dateLongFormatter(datePattern, formatLong))
+    .replace("{{time}}", timeLongFormatter(timePattern, formatLong));
+};
+
+const longFormatters = {
+  p: timeLongFormatter,
+  P: dateTimeLongFormatter,
+};
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/getTimezoneOffsetInMilliseconds.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  G: () => (getTimezoneOffsetInMilliseconds)
 });
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
 
 
-},
-70279(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-
-var defineBuiltIn = __webpack_require__(59356);
-var uncurryThis = __webpack_require__(89852);
-var toString = __webpack_require__(19419);
-var validateArgumentsLength = __webpack_require__(8888);
-
-var $URLSearchParams = URLSearchParams;
-var URLSearchParamsPrototype = $URLSearchParams.prototype;
-var append = uncurryThis(URLSearchParamsPrototype.append);
-var $delete = uncurryThis(URLSearchParamsPrototype['delete']);
-var forEach = uncurryThis(URLSearchParamsPrototype.forEach);
-var push = uncurryThis([].push);
-var params = new $URLSearchParams('a=1&a=2&b=3');
-
-params['delete']('a', 1);
-// `undefined` case is a Chromium 117 bug
-// https://bugs.chromium.org/p/v8/issues/detail?id=14222
-params['delete']('b', undefined);
-
-if (params + '' !== 'a=2') {
-  defineBuiltIn(URLSearchParamsPrototype, 'delete', function (name /* , value */) {
-    var length = arguments.length;
-    var $value = length < 2 ? undefined : arguments[1];
-    if (length && $value === undefined) return $delete(this, name);
-    var entries = [];
-    forEach(this, function (v, k) { // also validates `this`
-      push(entries, { key: k, value: v });
-    });
-    validateArgumentsLength(length, 1);
-    var key = toString(name);
-    var value = toString($value);
-    var index = 0;
-    var dindex = 0;
-    var found = false;
-    var entriesLength = entries.length;
-    var entry;
-    while (index < entriesLength) {
-      entry = entries[index++];
-      if (found || entry.key === key) {
-        found = true;
-        $delete(this, entry.key);
-      } else dindex++;
-    }
-    while (dindex < entriesLength) {
-      entry = entries[dindex++];
-      if (!(entry.key === key && entry.value === value)) append(this, entry.key, entry.value);
-    }
-  }, { enumerable: true, unsafe: true });
+/**
+ * Google Chrome as of 67.0.3396.87 introduced timezones with offset that includes seconds.
+ * They usually appear for dates that denote time before the timezones were introduced
+ * (e.g. for 'Europe/Prague' timezone the offset is GMT+00:57:44 before 1 October 1891
+ * and GMT+01:00:00 after that date)
+ *
+ * Date#getTimezoneOffset returns the offset in minutes and would return 57 for the example above,
+ * which would lead to incorrect calculations.
+ *
+ * This function returns the timezone offset in milliseconds that takes seconds in account.
+ */
+function getTimezoneOffsetInMilliseconds(date) {
+  const _date = (0,_toDate_js__rspack_import_0/* .toDate */.a)(date);
+  const utcDate = new Date(
+    Date.UTC(
+      _date.getFullYear(),
+      _date.getMonth(),
+      _date.getDate(),
+      _date.getHours(),
+      _date.getMinutes(),
+      _date.getSeconds(),
+      _date.getMilliseconds(),
+    ),
+  );
+  utcDate.setUTCFullYear(_date.getFullYear());
+  return +date - +utcDate;
 }
 
 
 },
-16786(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-
-var defineBuiltIn = __webpack_require__(59356);
-var uncurryThis = __webpack_require__(89852);
-var toString = __webpack_require__(19419);
-var validateArgumentsLength = __webpack_require__(8888);
-
-var $URLSearchParams = URLSearchParams;
-var URLSearchParamsPrototype = $URLSearchParams.prototype;
-var getAll = uncurryThis(URLSearchParamsPrototype.getAll);
-var $has = uncurryThis(URLSearchParamsPrototype.has);
-var params = new $URLSearchParams('a=1');
-
-// `undefined` case is a Chromium 117 bug
-// https://bugs.chromium.org/p/v8/issues/detail?id=14222
-if (params.has('a', 2) || !params.has('a', undefined)) {
-  defineBuiltIn(URLSearchParamsPrototype, 'has', function has(name /* , value */) {
-    var length = arguments.length;
-    var $value = length < 2 ? undefined : arguments[1];
-    if (length && $value === undefined) return $has(this, name);
-    var values = getAll(this, name); // also validates `this`
-    validateArgumentsLength(length, 1);
-    var value = toString($value);
-    var index = 0;
-    while (index < values.length) {
-      if (values[index++] === value) return true;
-    } return false;
-  }, { enumerable: true, unsafe: true });
-}
-
-
-},
-77269(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-
-var DESCRIPTORS = __webpack_require__(15144);
-var uncurryThis = __webpack_require__(89852);
-var defineBuiltInAccessor = __webpack_require__(55390);
-
-var URLSearchParamsPrototype = URLSearchParams.prototype;
-var forEach = uncurryThis(URLSearchParamsPrototype.forEach);
-
-// `URLSearchParams.prototype.size` getter
-// https://github.com/whatwg/url/pull/734
-if (DESCRIPTORS && !('size' in URLSearchParamsPrototype)) {
-  defineBuiltInAccessor(URLSearchParamsPrototype, 'size', {
-    get: function size() {
-      var count = 0;
-      forEach(this, function () { count++; });
-      return count;
-    },
-    configurable: true,
-    enumerable: true
-  });
-}
-
-
-},
-14190(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/normalizeDates.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   x: () => (normalizeDates)
 });
-/* import */ var _constructFrom_js__rspack_import_0 = __webpack_require__(79694);
+/* import */ var _constructFrom_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js");
 
 
 function normalizeDates(context, ...dates) {
@@ -9885,11 +10166,44 @@ function normalizeDates(context, ...dates) {
 
 
 },
-89174(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/protectedTokens.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  Ss: () => (warnOrThrowProtectedError),
+  ef: () => (isProtectedDayOfYearToken),
+  xM: () => (isProtectedWeekYearToken)
+});
+const dayOfYearTokenRE = /^D+$/;
+const weekYearTokenRE = /^Y+$/;
+
+const throwTokens = ["D", "DD", "YY", "YYYY"];
+
+function isProtectedDayOfYearToken(token) {
+  return dayOfYearTokenRE.test(token);
+}
+
+function isProtectedWeekYearToken(token) {
+  return weekYearTokenRE.test(token);
+}
+
+function warnOrThrowProtectedError(token, format, input) {
+  const _message = message(token, format, input);
+  console.warn(_message);
+  if (throwTokens.includes(token)) throw new RangeError(_message);
+}
+
+function message(token, format, input) {
+  const subject = token[0] === "Y" ? "years" : "days of the month";
+  return `Use \`${token.toLowerCase()}\` instead of \`${token}\` (in \`${format}\`) for formatting ${subject} to the input \`${input}\`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md`;
+}
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constants.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   _P: () => (constructFromSymbol),
   my: () => (millisecondsInWeek),
-  s0: () => (millisecondsInHour),
   w4: () => (millisecondsInDay)
 });
 /**
@@ -10111,11 +10425,12 @@ const constructFromSymbol = Symbol.for("constructDateFrom");
 
 
 },
-79694(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   w: () => (constructFrom)
 });
-/* import */ var _constants_js__rspack_import_0 = __webpack_require__(89174);
+/* import */ var _constants_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constants.js");
 
 
 /**
@@ -10169,55 +10484,15 @@ function constructFrom(date, value) {
 
 
 },
-33658(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/differenceInCalendarDays.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
-  m: () => (/* binding */ differenceInCalendarDays)
+  m: () => (differenceInCalendarDays)
 });
-
-// UNUSED EXPORTS: default
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js
-var toDate = __webpack_require__(64494);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/getTimezoneOffsetInMilliseconds.js
-
-
-/**
- * Google Chrome as of 67.0.3396.87 introduced timezones with offset that includes seconds.
- * They usually appear for dates that denote time before the timezones were introduced
- * (e.g. for 'Europe/Prague' timezone the offset is GMT+00:57:44 before 1 October 1891
- * and GMT+01:00:00 after that date)
- *
- * Date#getTimezoneOffset returns the offset in minutes and would return 57 for the example above,
- * which would lead to incorrect calculations.
- *
- * This function returns the timezone offset in milliseconds that takes seconds in account.
- */
-function getTimezoneOffsetInMilliseconds(date) {
-  const _date = (0,toDate/* .toDate */.a)(date);
-  const utcDate = new Date(
-    Date.UTC(
-      _date.getFullYear(),
-      _date.getMonth(),
-      _date.getDate(),
-      _date.getHours(),
-      _date.getMinutes(),
-      _date.getSeconds(),
-      _date.getMilliseconds(),
-    ),
-  );
-  utcDate.setUTCFullYear(_date.getFullYear());
-  return +date - +utcDate;
-}
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/normalizeDates.js
-var normalizeDates = __webpack_require__(14190);
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constants.js
-var constants = __webpack_require__(89174);
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfDay.js
-var startOfDay = __webpack_require__(19630);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/differenceInCalendarDays.js
+/* import */ var _lib_getTimezoneOffsetInMilliseconds_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/getTimezoneOffsetInMilliseconds.js");
+/* import */ var _lib_normalizeDates_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/normalizeDates.js");
+/* import */ var _constants_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constants.js");
+/* import */ var _startOfDay_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfDay.js");
 
 
 
@@ -10259,2297 +10534,43 @@ var startOfDay = __webpack_require__(19630);
  * //=> 1
  */
 function differenceInCalendarDays(laterDate, earlierDate, options) {
-  const [laterDate_, earlierDate_] = (0,normalizeDates/* .normalizeDates */.x)(
+  const [laterDate_, earlierDate_] = (0,_lib_normalizeDates_js__rspack_import_0/* .normalizeDates */.x)(
     options?.in,
     laterDate,
     earlierDate,
   );
 
-  const laterStartOfDay = (0,startOfDay/* .startOfDay */.o)(laterDate_);
-  const earlierStartOfDay = (0,startOfDay/* .startOfDay */.o)(earlierDate_);
+  const laterStartOfDay = (0,_startOfDay_js__rspack_import_1/* .startOfDay */.o)(laterDate_);
+  const earlierStartOfDay = (0,_startOfDay_js__rspack_import_1/* .startOfDay */.o)(earlierDate_);
 
   const laterTimestamp =
-    +laterStartOfDay - getTimezoneOffsetInMilliseconds(laterStartOfDay);
+    +laterStartOfDay - (0,_lib_getTimezoneOffsetInMilliseconds_js__rspack_import_2/* .getTimezoneOffsetInMilliseconds */.G)(laterStartOfDay);
   const earlierTimestamp =
-    +earlierStartOfDay - getTimezoneOffsetInMilliseconds(earlierStartOfDay);
+    +earlierStartOfDay - (0,_lib_getTimezoneOffsetInMilliseconds_js__rspack_import_2/* .getTimezoneOffsetInMilliseconds */.G)(earlierStartOfDay);
 
   // Round the number of days to the nearest integer because the number of
   // milliseconds in a day is not constant (e.g. it's different in the week of
   // the daylight saving time clock shift).
-  return Math.round((laterTimestamp - earlierTimestamp) / constants/* .millisecondsInDay */.w4);
+  return Math.round((laterTimestamp - earlierTimestamp) / _constants_js__rspack_import_3/* .millisecondsInDay */.w4);
 }
 
 // Fallback for modularized imports:
-/* export default */ const date_fns_differenceInCalendarDays = ((/* unused pure expression or super */ null && (differenceInCalendarDays)));
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (differenceInCalendarDays)));
 
 
 },
-8129(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/format.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
-  GP: () => (/* binding */ format_format)
+  GP: () => (format)
 });
-
-// UNUSED EXPORTS: default, longFormatters, formatters, formatDate
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatDistance.js
-const formatDistanceLocale = {
-  lessThanXSeconds: {
-    one: "less than a second",
-    other: "less than {{count}} seconds",
-  },
-
-  xSeconds: {
-    one: "1 second",
-    other: "{{count}} seconds",
-  },
-
-  halfAMinute: "half a minute",
-
-  lessThanXMinutes: {
-    one: "less than a minute",
-    other: "less than {{count}} minutes",
-  },
-
-  xMinutes: {
-    one: "1 minute",
-    other: "{{count}} minutes",
-  },
-
-  aboutXHours: {
-    one: "about 1 hour",
-    other: "about {{count}} hours",
-  },
-
-  xHours: {
-    one: "1 hour",
-    other: "{{count}} hours",
-  },
-
-  xDays: {
-    one: "1 day",
-    other: "{{count}} days",
-  },
-
-  aboutXWeeks: {
-    one: "about 1 week",
-    other: "about {{count}} weeks",
-  },
-
-  xWeeks: {
-    one: "1 week",
-    other: "{{count}} weeks",
-  },
-
-  aboutXMonths: {
-    one: "about 1 month",
-    other: "about {{count}} months",
-  },
-
-  xMonths: {
-    one: "1 month",
-    other: "{{count}} months",
-  },
-
-  aboutXYears: {
-    one: "about 1 year",
-    other: "about {{count}} years",
-  },
-
-  xYears: {
-    one: "1 year",
-    other: "{{count}} years",
-  },
-
-  overXYears: {
-    one: "over 1 year",
-    other: "over {{count}} years",
-  },
-
-  almostXYears: {
-    one: "almost 1 year",
-    other: "almost {{count}} years",
-  },
-};
-
-const formatDistance = (token, count, options) => {
-  let result;
-
-  const tokenValue = formatDistanceLocale[token];
-  if (typeof tokenValue === "string") {
-    result = tokenValue;
-  } else if (count === 1) {
-    result = tokenValue.one;
-  } else {
-    result = tokenValue.other.replace("{{count}}", count.toString());
-  }
-
-  if (options?.addSuffix) {
-    if (options.comparison && options.comparison > 0) {
-      return "in " + result;
-    } else {
-      return result + " ago";
-    }
-  }
-
-  return result;
-};
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildFormatLongFn.js
-function buildFormatLongFn(args) {
-  return (options = {}) => {
-    // TODO: Remove String()
-    const width = options.width ? String(options.width) : args.defaultWidth;
-    const format = args.formats[width] || args.formats[args.defaultWidth];
-    return format;
-  };
-}
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatLong.js
-
-
-const dateFormats = {
-  full: "EEEE, MMMM do, y",
-  long: "MMMM do, y",
-  medium: "MMM d, y",
-  short: "MM/dd/yyyy",
-};
-
-const timeFormats = {
-  full: "h:mm:ss a zzzz",
-  long: "h:mm:ss a z",
-  medium: "h:mm:ss a",
-  short: "h:mm a",
-};
-
-const dateTimeFormats = {
-  full: "{{date}} 'at' {{time}}",
-  long: "{{date}} 'at' {{time}}",
-  medium: "{{date}}, {{time}}",
-  short: "{{date}}, {{time}}",
-};
-
-const formatLong_formatLong = {
-  date: buildFormatLongFn({
-    formats: dateFormats,
-    defaultWidth: "full",
-  }),
-
-  time: buildFormatLongFn({
-    formats: timeFormats,
-    defaultWidth: "full",
-  }),
-
-  dateTime: buildFormatLongFn({
-    formats: dateTimeFormats,
-    defaultWidth: "full",
-  }),
-};
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatRelative.js
-const formatRelativeLocale = {
-  lastWeek: "'last' eeee 'at' p",
-  yesterday: "'yesterday at' p",
-  today: "'today at' p",
-  tomorrow: "'tomorrow at' p",
-  nextWeek: "eeee 'at' p",
-  other: "P",
-};
-
-const formatRelative = (token, _date, _baseDate, _options) =>
-  formatRelativeLocale[token];
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildLocalizeFn.js
-/**
- * The localize function argument callback which allows to convert raw value to
- * the actual type.
- *
- * @param value - The value to convert
- *
- * @returns The converted value
- */
-
-/**
- * The map of localized values for each width.
- */
-
-/**
- * The index type of the locale unit value. It types conversion of units of
- * values that don't start at 0 (i.e. quarters).
- */
-
-/**
- * Converts the unit value to the tuple of values.
- */
-
-/**
- * The tuple of localized era values. The first element represents BC,
- * the second element represents AD.
- */
-
-/**
- * The tuple of localized quarter values. The first element represents Q1.
- */
-
-/**
- * The tuple of localized day values. The first element represents Sunday.
- */
-
-/**
- * The tuple of localized month values. The first element represents January.
- */
-
-function buildLocalizeFn(args) {
-  return (value, options) => {
-    const context = options?.context ? String(options.context) : "standalone";
-
-    let valuesArray;
-    if (context === "formatting" && args.formattingValues) {
-      const defaultWidth = args.defaultFormattingWidth || args.defaultWidth;
-      const width = options?.width ? String(options.width) : defaultWidth;
-
-      valuesArray =
-        args.formattingValues[width] || args.formattingValues[defaultWidth];
-    } else {
-      const defaultWidth = args.defaultWidth;
-      const width = options?.width ? String(options.width) : args.defaultWidth;
-
-      valuesArray = args.values[width] || args.values[defaultWidth];
-    }
-    const index = args.argumentCallback ? args.argumentCallback(value) : value;
-
-    // @ts-expect-error - For some reason TypeScript just don't want to match it, no matter how hard we try. I challenge you to try to remove it!
-    return valuesArray[index];
-  };
-}
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/localize.js
-
-
-const eraValues = {
-  narrow: ["B", "A"],
-  abbreviated: ["BC", "AD"],
-  wide: ["Before Christ", "Anno Domini"],
-};
-
-const quarterValues = {
-  narrow: ["1", "2", "3", "4"],
-  abbreviated: ["Q1", "Q2", "Q3", "Q4"],
-  wide: ["1st quarter", "2nd quarter", "3rd quarter", "4th quarter"],
-};
-
-// Note: in English, the names of days of the week and months are capitalized.
-// If you are making a new locale based on this one, check if the same is true for the language you're working on.
-// Generally, formatted dates should look like they are in the middle of a sentence,
-// e.g. in Spanish language the weekdays and months should be in the lowercase.
-const monthValues = {
-  narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
-  abbreviated: [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ],
-
-  wide: [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ],
-};
-
-const dayValues = {
-  narrow: ["S", "M", "T", "W", "T", "F", "S"],
-  short: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
-  abbreviated: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-  wide: [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ],
-};
-
-const dayPeriodValues = {
-  narrow: {
-    am: "a",
-    pm: "p",
-    midnight: "mi",
-    noon: "n",
-    morning: "morning",
-    afternoon: "afternoon",
-    evening: "evening",
-    night: "night",
-  },
-  abbreviated: {
-    am: "AM",
-    pm: "PM",
-    midnight: "midnight",
-    noon: "noon",
-    morning: "morning",
-    afternoon: "afternoon",
-    evening: "evening",
-    night: "night",
-  },
-  wide: {
-    am: "a.m.",
-    pm: "p.m.",
-    midnight: "midnight",
-    noon: "noon",
-    morning: "morning",
-    afternoon: "afternoon",
-    evening: "evening",
-    night: "night",
-  },
-};
-
-const formattingDayPeriodValues = {
-  narrow: {
-    am: "a",
-    pm: "p",
-    midnight: "mi",
-    noon: "n",
-    morning: "in the morning",
-    afternoon: "in the afternoon",
-    evening: "in the evening",
-    night: "at night",
-  },
-  abbreviated: {
-    am: "AM",
-    pm: "PM",
-    midnight: "midnight",
-    noon: "noon",
-    morning: "in the morning",
-    afternoon: "in the afternoon",
-    evening: "in the evening",
-    night: "at night",
-  },
-  wide: {
-    am: "a.m.",
-    pm: "p.m.",
-    midnight: "midnight",
-    noon: "noon",
-    morning: "in the morning",
-    afternoon: "in the afternoon",
-    evening: "in the evening",
-    night: "at night",
-  },
-};
-
-const ordinalNumber = (dirtyNumber, _options) => {
-  const number = Number(dirtyNumber);
-
-  // If ordinal numbers depend on context, for example,
-  // if they are different for different grammatical genders,
-  // use `options.unit`.
-  //
-  // `unit` can be 'year', 'quarter', 'month', 'week', 'date', 'dayOfYear',
-  // 'day', 'hour', 'minute', 'second'.
-
-  const rem100 = number % 100;
-  if (rem100 > 20 || rem100 < 10) {
-    switch (rem100 % 10) {
-      case 1:
-        return number + "st";
-      case 2:
-        return number + "nd";
-      case 3:
-        return number + "rd";
-    }
-  }
-  return number + "th";
-};
-
-const localize_localize = {
-  ordinalNumber,
-
-  era: buildLocalizeFn({
-    values: eraValues,
-    defaultWidth: "wide",
-  }),
-
-  quarter: buildLocalizeFn({
-    values: quarterValues,
-    defaultWidth: "wide",
-    argumentCallback: (quarter) => quarter - 1,
-  }),
-
-  month: buildLocalizeFn({
-    values: monthValues,
-    defaultWidth: "wide",
-  }),
-
-  day: buildLocalizeFn({
-    values: dayValues,
-    defaultWidth: "wide",
-  }),
-
-  dayPeriod: buildLocalizeFn({
-    values: dayPeriodValues,
-    defaultWidth: "wide",
-    formattingValues: formattingDayPeriodValues,
-    defaultFormattingWidth: "wide",
-  }),
-};
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildMatchFn.js
-function buildMatchFn(args) {
-  return (string, options = {}) => {
-    const width = options.width;
-
-    const matchPattern =
-      (width && args.matchPatterns[width]) ||
-      args.matchPatterns[args.defaultMatchWidth];
-    const matchResult = string.match(matchPattern);
-
-    if (!matchResult) {
-      return null;
-    }
-    const matchedString = matchResult[0];
-
-    const parsePatterns =
-      (width && args.parsePatterns[width]) ||
-      args.parsePatterns[args.defaultParseWidth];
-
-    const key = Array.isArray(parsePatterns)
-      ? findIndex(parsePatterns, (pattern) => pattern.test(matchedString))
-      : // [TODO] -- I challenge you to fix the type
-        findKey(parsePatterns, (pattern) => pattern.test(matchedString));
-
-    let value;
-
-    value = args.valueCallback ? args.valueCallback(key) : key;
-    value = options.valueCallback
-      ? // [TODO] -- I challenge you to fix the type
-        options.valueCallback(value)
-      : value;
-
-    const rest = string.slice(matchedString.length);
-
-    return { value, rest };
-  };
-}
-
-function findKey(object, predicate) {
-  for (const key in object) {
-    if (
-      Object.prototype.hasOwnProperty.call(object, key) &&
-      predicate(object[key])
-    ) {
-      return key;
-    }
-  }
-  return undefined;
-}
-
-function findIndex(array, predicate) {
-  for (let key = 0; key < array.length; key++) {
-    if (predicate(array[key])) {
-      return key;
-    }
-  }
-  return undefined;
-}
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildMatchPatternFn.js
-function buildMatchPatternFn(args) {
-  return (string, options = {}) => {
-    const matchResult = string.match(args.matchPattern);
-    if (!matchResult) return null;
-    const matchedString = matchResult[0];
-
-    const parseResult = string.match(args.parsePattern);
-    if (!parseResult) return null;
-    let value = args.valueCallback
-      ? args.valueCallback(parseResult[0])
-      : parseResult[0];
-
-    // [TODO] I challenge you to fix the type
-    value = options.valueCallback ? options.valueCallback(value) : value;
-
-    const rest = string.slice(matchedString.length);
-
-    return { value, rest };
-  };
-}
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/match.js
-
-
-
-const matchOrdinalNumberPattern = /^(\d+)(th|st|nd|rd)?/i;
-const parseOrdinalNumberPattern = /\d+/i;
-
-const matchEraPatterns = {
-  narrow: /^(b|a)/i,
-  abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
-  wide: /^(before christ|before common era|anno domini|common era)/i,
-};
-const parseEraPatterns = {
-  any: [/^b/i, /^(a|c)/i],
-};
-
-const matchQuarterPatterns = {
-  narrow: /^[1234]/i,
-  abbreviated: /^q[1234]/i,
-  wide: /^[1234](th|st|nd|rd)? quarter/i,
-};
-const parseQuarterPatterns = {
-  any: [/1/i, /2/i, /3/i, /4/i],
-};
-
-const matchMonthPatterns = {
-  narrow: /^[jfmasond]/i,
-  abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
-  wide: /^(january|february|march|april|may|june|july|august|september|october|november|december)/i,
-};
-const parseMonthPatterns = {
-  narrow: [
-    /^j/i,
-    /^f/i,
-    /^m/i,
-    /^a/i,
-    /^m/i,
-    /^j/i,
-    /^j/i,
-    /^a/i,
-    /^s/i,
-    /^o/i,
-    /^n/i,
-    /^d/i,
-  ],
-
-  any: [
-    /^ja/i,
-    /^f/i,
-    /^mar/i,
-    /^ap/i,
-    /^may/i,
-    /^jun/i,
-    /^jul/i,
-    /^au/i,
-    /^s/i,
-    /^o/i,
-    /^n/i,
-    /^d/i,
-  ],
-};
-
-const matchDayPatterns = {
-  narrow: /^[smtwf]/i,
-  short: /^(su|mo|tu|we|th|fr|sa)/i,
-  abbreviated: /^(sun|mon|tue|wed|thu|fri|sat)/i,
-  wide: /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i,
-};
-const parseDayPatterns = {
-  narrow: [/^s/i, /^m/i, /^t/i, /^w/i, /^t/i, /^f/i, /^s/i],
-  any: [/^su/i, /^m/i, /^tu/i, /^w/i, /^th/i, /^f/i, /^sa/i],
-};
-
-const matchDayPeriodPatterns = {
-  narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
-  any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i,
-};
-const parseDayPeriodPatterns = {
-  any: {
-    am: /^a/i,
-    pm: /^p/i,
-    midnight: /^mi/i,
-    noon: /^no/i,
-    morning: /morning/i,
-    afternoon: /afternoon/i,
-    evening: /evening/i,
-    night: /night/i,
-  },
-};
-
-const match = {
-  ordinalNumber: buildMatchPatternFn({
-    matchPattern: matchOrdinalNumberPattern,
-    parsePattern: parseOrdinalNumberPattern,
-    valueCallback: (value) => parseInt(value, 10),
-  }),
-
-  era: buildMatchFn({
-    matchPatterns: matchEraPatterns,
-    defaultMatchWidth: "wide",
-    parsePatterns: parseEraPatterns,
-    defaultParseWidth: "any",
-  }),
-
-  quarter: buildMatchFn({
-    matchPatterns: matchQuarterPatterns,
-    defaultMatchWidth: "wide",
-    parsePatterns: parseQuarterPatterns,
-    defaultParseWidth: "any",
-    valueCallback: (index) => index + 1,
-  }),
-
-  month: buildMatchFn({
-    matchPatterns: matchMonthPatterns,
-    defaultMatchWidth: "wide",
-    parsePatterns: parseMonthPatterns,
-    defaultParseWidth: "any",
-  }),
-
-  day: buildMatchFn({
-    matchPatterns: matchDayPatterns,
-    defaultMatchWidth: "wide",
-    parsePatterns: parseDayPatterns,
-    defaultParseWidth: "any",
-  }),
-
-  dayPeriod: buildMatchFn({
-    matchPatterns: matchDayPeriodPatterns,
-    defaultMatchWidth: "any",
-    parsePatterns: parseDayPeriodPatterns,
-    defaultParseWidth: "any",
-  }),
-};
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US.js
-
-
-
-
-
-
-/**
- * @category Locales
- * @summary English locale (United States).
- * @language English
- * @iso-639-2 eng
- * @author Sasha Koss [@kossnocorp](https://github.com/kossnocorp)
- * @author Lesha Koss [@leshakoss](https://github.com/leshakoss)
- */
-const enUS = {
-  code: "en-US",
-  formatDistance: formatDistance,
-  formatLong: formatLong_formatLong,
-  formatRelative: formatRelative,
-  localize: localize_localize,
-  match: match,
-  options: {
-    weekStartsOn: 0 /* Sunday */,
-    firstWeekContainsDate: 1,
-  },
-};
-
-// Fallback for modularized imports:
-/* export default */ const en_US = ((/* unused pure expression or super */ null && (enUS)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/defaultOptions.js
-let defaultOptions_defaultOptions = {};
-
-function getDefaultOptions() {
-  return defaultOptions_defaultOptions;
-}
-
-function setDefaultOptions(newOptions) {
-  defaultOptions_defaultOptions = newOptions;
-}
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/differenceInCalendarDays.js + 1 modules
-var differenceInCalendarDays = __webpack_require__(33658);
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js
-var toDate = __webpack_require__(64494);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfYear.js
-
-
-/**
- * The {@link startOfYear} function options.
- */
-
-/**
- * @name startOfYear
- * @category Year Helpers
- * @summary Return the start of a year for the given date.
- *
- * @description
- * Return the start of a year for the given date.
- * The result will be in the local timezone.
- *
- * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
- * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
- *
- * @param date - The original date
- * @param options - The options
- *
- * @returns The start of a year
- *
- * @example
- * // The start of a year for 2 September 2014 11:55:00:
- * const result = startOfYear(new Date(2014, 8, 2, 11, 55, 00))
- * //=> Wed Jan 01 2014 00:00:00
- */
-function startOfYear(date, options) {
-  const date_ = (0,toDate/* .toDate */.a)(date, options?.in);
-  date_.setFullYear(date_.getFullYear(), 0, 1);
-  date_.setHours(0, 0, 0, 0);
-  return date_;
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_startOfYear = ((/* unused pure expression or super */ null && (startOfYear)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getDayOfYear.js
-
-
-
-
-/**
- * The {@link getDayOfYear} function options.
- */
-
-/**
- * @name getDayOfYear
- * @category Day Helpers
- * @summary Get the day of the year of the given date.
- *
- * @description
- * Get the day of the year of the given date.
- *
- * @param date - The given date
- * @param options - The options
- *
- * @returns The day of year
- *
- * @example
- * // Which day of the year is 2 July 2014?
- * const result = getDayOfYear(new Date(2014, 6, 2))
- * //=> 183
- */
-function getDayOfYear(date, options) {
-  const _date = (0,toDate/* .toDate */.a)(date, options?.in);
-  const diff = (0,differenceInCalendarDays/* .differenceInCalendarDays */.m)(_date, startOfYear(_date));
-  const dayOfYear = diff + 1;
-  return dayOfYear;
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_getDayOfYear = ((/* unused pure expression or super */ null && (getDayOfYear)));
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constants.js
-var constants = __webpack_require__(89174);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeek.js
-
-
-
-/**
- * The {@link startOfWeek} function options.
- */
-
-/**
- * @name startOfWeek
- * @category Week Helpers
- * @summary Return the start of a week for the given date.
- *
- * @description
- * Return the start of a week for the given date.
- * The result will be in the local timezone.
- *
- * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
- * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
- *
- * @param date - The original date
- * @param options - An object with options
- *
- * @returns The start of a week
- *
- * @example
- * // The start of a week for 2 September 2014 11:55:00:
- * const result = startOfWeek(new Date(2014, 8, 2, 11, 55, 0))
- * //=> Sun Aug 31 2014 00:00:00
- *
- * @example
- * // If the week starts on Monday, the start of the week for 2 September 2014 11:55:00:
- * const result = startOfWeek(new Date(2014, 8, 2, 11, 55, 0), { weekStartsOn: 1 })
- * //=> Mon Sep 01 2014 00:00:00
- */
-function startOfWeek(date, options) {
-  const defaultOptions = getDefaultOptions();
-  const weekStartsOn =
-    options?.weekStartsOn ??
-    options?.locale?.options?.weekStartsOn ??
-    defaultOptions.weekStartsOn ??
-    defaultOptions.locale?.options?.weekStartsOn ??
-    0;
-
-  const _date = (0,toDate/* .toDate */.a)(date, options?.in);
-  const day = _date.getDay();
-  const diff = (day < weekStartsOn ? 7 : 0) + day - weekStartsOn;
-
-  _date.setDate(_date.getDate() - diff);
-  _date.setHours(0, 0, 0, 0);
-  return _date;
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_startOfWeek = ((/* unused pure expression or super */ null && (startOfWeek)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeek.js
-
-
-/**
- * The {@link startOfISOWeek} function options.
- */
-
-/**
- * @name startOfISOWeek
- * @category ISO Week Helpers
- * @summary Return the start of an ISO week for the given date.
- *
- * @description
- * Return the start of an ISO week for the given date.
- * The result will be in the local timezone.
- *
- * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
- *
- * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
- * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
- *
- * @param date - The original date
- * @param options - An object with options
- *
- * @returns The start of an ISO week
- *
- * @example
- * // The start of an ISO week for 2 September 2014 11:55:00:
- * const result = startOfISOWeek(new Date(2014, 8, 2, 11, 55, 0))
- * //=> Mon Sep 01 2014 00:00:00
- */
-function startOfISOWeek(date, options) {
-  return startOfWeek(date, { ...options, weekStartsOn: 1 });
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_startOfISOWeek = ((/* unused pure expression or super */ null && (startOfISOWeek)));
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js
-var constructFrom = __webpack_require__(79694);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getISOWeekYear.js
-
-
-
-
-/**
- * The {@link getISOWeekYear} function options.
- */
-
-/**
- * @name getISOWeekYear
- * @category ISO Week-Numbering Year Helpers
- * @summary Get the ISO week-numbering year of the given date.
- *
- * @description
- * Get the ISO week-numbering year of the given date,
- * which always starts 3 days before the year's first Thursday.
- *
- * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
- *
- * @param date - The given date
- *
- * @returns The ISO week-numbering year
- *
- * @example
- * // Which ISO-week numbering year is 2 January 2005?
- * const result = getISOWeekYear(new Date(2005, 0, 2))
- * //=> 2004
- */
-function getISOWeekYear(date, options) {
-  const _date = (0,toDate/* .toDate */.a)(date, options?.in);
-  const year = _date.getFullYear();
-
-  const fourthOfJanuaryOfNextYear = (0,constructFrom/* .constructFrom */.w)(_date, 0);
-  fourthOfJanuaryOfNextYear.setFullYear(year + 1, 0, 4);
-  fourthOfJanuaryOfNextYear.setHours(0, 0, 0, 0);
-  const startOfNextYear = startOfISOWeek(fourthOfJanuaryOfNextYear);
-
-  const fourthOfJanuaryOfThisYear = (0,constructFrom/* .constructFrom */.w)(_date, 0);
-  fourthOfJanuaryOfThisYear.setFullYear(year, 0, 4);
-  fourthOfJanuaryOfThisYear.setHours(0, 0, 0, 0);
-  const startOfThisYear = startOfISOWeek(fourthOfJanuaryOfThisYear);
-
-  if (_date.getTime() >= startOfNextYear.getTime()) {
-    return year + 1;
-  } else if (_date.getTime() >= startOfThisYear.getTime()) {
-    return year;
-  } else {
-    return year - 1;
-  }
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_getISOWeekYear = ((/* unused pure expression or super */ null && (getISOWeekYear)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeekYear.js
-
-
-
-
-/**
- * The {@link startOfISOWeekYear} function options.
- */
-
-/**
- * @name startOfISOWeekYear
- * @category ISO Week-Numbering Year Helpers
- * @summary Return the start of an ISO week-numbering year for the given date.
- *
- * @description
- * Return the start of an ISO week-numbering year,
- * which always starts 3 days before the year's first Thursday.
- * The result will be in the local timezone.
- *
- * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
- *
- * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
- * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
- *
- * @param date - The original date
- * @param options - An object with options
- *
- * @returns The start of an ISO week-numbering year
- *
- * @example
- * // The start of an ISO week-numbering year for 2 July 2005:
- * const result = startOfISOWeekYear(new Date(2005, 6, 2))
- * //=> Mon Jan 03 2005 00:00:00
- */
-function startOfISOWeekYear(date, options) {
-  const year = getISOWeekYear(date, options);
-  const fourthOfJanuary = (0,constructFrom/* .constructFrom */.w)(options?.in || date, 0);
-  fourthOfJanuary.setFullYear(year, 0, 4);
-  fourthOfJanuary.setHours(0, 0, 0, 0);
-  return startOfISOWeek(fourthOfJanuary);
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_startOfISOWeekYear = ((/* unused pure expression or super */ null && (startOfISOWeekYear)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getISOWeek.js
-
-
-
-
-
-/**
- * The {@link getISOWeek} function options.
- */
-
-/**
- * @name getISOWeek
- * @category ISO Week Helpers
- * @summary Get the ISO week of the given date.
- *
- * @description
- * Get the ISO week of the given date.
- *
- * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
- *
- * @param date - The given date
- * @param options - The options
- *
- * @returns The ISO week
- *
- * @example
- * // Which week of the ISO-week numbering year is 2 January 2005?
- * const result = getISOWeek(new Date(2005, 0, 2))
- * //=> 53
- */
-function getISOWeek(date, options) {
-  const _date = (0,toDate/* .toDate */.a)(date, options?.in);
-  const diff = +startOfISOWeek(_date) - +startOfISOWeekYear(_date);
-
-  // Round the number of weeks to the nearest integer because the number of
-  // milliseconds in a week is not constant (e.g. it's different in the week of
-  // the daylight saving time clock shift).
-  return Math.round(diff / constants/* .millisecondsInWeek */.my) + 1;
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_getISOWeek = ((/* unused pure expression or super */ null && (getISOWeek)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getWeekYear.js
-
-
-
-
-
-/**
- * The {@link getWeekYear} function options.
- */
-
-/**
- * @name getWeekYear
- * @category Week-Numbering Year Helpers
- * @summary Get the local week-numbering year of the given date.
- *
- * @description
- * Get the local week-numbering year of the given date.
- * The exact calculation depends on the values of
- * `options.weekStartsOn` (which is the index of the first day of the week)
- * and `options.firstWeekContainsDate` (which is the day of January, which is always in
- * the first week of the week-numbering year)
- *
- * Week numbering: https://en.wikipedia.org/wiki/Week#The_ISO_week_date_system
- *
- * @param date - The given date
- * @param options - An object with options.
- *
- * @returns The local week-numbering year
- *
- * @example
- * // Which week numbering year is 26 December 2004 with the default settings?
- * const result = getWeekYear(new Date(2004, 11, 26))
- * //=> 2005
- *
- * @example
- * // Which week numbering year is 26 December 2004 if week starts on Saturday?
- * const result = getWeekYear(new Date(2004, 11, 26), { weekStartsOn: 6 })
- * //=> 2004
- *
- * @example
- * // Which week numbering year is 26 December 2004 if the first week contains 4 January?
- * const result = getWeekYear(new Date(2004, 11, 26), { firstWeekContainsDate: 4 })
- * //=> 2004
- */
-function getWeekYear(date, options) {
-  const _date = (0,toDate/* .toDate */.a)(date, options?.in);
-  const year = _date.getFullYear();
-
-  const defaultOptions = getDefaultOptions();
-  const firstWeekContainsDate =
-    options?.firstWeekContainsDate ??
-    options?.locale?.options?.firstWeekContainsDate ??
-    defaultOptions.firstWeekContainsDate ??
-    defaultOptions.locale?.options?.firstWeekContainsDate ??
-    1;
-
-  const firstWeekOfNextYear = (0,constructFrom/* .constructFrom */.w)(options?.in || date, 0);
-  firstWeekOfNextYear.setFullYear(year + 1, 0, firstWeekContainsDate);
-  firstWeekOfNextYear.setHours(0, 0, 0, 0);
-  const startOfNextYear = startOfWeek(firstWeekOfNextYear, options);
-
-  const firstWeekOfThisYear = (0,constructFrom/* .constructFrom */.w)(options?.in || date, 0);
-  firstWeekOfThisYear.setFullYear(year, 0, firstWeekContainsDate);
-  firstWeekOfThisYear.setHours(0, 0, 0, 0);
-  const startOfThisYear = startOfWeek(firstWeekOfThisYear, options);
-
-  if (+_date >= +startOfNextYear) {
-    return year + 1;
-  } else if (+_date >= +startOfThisYear) {
-    return year;
-  } else {
-    return year - 1;
-  }
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_getWeekYear = ((/* unused pure expression or super */ null && (getWeekYear)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeekYear.js
-
-
-
-
-
-/**
- * The {@link startOfWeekYear} function options.
- */
-
-/**
- * @name startOfWeekYear
- * @category Week-Numbering Year Helpers
- * @summary Return the start of a local week-numbering year for the given date.
- *
- * @description
- * Return the start of a local week-numbering year.
- * The exact calculation depends on the values of
- * `options.weekStartsOn` (which is the index of the first day of the week)
- * and `options.firstWeekContainsDate` (which is the day of January, which is always in
- * the first week of the week-numbering year)
- *
- * Week numbering: https://en.wikipedia.org/wiki/Week#The_ISO_week_date_system
- *
- * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
- * @typeParam ResultDate - The result `Date` type.
- *
- * @param date - The original date
- * @param options - An object with options
- *
- * @returns The start of a week-numbering year
- *
- * @example
- * // The start of an a week-numbering year for 2 July 2005 with default settings:
- * const result = startOfWeekYear(new Date(2005, 6, 2))
- * //=> Sun Dec 26 2004 00:00:00
- *
- * @example
- * // The start of a week-numbering year for 2 July 2005
- * // if Monday is the first day of week
- * // and 4 January is always in the first week of the year:
- * const result = startOfWeekYear(new Date(2005, 6, 2), {
- *   weekStartsOn: 1,
- *   firstWeekContainsDate: 4
- * })
- * //=> Mon Jan 03 2005 00:00:00
- */
-function startOfWeekYear(date, options) {
-  const defaultOptions = getDefaultOptions();
-  const firstWeekContainsDate =
-    options?.firstWeekContainsDate ??
-    options?.locale?.options?.firstWeekContainsDate ??
-    defaultOptions.firstWeekContainsDate ??
-    defaultOptions.locale?.options?.firstWeekContainsDate ??
-    1;
-
-  const year = getWeekYear(date, options);
-  const firstWeek = (0,constructFrom/* .constructFrom */.w)(options?.in || date, 0);
-  firstWeek.setFullYear(year, 0, firstWeekContainsDate);
-  firstWeek.setHours(0, 0, 0, 0);
-  const _date = startOfWeek(firstWeek, options);
-  return _date;
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_startOfWeekYear = ((/* unused pure expression or super */ null && (startOfWeekYear)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getWeek.js
-
-
-
-
-
-/**
- * The {@link getWeek} function options.
- */
-
-/**
- * @name getWeek
- * @category Week Helpers
- * @summary Get the local week index of the given date.
- *
- * @description
- * Get the local week index of the given date.
- * The exact calculation depends on the values of
- * `options.weekStartsOn` (which is the index of the first day of the week)
- * and `options.firstWeekContainsDate` (which is the day of January, which is always in
- * the first week of the week-numbering year)
- *
- * Week numbering: https://en.wikipedia.org/wiki/Week#The_ISO_week_date_system
- *
- * @param date - The given date
- * @param options - An object with options
- *
- * @returns The week
- *
- * @example
- * // Which week of the local week numbering year is 2 January 2005 with default options?
- * const result = getWeek(new Date(2005, 0, 2))
- * //=> 2
- *
- * @example
- * // Which week of the local week numbering year is 2 January 2005,
- * // if Monday is the first day of the week,
- * // and the first week of the year always contains 4 January?
- * const result = getWeek(new Date(2005, 0, 2), {
- *   weekStartsOn: 1,
- *   firstWeekContainsDate: 4
- * })
- * //=> 53
- */
-function getWeek(date, options) {
-  const _date = (0,toDate/* .toDate */.a)(date, options?.in);
-  const diff = +startOfWeek(_date, options) - +startOfWeekYear(_date, options);
-
-  // Round the number of weeks to the nearest integer because the number of
-  // milliseconds in a week is not constant (e.g. it's different in the week of
-  // the daylight saving time clock shift).
-  return Math.round(diff / constants/* .millisecondsInWeek */.my) + 1;
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_getWeek = ((/* unused pure expression or super */ null && (getWeek)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/addLeadingZeros.js
-function addLeadingZeros(number, targetLength) {
-  const sign = number < 0 ? "-" : "";
-  const output = Math.abs(number).toString().padStart(targetLength, "0");
-  return sign + output;
-}
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/lightFormatters.js
-
-
-/*
- * |     | Unit                           |     | Unit                           |
- * |-----|--------------------------------|-----|--------------------------------|
- * |  a  | AM, PM                         |  A* |                                |
- * |  d  | Day of month                   |  D  |                                |
- * |  h  | Hour [1-12]                    |  H  | Hour [0-23]                    |
- * |  m  | Minute                         |  M  | Month                          |
- * |  s  | Second                         |  S  | Fraction of second             |
- * |  y  | Year (abs)                     |  Y  |                                |
- *
- * Letters marked by * are not implemented but reserved by Unicode standard.
- */
-
-const lightFormatters = {
-  // Year
-  y(date, token) {
-    // From http://www.unicode.org/reports/tr35/tr35-31/tr35-dates.html#Date_Format_tokens
-    // | Year     |     y | yy |   yyy |  yyyy | yyyyy |
-    // |----------|-------|----|-------|-------|-------|
-    // | AD 1     |     1 | 01 |   001 |  0001 | 00001 |
-    // | AD 12    |    12 | 12 |   012 |  0012 | 00012 |
-    // | AD 123   |   123 | 23 |   123 |  0123 | 00123 |
-    // | AD 1234  |  1234 | 34 |  1234 |  1234 | 01234 |
-    // | AD 12345 | 12345 | 45 | 12345 | 12345 | 12345 |
-
-    const signedYear = date.getFullYear();
-    // Returns 1 for 1 BC (which is year 0 in JavaScript)
-    const year = signedYear > 0 ? signedYear : 1 - signedYear;
-    return addLeadingZeros(token === "yy" ? year % 100 : year, token.length);
-  },
-
-  // Month
-  M(date, token) {
-    const month = date.getMonth();
-    return token === "M" ? String(month + 1) : addLeadingZeros(month + 1, 2);
-  },
-
-  // Day of the month
-  d(date, token) {
-    return addLeadingZeros(date.getDate(), token.length);
-  },
-
-  // AM or PM
-  a(date, token) {
-    const dayPeriodEnumValue = date.getHours() / 12 >= 1 ? "pm" : "am";
-
-    switch (token) {
-      case "a":
-      case "aa":
-        return dayPeriodEnumValue.toUpperCase();
-      case "aaa":
-        return dayPeriodEnumValue;
-      case "aaaaa":
-        return dayPeriodEnumValue[0];
-      case "aaaa":
-      default:
-        return dayPeriodEnumValue === "am" ? "a.m." : "p.m.";
-    }
-  },
-
-  // Hour [1-12]
-  h(date, token) {
-    return addLeadingZeros(date.getHours() % 12 || 12, token.length);
-  },
-
-  // Hour [0-23]
-  H(date, token) {
-    return addLeadingZeros(date.getHours(), token.length);
-  },
-
-  // Minute
-  m(date, token) {
-    return addLeadingZeros(date.getMinutes(), token.length);
-  },
-
-  // Second
-  s(date, token) {
-    return addLeadingZeros(date.getSeconds(), token.length);
-  },
-
-  // Fraction of second
-  S(date, token) {
-    const numberOfDigits = token.length;
-    const milliseconds = date.getMilliseconds();
-    const fractionalSeconds = Math.trunc(
-      milliseconds * Math.pow(10, numberOfDigits - 3),
-    );
-    return addLeadingZeros(fractionalSeconds, token.length);
-  },
-};
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/formatters.js
-
-
-
-
-
-
-
-
-
-const dayPeriodEnum = {
-  am: "am",
-  pm: "pm",
-  midnight: "midnight",
-  noon: "noon",
-  morning: "morning",
-  afternoon: "afternoon",
-  evening: "evening",
-  night: "night",
-};
-
-/*
- * |     | Unit                           |     | Unit                           |
- * |-----|--------------------------------|-----|--------------------------------|
- * |  a  | AM, PM                         |  A* | Milliseconds in day            |
- * |  b  | AM, PM, noon, midnight         |  B  | Flexible day period            |
- * |  c  | Stand-alone local day of week  |  C* | Localized hour w/ day period   |
- * |  d  | Day of month                   |  D  | Day of year                    |
- * |  e  | Local day of week              |  E  | Day of week                    |
- * |  f  |                                |  F* | Day of week in month           |
- * |  g* | Modified Julian day            |  G  | Era                            |
- * |  h  | Hour [1-12]                    |  H  | Hour [0-23]                    |
- * |  i! | ISO day of week                |  I! | ISO week of year               |
- * |  j* | Localized hour w/ day period   |  J* | Localized hour w/o day period  |
- * |  k  | Hour [1-24]                    |  K  | Hour [0-11]                    |
- * |  l* | (deprecated)                   |  L  | Stand-alone month              |
- * |  m  | Minute                         |  M  | Month                          |
- * |  n  |                                |  N  |                                |
- * |  o! | Ordinal number modifier        |  O  | Timezone (GMT)                 |
- * |  p! | Long localized time            |  P! | Long localized date            |
- * |  q  | Stand-alone quarter            |  Q  | Quarter                        |
- * |  r* | Related Gregorian year         |  R! | ISO week-numbering year        |
- * |  s  | Second                         |  S  | Fraction of second             |
- * |  t! | Seconds timestamp              |  T! | Milliseconds timestamp         |
- * |  u  | Extended year                  |  U* | Cyclic year                    |
- * |  v* | Timezone (generic non-locat.)  |  V* | Timezone (location)            |
- * |  w  | Local week of year             |  W* | Week of month                  |
- * |  x  | Timezone (ISO-8601 w/o Z)      |  X  | Timezone (ISO-8601)            |
- * |  y  | Year (abs)                     |  Y  | Local week-numbering year      |
- * |  z  | Timezone (specific non-locat.) |  Z* | Timezone (aliases)             |
- *
- * Letters marked by * are not implemented but reserved by Unicode standard.
- *
- * Letters marked by ! are non-standard, but implemented by date-fns:
- * - `o` modifies the previous token to turn it into an ordinal (see `format` docs)
- * - `i` is ISO day of week. For `i` and `ii` is returns numeric ISO week days,
- *   i.e. 7 for Sunday, 1 for Monday, etc.
- * - `I` is ISO week of year, as opposed to `w` which is local week of year.
- * - `R` is ISO week-numbering year, as opposed to `Y` which is local week-numbering year.
- *   `R` is supposed to be used in conjunction with `I` and `i`
- *   for universal ISO week-numbering date, whereas
- *   `Y` is supposed to be used in conjunction with `w` and `e`
- *   for week-numbering date specific to the locale.
- * - `P` is long localized date format
- * - `p` is long localized time format
- */
-
-const formatters = {
-  // Era
-  G: function (date, token, localize) {
-    const era = date.getFullYear() > 0 ? 1 : 0;
-    switch (token) {
-      // AD, BC
-      case "G":
-      case "GG":
-      case "GGG":
-        return localize.era(era, { width: "abbreviated" });
-      // A, B
-      case "GGGGG":
-        return localize.era(era, { width: "narrow" });
-      // Anno Domini, Before Christ
-      case "GGGG":
-      default:
-        return localize.era(era, { width: "wide" });
-    }
-  },
-
-  // Year
-  y: function (date, token, localize) {
-    // Ordinal number
-    if (token === "yo") {
-      const signedYear = date.getFullYear();
-      // Returns 1 for 1 BC (which is year 0 in JavaScript)
-      const year = signedYear > 0 ? signedYear : 1 - signedYear;
-      return localize.ordinalNumber(year, { unit: "year" });
-    }
-
-    return lightFormatters.y(date, token);
-  },
-
-  // Local week-numbering year
-  Y: function (date, token, localize, options) {
-    const signedWeekYear = getWeekYear(date, options);
-    // Returns 1 for 1 BC (which is year 0 in JavaScript)
-    const weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
-
-    // Two digit year
-    if (token === "YY") {
-      const twoDigitYear = weekYear % 100;
-      return addLeadingZeros(twoDigitYear, 2);
-    }
-
-    // Ordinal number
-    if (token === "Yo") {
-      return localize.ordinalNumber(weekYear, { unit: "year" });
-    }
-
-    // Padding
-    return addLeadingZeros(weekYear, token.length);
-  },
-
-  // ISO week-numbering year
-  R: function (date, token) {
-    const isoWeekYear = getISOWeekYear(date);
-
-    // Padding
-    return addLeadingZeros(isoWeekYear, token.length);
-  },
-
-  // Extended year. This is a single number designating the year of this calendar system.
-  // The main difference between `y` and `u` localizers are B.C. years:
-  // | Year | `y` | `u` |
-  // |------|-----|-----|
-  // | AC 1 |   1 |   1 |
-  // | BC 1 |   1 |   0 |
-  // | BC 2 |   2 |  -1 |
-  // Also `yy` always returns the last two digits of a year,
-  // while `uu` pads single digit years to 2 characters and returns other years unchanged.
-  u: function (date, token) {
-    const year = date.getFullYear();
-    return addLeadingZeros(year, token.length);
-  },
-
-  // Quarter
-  Q: function (date, token, localize) {
-    const quarter = Math.ceil((date.getMonth() + 1) / 3);
-    switch (token) {
-      // 1, 2, 3, 4
-      case "Q":
-        return String(quarter);
-      // 01, 02, 03, 04
-      case "QQ":
-        return addLeadingZeros(quarter, 2);
-      // 1st, 2nd, 3rd, 4th
-      case "Qo":
-        return localize.ordinalNumber(quarter, { unit: "quarter" });
-      // Q1, Q2, Q3, Q4
-      case "QQQ":
-        return localize.quarter(quarter, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      // 1, 2, 3, 4 (narrow quarter; could be not numerical)
-      case "QQQQQ":
-        return localize.quarter(quarter, {
-          width: "narrow",
-          context: "formatting",
-        });
-      // 1st quarter, 2nd quarter, ...
-      case "QQQQ":
-      default:
-        return localize.quarter(quarter, {
-          width: "wide",
-          context: "formatting",
-        });
-    }
-  },
-
-  // Stand-alone quarter
-  q: function (date, token, localize) {
-    const quarter = Math.ceil((date.getMonth() + 1) / 3);
-    switch (token) {
-      // 1, 2, 3, 4
-      case "q":
-        return String(quarter);
-      // 01, 02, 03, 04
-      case "qq":
-        return addLeadingZeros(quarter, 2);
-      // 1st, 2nd, 3rd, 4th
-      case "qo":
-        return localize.ordinalNumber(quarter, { unit: "quarter" });
-      // Q1, Q2, Q3, Q4
-      case "qqq":
-        return localize.quarter(quarter, {
-          width: "abbreviated",
-          context: "standalone",
-        });
-      // 1, 2, 3, 4 (narrow quarter; could be not numerical)
-      case "qqqqq":
-        return localize.quarter(quarter, {
-          width: "narrow",
-          context: "standalone",
-        });
-      // 1st quarter, 2nd quarter, ...
-      case "qqqq":
-      default:
-        return localize.quarter(quarter, {
-          width: "wide",
-          context: "standalone",
-        });
-    }
-  },
-
-  // Month
-  M: function (date, token, localize) {
-    const month = date.getMonth();
-    switch (token) {
-      case "M":
-      case "MM":
-        return lightFormatters.M(date, token);
-      // 1st, 2nd, ..., 12th
-      case "Mo":
-        return localize.ordinalNumber(month + 1, { unit: "month" });
-      // Jan, Feb, ..., Dec
-      case "MMM":
-        return localize.month(month, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      // J, F, ..., D
-      case "MMMMM":
-        return localize.month(month, {
-          width: "narrow",
-          context: "formatting",
-        });
-      // January, February, ..., December
-      case "MMMM":
-      default:
-        return localize.month(month, { width: "wide", context: "formatting" });
-    }
-  },
-
-  // Stand-alone month
-  L: function (date, token, localize) {
-    const month = date.getMonth();
-    switch (token) {
-      // 1, 2, ..., 12
-      case "L":
-        return String(month + 1);
-      // 01, 02, ..., 12
-      case "LL":
-        return addLeadingZeros(month + 1, 2);
-      // 1st, 2nd, ..., 12th
-      case "Lo":
-        return localize.ordinalNumber(month + 1, { unit: "month" });
-      // Jan, Feb, ..., Dec
-      case "LLL":
-        return localize.month(month, {
-          width: "abbreviated",
-          context: "standalone",
-        });
-      // J, F, ..., D
-      case "LLLLL":
-        return localize.month(month, {
-          width: "narrow",
-          context: "standalone",
-        });
-      // January, February, ..., December
-      case "LLLL":
-      default:
-        return localize.month(month, { width: "wide", context: "standalone" });
-    }
-  },
-
-  // Local week of year
-  w: function (date, token, localize, options) {
-    const week = getWeek(date, options);
-
-    if (token === "wo") {
-      return localize.ordinalNumber(week, { unit: "week" });
-    }
-
-    return addLeadingZeros(week, token.length);
-  },
-
-  // ISO week of year
-  I: function (date, token, localize) {
-    const isoWeek = getISOWeek(date);
-
-    if (token === "Io") {
-      return localize.ordinalNumber(isoWeek, { unit: "week" });
-    }
-
-    return addLeadingZeros(isoWeek, token.length);
-  },
-
-  // Day of the month
-  d: function (date, token, localize) {
-    if (token === "do") {
-      return localize.ordinalNumber(date.getDate(), { unit: "date" });
-    }
-
-    return lightFormatters.d(date, token);
-  },
-
-  // Day of year
-  D: function (date, token, localize) {
-    const dayOfYear = getDayOfYear(date);
-
-    if (token === "Do") {
-      return localize.ordinalNumber(dayOfYear, { unit: "dayOfYear" });
-    }
-
-    return addLeadingZeros(dayOfYear, token.length);
-  },
-
-  // Day of week
-  E: function (date, token, localize) {
-    const dayOfWeek = date.getDay();
-    switch (token) {
-      // Tue
-      case "E":
-      case "EE":
-      case "EEE":
-        return localize.day(dayOfWeek, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      // T
-      case "EEEEE":
-        return localize.day(dayOfWeek, {
-          width: "narrow",
-          context: "formatting",
-        });
-      // Tu
-      case "EEEEEE":
-        return localize.day(dayOfWeek, {
-          width: "short",
-          context: "formatting",
-        });
-      // Tuesday
-      case "EEEE":
-      default:
-        return localize.day(dayOfWeek, {
-          width: "wide",
-          context: "formatting",
-        });
-    }
-  },
-
-  // Local day of week
-  e: function (date, token, localize, options) {
-    const dayOfWeek = date.getDay();
-    const localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
-    switch (token) {
-      // Numerical value (Nth day of week with current locale or weekStartsOn)
-      case "e":
-        return String(localDayOfWeek);
-      // Padded numerical value
-      case "ee":
-        return addLeadingZeros(localDayOfWeek, 2);
-      // 1st, 2nd, ..., 7th
-      case "eo":
-        return localize.ordinalNumber(localDayOfWeek, { unit: "day" });
-      case "eee":
-        return localize.day(dayOfWeek, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      // T
-      case "eeeee":
-        return localize.day(dayOfWeek, {
-          width: "narrow",
-          context: "formatting",
-        });
-      // Tu
-      case "eeeeee":
-        return localize.day(dayOfWeek, {
-          width: "short",
-          context: "formatting",
-        });
-      // Tuesday
-      case "eeee":
-      default:
-        return localize.day(dayOfWeek, {
-          width: "wide",
-          context: "formatting",
-        });
-    }
-  },
-
-  // Stand-alone local day of week
-  c: function (date, token, localize, options) {
-    const dayOfWeek = date.getDay();
-    const localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
-    switch (token) {
-      // Numerical value (same as in `e`)
-      case "c":
-        return String(localDayOfWeek);
-      // Padded numerical value
-      case "cc":
-        return addLeadingZeros(localDayOfWeek, token.length);
-      // 1st, 2nd, ..., 7th
-      case "co":
-        return localize.ordinalNumber(localDayOfWeek, { unit: "day" });
-      case "ccc":
-        return localize.day(dayOfWeek, {
-          width: "abbreviated",
-          context: "standalone",
-        });
-      // T
-      case "ccccc":
-        return localize.day(dayOfWeek, {
-          width: "narrow",
-          context: "standalone",
-        });
-      // Tu
-      case "cccccc":
-        return localize.day(dayOfWeek, {
-          width: "short",
-          context: "standalone",
-        });
-      // Tuesday
-      case "cccc":
-      default:
-        return localize.day(dayOfWeek, {
-          width: "wide",
-          context: "standalone",
-        });
-    }
-  },
-
-  // ISO day of week
-  i: function (date, token, localize) {
-    const dayOfWeek = date.getDay();
-    const isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
-    switch (token) {
-      // 2
-      case "i":
-        return String(isoDayOfWeek);
-      // 02
-      case "ii":
-        return addLeadingZeros(isoDayOfWeek, token.length);
-      // 2nd
-      case "io":
-        return localize.ordinalNumber(isoDayOfWeek, { unit: "day" });
-      // Tue
-      case "iii":
-        return localize.day(dayOfWeek, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      // T
-      case "iiiii":
-        return localize.day(dayOfWeek, {
-          width: "narrow",
-          context: "formatting",
-        });
-      // Tu
-      case "iiiiii":
-        return localize.day(dayOfWeek, {
-          width: "short",
-          context: "formatting",
-        });
-      // Tuesday
-      case "iiii":
-      default:
-        return localize.day(dayOfWeek, {
-          width: "wide",
-          context: "formatting",
-        });
-    }
-  },
-
-  // AM or PM
-  a: function (date, token, localize) {
-    const hours = date.getHours();
-    const dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
-
-    switch (token) {
-      case "a":
-      case "aa":
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      case "aaa":
-        return localize
-          .dayPeriod(dayPeriodEnumValue, {
-            width: "abbreviated",
-            context: "formatting",
-          })
-          .toLowerCase();
-      case "aaaaa":
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "narrow",
-          context: "formatting",
-        });
-      case "aaaa":
-      default:
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "wide",
-          context: "formatting",
-        });
-    }
-  },
-
-  // AM, PM, midnight, noon
-  b: function (date, token, localize) {
-    const hours = date.getHours();
-    let dayPeriodEnumValue;
-    if (hours === 12) {
-      dayPeriodEnumValue = dayPeriodEnum.noon;
-    } else if (hours === 0) {
-      dayPeriodEnumValue = dayPeriodEnum.midnight;
-    } else {
-      dayPeriodEnumValue = hours / 12 >= 1 ? "pm" : "am";
-    }
-
-    switch (token) {
-      case "b":
-      case "bb":
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      case "bbb":
-        return localize
-          .dayPeriod(dayPeriodEnumValue, {
-            width: "abbreviated",
-            context: "formatting",
-          })
-          .toLowerCase();
-      case "bbbbb":
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "narrow",
-          context: "formatting",
-        });
-      case "bbbb":
-      default:
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "wide",
-          context: "formatting",
-        });
-    }
-  },
-
-  // in the morning, in the afternoon, in the evening, at night
-  B: function (date, token, localize) {
-    const hours = date.getHours();
-    let dayPeriodEnumValue;
-    if (hours >= 17) {
-      dayPeriodEnumValue = dayPeriodEnum.evening;
-    } else if (hours >= 12) {
-      dayPeriodEnumValue = dayPeriodEnum.afternoon;
-    } else if (hours >= 4) {
-      dayPeriodEnumValue = dayPeriodEnum.morning;
-    } else {
-      dayPeriodEnumValue = dayPeriodEnum.night;
-    }
-
-    switch (token) {
-      case "B":
-      case "BB":
-      case "BBB":
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "abbreviated",
-          context: "formatting",
-        });
-      case "BBBBB":
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "narrow",
-          context: "formatting",
-        });
-      case "BBBB":
-      default:
-        return localize.dayPeriod(dayPeriodEnumValue, {
-          width: "wide",
-          context: "formatting",
-        });
-    }
-  },
-
-  // Hour [1-12]
-  h: function (date, token, localize) {
-    if (token === "ho") {
-      let hours = date.getHours() % 12;
-      if (hours === 0) hours = 12;
-      return localize.ordinalNumber(hours, { unit: "hour" });
-    }
-
-    return lightFormatters.h(date, token);
-  },
-
-  // Hour [0-23]
-  H: function (date, token, localize) {
-    if (token === "Ho") {
-      return localize.ordinalNumber(date.getHours(), { unit: "hour" });
-    }
-
-    return lightFormatters.H(date, token);
-  },
-
-  // Hour [0-11]
-  K: function (date, token, localize) {
-    const hours = date.getHours() % 12;
-
-    if (token === "Ko") {
-      return localize.ordinalNumber(hours, { unit: "hour" });
-    }
-
-    return addLeadingZeros(hours, token.length);
-  },
-
-  // Hour [1-24]
-  k: function (date, token, localize) {
-    let hours = date.getHours();
-    if (hours === 0) hours = 24;
-
-    if (token === "ko") {
-      return localize.ordinalNumber(hours, { unit: "hour" });
-    }
-
-    return addLeadingZeros(hours, token.length);
-  },
-
-  // Minute
-  m: function (date, token, localize) {
-    if (token === "mo") {
-      return localize.ordinalNumber(date.getMinutes(), { unit: "minute" });
-    }
-
-    return lightFormatters.m(date, token);
-  },
-
-  // Second
-  s: function (date, token, localize) {
-    if (token === "so") {
-      return localize.ordinalNumber(date.getSeconds(), { unit: "second" });
-    }
-
-    return lightFormatters.s(date, token);
-  },
-
-  // Fraction of second
-  S: function (date, token) {
-    return lightFormatters.S(date, token);
-  },
-
-  // Timezone (ISO-8601. If offset is 0, output is always `'Z'`)
-  X: function (date, token, _localize) {
-    const timezoneOffset = date.getTimezoneOffset();
-
-    if (timezoneOffset === 0) {
-      return "Z";
-    }
-
-    switch (token) {
-      // Hours and optional minutes
-      case "X":
-        return formatTimezoneWithOptionalMinutes(timezoneOffset);
-
-      // Hours, minutes and optional seconds without `:` delimiter
-      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
-      // so this token always has the same output as `XX`
-      case "XXXX":
-      case "XX": // Hours and minutes without `:` delimiter
-        return formatTimezone(timezoneOffset);
-
-      // Hours, minutes and optional seconds with `:` delimiter
-      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
-      // so this token always has the same output as `XXX`
-      case "XXXXX":
-      case "XXX": // Hours and minutes with `:` delimiter
-      default:
-        return formatTimezone(timezoneOffset, ":");
-    }
-  },
-
-  // Timezone (ISO-8601. If offset is 0, output is `'+00:00'` or equivalent)
-  x: function (date, token, _localize) {
-    const timezoneOffset = date.getTimezoneOffset();
-
-    switch (token) {
-      // Hours and optional minutes
-      case "x":
-        return formatTimezoneWithOptionalMinutes(timezoneOffset);
-
-      // Hours, minutes and optional seconds without `:` delimiter
-      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
-      // so this token always has the same output as `xx`
-      case "xxxx":
-      case "xx": // Hours and minutes without `:` delimiter
-        return formatTimezone(timezoneOffset);
-
-      // Hours, minutes and optional seconds with `:` delimiter
-      // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
-      // so this token always has the same output as `xxx`
-      case "xxxxx":
-      case "xxx": // Hours and minutes with `:` delimiter
-      default:
-        return formatTimezone(timezoneOffset, ":");
-    }
-  },
-
-  // Timezone (GMT)
-  O: function (date, token, _localize) {
-    const timezoneOffset = date.getTimezoneOffset();
-
-    switch (token) {
-      // Short
-      case "O":
-      case "OO":
-      case "OOO":
-        return "GMT" + formatTimezoneShort(timezoneOffset, ":");
-      // Long
-      case "OOOO":
-      default:
-        return "GMT" + formatTimezone(timezoneOffset, ":");
-    }
-  },
-
-  // Timezone (specific non-location)
-  z: function (date, token, _localize) {
-    const timezoneOffset = date.getTimezoneOffset();
-
-    switch (token) {
-      // Short
-      case "z":
-      case "zz":
-      case "zzz":
-        return "GMT" + formatTimezoneShort(timezoneOffset, ":");
-      // Long
-      case "zzzz":
-      default:
-        return "GMT" + formatTimezone(timezoneOffset, ":");
-    }
-  },
-
-  // Seconds timestamp
-  t: function (date, token, _localize) {
-    const timestamp = Math.trunc(+date / 1000);
-    return addLeadingZeros(timestamp, token.length);
-  },
-
-  // Milliseconds timestamp
-  T: function (date, token, _localize) {
-    return addLeadingZeros(+date, token.length);
-  },
-};
-
-function formatTimezoneShort(offset, delimiter = "") {
-  const sign = offset > 0 ? "-" : "+";
-  const absOffset = Math.abs(offset);
-  const hours = Math.trunc(absOffset / 60);
-  const minutes = absOffset % 60;
-  if (minutes === 0) {
-    return sign + String(hours);
-  }
-  return sign + String(hours) + delimiter + addLeadingZeros(minutes, 2);
-}
-
-function formatTimezoneWithOptionalMinutes(offset, delimiter) {
-  if (offset % 60 === 0) {
-    const sign = offset > 0 ? "-" : "+";
-    return sign + addLeadingZeros(Math.abs(offset) / 60, 2);
-  }
-  return formatTimezone(offset, delimiter);
-}
-
-function formatTimezone(offset, delimiter = "") {
-  const sign = offset > 0 ? "-" : "+";
-  const absOffset = Math.abs(offset);
-  const hours = addLeadingZeros(Math.trunc(absOffset / 60), 2);
-  const minutes = addLeadingZeros(absOffset % 60, 2);
-  return sign + hours + delimiter + minutes;
-}
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/longFormatters.js
-const dateLongFormatter = (pattern, formatLong) => {
-  switch (pattern) {
-    case "P":
-      return formatLong.date({ width: "short" });
-    case "PP":
-      return formatLong.date({ width: "medium" });
-    case "PPP":
-      return formatLong.date({ width: "long" });
-    case "PPPP":
-    default:
-      return formatLong.date({ width: "full" });
-  }
-};
-
-const timeLongFormatter = (pattern, formatLong) => {
-  switch (pattern) {
-    case "p":
-      return formatLong.time({ width: "short" });
-    case "pp":
-      return formatLong.time({ width: "medium" });
-    case "ppp":
-      return formatLong.time({ width: "long" });
-    case "pppp":
-    default:
-      return formatLong.time({ width: "full" });
-  }
-};
-
-const dateTimeLongFormatter = (pattern, formatLong) => {
-  const matchResult = pattern.match(/(P+)(p+)?/) || [];
-  const datePattern = matchResult[1];
-  const timePattern = matchResult[2];
-
-  if (!timePattern) {
-    return dateLongFormatter(pattern, formatLong);
-  }
-
-  let dateTimeFormat;
-
-  switch (datePattern) {
-    case "P":
-      dateTimeFormat = formatLong.dateTime({ width: "short" });
-      break;
-    case "PP":
-      dateTimeFormat = formatLong.dateTime({ width: "medium" });
-      break;
-    case "PPP":
-      dateTimeFormat = formatLong.dateTime({ width: "long" });
-      break;
-    case "PPPP":
-    default:
-      dateTimeFormat = formatLong.dateTime({ width: "full" });
-      break;
-  }
-
-  return dateTimeFormat
-    .replace("{{date}}", dateLongFormatter(datePattern, formatLong))
-    .replace("{{time}}", timeLongFormatter(timePattern, formatLong));
-};
-
-const longFormatters = {
-  p: timeLongFormatter,
-  P: dateTimeLongFormatter,
-};
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/protectedTokens.js
-const dayOfYearTokenRE = /^D+$/;
-const weekYearTokenRE = /^Y+$/;
-
-const throwTokens = ["D", "DD", "YY", "YYYY"];
-
-function isProtectedDayOfYearToken(token) {
-  return dayOfYearTokenRE.test(token);
-}
-
-function isProtectedWeekYearToken(token) {
-  return weekYearTokenRE.test(token);
-}
-
-function warnOrThrowProtectedError(token, format, input) {
-  const _message = message(token, format, input);
-  console.warn(_message);
-  if (throwTokens.includes(token)) throw new RangeError(_message);
-}
-
-function message(token, format, input) {
-  const subject = token[0] === "Y" ? "years" : "days of the month";
-  return `Use \`${token.toLowerCase()}\` instead of \`${token}\` (in \`${format}\`) for formatting ${subject} to the input \`${input}\`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md`;
-}
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/isDate.js
-/**
- * @name isDate
- * @category Common Helpers
- * @summary Is the given value a date?
- *
- * @description
- * Returns true if the given value is an instance of Date. The function works for dates transferred across iframes.
- *
- * @param value - The value to check
- *
- * @returns True if the given value is a date
- *
- * @example
- * // For a valid date:
- * const result = isDate(new Date())
- * //=> true
- *
- * @example
- * // For an invalid date:
- * const result = isDate(new Date(NaN))
- * //=> true
- *
- * @example
- * // For some value:
- * const result = isDate('2014-02-31')
- * //=> false
- *
- * @example
- * // For an object:
- * const result = isDate({})
- * //=> false
- */
-function isDate(value) {
-  return (
-    value instanceof Date ||
-    (typeof value === "object" &&
-      Object.prototype.toString.call(value) === "[object Date]")
-  );
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_isDate = ((/* unused pure expression or super */ null && (isDate)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/isValid.js
-
-
-
-/**
- * @name isValid
- * @category Common Helpers
- * @summary Is the given date valid?
- *
- * @description
- * Returns false if argument is Invalid Date and true otherwise.
- * Argument is converted to Date using `toDate`. See [toDate](https://date-fns.org/docs/toDate)
- * Invalid Date is a Date, whose time value is NaN.
- *
- * Time value of Date: http://es5.github.io/#x15.9.1.1
- *
- * @param date - The date to check
- *
- * @returns The date is valid
- *
- * @example
- * // For the valid date:
- * const result = isValid(new Date(2014, 1, 31))
- * //=> true
- *
- * @example
- * // For the value, convertible into a date:
- * const result = isValid(1393804800000)
- * //=> true
- *
- * @example
- * // For the invalid date:
- * const result = isValid(new Date(''))
- * //=> false
- */
-function isValid(date) {
-  return !((!isDate(date) && typeof date !== "number") || isNaN(+(0,toDate/* .toDate */.a)(date)));
-}
-
-// Fallback for modularized imports:
-/* export default */ const date_fns_isValid = ((/* unused pure expression or super */ null && (isValid)));
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/format.js
+/* import */ var _lib_defaultLocale_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US.js");
+/* import */ var _lib_defaultOptions_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/defaultOptions.js");
+/* import */ var _lib_format_formatters_js__rspack_import_5 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/formatters.js");
+/* import */ var _lib_format_longFormatters_js__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/format/longFormatters.js");
+/* import */ var _lib_protectedTokens_js__rspack_import_6 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/protectedTokens.js");
+/* import */ var _isValid_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/isValid.js");
+/* import */ var _toDate_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
 
 
 
@@ -12874,9 +10895,9 @@ const unescapedLatinCharacterRegExp = /[a-zA-Z]/;
  * const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
  * //=> "3 o'clock"
  */
-function format_format(date, formatStr, options) {
-  const defaultOptions = getDefaultOptions();
-  const locale = options?.locale ?? defaultOptions.locale ?? enUS;
+function format(date, formatStr, options) {
+  const defaultOptions = (0,_lib_defaultOptions_js__rspack_import_0/* .getDefaultOptions */.q)();
+  const locale = options?.locale ?? defaultOptions.locale ?? _lib_defaultLocale_js__rspack_import_1/* .enUS */.c;
 
   const firstWeekContainsDate =
     options?.firstWeekContainsDate ??
@@ -12892,9 +10913,9 @@ function format_format(date, formatStr, options) {
     defaultOptions.locale?.options?.weekStartsOn ??
     0;
 
-  const originalDate = (0,toDate/* .toDate */.a)(date, options?.in);
+  const originalDate = (0,_toDate_js__rspack_import_2/* .toDate */.a)(date, options?.in);
 
-  if (!isValid(originalDate)) {
+  if (!(0,_isValid_js__rspack_import_3/* .isValid */.f)(originalDate)) {
     throw new RangeError("Invalid time value");
   }
 
@@ -12903,7 +10924,7 @@ function format_format(date, formatStr, options) {
     .map((substring) => {
       const firstCharacter = substring[0];
       if (firstCharacter === "p" || firstCharacter === "P") {
-        const longFormatter = longFormatters[firstCharacter];
+        const longFormatter = _lib_format_longFormatters_js__rspack_import_4/* .longFormatters */.m[firstCharacter];
         return longFormatter(substring, locale.formatLong);
       }
       return substring;
@@ -12921,7 +10942,7 @@ function format_format(date, formatStr, options) {
         return { isToken: false, value: cleanEscapedString(substring) };
       }
 
-      if (formatters[firstCharacter]) {
+      if (_lib_format_formatters_js__rspack_import_5/* .formatters */._[firstCharacter]) {
         return { isToken: true, value: substring };
       }
 
@@ -12955,14 +10976,14 @@ function format_format(date, formatStr, options) {
 
       if (
         (!options?.useAdditionalWeekYearTokens &&
-          isProtectedWeekYearToken(token)) ||
+          (0,_lib_protectedTokens_js__rspack_import_6/* .isProtectedWeekYearToken */.xM)(token)) ||
         (!options?.useAdditionalDayOfYearTokens &&
-          isProtectedDayOfYearToken(token))
+          (0,_lib_protectedTokens_js__rspack_import_6/* .isProtectedDayOfYearToken */.ef)(token))
       ) {
-        warnOrThrowProtectedError(token, formatStr, String(date));
+        (0,_lib_protectedTokens_js__rspack_import_6/* .warnOrThrowProtectedError */.Ss)(token, formatStr, String(date));
       }
 
-      const formatter = formatters[token[0]];
+      const formatter = _lib_format_formatters_js__rspack_import_5/* .formatters */._[token[0]];
       return formatter(originalDate, token, locale.localize, formatterOptions);
     })
     .join("");
@@ -12979,15 +11000,1169 @@ function cleanEscapedString(input) {
 }
 
 // Fallback for modularized imports:
-/* export default */ const date_fns_format = ((/* unused pure expression or super */ null && (format_format)));
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (format)));
 
 
 },
-19630(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getDayOfYear.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  F: () => (getDayOfYear)
+});
+/* import */ var _differenceInCalendarDays_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/differenceInCalendarDays.js");
+/* import */ var _startOfYear_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfYear.js");
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+
+
+/**
+ * The {@link getDayOfYear} function options.
+ */
+
+/**
+ * @name getDayOfYear
+ * @category Day Helpers
+ * @summary Get the day of the year of the given date.
+ *
+ * @description
+ * Get the day of the year of the given date.
+ *
+ * @param date - The given date
+ * @param options - The options
+ *
+ * @returns The day of year
+ *
+ * @example
+ * // Which day of the year is 2 July 2014?
+ * const result = getDayOfYear(new Date(2014, 6, 2))
+ * //=> 183
+ */
+function getDayOfYear(date, options) {
+  const _date = (0,_toDate_js__rspack_import_0/* .toDate */.a)(date, options?.in);
+  const diff = (0,_differenceInCalendarDays_js__rspack_import_1/* .differenceInCalendarDays */.m)(_date, (0,_startOfYear_js__rspack_import_2/* .startOfYear */.D)(_date));
+  const dayOfYear = diff + 1;
+  return dayOfYear;
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (getDayOfYear)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getISOWeek.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  s: () => (getISOWeek)
+});
+/* import */ var _constants_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constants.js");
+/* import */ var _startOfISOWeek_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeek.js");
+/* import */ var _startOfISOWeekYear_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeekYear.js");
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+
+
+
+/**
+ * The {@link getISOWeek} function options.
+ */
+
+/**
+ * @name getISOWeek
+ * @category ISO Week Helpers
+ * @summary Get the ISO week of the given date.
+ *
+ * @description
+ * Get the ISO week of the given date.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param date - The given date
+ * @param options - The options
+ *
+ * @returns The ISO week
+ *
+ * @example
+ * // Which week of the ISO-week numbering year is 2 January 2005?
+ * const result = getISOWeek(new Date(2005, 0, 2))
+ * //=> 53
+ */
+function getISOWeek(date, options) {
+  const _date = (0,_toDate_js__rspack_import_0/* .toDate */.a)(date, options?.in);
+  const diff = +(0,_startOfISOWeek_js__rspack_import_1/* .startOfISOWeek */.b)(_date) - +(0,_startOfISOWeekYear_js__rspack_import_2/* .startOfISOWeekYear */.w)(_date);
+
+  // Round the number of weeks to the nearest integer because the number of
+  // milliseconds in a week is not constant (e.g. it's different in the week of
+  // the daylight saving time clock shift).
+  return Math.round(diff / _constants_js__rspack_import_3/* .millisecondsInWeek */.my) + 1;
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (getISOWeek)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getISOWeekYear.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  p: () => (getISOWeekYear)
+});
+/* import */ var _constructFrom_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js");
+/* import */ var _startOfISOWeek_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeek.js");
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+
+
+/**
+ * The {@link getISOWeekYear} function options.
+ */
+
+/**
+ * @name getISOWeekYear
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Get the ISO week-numbering year of the given date.
+ *
+ * @description
+ * Get the ISO week-numbering year of the given date,
+ * which always starts 3 days before the year's first Thursday.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @param date - The given date
+ *
+ * @returns The ISO week-numbering year
+ *
+ * @example
+ * // Which ISO-week numbering year is 2 January 2005?
+ * const result = getISOWeekYear(new Date(2005, 0, 2))
+ * //=> 2004
+ */
+function getISOWeekYear(date, options) {
+  const _date = (0,_toDate_js__rspack_import_0/* .toDate */.a)(date, options?.in);
+  const year = _date.getFullYear();
+
+  const fourthOfJanuaryOfNextYear = (0,_constructFrom_js__rspack_import_1/* .constructFrom */.w)(_date, 0);
+  fourthOfJanuaryOfNextYear.setFullYear(year + 1, 0, 4);
+  fourthOfJanuaryOfNextYear.setHours(0, 0, 0, 0);
+  const startOfNextYear = (0,_startOfISOWeek_js__rspack_import_2/* .startOfISOWeek */.b)(fourthOfJanuaryOfNextYear);
+
+  const fourthOfJanuaryOfThisYear = (0,_constructFrom_js__rspack_import_1/* .constructFrom */.w)(_date, 0);
+  fourthOfJanuaryOfThisYear.setFullYear(year, 0, 4);
+  fourthOfJanuaryOfThisYear.setHours(0, 0, 0, 0);
+  const startOfThisYear = (0,_startOfISOWeek_js__rspack_import_2/* .startOfISOWeek */.b)(fourthOfJanuaryOfThisYear);
+
+  if (_date.getTime() >= startOfNextYear.getTime()) {
+    return year + 1;
+  } else if (_date.getTime() >= startOfThisYear.getTime()) {
+    return year;
+  } else {
+    return year - 1;
+  }
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (getISOWeekYear)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getWeek.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  N: () => (getWeek)
+});
+/* import */ var _constants_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constants.js");
+/* import */ var _startOfWeek_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeek.js");
+/* import */ var _startOfWeekYear_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeekYear.js");
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+
+
+
+/**
+ * The {@link getWeek} function options.
+ */
+
+/**
+ * @name getWeek
+ * @category Week Helpers
+ * @summary Get the local week index of the given date.
+ *
+ * @description
+ * Get the local week index of the given date.
+ * The exact calculation depends on the values of
+ * `options.weekStartsOn` (which is the index of the first day of the week)
+ * and `options.firstWeekContainsDate` (which is the day of January, which is always in
+ * the first week of the week-numbering year)
+ *
+ * Week numbering: https://en.wikipedia.org/wiki/Week#The_ISO_week_date_system
+ *
+ * @param date - The given date
+ * @param options - An object with options
+ *
+ * @returns The week
+ *
+ * @example
+ * // Which week of the local week numbering year is 2 January 2005 with default options?
+ * const result = getWeek(new Date(2005, 0, 2))
+ * //=> 2
+ *
+ * @example
+ * // Which week of the local week numbering year is 2 January 2005,
+ * // if Monday is the first day of the week,
+ * // and the first week of the year always contains 4 January?
+ * const result = getWeek(new Date(2005, 0, 2), {
+ *   weekStartsOn: 1,
+ *   firstWeekContainsDate: 4
+ * })
+ * //=> 53
+ */
+function getWeek(date, options) {
+  const _date = (0,_toDate_js__rspack_import_0/* .toDate */.a)(date, options?.in);
+  const diff = +(0,_startOfWeek_js__rspack_import_1/* .startOfWeek */.k)(_date, options) - +(0,_startOfWeekYear_js__rspack_import_2/* .startOfWeekYear */.b)(_date, options);
+
+  // Round the number of weeks to the nearest integer because the number of
+  // milliseconds in a week is not constant (e.g. it's different in the week of
+  // the daylight saving time clock shift).
+  return Math.round(diff / _constants_js__rspack_import_3/* .millisecondsInWeek */.my) + 1;
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (getWeek)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getWeekYear.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  h: () => (getWeekYear)
+});
+/* import */ var _lib_defaultOptions_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/defaultOptions.js");
+/* import */ var _constructFrom_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js");
+/* import */ var _startOfWeek_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeek.js");
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+
+
+
+/**
+ * The {@link getWeekYear} function options.
+ */
+
+/**
+ * @name getWeekYear
+ * @category Week-Numbering Year Helpers
+ * @summary Get the local week-numbering year of the given date.
+ *
+ * @description
+ * Get the local week-numbering year of the given date.
+ * The exact calculation depends on the values of
+ * `options.weekStartsOn` (which is the index of the first day of the week)
+ * and `options.firstWeekContainsDate` (which is the day of January, which is always in
+ * the first week of the week-numbering year)
+ *
+ * Week numbering: https://en.wikipedia.org/wiki/Week#The_ISO_week_date_system
+ *
+ * @param date - The given date
+ * @param options - An object with options.
+ *
+ * @returns The local week-numbering year
+ *
+ * @example
+ * // Which week numbering year is 26 December 2004 with the default settings?
+ * const result = getWeekYear(new Date(2004, 11, 26))
+ * //=> 2005
+ *
+ * @example
+ * // Which week numbering year is 26 December 2004 if week starts on Saturday?
+ * const result = getWeekYear(new Date(2004, 11, 26), { weekStartsOn: 6 })
+ * //=> 2004
+ *
+ * @example
+ * // Which week numbering year is 26 December 2004 if the first week contains 4 January?
+ * const result = getWeekYear(new Date(2004, 11, 26), { firstWeekContainsDate: 4 })
+ * //=> 2004
+ */
+function getWeekYear(date, options) {
+  const _date = (0,_toDate_js__rspack_import_0/* .toDate */.a)(date, options?.in);
+  const year = _date.getFullYear();
+
+  const defaultOptions = (0,_lib_defaultOptions_js__rspack_import_1/* .getDefaultOptions */.q)();
+  const firstWeekContainsDate =
+    options?.firstWeekContainsDate ??
+    options?.locale?.options?.firstWeekContainsDate ??
+    defaultOptions.firstWeekContainsDate ??
+    defaultOptions.locale?.options?.firstWeekContainsDate ??
+    1;
+
+  const firstWeekOfNextYear = (0,_constructFrom_js__rspack_import_2/* .constructFrom */.w)(options?.in || date, 0);
+  firstWeekOfNextYear.setFullYear(year + 1, 0, firstWeekContainsDate);
+  firstWeekOfNextYear.setHours(0, 0, 0, 0);
+  const startOfNextYear = (0,_startOfWeek_js__rspack_import_3/* .startOfWeek */.k)(firstWeekOfNextYear, options);
+
+  const firstWeekOfThisYear = (0,_constructFrom_js__rspack_import_2/* .constructFrom */.w)(options?.in || date, 0);
+  firstWeekOfThisYear.setFullYear(year, 0, firstWeekContainsDate);
+  firstWeekOfThisYear.setHours(0, 0, 0, 0);
+  const startOfThisYear = (0,_startOfWeek_js__rspack_import_3/* .startOfWeek */.k)(firstWeekOfThisYear, options);
+
+  if (+_date >= +startOfNextYear) {
+    return year + 1;
+  } else if (+_date >= +startOfThisYear) {
+    return year;
+  } else {
+    return year - 1;
+  }
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (getWeekYear)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/isDate.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  $: () => (isDate)
+});
+/**
+ * @name isDate
+ * @category Common Helpers
+ * @summary Is the given value a date?
+ *
+ * @description
+ * Returns true if the given value is an instance of Date. The function works for dates transferred across iframes.
+ *
+ * @param value - The value to check
+ *
+ * @returns True if the given value is a date
+ *
+ * @example
+ * // For a valid date:
+ * const result = isDate(new Date())
+ * //=> true
+ *
+ * @example
+ * // For an invalid date:
+ * const result = isDate(new Date(NaN))
+ * //=> true
+ *
+ * @example
+ * // For some value:
+ * const result = isDate('2014-02-31')
+ * //=> false
+ *
+ * @example
+ * // For an object:
+ * const result = isDate({})
+ * //=> false
+ */
+function isDate(value) {
+  return (
+    value instanceof Date ||
+    (typeof value === "object" &&
+      Object.prototype.toString.call(value) === "[object Date]")
+  );
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (isDate)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/isValid.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  f: () => (isValid)
+});
+/* import */ var _isDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/isDate.js");
+/* import */ var _toDate_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+
+/**
+ * @name isValid
+ * @category Common Helpers
+ * @summary Is the given date valid?
+ *
+ * @description
+ * Returns false if argument is Invalid Date and true otherwise.
+ * Argument is converted to Date using `toDate`. See [toDate](https://date-fns.org/docs/toDate)
+ * Invalid Date is a Date, whose time value is NaN.
+ *
+ * Time value of Date: http://es5.github.io/#x15.9.1.1
+ *
+ * @param date - The date to check
+ *
+ * @returns The date is valid
+ *
+ * @example
+ * // For the valid date:
+ * const result = isValid(new Date(2014, 1, 31))
+ * //=> true
+ *
+ * @example
+ * // For the value, convertible into a date:
+ * const result = isValid(1393804800000)
+ * //=> true
+ *
+ * @example
+ * // For the invalid date:
+ * const result = isValid(new Date(''))
+ * //=> false
+ */
+function isValid(date) {
+  return !((!(0,_isDate_js__rspack_import_0/* .isDate */.$)(date) && typeof date !== "number") || isNaN(+(0,_toDate_js__rspack_import_1/* .toDate */.a)(date)));
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (isValid)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildFormatLongFn.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  k: () => (buildFormatLongFn)
+});
+function buildFormatLongFn(args) {
+  return (options = {}) => {
+    // TODO: Remove String()
+    const width = options.width ? String(options.width) : args.defaultWidth;
+    const format = args.formats[width] || args.formats[args.defaultWidth];
+    return format;
+  };
+}
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildLocalizeFn.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  o: () => (buildLocalizeFn)
+});
+/**
+ * The localize function argument callback which allows to convert raw value to
+ * the actual type.
+ *
+ * @param value - The value to convert
+ *
+ * @returns The converted value
+ */
+
+/**
+ * The map of localized values for each width.
+ */
+
+/**
+ * The index type of the locale unit value. It types conversion of units of
+ * values that don't start at 0 (i.e. quarters).
+ */
+
+/**
+ * Converts the unit value to the tuple of values.
+ */
+
+/**
+ * The tuple of localized era values. The first element represents BC,
+ * the second element represents AD.
+ */
+
+/**
+ * The tuple of localized quarter values. The first element represents Q1.
+ */
+
+/**
+ * The tuple of localized day values. The first element represents Sunday.
+ */
+
+/**
+ * The tuple of localized month values. The first element represents January.
+ */
+
+function buildLocalizeFn(args) {
+  return (value, options) => {
+    const context = options?.context ? String(options.context) : "standalone";
+
+    let valuesArray;
+    if (context === "formatting" && args.formattingValues) {
+      const defaultWidth = args.defaultFormattingWidth || args.defaultWidth;
+      const width = options?.width ? String(options.width) : defaultWidth;
+
+      valuesArray =
+        args.formattingValues[width] || args.formattingValues[defaultWidth];
+    } else {
+      const defaultWidth = args.defaultWidth;
+      const width = options?.width ? String(options.width) : args.defaultWidth;
+
+      valuesArray = args.values[width] || args.values[defaultWidth];
+    }
+    const index = args.argumentCallback ? args.argumentCallback(value) : value;
+
+    // @ts-expect-error - For some reason TypeScript just don't want to match it, no matter how hard we try. I challenge you to try to remove it!
+    return valuesArray[index];
+  };
+}
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildMatchFn.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (buildMatchFn)
+});
+function buildMatchFn(args) {
+  return (string, options = {}) => {
+    const width = options.width;
+
+    const matchPattern =
+      (width && args.matchPatterns[width]) ||
+      args.matchPatterns[args.defaultMatchWidth];
+    const matchResult = string.match(matchPattern);
+
+    if (!matchResult) {
+      return null;
+    }
+    const matchedString = matchResult[0];
+
+    const parsePatterns =
+      (width && args.parsePatterns[width]) ||
+      args.parsePatterns[args.defaultParseWidth];
+
+    const key = Array.isArray(parsePatterns)
+      ? findIndex(parsePatterns, (pattern) => pattern.test(matchedString))
+      : // [TODO] -- I challenge you to fix the type
+        findKey(parsePatterns, (pattern) => pattern.test(matchedString));
+
+    let value;
+
+    value = args.valueCallback ? args.valueCallback(key) : key;
+    value = options.valueCallback
+      ? // [TODO] -- I challenge you to fix the type
+        options.valueCallback(value)
+      : value;
+
+    const rest = string.slice(matchedString.length);
+
+    return { value, rest };
+  };
+}
+
+function findKey(object, predicate) {
+  for (const key in object) {
+    if (
+      Object.prototype.hasOwnProperty.call(object, key) &&
+      predicate(object[key])
+    ) {
+      return key;
+    }
+  }
+  return undefined;
+}
+
+function findIndex(array, predicate) {
+  for (let key = 0; key < array.length; key++) {
+    if (predicate(array[key])) {
+      return key;
+    }
+  }
+  return undefined;
+}
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildMatchPatternFn.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  K: () => (buildMatchPatternFn)
+});
+function buildMatchPatternFn(args) {
+  return (string, options = {}) => {
+    const matchResult = string.match(args.matchPattern);
+    if (!matchResult) return null;
+    const matchedString = matchResult[0];
+
+    const parseResult = string.match(args.parsePattern);
+    if (!parseResult) return null;
+    let value = args.valueCallback
+      ? args.valueCallback(parseResult[0])
+      : parseResult[0];
+
+    // [TODO] I challenge you to fix the type
+    value = options.valueCallback ? options.valueCallback(value) : value;
+
+    const rest = string.slice(matchedString.length);
+
+    return { value, rest };
+  };
+}
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  c: () => (enUS)
+});
+/* import */ var _en_US_lib_formatDistance_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatDistance.js");
+/* import */ var _en_US_lib_formatLong_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatLong.js");
+/* import */ var _en_US_lib_formatRelative_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatRelative.js");
+/* import */ var _en_US_lib_localize_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/localize.js");
+/* import */ var _en_US_lib_match_js__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/match.js");
+
+
+
+
+
+
+/**
+ * @category Locales
+ * @summary English locale (United States).
+ * @language English
+ * @iso-639-2 eng
+ * @author Sasha Koss [@kossnocorp](https://github.com/kossnocorp)
+ * @author Lesha Koss [@leshakoss](https://github.com/leshakoss)
+ */
+const enUS = {
+  code: "en-US",
+  formatDistance: _en_US_lib_formatDistance_js__rspack_import_0/* .formatDistance */.B,
+  formatLong: _en_US_lib_formatLong_js__rspack_import_1/* .formatLong */.s,
+  formatRelative: _en_US_lib_formatRelative_js__rspack_import_2/* .formatRelative */.o,
+  localize: _en_US_lib_localize_js__rspack_import_3/* .localize */.k,
+  match: _en_US_lib_match_js__rspack_import_4/* .match */.Y,
+  options: {
+    weekStartsOn: 0 /* Sunday */,
+    firstWeekContainsDate: 1,
+  },
+};
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (enUS)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatDistance.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  B: () => (formatDistance)
+});
+const formatDistanceLocale = {
+  lessThanXSeconds: {
+    one: "less than a second",
+    other: "less than {{count}} seconds",
+  },
+
+  xSeconds: {
+    one: "1 second",
+    other: "{{count}} seconds",
+  },
+
+  halfAMinute: "half a minute",
+
+  lessThanXMinutes: {
+    one: "less than a minute",
+    other: "less than {{count}} minutes",
+  },
+
+  xMinutes: {
+    one: "1 minute",
+    other: "{{count}} minutes",
+  },
+
+  aboutXHours: {
+    one: "about 1 hour",
+    other: "about {{count}} hours",
+  },
+
+  xHours: {
+    one: "1 hour",
+    other: "{{count}} hours",
+  },
+
+  xDays: {
+    one: "1 day",
+    other: "{{count}} days",
+  },
+
+  aboutXWeeks: {
+    one: "about 1 week",
+    other: "about {{count}} weeks",
+  },
+
+  xWeeks: {
+    one: "1 week",
+    other: "{{count}} weeks",
+  },
+
+  aboutXMonths: {
+    one: "about 1 month",
+    other: "about {{count}} months",
+  },
+
+  xMonths: {
+    one: "1 month",
+    other: "{{count}} months",
+  },
+
+  aboutXYears: {
+    one: "about 1 year",
+    other: "about {{count}} years",
+  },
+
+  xYears: {
+    one: "1 year",
+    other: "{{count}} years",
+  },
+
+  overXYears: {
+    one: "over 1 year",
+    other: "over {{count}} years",
+  },
+
+  almostXYears: {
+    one: "almost 1 year",
+    other: "almost {{count}} years",
+  },
+};
+
+const formatDistance = (token, count, options) => {
+  let result;
+
+  const tokenValue = formatDistanceLocale[token];
+  if (typeof tokenValue === "string") {
+    result = tokenValue;
+  } else if (count === 1) {
+    result = tokenValue.one;
+  } else {
+    result = tokenValue.other.replace("{{count}}", count.toString());
+  }
+
+  if (options?.addSuffix) {
+    if (options.comparison && options.comparison > 0) {
+      return "in " + result;
+    } else {
+      return result + " ago";
+    }
+  }
+
+  return result;
+};
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatLong.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  s: () => (formatLong)
+});
+/* import */ var _lib_buildFormatLongFn_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildFormatLongFn.js");
+
+
+const dateFormats = {
+  full: "EEEE, MMMM do, y",
+  long: "MMMM do, y",
+  medium: "MMM d, y",
+  short: "MM/dd/yyyy",
+};
+
+const timeFormats = {
+  full: "h:mm:ss a zzzz",
+  long: "h:mm:ss a z",
+  medium: "h:mm:ss a",
+  short: "h:mm a",
+};
+
+const dateTimeFormats = {
+  full: "{{date}} 'at' {{time}}",
+  long: "{{date}} 'at' {{time}}",
+  medium: "{{date}}, {{time}}",
+  short: "{{date}}, {{time}}",
+};
+
+const formatLong = {
+  date: (0,_lib_buildFormatLongFn_js__rspack_import_0/* .buildFormatLongFn */.k)({
+    formats: dateFormats,
+    defaultWidth: "full",
+  }),
+
+  time: (0,_lib_buildFormatLongFn_js__rspack_import_0/* .buildFormatLongFn */.k)({
+    formats: timeFormats,
+    defaultWidth: "full",
+  }),
+
+  dateTime: (0,_lib_buildFormatLongFn_js__rspack_import_0/* .buildFormatLongFn */.k)({
+    formats: dateTimeFormats,
+    defaultWidth: "full",
+  }),
+};
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/formatRelative.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  o: () => (formatRelative)
+});
+const formatRelativeLocale = {
+  lastWeek: "'last' eeee 'at' p",
+  yesterday: "'yesterday at' p",
+  today: "'today at' p",
+  tomorrow: "'tomorrow at' p",
+  nextWeek: "eeee 'at' p",
+  other: "P",
+};
+
+const formatRelative = (token, _date, _baseDate, _options) =>
+  formatRelativeLocale[token];
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/localize.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  k: () => (localize)
+});
+/* import */ var _lib_buildLocalizeFn_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildLocalizeFn.js");
+
+
+const eraValues = {
+  narrow: ["B", "A"],
+  abbreviated: ["BC", "AD"],
+  wide: ["Before Christ", "Anno Domini"],
+};
+
+const quarterValues = {
+  narrow: ["1", "2", "3", "4"],
+  abbreviated: ["Q1", "Q2", "Q3", "Q4"],
+  wide: ["1st quarter", "2nd quarter", "3rd quarter", "4th quarter"],
+};
+
+// Note: in English, the names of days of the week and months are capitalized.
+// If you are making a new locale based on this one, check if the same is true for the language you're working on.
+// Generally, formatted dates should look like they are in the middle of a sentence,
+// e.g. in Spanish language the weekdays and months should be in the lowercase.
+const monthValues = {
+  narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+  abbreviated: [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ],
+
+  wide: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ],
+};
+
+const dayValues = {
+  narrow: ["S", "M", "T", "W", "T", "F", "S"],
+  short: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+  abbreviated: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  wide: [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ],
+};
+
+const dayPeriodValues = {
+  narrow: {
+    am: "a",
+    pm: "p",
+    midnight: "mi",
+    noon: "n",
+    morning: "morning",
+    afternoon: "afternoon",
+    evening: "evening",
+    night: "night",
+  },
+  abbreviated: {
+    am: "AM",
+    pm: "PM",
+    midnight: "midnight",
+    noon: "noon",
+    morning: "morning",
+    afternoon: "afternoon",
+    evening: "evening",
+    night: "night",
+  },
+  wide: {
+    am: "a.m.",
+    pm: "p.m.",
+    midnight: "midnight",
+    noon: "noon",
+    morning: "morning",
+    afternoon: "afternoon",
+    evening: "evening",
+    night: "night",
+  },
+};
+
+const formattingDayPeriodValues = {
+  narrow: {
+    am: "a",
+    pm: "p",
+    midnight: "mi",
+    noon: "n",
+    morning: "in the morning",
+    afternoon: "in the afternoon",
+    evening: "in the evening",
+    night: "at night",
+  },
+  abbreviated: {
+    am: "AM",
+    pm: "PM",
+    midnight: "midnight",
+    noon: "noon",
+    morning: "in the morning",
+    afternoon: "in the afternoon",
+    evening: "in the evening",
+    night: "at night",
+  },
+  wide: {
+    am: "a.m.",
+    pm: "p.m.",
+    midnight: "midnight",
+    noon: "noon",
+    morning: "in the morning",
+    afternoon: "in the afternoon",
+    evening: "in the evening",
+    night: "at night",
+  },
+};
+
+const ordinalNumber = (dirtyNumber, _options) => {
+  const number = Number(dirtyNumber);
+
+  // If ordinal numbers depend on context, for example,
+  // if they are different for different grammatical genders,
+  // use `options.unit`.
+  //
+  // `unit` can be 'year', 'quarter', 'month', 'week', 'date', 'dayOfYear',
+  // 'day', 'hour', 'minute', 'second'.
+
+  const rem100 = number % 100;
+  if (rem100 > 20 || rem100 < 10) {
+    switch (rem100 % 10) {
+      case 1:
+        return number + "st";
+      case 2:
+        return number + "nd";
+      case 3:
+        return number + "rd";
+    }
+  }
+  return number + "th";
+};
+
+const localize = {
+  ordinalNumber,
+
+  era: (0,_lib_buildLocalizeFn_js__rspack_import_0/* .buildLocalizeFn */.o)({
+    values: eraValues,
+    defaultWidth: "wide",
+  }),
+
+  quarter: (0,_lib_buildLocalizeFn_js__rspack_import_0/* .buildLocalizeFn */.o)({
+    values: quarterValues,
+    defaultWidth: "wide",
+    argumentCallback: (quarter) => quarter - 1,
+  }),
+
+  month: (0,_lib_buildLocalizeFn_js__rspack_import_0/* .buildLocalizeFn */.o)({
+    values: monthValues,
+    defaultWidth: "wide",
+  }),
+
+  day: (0,_lib_buildLocalizeFn_js__rspack_import_0/* .buildLocalizeFn */.o)({
+    values: dayValues,
+    defaultWidth: "wide",
+  }),
+
+  dayPeriod: (0,_lib_buildLocalizeFn_js__rspack_import_0/* .buildLocalizeFn */.o)({
+    values: dayPeriodValues,
+    defaultWidth: "wide",
+    formattingValues: formattingDayPeriodValues,
+    defaultFormattingWidth: "wide",
+  }),
+};
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/en-US/_lib/match.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  Y: () => (match)
+});
+/* import */ var _lib_buildMatchFn_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildMatchFn.js");
+/* import */ var _lib_buildMatchPatternFn_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/locale/_lib/buildMatchPatternFn.js");
+
+
+
+const matchOrdinalNumberPattern = /^(\d+)(th|st|nd|rd)?/i;
+const parseOrdinalNumberPattern = /\d+/i;
+
+const matchEraPatterns = {
+  narrow: /^(b|a)/i,
+  abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
+  wide: /^(before christ|before common era|anno domini|common era)/i,
+};
+const parseEraPatterns = {
+  any: [/^b/i, /^(a|c)/i],
+};
+
+const matchQuarterPatterns = {
+  narrow: /^[1234]/i,
+  abbreviated: /^q[1234]/i,
+  wide: /^[1234](th|st|nd|rd)? quarter/i,
+};
+const parseQuarterPatterns = {
+  any: [/1/i, /2/i, /3/i, /4/i],
+};
+
+const matchMonthPatterns = {
+  narrow: /^[jfmasond]/i,
+  abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
+  wide: /^(january|february|march|april|may|june|july|august|september|october|november|december)/i,
+};
+const parseMonthPatterns = {
+  narrow: [
+    /^j/i,
+    /^f/i,
+    /^m/i,
+    /^a/i,
+    /^m/i,
+    /^j/i,
+    /^j/i,
+    /^a/i,
+    /^s/i,
+    /^o/i,
+    /^n/i,
+    /^d/i,
+  ],
+
+  any: [
+    /^ja/i,
+    /^f/i,
+    /^mar/i,
+    /^ap/i,
+    /^may/i,
+    /^jun/i,
+    /^jul/i,
+    /^au/i,
+    /^s/i,
+    /^o/i,
+    /^n/i,
+    /^d/i,
+  ],
+};
+
+const matchDayPatterns = {
+  narrow: /^[smtwf]/i,
+  short: /^(su|mo|tu|we|th|fr|sa)/i,
+  abbreviated: /^(sun|mon|tue|wed|thu|fri|sat)/i,
+  wide: /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i,
+};
+const parseDayPatterns = {
+  narrow: [/^s/i, /^m/i, /^t/i, /^w/i, /^t/i, /^f/i, /^s/i],
+  any: [/^su/i, /^m/i, /^tu/i, /^w/i, /^th/i, /^f/i, /^sa/i],
+};
+
+const matchDayPeriodPatterns = {
+  narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
+  any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i,
+};
+const parseDayPeriodPatterns = {
+  any: {
+    am: /^a/i,
+    pm: /^p/i,
+    midnight: /^mi/i,
+    noon: /^no/i,
+    morning: /morning/i,
+    afternoon: /afternoon/i,
+    evening: /evening/i,
+    night: /night/i,
+  },
+};
+
+const match = {
+  ordinalNumber: (0,_lib_buildMatchPatternFn_js__rspack_import_0/* .buildMatchPatternFn */.K)({
+    matchPattern: matchOrdinalNumberPattern,
+    parsePattern: parseOrdinalNumberPattern,
+    valueCallback: (value) => parseInt(value, 10),
+  }),
+
+  era: (0,_lib_buildMatchFn_js__rspack_import_1/* .buildMatchFn */.A)({
+    matchPatterns: matchEraPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseEraPatterns,
+    defaultParseWidth: "any",
+  }),
+
+  quarter: (0,_lib_buildMatchFn_js__rspack_import_1/* .buildMatchFn */.A)({
+    matchPatterns: matchQuarterPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseQuarterPatterns,
+    defaultParseWidth: "any",
+    valueCallback: (index) => index + 1,
+  }),
+
+  month: (0,_lib_buildMatchFn_js__rspack_import_1/* .buildMatchFn */.A)({
+    matchPatterns: matchMonthPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseMonthPatterns,
+    defaultParseWidth: "any",
+  }),
+
+  day: (0,_lib_buildMatchFn_js__rspack_import_1/* .buildMatchFn */.A)({
+    matchPatterns: matchDayPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseDayPatterns,
+    defaultParseWidth: "any",
+  }),
+
+  dayPeriod: (0,_lib_buildMatchFn_js__rspack_import_1/* .buildMatchFn */.A)({
+    matchPatterns: matchDayPeriodPatterns,
+    defaultMatchWidth: "any",
+    parsePatterns: parseDayPeriodPatterns,
+    defaultParseWidth: "any",
+  }),
+};
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfDay.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   o: () => (startOfDay)
 });
-/* import */ var _toDate_js__rspack_import_0 = __webpack_require__(64494);
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
 
 
 /**
@@ -13027,11 +12202,298 @@ function startOfDay(date, options) {
 
 
 },
-64494(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeek.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  b: () => (startOfISOWeek)
+});
+/* import */ var _startOfWeek_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeek.js");
+
+
+/**
+ * The {@link startOfISOWeek} function options.
+ */
+
+/**
+ * @name startOfISOWeek
+ * @category ISO Week Helpers
+ * @summary Return the start of an ISO week for the given date.
+ *
+ * @description
+ * Return the start of an ISO week for the given date.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
+ * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
+ *
+ * @param date - The original date
+ * @param options - An object with options
+ *
+ * @returns The start of an ISO week
+ *
+ * @example
+ * // The start of an ISO week for 2 September 2014 11:55:00:
+ * const result = startOfISOWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Mon Sep 01 2014 00:00:00
+ */
+function startOfISOWeek(date, options) {
+  return (0,_startOfWeek_js__rspack_import_0/* .startOfWeek */.k)(date, { ...options, weekStartsOn: 1 });
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (startOfISOWeek)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeekYear.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  w: () => (startOfISOWeekYear)
+});
+/* import */ var _constructFrom_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js");
+/* import */ var _getISOWeekYear_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getISOWeekYear.js");
+/* import */ var _startOfISOWeek_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfISOWeek.js");
+
+
+
+
+/**
+ * The {@link startOfISOWeekYear} function options.
+ */
+
+/**
+ * @name startOfISOWeekYear
+ * @category ISO Week-Numbering Year Helpers
+ * @summary Return the start of an ISO week-numbering year for the given date.
+ *
+ * @description
+ * Return the start of an ISO week-numbering year,
+ * which always starts 3 days before the year's first Thursday.
+ * The result will be in the local timezone.
+ *
+ * ISO week-numbering year: http://en.wikipedia.org/wiki/ISO_week_date
+ *
+ * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
+ * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
+ *
+ * @param date - The original date
+ * @param options - An object with options
+ *
+ * @returns The start of an ISO week-numbering year
+ *
+ * @example
+ * // The start of an ISO week-numbering year for 2 July 2005:
+ * const result = startOfISOWeekYear(new Date(2005, 6, 2))
+ * //=> Mon Jan 03 2005 00:00:00
+ */
+function startOfISOWeekYear(date, options) {
+  const year = (0,_getISOWeekYear_js__rspack_import_0/* .getISOWeekYear */.p)(date, options);
+  const fourthOfJanuary = (0,_constructFrom_js__rspack_import_1/* .constructFrom */.w)(options?.in || date, 0);
+  fourthOfJanuary.setFullYear(year, 0, 4);
+  fourthOfJanuary.setHours(0, 0, 0, 0);
+  return (0,_startOfISOWeek_js__rspack_import_2/* .startOfISOWeek */.b)(fourthOfJanuary);
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (startOfISOWeekYear)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeek.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  k: () => (startOfWeek)
+});
+/* import */ var _lib_defaultOptions_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/defaultOptions.js");
+/* import */ var _toDate_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+
+/**
+ * The {@link startOfWeek} function options.
+ */
+
+/**
+ * @name startOfWeek
+ * @category Week Helpers
+ * @summary Return the start of a week for the given date.
+ *
+ * @description
+ * Return the start of a week for the given date.
+ * The result will be in the local timezone.
+ *
+ * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
+ * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
+ *
+ * @param date - The original date
+ * @param options - An object with options
+ *
+ * @returns The start of a week
+ *
+ * @example
+ * // The start of a week for 2 September 2014 11:55:00:
+ * const result = startOfWeek(new Date(2014, 8, 2, 11, 55, 0))
+ * //=> Sun Aug 31 2014 00:00:00
+ *
+ * @example
+ * // If the week starts on Monday, the start of the week for 2 September 2014 11:55:00:
+ * const result = startOfWeek(new Date(2014, 8, 2, 11, 55, 0), { weekStartsOn: 1 })
+ * //=> Mon Sep 01 2014 00:00:00
+ */
+function startOfWeek(date, options) {
+  const defaultOptions = (0,_lib_defaultOptions_js__rspack_import_0/* .getDefaultOptions */.q)();
+  const weekStartsOn =
+    options?.weekStartsOn ??
+    options?.locale?.options?.weekStartsOn ??
+    defaultOptions.weekStartsOn ??
+    defaultOptions.locale?.options?.weekStartsOn ??
+    0;
+
+  const _date = (0,_toDate_js__rspack_import_1/* .toDate */.a)(date, options?.in);
+  const day = _date.getDay();
+  const diff = (day < weekStartsOn ? 7 : 0) + day - weekStartsOn;
+
+  _date.setDate(_date.getDate() - diff);
+  _date.setHours(0, 0, 0, 0);
+  return _date;
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (startOfWeek)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeekYear.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  b: () => (startOfWeekYear)
+});
+/* import */ var _lib_defaultOptions_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/_lib/defaultOptions.js");
+/* import */ var _constructFrom_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js");
+/* import */ var _getWeekYear_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/getWeekYear.js");
+/* import */ var _startOfWeek_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfWeek.js");
+
+
+
+
+
+/**
+ * The {@link startOfWeekYear} function options.
+ */
+
+/**
+ * @name startOfWeekYear
+ * @category Week-Numbering Year Helpers
+ * @summary Return the start of a local week-numbering year for the given date.
+ *
+ * @description
+ * Return the start of a local week-numbering year.
+ * The exact calculation depends on the values of
+ * `options.weekStartsOn` (which is the index of the first day of the week)
+ * and `options.firstWeekContainsDate` (which is the day of January, which is always in
+ * the first week of the week-numbering year)
+ *
+ * Week numbering: https://en.wikipedia.org/wiki/Week#The_ISO_week_date_system
+ *
+ * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
+ * @typeParam ResultDate - The result `Date` type.
+ *
+ * @param date - The original date
+ * @param options - An object with options
+ *
+ * @returns The start of a week-numbering year
+ *
+ * @example
+ * // The start of an a week-numbering year for 2 July 2005 with default settings:
+ * const result = startOfWeekYear(new Date(2005, 6, 2))
+ * //=> Sun Dec 26 2004 00:00:00
+ *
+ * @example
+ * // The start of a week-numbering year for 2 July 2005
+ * // if Monday is the first day of week
+ * // and 4 January is always in the first week of the year:
+ * const result = startOfWeekYear(new Date(2005, 6, 2), {
+ *   weekStartsOn: 1,
+ *   firstWeekContainsDate: 4
+ * })
+ * //=> Mon Jan 03 2005 00:00:00
+ */
+function startOfWeekYear(date, options) {
+  const defaultOptions = (0,_lib_defaultOptions_js__rspack_import_0/* .getDefaultOptions */.q)();
+  const firstWeekContainsDate =
+    options?.firstWeekContainsDate ??
+    options?.locale?.options?.firstWeekContainsDate ??
+    defaultOptions.firstWeekContainsDate ??
+    defaultOptions.locale?.options?.firstWeekContainsDate ??
+    1;
+
+  const year = (0,_getWeekYear_js__rspack_import_1/* .getWeekYear */.h)(date, options);
+  const firstWeek = (0,_constructFrom_js__rspack_import_2/* .constructFrom */.w)(options?.in || date, 0);
+  firstWeek.setFullYear(year, 0, firstWeekContainsDate);
+  firstWeek.setHours(0, 0, 0, 0);
+  const _date = (0,_startOfWeek_js__rspack_import_3/* .startOfWeek */.k)(firstWeek, options);
+  return _date;
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (startOfWeekYear)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/startOfYear.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  D: () => (startOfYear)
+});
+/* import */ var _toDate_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js");
+
+
+/**
+ * The {@link startOfYear} function options.
+ */
+
+/**
+ * @name startOfYear
+ * @category Year Helpers
+ * @summary Return the start of a year for the given date.
+ *
+ * @description
+ * Return the start of a year for the given date.
+ * The result will be in the local timezone.
+ *
+ * @typeParam DateType - The `Date` type, the function operates on. Gets inferred from passed arguments. Allows to use extensions like [`UTCDate`](https://github.com/date-fns/utc).
+ * @typeParam ResultDate - The result `Date` type, it is the type returned from the context function if it is passed, or inferred from the arguments.
+ *
+ * @param date - The original date
+ * @param options - The options
+ *
+ * @returns The start of a year
+ *
+ * @example
+ * // The start of a year for 2 September 2014 11:55:00:
+ * const result = startOfYear(new Date(2014, 8, 2, 11, 55, 00))
+ * //=> Wed Jan 01 2014 00:00:00
+ */
+function startOfYear(date, options) {
+  const date_ = (0,_toDate_js__rspack_import_0/* .toDate */.a)(date, options?.in);
+  date_.setFullYear(date_.getFullYear(), 0, 1);
+  date_.setHours(0, 0, 0, 0);
+  return date_;
+}
+
+// Fallback for modularized imports:
+/* unused export default */ var __rspack_default_export = ((/* unused pure expression or super */ null && (startOfYear)));
+
+
+},
+"./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/toDate.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   a: () => (toDate)
 });
-/* import */ var _constructFrom_js__rspack_import_0 = __webpack_require__(79694);
+/* import */ var _constructFrom_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/constructFrom.js");
 
 
 /**
@@ -13082,535 +12544,13 @@ function toDate(argument, context) {
 
 
 },
-99067(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  A: () => (/* binding */ lodash_es_sortBy)
-});
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_arrayPush.js
-var _arrayPush = __webpack_require__(50713);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js
-var _Symbol = __webpack_require__(54418);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArguments.js + 1 modules
-var isArguments = __webpack_require__(76748);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArray.js
-var isArray = __webpack_require__(56342);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isFlattenable.js
-
-
-
-
-/** Built-in value references. */
-var spreadableSymbol = _Symbol/* ["default"] */.A ? _Symbol/* ["default"].isConcatSpreadable */.A.isConcatSpreadable : undefined;
-
-/**
- * Checks if `value` is a flattenable `arguments` object or array.
- *
- * @private
- * @param {*} value The value to check.
- * @returns {boolean} Returns `true` if `value` is flattenable, else `false`.
- */
-function isFlattenable(value) {
-  return (0,isArray/* ["default"] */.A)(value) || (0,isArguments/* ["default"] */.A)(value) ||
-    !!(spreadableSymbol && value && value[spreadableSymbol]);
-}
-
-/* export default */ const _isFlattenable = (isFlattenable);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseFlatten.js
-
-
-
-/**
- * The base implementation of `_.flatten` with support for restricting flattening.
- *
- * @private
- * @param {Array} array The array to flatten.
- * @param {number} depth The maximum recursion depth.
- * @param {boolean} [predicate=isFlattenable] The function invoked per iteration.
- * @param {boolean} [isStrict] Restrict to values that pass `predicate` checks.
- * @param {Array} [result=[]] The initial result value.
- * @returns {Array} Returns the new flattened array.
- */
-function baseFlatten(array, depth, predicate, isStrict, result) {
-  var index = -1,
-      length = array.length;
-
-  predicate || (predicate = _isFlattenable);
-  result || (result = []);
-
-  while (++index < length) {
-    var value = array[index];
-    if (depth > 0 && predicate(value)) {
-      if (depth > 1) {
-        // Recursively flatten arrays (susceptible to call stack limits).
-        baseFlatten(value, depth - 1, predicate, isStrict, result);
-      } else {
-        (0,_arrayPush/* ["default"] */.A)(result, value);
-      }
-    } else if (!isStrict) {
-      result[result.length] = value;
-    }
-  }
-  return result;
-}
-
-/* export default */ const _baseFlatten = (baseFlatten);
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_arrayMap.js
-var _arrayMap = __webpack_require__(56055);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGet.js
-var _baseGet = __webpack_require__(87587);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseIteratee.js + 22 modules
-var _baseIteratee = __webpack_require__(58267);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseEach.js + 4 modules
-var _baseEach = __webpack_require__(70017);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js
-var isArrayLike = __webpack_require__(48465);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseMap.js
-
-
-
-/**
- * The base implementation of `_.map` without support for iteratee shorthands.
- *
- * @private
- * @param {Array|Object} collection The collection to iterate over.
- * @param {Function} iteratee The function invoked per iteration.
- * @returns {Array} Returns the new mapped array.
- */
-function baseMap(collection, iteratee) {
-  var index = -1,
-      result = (0,isArrayLike/* ["default"] */.A)(collection) ? Array(collection.length) : [];
-
-  (0,_baseEach/* ["default"] */.A)(collection, function(value, key, collection) {
-    result[++index] = iteratee(value, key, collection);
-  });
-  return result;
-}
-
-/* export default */ const _baseMap = (baseMap);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSortBy.js
-/**
- * The base implementation of `_.sortBy` which uses `comparer` to define the
- * sort order of `array` and replaces criteria objects with their corresponding
- * values.
- *
- * @private
- * @param {Array} array The array to sort.
- * @param {Function} comparer The function to define sort order.
- * @returns {Array} Returns `array`.
- */
-function baseSortBy(array, comparer) {
-  var length = array.length;
-
-  array.sort(comparer);
-  while (length--) {
-    array[length] = array[length].value;
-  }
-  return array;
-}
-
-/* export default */ const _baseSortBy = (baseSortBy);
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseUnary.js
-var _baseUnary = __webpack_require__(6836);
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js
-var isSymbol = __webpack_require__(10931);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_compareAscending.js
-
-
-/**
- * Compares values to sort them in ascending order.
- *
- * @private
- * @param {*} value The value to compare.
- * @param {*} other The other value to compare.
- * @returns {number} Returns the sort order indicator for `value`.
- */
-function compareAscending(value, other) {
-  if (value !== other) {
-    var valIsDefined = value !== undefined,
-        valIsNull = value === null,
-        valIsReflexive = value === value,
-        valIsSymbol = (0,isSymbol/* ["default"] */.A)(value);
-
-    var othIsDefined = other !== undefined,
-        othIsNull = other === null,
-        othIsReflexive = other === other,
-        othIsSymbol = (0,isSymbol/* ["default"] */.A)(other);
-
-    if ((!othIsNull && !othIsSymbol && !valIsSymbol && value > other) ||
-        (valIsSymbol && othIsDefined && othIsReflexive && !othIsNull && !othIsSymbol) ||
-        (valIsNull && othIsDefined && othIsReflexive) ||
-        (!valIsDefined && othIsReflexive) ||
-        !valIsReflexive) {
-      return 1;
-    }
-    if ((!valIsNull && !valIsSymbol && !othIsSymbol && value < other) ||
-        (othIsSymbol && valIsDefined && valIsReflexive && !valIsNull && !valIsSymbol) ||
-        (othIsNull && valIsDefined && valIsReflexive) ||
-        (!othIsDefined && valIsReflexive) ||
-        !othIsReflexive) {
-      return -1;
-    }
-  }
-  return 0;
-}
-
-/* export default */ const _compareAscending = (compareAscending);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_compareMultiple.js
-
-
-/**
- * Used by `_.orderBy` to compare multiple properties of a value to another
- * and stable sort them.
- *
- * If `orders` is unspecified, all values are sorted in ascending order. Otherwise,
- * specify an order of "desc" for descending or "asc" for ascending sort order
- * of corresponding values.
- *
- * @private
- * @param {Object} object The object to compare.
- * @param {Object} other The other object to compare.
- * @param {boolean[]|string[]} orders The order to sort by for each property.
- * @returns {number} Returns the sort order indicator for `object`.
- */
-function compareMultiple(object, other, orders) {
-  var index = -1,
-      objCriteria = object.criteria,
-      othCriteria = other.criteria,
-      length = objCriteria.length,
-      ordersLength = orders.length;
-
-  while (++index < length) {
-    var result = _compareAscending(objCriteria[index], othCriteria[index]);
-    if (result) {
-      if (index >= ordersLength) {
-        return result;
-      }
-      var order = orders[index];
-      return result * (order == 'desc' ? -1 : 1);
-    }
-  }
-  // Fixes an `Array#sort` bug in the JS engine embedded in Adobe applications
-  // that causes it, under certain circumstances, to provide the same value for
-  // `object` and `other`. See https://github.com/jashkenas/underscore/pull/1247
-  // for more details.
-  //
-  // This also ensures a stable sort in V8 and other engines.
-  // See https://bugs.chromium.org/p/v8/issues/detail?id=90 for more details.
-  return object.index - other.index;
-}
-
-/* export default */ const _compareMultiple = (compareMultiple);
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/identity.js
-var identity = __webpack_require__(27781);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseOrderBy.js
-
-
-
-
-
-
-
-
-
-
-/**
- * The base implementation of `_.orderBy` without param guards.
- *
- * @private
- * @param {Array|Object} collection The collection to iterate over.
- * @param {Function[]|Object[]|string[]} iteratees The iteratees to sort by.
- * @param {string[]} orders The sort orders of `iteratees`.
- * @returns {Array} Returns the new sorted array.
- */
-function baseOrderBy(collection, iteratees, orders) {
-  if (iteratees.length) {
-    iteratees = (0,_arrayMap/* ["default"] */.A)(iteratees, function(iteratee) {
-      if ((0,isArray/* ["default"] */.A)(iteratee)) {
-        return function(value) {
-          return (0,_baseGet/* ["default"] */.A)(value, iteratee.length === 1 ? iteratee[0] : iteratee);
-        }
-      }
-      return iteratee;
-    });
-  } else {
-    iteratees = [identity/* ["default"] */.A];
-  }
-
-  var index = -1;
-  iteratees = (0,_arrayMap/* ["default"] */.A)(iteratees, (0,_baseUnary/* ["default"] */.A)(_baseIteratee/* ["default"] */.A));
-
-  var result = _baseMap(collection, function(value, key, collection) {
-    var criteria = (0,_arrayMap/* ["default"] */.A)(iteratees, function(iteratee) {
-      return iteratee(value);
-    });
-    return { 'criteria': criteria, 'index': ++index, 'value': value };
-  });
-
-  return _baseSortBy(result, function(object, other) {
-    return _compareMultiple(object, other, orders);
-  });
-}
-
-/* export default */ const _baseOrderBy = (baseOrderBy);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_apply.js
-/**
- * A faster alternative to `Function#apply`, this function invokes `func`
- * with the `this` binding of `thisArg` and the arguments of `args`.
- *
- * @private
- * @param {Function} func The function to invoke.
- * @param {*} thisArg The `this` binding of `func`.
- * @param {Array} args The arguments to invoke `func` with.
- * @returns {*} Returns the result of `func`.
- */
-function apply(func, thisArg, args) {
-  switch (args.length) {
-    case 0: return func.call(thisArg);
-    case 1: return func.call(thisArg, args[0]);
-    case 2: return func.call(thisArg, args[0], args[1]);
-    case 3: return func.call(thisArg, args[0], args[1], args[2]);
-  }
-  return func.apply(thisArg, args);
-}
-
-/* export default */ const _apply = (apply);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_overRest.js
-
-
-/* Built-in method references for those with the same name as other `lodash` methods. */
-var nativeMax = Math.max;
-
-/**
- * A specialized version of `baseRest` which transforms the rest array.
- *
- * @private
- * @param {Function} func The function to apply a rest parameter to.
- * @param {number} [start=func.length-1] The start position of the rest parameter.
- * @param {Function} transform The rest array transform.
- * @returns {Function} Returns the new function.
- */
-function overRest(func, start, transform) {
-  start = nativeMax(start === undefined ? (func.length - 1) : start, 0);
-  return function() {
-    var args = arguments,
-        index = -1,
-        length = nativeMax(args.length - start, 0),
-        array = Array(length);
-
-    while (++index < length) {
-      array[index] = args[start + index];
-    }
-    index = -1;
-    var otherArgs = Array(start + 1);
-    while (++index < start) {
-      otherArgs[index] = args[index];
-    }
-    otherArgs[start] = transform(array);
-    return _apply(func, this, otherArgs);
-  };
-}
-
-/* export default */ const _overRest = (overRest);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/constant.js
-/**
- * Creates a function that returns `value`.
- *
- * @static
- * @memberOf _
- * @since 2.4.0
- * @category Util
- * @param {*} value The value to return from the new function.
- * @returns {Function} Returns the new constant function.
- * @example
- *
- * var objects = _.times(2, _.constant({ 'a': 1 }));
- *
- * console.log(objects);
- * // => [{ 'a': 1 }, { 'a': 1 }]
- *
- * console.log(objects[0] === objects[1]);
- * // => true
- */
-function constant(value) {
-  return function() {
-    return value;
-  };
-}
-
-/* export default */ const lodash_es_constant = (constant);
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_defineProperty.js
-var _defineProperty = __webpack_require__(3956);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSetToString.js
-
-
-
-
-/**
- * The base implementation of `setToString` without support for hot loop shorting.
- *
- * @private
- * @param {Function} func The function to modify.
- * @param {Function} string The `toString` result.
- * @returns {Function} Returns `func`.
- */
-var baseSetToString = !_defineProperty/* ["default"] */.A ? identity/* ["default"] */.A : function(func, string) {
-  return (0,_defineProperty/* ["default"] */.A)(func, 'toString', {
-    'configurable': true,
-    'enumerable': false,
-    'value': lodash_es_constant(string),
-    'writable': true
-  });
-};
-
-/* export default */ const _baseSetToString = (baseSetToString);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_shortOut.js
-/** Used to detect hot functions by number of calls within a span of milliseconds. */
-var HOT_COUNT = 800,
-    HOT_SPAN = 16;
-
-/* Built-in method references for those with the same name as other `lodash` methods. */
-var nativeNow = Date.now;
-
-/**
- * Creates a function that'll short out and invoke `identity` instead
- * of `func` when it's called `HOT_COUNT` or more times in `HOT_SPAN`
- * milliseconds.
- *
- * @private
- * @param {Function} func The function to restrict.
- * @returns {Function} Returns the new shortable function.
- */
-function shortOut(func) {
-  var count = 0,
-      lastCalled = 0;
-
-  return function() {
-    var stamp = nativeNow(),
-        remaining = HOT_SPAN - (stamp - lastCalled);
-
-    lastCalled = stamp;
-    if (remaining > 0) {
-      if (++count >= HOT_COUNT) {
-        return arguments[0];
-      }
-    } else {
-      count = 0;
-    }
-    return func.apply(undefined, arguments);
-  };
-}
-
-/* export default */ const _shortOut = (shortOut);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_setToString.js
-
-
-
-/**
- * Sets the `toString` method of `func` to return `string`.
- *
- * @private
- * @param {Function} func The function to modify.
- * @param {Function} string The `toString` result.
- * @returns {Function} Returns `func`.
- */
-var setToString = _shortOut(_baseSetToString);
-
-/* export default */ const _setToString = (setToString);
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseRest.js
-
-
-
-
-/**
- * The base implementation of `_.rest` which doesn't validate or coerce arguments.
- *
- * @private
- * @param {Function} func The function to apply a rest parameter to.
- * @param {number} [start=func.length-1] The start position of the rest parameter.
- * @returns {Function} Returns the new function.
- */
-function baseRest(func, start) {
-  return _setToString(_overRest(func, start, identity/* ["default"] */.A), func + '');
-}
-
-/* export default */ const _baseRest = (baseRest);
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js
-var _isIterateeCall = __webpack_require__(84551);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/sortBy.js
-
-
-
-
-
-/**
- * Creates an array of elements, sorted in ascending order by the results of
- * running each element in a collection thru each iteratee. This method
- * performs a stable sort, that is, it preserves the original sort order of
- * equal elements. The iteratees are invoked with one argument: (value).
- *
- * @static
- * @memberOf _
- * @since 0.1.0
- * @category Collection
- * @param {Array|Object} collection The collection to iterate over.
- * @param {...(Function|Function[])} [iteratees=[_.identity]]
- *  The iteratees to sort by.
- * @returns {Array} Returns the new sorted array.
- * @example
- *
- * var users = [
- *   { 'user': 'fred',   'age': 48 },
- *   { 'user': 'barney', 'age': 36 },
- *   { 'user': 'fred',   'age': 30 },
- *   { 'user': 'barney', 'age': 34 }
- * ];
- *
- * _.sortBy(users, [function(o) { return o.user; }]);
- * // => objects for [['barney', 36], ['barney', 34], ['fred', 48], ['fred', 30]]
- *
- * _.sortBy(users, ['user', 'age']);
- * // => objects for [['barney', 34], ['barney', 36], ['fred', 30], ['fred', 48]]
- */
-var sortBy = _baseRest(function(collection, iteratees) {
-  if (collection == null) {
-    return [];
-  }
-  var length = iteratees.length;
-  if (length > 1 && (0,_isIterateeCall/* ["default"] */.A)(collection, iteratees[0], iteratees[1])) {
-    iteratees = [];
-  } else if (length > 2 && (0,_isIterateeCall/* ["default"] */.A)(iteratees[0], iteratees[1], iteratees[2])) {
-    iteratees = [iteratees[0]];
-  }
-  return _baseOrderBy(collection, _baseFlatten(iteratees, 1), []);
-});
-
-/* export default */ const lodash_es_sortBy = (sortBy);
-
-
-},
-69395(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/throttle.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"use strict";
 __webpack_require__.d(__webpack_exports__, {
   A: () => (__rspack_default_export)
 });
-/* import */ var _debounce_js__rspack_import_1 = __webpack_require__(25789);
-/* import */ var _isObject_js__rspack_import_0 = __webpack_require__(33708);
+/* import */ var _debounce_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/debounce.js");
+/* import */ var _isObject_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js");
 
 
 
@@ -13683,39 +12623,40 @@ function throttle(func, wait, options) {
 
 
 },
-34953(__unused_webpack___webpack_module__, __unused_webpack___webpack_exports__, __webpack_require__) {
+"./Extension/pages/fullscreen-user-rules/index.js"(__unused_webpack___webpack_module__, __unused_webpack___webpack_exports__, __webpack_require__) {
+"use strict";
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
+var jsx_runtime = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
+var react = __webpack_require__("./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js
-var react_dom = __webpack_require__(71561);
+var react_dom = __webpack_require__("./node_modules/.pnpm/react-dom@17.0.2_react@17.0.2/node_modules/react-dom/index.js");
 // EXTERNAL MODULE: ./Extension/src/common/translators/i18n.ts
-var i18n = __webpack_require__(37940);
+var i18n = __webpack_require__("./Extension/src/common/translators/i18n.ts");
 // EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
-var translator = __webpack_require__(78466);
+var translator = __webpack_require__("./Extension/src/common/translators/translator.ts");
 // EXTERNAL MODULE: ./node_modules/.pnpm/mobx-react@7.6.0_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react/dist/mobxreact.esm.js + 14 modules
-var mobxreact_esm = __webpack_require__(99732);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/Loader/index.ts + 2 modules
-var Loader = __webpack_require__(24316);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/UserRulesEditor/index.js + 4 modules
-var UserRulesEditor = __webpack_require__(6952);
-// EXTERNAL MODULE: ./Extension/src/pages/options/components/Notifications/index.ts + 3 modules
-var Notifications = __webpack_require__(33923);
-// EXTERNAL MODULE: ./Extension/src/common/constants.ts
-var constants = __webpack_require__(88819);
-// EXTERNAL MODULE: ./Extension/src/pages/options/stores/RootStore.ts + 3 modules
-var RootStore = __webpack_require__(67656);
-// EXTERNAL MODULE: ./Extension/src/pages/services/messenger/index.ts
-var messenger = __webpack_require__(32706);
-// EXTERNAL MODULE: ./Extension/src/common/logger.ts
-var logger = __webpack_require__(42228);
+var mobxreact_esm = __webpack_require__("./node_modules/.pnpm/mobx-react@7.6.0_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react/dist/mobxreact.esm.js");
 // EXTERNAL MODULE: ./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js
-var mobx_esm = __webpack_require__(37350);
+var mobx_esm = __webpack_require__("./node_modules/.pnpm/mobx@6.9.0/node_modules/mobx/dist/mobx.esm.js");
+// EXTERNAL MODULE: ./Extension/src/pages/services/messenger/index.ts
+var messenger = __webpack_require__("./Extension/src/pages/services/messenger/index.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/utils/rules-limits-messages.ts
+var rules_limits_messages = __webpack_require__("./Extension/src/pages/common/utils/rules-limits-messages.ts");
+// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js
+var es_array_push = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js");
+// EXTERNAL MODULE: ./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js
+var index_browser = __webpack_require__("./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js");
+// EXTERNAL MODULE: ./Extension/src/common/logger.ts
+var logger = __webpack_require__("./Extension/src/common/logger.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/types.ts
+var types = __webpack_require__("./Extension/src/pages/common/types.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/utils/notifications.ts
+var utils_notifications = __webpack_require__("./Extension/src/pages/common/utils/notifications.ts");
 ;// CONCATENATED MODULE: ./Extension/src/pages/fullscreen-user-rules/stores/FullscreenUserRulesStore.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13732,20 +12673,7 @@ var mobx_esm = __webpack_require__(37350);
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-function _ts_decorate(decorators, target, key, desc) {
+ */ function _ts_decorate(decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
     else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -13758,35 +12686,165 @@ function _ts_metadata(k, v) {
 
 
 
-class FullscreenUserRulesStore {
-    async getFullscreenUserRulesData() {
+
+
+
+
+/**
+ * Store for the fullscreen user rules page.
+ *
+ * Encapsulates all UI state (loader, notifications) and settings interactions
+ * so the page does not depend on the options-page RootStore. This reduces the
+ * fullscreen-user-rules bundle size (AG-48937).
+ */ class FullscreenUserRulesStore {
+    /**
+     * Extension settings data.
+     */ settings = null;
+    /**
+     * Loader visibility state.
+     */ showLoader = false;
+    /**
+     * Notifications list.
+     */ notifications = [];
+    /**
+     * Whether anonymized usage data collection is allowed.
+     */ allowAnonymizedUsageData = false;
+    constructor(){
+        (0,mobx_esm/* .makeObservable */.Gn)(this);
+        this.setShowLoader = this.setShowLoader.bind(this);
+    }
+    /**
+     * Fetches fullscreen user rules data from the background page
+     * and updates settings and telemetry consent flag.
+     */ async getFullscreenUserRulesData() {
         const { settings } = await messenger/* .messenger.getUserRulesEditorData */.ee.getUserRulesEditorData();
         (0,mobx_esm/* .runInAction */.h5)(()=>{
             this.settings = settings;
+            this.allowAnonymizedUsageData = settings.values[settings.names.AllowAnonymizedUsageData];
         });
     }
-    get appearanceTheme() {
+    /**
+     * Appearance theme from settings.
+     */ get appearanceTheme() {
         if (!this.settings) {
             return null;
         }
         return this.settings.values[this.settings.names.AppearanceTheme];
     }
-    get userFilterEnabledSettingId() {
-        if (!this.settings) {
-            logger/* .logger.debug */.v.debug('[ext.FullscreenUserRulesStore.userFilterEnabledSettingId]: settings is not initialized yet');
+    /**
+     * Sets the loader visibility state.
+     *
+     * @param value Loader visibility state.
+     */ setShowLoader(value = false) {
+        this.showLoader = value;
+    }
+    /**
+     * Adds a notification to the list.
+     *
+     * @param params Notification parameters.
+     *
+     * @returns Notification id or null if duplicate.
+     */ addNotification(params) {
+        const isNotificationAlreadyPresent = this.notifications.some((notification)=>(0,utils_notifications/* .isDuplicateNotification */.l)(notification, params));
+        if (isNotificationAlreadyPresent) {
             return null;
         }
-        return this.settings.names.UserFilterEnabled;
+        const id = (0,index_browser/* .nanoid */.Ak)();
+        this.notifications.push({
+            id,
+            ...params
+        });
+        return id;
     }
-    constructor(){
-        _define_property(this, "settings", null);
-        (0,mobx_esm/* .makeObservable */.Gn)(this);
+    /**
+     * Adds an error notification about rule limits exceeded.
+     *
+     * The notification will have a button to open the rules limits tab.
+     *
+     * @param text Notification text.
+     */ addRuleLimitsNotification(text) {
+        const buttons = [
+            {
+                title: translator/* .translator.getMessage */.N.getMessage('options_rule_limits'),
+                onClick: messenger/* .messenger.openRulesLimitsTab */.ee.openRulesLimitsTab
+            }
+        ];
+        this.addNotification({
+            type: types/* .NotificationType.Error */._.Error,
+            text,
+            buttons
+        });
+    }
+    /**
+     * Removes a notification from the list.
+     *
+     * @param id Notification id.
+     */ removeNotification(id) {
+        this.notifications = this.notifications.filter((notification)=>notification.id !== id);
+    }
+    /**
+     * Updates a setting value locally and sends it to the background.
+     * Reverts the local value on failure.
+     *
+     * @param settingId Setting key.
+     * @param value New value.
+     */ async updateSetting(settingId, value) {
+        if (!this.settings) {
+            logger/* .logger.debug */.v.debug('[ext.FullscreenUserRulesStore.updateSetting]: settings is not initialized yet');
+            return;
+        }
+        const previousValue = this.settings.values[settingId];
+        this.settings.values[settingId] = value;
+        try {
+            await messenger/* .messenger.changeUserSetting */.ee.changeUserSetting(settingId, value);
+        } catch (e) {
+            // Revert optimistic UI update on failure
+            (0,mobx_esm/* .runInAction */.h5)(()=>{
+                if (this.settings) {
+                    this.settings.values[settingId] = previousValue;
+                }
+            });
+            throw e;
+        }
+    }
+    /**
+     * Checks MV3 rule limitations and shows a notification if dynamic rules
+     * are over the limit. No-op on MV2; overridden in MV3 subclass.
+     */ // eslint-disable-next-line class-methods-use-this
+    async checkLimitations() {
+    // No-op. Overridden in MV3 subclass.
+    }
+    /**
+     * Sends a custom telemetry event to the background if usage data collection
+     * is allowed.
+     *
+     * @param eventName Name of the custom telemetry event.
+     * @param screenName Name of the screen where the event occurred.
+     */ async sendTelemetryCustomEvent(eventName, screenName) {
+        try {
+            if (!this.allowAnonymizedUsageData) {
+                return;
+            }
+            await messenger/* .messenger.sendTelemetryCustomEvent */.ee.sendTelemetryCustomEvent(screenName, eventName);
+        } catch (e) {
+            logger/* .logger.debug */.v.debug('[ext.FullscreenUserRulesStore.sendTelemetryCustomEvent]: Failed to send custom telemetry event', e);
+        }
     }
 }
 _ts_decorate([
     mobx_esm/* .observable */.sH,
     _ts_metadata("design:type", Object)
 ], FullscreenUserRulesStore.prototype, "settings", void 0);
+_ts_decorate([
+    mobx_esm/* .observable */.sH
+], FullscreenUserRulesStore.prototype, "showLoader", void 0);
+_ts_decorate([
+    mobx_esm/* .observable */.sH,
+    _ts_metadata("design:type", Array)
+], FullscreenUserRulesStore.prototype, "notifications", void 0);
+_ts_decorate([
+    mobx_esm/* .observable */.sH
+], FullscreenUserRulesStore.prototype, "allowAnonymizedUsageData", void 0);
 _ts_decorate([
     mobx_esm/* .action */.XI,
     _ts_metadata("design:type", Function),
@@ -13799,23 +12857,254 @@ _ts_decorate([
     _ts_metadata("design:paramtypes", [])
 ], FullscreenUserRulesStore.prototype, "appearanceTheme", null);
 _ts_decorate([
-    mobx_esm/* .computed */.EW,
-    _ts_metadata("design:type", Object),
-    _ts_metadata("design:paramtypes", [])
-], FullscreenUserRulesStore.prototype, "userFilterEnabledSettingId", null);
-const fullscreenUserRulesStore = (0,react.createContext)(new FullscreenUserRulesStore());
+    mobx_esm/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", [
+        void 0
+    ]),
+    _ts_metadata("design:returntype", void 0)
+], FullscreenUserRulesStore.prototype, "setShowLoader", null);
+_ts_decorate([
+    mobx_esm/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", [
+        typeof NotificationParams === "undefined" ? Object : NotificationParams
+    ]),
+    _ts_metadata("design:returntype", Object)
+], FullscreenUserRulesStore.prototype, "addNotification", null);
+_ts_decorate([
+    mobx_esm/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", [
+        String
+    ]),
+    _ts_metadata("design:returntype", void 0)
+], FullscreenUserRulesStore.prototype, "addRuleLimitsNotification", null);
+_ts_decorate([
+    mobx_esm/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", [
+        String
+    ]),
+    _ts_metadata("design:returntype", void 0)
+], FullscreenUserRulesStore.prototype, "removeNotification", null);
+_ts_decorate([
+    mobx_esm/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", [
+        typeof T === "undefined" ? Object : T,
+        Object
+    ]),
+    _ts_metadata("design:returntype", Promise)
+], FullscreenUserRulesStore.prototype, "updateSetting", null);
+_ts_decorate([
+    mobx_esm/* .action */.XI,
+    _ts_metadata("design:type", Function),
+    _ts_metadata("design:paramtypes", []),
+    _ts_metadata("design:returntype", Promise)
+], FullscreenUserRulesStore.prototype, "checkLimitations", null);
 
+;// CONCATENATED MODULE: ./Extension/src/pages/fullscreen-user-rules/stores/FullscreenUserRulesStore-mv3.ts
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ function FullscreenUserRulesStore_mv3_ts_decorate(decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+}
+function FullscreenUserRulesStore_mv3_ts_metadata(k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+}
+
+
+
+
+
+/**
+ * MV3-specific fullscreen user rules store.
+ * Overrides checkLimitations with the real MV3 implementation.
+ */ class FullscreenUserRulesStoreMv3 extends FullscreenUserRulesStore {
+    constructor(){
+        super();
+        (0,mobx_esm/* .makeObservable */.Gn)(this);
+    }
+    /**
+     * Checks MV3 rule limitations and shows a notification if dynamic rules
+     * are over the limit.
+     */ async checkLimitations() {
+        const currentLimitsMv3 = await messenger/* .messenger.getCurrentLimits */.ee.getCurrentLimits();
+        const dynamicWarning = currentLimitsMv3.dynamicRulesData ? (0,rules_limits_messages/* .getDynamicWarningMessage */.$)(currentLimitsMv3.dynamicRulesData) : null;
+        if (dynamicWarning) {
+            this.addRuleLimitsNotification(dynamicWarning);
+        }
+    }
+}
+FullscreenUserRulesStore_mv3_ts_decorate([
+    mobx_esm/* .override */.$Z,
+    FullscreenUserRulesStore_mv3_ts_metadata("design:type", Function),
+    FullscreenUserRulesStore_mv3_ts_metadata("design:paramtypes", []),
+    FullscreenUserRulesStore_mv3_ts_metadata("design:returntype", Promise)
+], FullscreenUserRulesStoreMv3.prototype, "checkLimitations", null);
+
+/**
+ * MV3 fullscreen user rules store context.
+ * Uses the MV3 subclass with real checkLimitations.
+ */ const fullscreenUserRulesStore = (0,react.createContext)(new FullscreenUserRulesStoreMv3());
+
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/Loader/index.ts + 2 modules
+var Loader = __webpack_require__("./Extension/src/pages/common/components/Loader/index.ts");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/UserRulesEditor/index.ts + 4 modules
+var UserRulesEditor = __webpack_require__("./Extension/src/pages/common/components/UserRulesEditor/index.ts");
+// EXTERNAL MODULE: ./Extension/src/common/constants.ts
+var constants = __webpack_require__("./Extension/src/common/constants.ts");
 // EXTERNAL MODULE: ./Extension/src/pages/common/hooks/useAppearanceTheme.ts
-var useAppearanceTheme = __webpack_require__(17948);
+var useAppearanceTheme = __webpack_require__("./Extension/src/pages/common/hooks/useAppearanceTheme.ts");
 // EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Icons.tsx + 1 modules
-var Icons = __webpack_require__(24085);
+var Icons = __webpack_require__("./Extension/src/pages/common/components/ui/Icons.tsx");
+// EXTERNAL MODULE: ./Extension/src/pages/common/components/Notification/index.ts + 1 modules
+var Notification = __webpack_require__("./Extension/src/pages/common/components/Notification/index.ts");
+// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
+var injectStylesIntoStyleTag = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
+// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js
+var styleDomAPI = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleDomAPI.js");
+var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
+// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js
+var insertBySelector = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertBySelector.js");
+var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
+// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
+var setAttributesWithoutAttributes = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js");
+var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
+// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js
+var insertStyleElement = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/insertStyleElement.js");
+var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
+// EXTERNAL MODULE: ./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js
+var styleTagTransform = __webpack_require__("./node_modules/.pnpm/style-loader@4.0.0_webpack@5.97.1_@swc+core@1.11.21_/node_modules/style-loader/dist/runtime/styleTagTransform.js");
+var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
+// EXTERNAL MODULE: ./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/Notification/notifications.pcss
+var Notification_notifications = __webpack_require__("./node_modules/.pnpm/css-loader@7.1.2_@rspack+core@1.6.6_webpack@5.97.1_@swc+core@1.11.21_/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/.pnpm/postcss-loader@8.1.1_@rspack+core@1.6.6_postcss@8.4.49_typescript@5.6.3_webpack@5.97.1_@swc+core@1.11.21_/node_modules/postcss-loader/dist/cjs.js!./Extension/src/pages/common/components/Notification/notifications.pcss");
+;// CONCATENATED MODULE: ./Extension/src/pages/common/components/Notification/notifications.pcss
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+
+var options = {};
+
+options.styleTagTransform = (styleTagTransform_default());
+options.setAttributes = (setAttributesWithoutAttributes_default());
+options.insert = insertBySelector_default().bind(null, "head");
+options.domAPI = (styleDomAPI_default());
+options.insertStyleElement = (insertStyleElement_default());
+
+var update = injectStylesIntoStyleTag_default()(Notification_notifications/* ["default"] */.A, options);
+
+
+
+
+       /* export default */ const components_Notification_notifications = (Notification_notifications/* ["default"] */.A && Notification_notifications/* ["default"].locals */.A.locals ? Notification_notifications/* ["default"].locals */.A.locals : undefined);
+
+;// CONCATENATED MODULE: ./Extension/src/pages/fullscreen-user-rules/components/Notifications/Notifications.tsx
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
+
+
+
+
+/**
+ * Notifications component for the fullscreen user rules page.
+ *
+ * Reuses the shared Notification component from the options page and injects
+ * onRemove from fullscreenUserRulesStore instead of rootStore.
+ */ const FullscreenNotifications = (0,mobxreact_esm/* .observer */.PA)(()=>{
+    const store = (0,react.useContext)(fullscreenUserRulesStore);
+    const { notifications } = store;
+    if (notifications.length === 0) {
+        return null;
+    }
+    /**
+     * Reverse notifications to correct transition for change position
+     * of notification. If we use normal, not reversed order, new notification
+     * will push old notifications (up or down) on the Y axis without transition.
+     */ const reversedNotifications = notifications.slice().reverse();
+    return /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
+        className: "notifications",
+        children: reversedNotifications.map((notification)=>/*#__PURE__*/ (0,jsx_runtime.jsx)(Notification/* .Notification */.E, {
+                onRemove: (id)=>store.removeNotification(id),
+                ...notification
+            }, notification.id))
+    });
+});
+
+;// CONCATENATED MODULE: ./Extension/src/pages/fullscreen-user-rules/components/Notifications/index.ts
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+
 // EXTERNAL MODULE: ./Extension/src/pages/options/styles/styles.pcss
-var styles = __webpack_require__(88323);
+var styles = __webpack_require__("./Extension/src/pages/options/styles/styles.pcss");
 // EXTERNAL MODULE: ./Extension/src/pages/options/components/UserRules/styles.pcss
-var UserRules_styles = __webpack_require__(95930);
+var UserRules_styles = __webpack_require__("./Extension/src/pages/options/components/UserRules/styles.pcss");
 ;// CONCATENATED MODULE: ./Extension/src/pages/fullscreen-user-rules/components/fullscreen-user-rules/FullscreenUserRules.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13846,16 +13135,12 @@ var UserRules_styles = __webpack_require__(95930);
 
 
 
-
 const FullscreenUserRules = (0,mobxreact_esm/* .observer */.PA)(()=>{
     const store = (0,react.useContext)(fullscreenUserRulesStore);
-    // TODO: Move rootStore fields, that fullscreenUserRules need to fullscreenUserRulesStore: AG-48937
-    const { uiStore: { showLoader }, settingsStore } = (0,react.useContext)(RootStore/* .rootStore */.a);
     (0,useAppearanceTheme/* .useAppearanceTheme */.H)(store.appearanceTheme);
     // append message listeners
     (0,react.useEffect)(()=>{
         store.getFullscreenUserRulesData();
-        settingsStore.getFullscreenUserRulesData();
         let removeListenerCallback = ()=>{};
         (async ()=>{
             const events = [
@@ -13882,18 +13167,34 @@ const FullscreenUserRules = (0,mobxreact_esm/* .observer */.PA)(()=>{
             removeListenerCallback();
         };
     }, [
-        store,
-        settingsStore
+        store
+    ]);
+    const addNotification = (0,react.useCallback)((params)=>store.addNotification(params), [
+        store
+    ]);
+    const updateSetting = (0,react.useCallback)((settingId, value)=>store.updateSetting(settingId, value), [
+        store
+    ]);
+    const checkLimitations = (0,react.useCallback)(()=>store.checkLimitations(), [
+        store
+    ]);
+    const sendTelemetryCustomEvent = (0,react.useCallback)((eventName, screenName)=>store.sendTelemetryCustomEvent(eventName, screenName), [
+        store
     ]);
     return /*#__PURE__*/ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
         children: [
             /*#__PURE__*/ (0,jsx_runtime.jsx)(Loader/* .Loader */.a, {
-                showLoader: showLoader
+                showLoader: store.showLoader
             }),
             /*#__PURE__*/ (0,jsx_runtime.jsx)(Icons/* .Icons */.F, {}),
-            /*#__PURE__*/ (0,jsx_runtime.jsx)(Notifications/* .Notifications */.$, {}),
+            /*#__PURE__*/ (0,jsx_runtime.jsx)(FullscreenNotifications, {}),
             /*#__PURE__*/ (0,jsx_runtime.jsx)(UserRulesEditor/* .UserRulesEditor */.u, {
-                fullscreen: true
+                fullscreen: true,
+                setShowLoader: store.setShowLoader,
+                addNotification: addNotification,
+                updateSetting: updateSetting,
+                checkLimitations: checkLimitations,
+                sendTelemetryCustomEvent: sendTelemetryCustomEvent
             })
         ]
     });
@@ -13901,7 +13202,7 @@ const FullscreenUserRules = (0,mobxreact_esm/* .observer */.PA)(()=>{
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/fullscreen-user-rules/components/fullscreen-user-rules/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13922,7 +13223,7 @@ const FullscreenUserRules = (0,mobxreact_esm/* .observer */.PA)(()=>{
 
 ;// CONCATENATED MODULE: ./Extension/src/pages/fullscreen-user-rules/index.tsx
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13955,7 +13256,7 @@ const fullscreenUserRulesPage = {
 
 ;// CONCATENATED MODULE: ./Extension/pages/fullscreen-user-rules/index.js
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13977,963 +13278,11 @@ fullscreenUserRulesPage.init();
 
 
 },
-91901(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  D: () => (userRulesEditorStore)
-});
-/* import */ var react__rspack_import_0 = __webpack_require__(33353);
-/* import */ var mobx__rspack_import_3 = __webpack_require__(37350);
-/* import */ var _services_messenger__rspack_import_1 = __webpack_require__(32706);
-/* import */ var _Editor_savingFSM__rspack_import_2 = __webpack_require__(12968);
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-function _ts_decorate(decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for(var i = decorators.length - 1; i >= 0; i--)if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-}
-function _ts_metadata(k, v) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-}
-
-
-
-
-class UserRulesEditorStore {
-    async requestSettingsData() {
-        const data = await _services_messenger__rspack_import_1/* .messenger.getOptionsData */.ee.getOptionsData();
-        (0,mobx__rspack_import_3/* .runInAction */.h5)(()=>{
-            this.settings = data.settings;
-        });
-    }
-    async updateSetting(settingId, value) {
-        if (this.settings) {
-            this.settings.values[settingId] = value;
-        }
-        await _services_messenger__rspack_import_1/* .messenger.changeUserSetting */.ee.changeUserSetting(settingId, value);
-    }
-    async toggleUserRulesEditorWrapMode() {
-        this.userRulesEditorWrap = !this.userRulesEditorWrap;
-        if (this.settings) {
-            await this.updateSetting(this.settings.names.UserRulesEditorWrap, this.userRulesEditorWrap);
-        }
-    }
-    setUserRulesEditorWrapMode(value) {
-        this.userRulesEditorWrap = value;
-    }
-    get userRulesEditorWrapState() {
-        if (this.settings) {
-            this.setUserRulesEditorWrapMode(this.settings.values[this.settings.names.UserRulesEditorWrap]);
-        }
-        return this.userRulesEditorWrap;
-    }
-    get userFilterEnabledSettingId() {
-        return this.settings.names.UserFilterEnabled;
-    }
-    get userFilterEnabled() {
-        if (this.settings) {
-            return this.settings.values[this.userFilterEnabledSettingId];
-        }
-        return false;
-    }
-    getCursorPosition() {
-        return this.cursorPosition;
-    }
-    saveUserRules(value) {
-        return new Promise((resolve, reject)=>{
-            try {
-                this.savingService.send({
-                    type: _Editor_savingFSM__rspack_import_2/* .SavingFSMEvent.Save */.xo.Save,
-                    value,
-                    callback: resolve
-                });
-            } catch (e) {
-                reject(e);
-            }
-        });
-    }
-    constructor(){
-        _define_property(this, "settings", null);
-        _define_property(this, "userRulesEditorContentChanged", false);
-        _define_property(this, "userRulesEditorWrap", null);
-        _define_property(this, "userRulesExportAvailable", false);
-        _define_property(this, "userRulesEditorPrefsDropped", false);
-        _define_property(this, "specificLimitWarningData", null);
-        _define_property(this, "cursorPosition", null);
-        _define_property(this, "savingService", (0,_Editor_savingFSM__rspack_import_2/* .createSavingService */.s0)({
-            id: 'userRules',
-            services: {
-                saveData: async ({ event })=>{
-                    const { value, callback } = event;
-                    await _services_messenger__rspack_import_1/* .messenger.saveUserRules */.ee.saveUserRules(value);
-                    await callback();
-                }
-            }
-        }));
-        _define_property(this, "savingUserRulesState", this.savingService.getSnapshot().value);
-        _define_property(this, "setUserRulesEditorContentChangedState", (state)=>{
-            this.userRulesEditorContentChanged = state;
-        });
-        _define_property(this, "setUserRulesExportAvailableState", (state)=>{
-            this.userRulesExportAvailable = state;
-        });
-        _define_property(this, "setUserRulesEditorPrefsDropped", (state)=>{
-            this.userRulesEditorPrefsDropped = state;
-        });
-        _define_property(this, "setCursorPosition", (position)=>{
-            this.cursorPosition = position;
-        });
-        (0,mobx__rspack_import_3/* .makeObservable */.Gn)(this);
-        this.updateSetting = this.updateSetting.bind(this);
-        this.savingService.subscribe((state)=>{
-            (0,mobx__rspack_import_3/* .runInAction */.h5)(()=>{
-                this.savingUserRulesState = state.value;
-                if (state.value === _Editor_savingFSM__rspack_import_2/* .SavingFSMState.Saving */.A3.Saving) {
-                    this.userRulesEditorContentChanged = false;
-                }
-            });
-        });
-    }
-}
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "settings", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "userRulesEditorContentChanged", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "userRulesEditorWrap", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "userRulesExportAvailable", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "userRulesEditorPrefsDropped", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "specificLimitWarningData", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "cursorPosition", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .observable */.sH
-], UserRulesEditorStore.prototype, "savingUserRulesState", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", []),
-    _ts_metadata("design:returntype", Promise)
-], UserRulesEditorStore.prototype, "requestSettingsData", null);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI
-], UserRulesEditorStore.prototype, "setUserRulesEditorContentChangedState", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI
-], UserRulesEditorStore.prototype, "setUserRulesExportAvailableState", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI
-], UserRulesEditorStore.prototype, "setUserRulesEditorPrefsDropped", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI
-], UserRulesEditorStore.prototype, "setCursorPosition", void 0);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        void 0,
-        void 0
-    ]),
-    _ts_metadata("design:returntype", Promise)
-], UserRulesEditorStore.prototype, "updateSetting", null);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", []),
-    _ts_metadata("design:returntype", Promise)
-], UserRulesEditorStore.prototype, "toggleUserRulesEditorWrapMode", null);
-_ts_decorate([
-    mobx__rspack_import_3/* .action */.XI,
-    _ts_metadata("design:type", Function),
-    _ts_metadata("design:paramtypes", [
-        void 0
-    ]),
-    _ts_metadata("design:returntype", void 0)
-], UserRulesEditorStore.prototype, "setUserRulesEditorWrapMode", null);
-_ts_decorate([
-    mobx__rspack_import_3/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], UserRulesEditorStore.prototype, "userRulesEditorWrapState", null);
-_ts_decorate([
-    mobx__rspack_import_3/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], UserRulesEditorStore.prototype, "userFilterEnabledSettingId", null);
-_ts_decorate([
-    mobx__rspack_import_3/* .computed */.EW,
-    _ts_metadata("design:type", void 0),
-    _ts_metadata("design:paramtypes", [])
-], UserRulesEditorStore.prototype, "userFilterEnabled", null);
-const userRulesEditorStore = /*#__PURE__*/ (0,react__rspack_import_0.createContext)(new UserRulesEditorStore());
-
-
-},
-6952(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  u: () => (/* reexport */ UserRulesEditor)
-});
-
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.error.cause.js
-var es_error_cause = __webpack_require__(38796);
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(7357);
-// EXTERNAL MODULE: ./node_modules/.pnpm/react@17.0.2/node_modules/react/index.js
-var react = __webpack_require__(33353);
-// EXTERNAL MODULE: ./node_modules/.pnpm/mobx-react@7.6.0_mobx@6.9.0_react-dom@17.0.2_react@17.0.2__react@17.0.2/node_modules/mobx-react/dist/mobxreact.esm.js + 14 modules
-var mobxreact_esm = __webpack_require__(99732);
-// EXTERNAL MODULE: ./node_modules/.pnpm/ace-builds@1.17.0/node_modules/ace-builds/src-noconflict/ace.js
-var ace = __webpack_require__(47258);
-// EXTERNAL MODULE: ./node_modules/.pnpm/classnames@2.3.2/node_modules/classnames/index.js
-var classnames = __webpack_require__(52996);
-var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
-// EXTERNAL MODULE: ./node_modules/.pnpm/@adguard+tsurlfilter@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tsurlfilter/dist/es/simple-regex-ch61K5Gr.js
-var simple_regex_ch61K5Gr = __webpack_require__(70215);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/Editor/index.ts + 6 modules
-var Editor = __webpack_require__(55897);
-// EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
-var translator = __webpack_require__(78466);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Checkbox/index.ts + 2 modules
-var Checkbox = __webpack_require__(62132);
-// EXTERNAL MODULE: ./Extension/src/pages/services/messenger/index.ts
-var messenger = __webpack_require__(32706);
-// EXTERNAL MODULE: ./Extension/src/common/constants.ts
-var constants = __webpack_require__(88819);
-// EXTERNAL MODULE: ./Extension/src/pages/common/utils/dom.ts
-var dom = __webpack_require__(48225);
-// EXTERNAL MODULE: ./Extension/src/pages/helpers.ts
-var helpers = __webpack_require__(91788);
-// EXTERNAL MODULE: ./Extension/src/common/logger.ts
-var logger = __webpack_require__(42228);
-// EXTERNAL MODULE: ./Extension/src/pages/common/utils/export.ts
-var utils_export = __webpack_require__(9899);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/helpers.ts
-var components_helpers = __webpack_require__(33681);
-// EXTERNAL MODULE: ./Extension/src/pages/options/stores/RootStore.ts + 3 modules
-var RootStore = __webpack_require__(67656);
-// EXTERNAL MODULE: ./Extension/src/pages/common/constants.ts
-var common_constants = __webpack_require__(81166);
-// EXTERNAL MODULE: ./Extension/src/pages/common/hooks/usePreventUnload.ts
-var usePreventUnload = __webpack_require__(67502);
-// EXTERNAL MODULE: ./Extension/src/pages/common/types.ts
-var types = __webpack_require__(39046);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/Editor/savingFSM.ts
-var savingFSM = __webpack_require__(12968);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Popover/index.ts
-var Popover = __webpack_require__(87757);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/ui/Icon.tsx
-var Icon = __webpack_require__(82006);
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/UserRulesEditor/UserRulesEditorStore.js
-var UserRulesEditorStore = __webpack_require__(91901);
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/ToggleWrapButton.jsx
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-
-
-
-
-/**
- * This button is extracted in the separate file
- * to stop editor re-renderings on wrap mode changes
- */ const ToggleWrapButton = (0,mobxreact_esm/* .observer */.PA)(({ onClick })=>{
-    const store = (0,react.useContext)(UserRulesEditorStore/* .userRulesEditorStore */.D);
-    const lineBreakClassNames = classnames_default()('button actions__btn actions__btn--icon', {
-        'actions__btn--active': store.userRulesEditorWrapState
-    });
-    const iconId = store.userRulesEditorWrapState ? '#line-break-on' : '#line-break-off';
-    const tooltipText = store.userRulesEditorWrapState ? translator/* .translator.getMessage */.N.getMessage('options_userfilter_line_break_on') : translator/* .translator.getMessage */.N.getMessage('options_userfilter_line_break_off');
-    return /*#__PURE__*/ (0,jsx_runtime.jsx)(Popover/* .Popover */.A, {
-        text: tooltipText,
-        children: /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
-            type: "button",
-            role: "switch",
-            className: lineBreakClassNames,
-            onClick: onClick,
-            "aria-checked": store.userRulesEditorWrapState,
-            "aria-label": translator/* .translator.getMessage */.N.getMessage('options_userfilter_line_break'),
-            children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
-                id: iconId,
-                className: "icon--24 icon--gray-default",
-                "aria-hidden": "true"
-            })
-        })
-    });
-});
-
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/ToggleFullscreenButton.tsx
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-
-const ToggleFullscreenButton = ({ fullscreen, onClick })=>{
-    const iconId = fullscreen ? '#reduce' : '#extend';
-    const tooltipText = fullscreen ? translator/* .translator.getMessage */.N.getMessage('options_editor_close_fullscreen_button_tooltip') : translator/* .translator.getMessage */.N.getMessage('options_editor_open_fullscreen_button_tooltip');
-    return /*#__PURE__*/ (0,jsx_runtime.jsx)(Popover/* .Popover */.A, {
-        text: tooltipText,
-        children: /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
-            type: "button",
-            className: "button actions__btn actions__btn--icon",
-            onClick: onClick,
-            "aria-label": tooltipText,
-            children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Icon/* .Icon */.I, {
-                id: iconId,
-                className: "icon--24 icon--gray-default",
-                "aria-hidden": "true"
-            })
-        })
-    });
-};
-
-// EXTERNAL MODULE: ./Extension/src/pages/common/components/SavingButton/index.ts + 1 modules
-var SavingButton = __webpack_require__(36132);
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/UserRulesSavingButton.tsx
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-
-const UserRulesSavingButton = (0,mobxreact_esm/* .observer */.PA)(({ onClick })=>{
-    const store = (0,react.useContext)(UserRulesEditorStore/* .userRulesEditorStore */.D);
-    return /*#__PURE__*/ (0,jsx_runtime.jsx)(SavingButton/* .SavingButton */.v, {
-        onClick: onClick,
-        contentChanged: store.userRulesEditorContentChanged,
-        savingState: store.savingUserRulesState
-    });
-});
-
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/UserRulesEditor.jsx
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// TODO: Continue to remove dependency on the root store via adding loader and
-// notifications to own 'user-rules-editor' store. AG-48937
-
-
-
-
-
-
-
-
-
-/**
- * This module is placed in the common directory because it is used in the options page
- * and fullscreen-user-rules page
- */ const UserRulesEditor = (0,mobxreact_esm/* .observer */.PA)(({ fullscreen })=>{
-    const store = (0,react.useContext)(UserRulesEditorStore/* .userRulesEditorStore */.D);
-    const { uiStore, settingsStore } = (0,react.useContext)(RootStore/* .rootStore */.a);
-    const editorRef = (0,react.useRef)(null);
-    const inputRef = (0,react.useRef)(null);
-    const actionsRef = (0,react.useRef)(null);
-    const switchId = settingsStore.userFilterEnabledSettingId;
-    const switchTitleId = `${switchId}-title`;
-    let shouldResetSize = false;
-    if (store.userRulesEditorPrefsDropped) {
-        store.setUserRulesEditorPrefsDropped(false);
-        shouldResetSize = true;
-    }
-    (0,react.useEffect)(()=>{
-        let removeListenerCallback = ()=>{};
-        (async ()=>{
-            await store.requestSettingsData();
-            const events = [
-                constants/* .NotifierType.SettingUpdated */.DY.SettingUpdated
-            ];
-            removeListenerCallback = await messenger/* .messenger.createEventListener */.ee.createEventListener(events, async (message)=>{
-                const { type } = message;
-                switch(type){
-                    // This event will be triggered when the user rules status is toggled.
-                    case constants/* .NotifierType.SettingUpdated */.DY.SettingUpdated:
-                        {
-                            await store.requestSettingsData();
-                            break;
-                        }
-                    default:
-                        {
-                            logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: undefined message type:', type);
-                            break;
-                        }
-                }
-            });
-        })();
-        return ()=>{
-            removeListenerCallback();
-        };
-    }, [
-        store
-    ]);
-    // Get initial storage content and set to the editor
-    (0,react.useEffect)(()=>{
-        (async ()=>{
-            let editorContent = await messenger/* .messenger.getEditorStorageContent */.ee.getEditorStorageContent();
-            // clear editor content from storage after reading it
-            await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(null);
-            let resetInfoThatContentChanged = false;
-            if (!editorContent) {
-                const { content } = await messenger/* .messenger.getUserRules */.ee.getUserRules();
-                editorContent = content;
-                resetInfoThatContentChanged = true;
-            }
-            if (editorRef.current) {
-                editorRef.current.editor.setValue(editorContent, savingFSM/* .CURSOR_POSITION_AFTER_INSERT */.gq);
-                editorRef.current.editor.session.getUndoManager().reset();
-            }
-            if (resetInfoThatContentChanged) {
-                store.setUserRulesEditorContentChangedState(false);
-            }
-            // initial export button state
-            const { userRules } = await messenger/* .messenger.getUserRulesEditorData */.ee.getUserRulesEditorData();
-            if (userRules.length > 0) {
-                store.setUserRulesExportAvailableState(true);
-            } else {
-                store.setUserRulesExportAvailableState(false);
-            }
-        })();
-    }, [
-        store
-    ]);
-    /**
-     * One of the reasons for request filter to update
-     * may be adding user rules from other places like assistant and others
-     *
-     * @returns {Promise<void>}
-     */ const handleUserFilterUpdated = (0,react.useCallback)(async ()=>{
-        const { userRules } = await messenger/* .messenger.getUserRulesEditorData */.ee.getUserRulesEditorData();
-        if (!store.userRulesEditorContentChanged) {
-            if (editorRef.current) {
-                editorRef.current.editor.setValue(userRules, savingFSM/* .CURSOR_POSITION_AFTER_INSERT */.gq);
-                const cursorPosition = store.getCursorPosition();
-                if (cursorPosition) {
-                    editorRef.current.editor.moveCursorTo(cursorPosition.row, cursorPosition.column);
-                    store.setCursorPosition(null);
-                }
-            }
-            store.setUserRulesEditorContentChangedState(false);
-            await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(null);
-        }
-        // disable or enable export button
-        if (userRules.length > 0) {
-            store.setUserRulesExportAvailableState(true);
-        } else {
-            store.setUserRulesExportAvailableState(false);
-        }
-    }, [
-        store
-    ]);
-    // Append listeners
-    (0,react.useEffect)(()=>{
-        let removeListenerCallback = ()=>{};
-        (async ()=>{
-            // Subscribe to events of request filter update
-            // to have actual user rules in the editor
-            const events = [
-                constants/* .NotifierType.UserFilterUpdated */.DY.UserFilterUpdated
-            ];
-            removeListenerCallback = await messenger/* .messenger.createEventListener */.ee.createEventListener(events, async (message)=>{
-                const { type } = message;
-                switch(type){
-                    case constants/* .NotifierType.UserFilterUpdated */.DY.UserFilterUpdated:
-                        {
-                            await handleUserFilterUpdated();
-                            break;
-                        }
-                    default:
-                        {
-                            logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: undefined message type:', type);
-                            break;
-                        }
-                }
-            });
-        })();
-        return ()=>{
-            removeListenerCallback();
-        };
-    }, [
-        handleUserFilterUpdated
-    ]);
-    // save editor content to the storage after close of fullscreen
-    (0,react.useEffect)(()=>{
-        if (fullscreen) {
-            const beforeUnloadListener = async ()=>{
-                if (store.userRulesEditorContentChanged) {
-                    // send content to the storage only before switching editors
-                    const content = editorRef.current.editor.session.getValue();
-                    await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(content);
-                }
-            };
-            window.addEventListener('beforeunload', beforeUnloadListener);
-        }
-    }, [
-        store.userRulesEditorContentChanged,
-        fullscreen
-    ]);
-    // set initial wrap mode
-    (0,react.useEffect)(()=>{
-        editorRef.current.editor.session.setUseWrapMode(store.userRulesEditorWrapState);
-    }, [
-        store.userRulesEditorWrapState
-    ]);
-    const isSaving = store.savingUserRulesState === savingFSM/* .SavingFSMState.Saving */.A3.Saving;
-    const hasUnsavedChanges = !isSaving && store.userRulesEditorContentChanged;
-    const unsavedChangesTitle = translator/* .translator.getMessage */.N.getMessage('options_editor_leave_title');
-    const unsavedChangesSubtitle = translator/* .translator.getMessage */.N.getMessage('options_userfilter_leave_subtitle');
-    (0,usePreventUnload/* .usePreventUnload */.D)(hasUnsavedChanges || isSaving, `${unsavedChangesTitle} ${unsavedChangesSubtitle}`);
-    const saveUserRules = async (userRules)=>{
-        if (isSaving) {
-            return;
-        }
-        store.setCursorPosition(editorRef.current.editor.getCursorPosition());
-        // For MV2 version we don't show loader and don't check limits.
-        if (true) {
-            await store.saveUserRules(userRules);
-        } else {}
-        store.setUserRulesEditorContentChangedState(false);
-        store.setCursorPosition(null);
-    };
-    const inputChangeHandler = async (event)=>{
-        event.persist();
-        const file = event.target.files[0];
-        try {
-            const rawNewRules = await (0,helpers/* .handleFileUpload */.i_)(file, 'txt');
-            const trimmedNewRules = rawNewRules.trim();
-            if (trimmedNewRules.length < 0) {
-                return;
-            }
-            const oldRulesString = editorRef.current.editor.getValue();
-            const oldRules = oldRulesString.split(constants/* .NEWLINE_CHAR_UNIX */.JP);
-            const newRules = trimmedNewRules.split(constants/* .NEWLINE_CHAR_REGEX */.WC);
-            const uniqNewRules = newRules.filter((newRule)=>{
-                const trimmedNewRule = newRule.trim();
-                if (trimmedNewRule.length === 0) {
-                    return true;
-                }
-                const isInOldRules = oldRules.some((oldRule)=>oldRule === trimmedNewRule);
-                return !isInOldRules;
-            });
-            const rulesUnion = [
-                ...oldRules,
-                ...uniqNewRules
-            ];
-            const rulesUnionString = rulesUnion.join(constants/* .NEWLINE_CHAR_UNIX */.JP).trim();
-            if (oldRulesString !== rulesUnionString) {
-                editorRef.current.editor.setValue(rulesUnionString, savingFSM/* .CURSOR_POSITION_AFTER_INSERT */.gq);
-                await saveUserRules(rulesUnionString);
-            }
-        } catch (e) {
-            logger/* .logger.debug */.v.debug('[ext.UserRulesEditor]: import error:', e);
-            if (e instanceof Error && e.cause === common_constants/* .FILE_WRONG_EXTENSION_CAUSE */.VD) {
-                uiStore.addNotification({
-                    type: types/* .NotificationType.Error */._.Error,
-                    text: e.message
-                });
-            } else {
-                uiStore.addNotification({
-                    type: types/* .NotificationType.Error */._.Error,
-                    text: (0,translator/* .translator */.N)('options_popup_import_error_file_description')
-                });
-            }
-        }
-        // eslint-disable-next-line no-param-reassign
-        event.target.value = '';
-    };
-    const importClickHandler = (e)=>{
-        e.preventDefault();
-        if (!inputRef.current) {
-            return;
-        }
-        inputRef.current.click();
-    };
-    const saveClickHandler = async ()=>{
-        if (!store.userRulesEditorContentChanged) {
-            return;
-        }
-        const value = editorRef.current.editor.getValue();
-        await saveUserRules(value);
-    };
-    const editorChangeHandler = async (value)=>{
-        const { content } = await messenger/* .messenger.getUserRules */.ee.getUserRules();
-        store.setUserRulesEditorContentChangedState(content !== value);
-    };
-    const focusFirstEnabledAction = ()=>{
-        const actionsEl = actionsRef.current;
-        if (!actionsEl) {
-            return;
-        }
-        const firstNonDisabledButton = (0,dom/* .getFirstNonDisabledElement */.g)(actionsEl, '.actions__btn');
-        if (firstNonDisabledButton) {
-            // Before focusing on element we need to add info about shortcut
-            // so Screen Reader can tell user that editor can be closed with Escape
-            firstNonDisabledButton.ariaKeyShortcuts = 'Escape';
-            firstNonDisabledButton.focus();
-        }
-    };
-    const shortcuts = [
-        {
-            name: 'togglecomment',
-            bindKey: {
-                win: 'Ctrl-/',
-                mac: 'Command-/'
-            },
-            exec: (editor)=>{
-                const selection = editor.getSelection();
-                const ranges = selection.getAllRanges();
-                const rowsSelected = ranges.map((range)=>{
-                    const [start, end] = [
-                        range.start.row,
-                        range.end.row
-                    ];
-                    return Array.from({
-                        length: end - start + 1
-                    }, (_, idx)=>idx + start);
-                }).flat();
-                const allRowsCommented = rowsSelected.every((row)=>{
-                    const rowLine = editor.session.getLine(row);
-                    return rowLine.trim().startsWith(simple_regex_ch61K5Gr.S.MASK_COMMENT);
-                });
-                rowsSelected.forEach((row)=>{
-                    const rawLine = editor.session.getLine(row);
-                    // if all lines start with comment mark we remove it
-                    if (allRowsCommented) {
-                        const lineWithRemovedComment = rawLine.replace(simple_regex_ch61K5Gr.S.MASK_COMMENT, '');
-                        editor.session.replace(new ace.Range(row, 0, row), lineWithRemovedComment);
-                    // otherwise we add it
-                    } else {
-                        editor.session.insert({
-                            row,
-                            column: 0
-                        }, simple_regex_ch61K5Gr.S.MASK_COMMENT);
-                    }
-                });
-            }
-        }
-    ];
-    const exportClickHandler = ()=>{
-        (0,utils_export/* .exportData */.Rz)(utils_export/* .ExportTypes.UserFilter */.m6.UserFilter);
-    };
-    // We set wrap mode directly in order to avoid editor re-rendering
-    // Otherwise editor would remove all unsaved content
-    const toggleWrap = async ()=>{
-        const toggledWrapMode = !store.userRulesEditorWrapState;
-        editorRef.current.editor.session.setUseWrapMode(toggledWrapMode);
-        await store.toggleUserRulesEditorWrapMode(toggledWrapMode);
-        if (false) {}
-    };
-    const toggleFullscreen = async ()=>{
-        if (fullscreen) {
-            await closeEditorFullscreen();
-        } else {
-            await openEditorFullscreen();
-        }
-    };
-    const openEditorFullscreen = async ()=>{
-        // send dirty content to the storage only before switching editors
-        if (store.userRulesEditorContentChanged) {
-            const content = editorRef.current.editor.session.getValue();
-            await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(content);
-        }
-        await messenger/* .messenger.openFullscreenUserRules */.ee.openFullscreenUserRules();
-    };
-    const closeEditorFullscreen = async ()=>{
-        // send dirty content to the storage only before switching editors
-        if (store.userRulesEditorContentChanged) {
-            const content = editorRef.current.editor.session.getValue();
-            await messenger/* .messenger.setEditorStorageContent */.ee.setEditorStorageContent(content);
-        }
-        window.close();
-    };
-    const updateSettingWithLimitCheck = async (settingId, value)=>{
-        await settingsStore.updateSetting(settingId, value);
-        if (false) {}
-    };
-    const handleUserRulesToggle = async ({ id, data })=>{
-        await (0,components_helpers/* .addMinDelayLoader */.C)(uiStore.setShowLoader, updateSettingWithLimitCheck)(id, data);
-    };
-    return /*#__PURE__*/ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
-        children: [
-            /*#__PURE__*/ (0,jsx_runtime.jsx)(Editor/* .Editor */.K, {
-                name: "user-rules",
-                editorRef: editorRef,
-                shortcuts: shortcuts,
-                fullscreen: fullscreen,
-                shouldResetSize: shouldResetSize,
-                onChange: editorChangeHandler,
-                onSave: saveClickHandler,
-                onExit: focusFirstEnabledAction,
-                highlightRules: true,
-                readOnly: isSaving
-            }),
-            !fullscreen && hasUnsavedChanges && /*#__PURE__*/ (0,jsx_runtime.jsx)(Editor/* .EditorLeaveModal */.S, {
-                title: unsavedChangesTitle,
-                subtitle: unsavedChangesSubtitle
-            }),
-            /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
-                ref: actionsRef,
-                className: classnames_default()('actions actions--grid', {
-                    'actions--fullscreen-user-rules': fullscreen,
-                    'actions--user-rules': !fullscreen
-                }),
-                children: [
-                    fullscreen && /*#__PURE__*/ (0,jsx_runtime.jsxs)("label", {
-                        className: "actions__label",
-                        htmlFor: switchId,
-                        children: [
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
-                                id: switchTitleId,
-                                className: "actions__title",
-                                "aria-hidden": "true",
-                                children: translator/* .translator.getMessage */.N.getMessage('fullscreen_user_rules_title')
-                            }),
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
-                                className: "actions__control",
-                                children: /*#__PURE__*/ (0,jsx_runtime.jsx)(Checkbox/* .Checkbox */.S, {
-                                    id: switchId,
-                                    handler: handleUserRulesToggle,
-                                    value: store.userFilterEnabled,
-                                    className: "checkbox__label--actions",
-                                    labelId: switchTitleId
-                                })
-                            })
-                        ]
-                    }),
-                    /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
-                        className: "actions--grid actions--buttons",
-                        children: [
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)(UserRulesSavingButton, {
-                                onClick: saveClickHandler
-                            }),
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)("input", {
-                                type: "file",
-                                accept: "text/plain",
-                                ref: inputRef,
-                                onChange: inputChangeHandler,
-                                className: "actions__input-file"
-                            }),
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
-                                type: "button",
-                                className: "button button--l button--transparent actions__btn",
-                                onClick: importClickHandler,
-                                title: translator/* .translator.getMessage */.N.getMessage('options_userfilter_import'),
-                                children: translator/* .translator.getMessage */.N.getMessage('options_userfilter_import')
-                            }),
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)("button", {
-                                type: "button",
-                                className: "button button--l button--transparent actions__btn",
-                                onClick: exportClickHandler,
-                                disabled: !store.userRulesExportAvailable,
-                                title: translator/* .translator.getMessage */.N.getMessage('options_userfilter_export'),
-                                children: translator/* .translator.getMessage */.N.getMessage('options_userfilter_export')
-                            })
-                        ]
-                    }),
-                    /*#__PURE__*/ (0,jsx_runtime.jsxs)("div", {
-                        className: "actions--grid actions--icons",
-                        children: [
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)(ToggleWrapButton, {
-                                onClick: toggleWrap
-                            }),
-                            /*#__PURE__*/ (0,jsx_runtime.jsx)(ToggleFullscreenButton, {
-                                fullscreen: fullscreen,
-                                onClick: toggleFullscreen
-                            })
-                        ]
-                    })
-                ]
-            })
-        ]
-    });
-});
-
-;// CONCATENATED MODULE: ./Extension/src/pages/common/components/UserRulesEditor/index.js
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-},
-32102(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-__webpack_require__.d(__webpack_exports__, {
-  F: () => (SEARCH_FILTERS),
-  T: () => (TABLET_SCREEN_WIDTH)
-});
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ const SEARCH_FILTERS = {
-    ALL: 'all',
-    ENABLED: 'enabled',
-    DISABLED: 'disabled'
-};
-const TABLET_SCREEN_WIDTH = 1024;
-
-
-},
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-__webpack_require__.O(0, ["193","205","230","272","330","382","433","693","725","733","798",], function() {
-        return __webpack_exec__(34953);
+__webpack_require__.O(0, ["193","205","230","272","330","382","433","471","693","725","733",], function() {
+        return __webpack_exec__("./Extension/pages/fullscreen-user-rules/index.js");
       });
 var __webpack_exports__ = __webpack_require__.O();
 

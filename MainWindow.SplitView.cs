@@ -55,6 +55,7 @@ public partial class MainWindow : Window
     private readonly Border?[] _splitPlaceholders = new Border?[SplitMaxSlots];
     private Border? _splitPickerHost;
     private Window? _splitPickerWindow;
+    private DateTime _splitPickerClosedUtc = DateTime.MinValue;
     private readonly HashSet<Controls.BrowserView> _splitFocusHooked = new();
 
     public bool IsSplitViewActive => _splitActive;
@@ -1857,16 +1858,34 @@ public partial class MainWindow : Window
         var w = _splitPickerWindow;
         if (w == null) return;
         _splitPickerWindow = null;
+        _splitPickerClosedUtc = DateTime.UtcNow;
         _splitPickerTargets.Clear();
+        SplitSyncGrips();
+        w.IsHitTestVisible = false;
         try
         {
-            w.Close();
+            var dur = TimeSpan.FromMilliseconds(115);
+            var ease = new CubicEase { EasingMode = EasingMode.EaseIn };
+            double curTop = w.Top;
+            w.BeginAnimation(Window.TopProperty, new DoubleAnimation(curTop, curTop - 12, dur) { EasingFunction = ease });
+            if (w.Content is FrameworkElement root && root.RenderTransform is ScaleTransform st)
+            {
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
+            }
+            var fadeOut = new DoubleAnimation(w.Opacity, 0, dur) { EasingFunction = ease };
+            fadeOut.Completed += (_, _) =>
+            {
+                try { w.Close(); }
+                catch (Exception ex) { LogService.Debug("split", () => $"picker close failed: {ex.Message}"); }
+            };
+            w.BeginAnimation(UIElement.OpacityProperty, fadeOut);
         }
         catch (Exception ex)
         {
             LogService.Debug("split", () => $"picker close failed: {ex.Message}");
+            try { w.Close(); } catch { }
         }
-        SplitSyncGrips();
     }
 
     private void SplitChooseLayout(SplitLayoutDef def, int slot)
@@ -2047,7 +2066,9 @@ public partial class MainWindow : Window
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(10),
             Padding = new Thickness(6),
-            Child = stack
+            Child = stack,
+            RenderTransformOrigin = new Point(0.5, 0.5),
+            RenderTransform = new ScaleTransform(0.97, 0.97)
         };
 
         var win = new Window
@@ -2083,10 +2104,15 @@ public partial class MainWindow : Window
         {
             win.Left = centerX - win.ActualWidth / 2;
             win.Top = origin.Y + 12;
-            var dur = TimeSpan.FromMilliseconds(130);
+            var dur = TimeSpan.FromMilliseconds(140);
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
             win.BeginAnimation(Window.TopProperty, new DoubleAnimation(origin.Y - 2, origin.Y + 12, dur) { EasingFunction = ease });
             win.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, dur) { EasingFunction = ease });
+            if (root.RenderTransform is ScaleTransform st)
+            {
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
+            }
         };
         win.PreviewKeyDown += (_, e) =>
         {
@@ -2150,6 +2176,7 @@ public partial class MainWindow : Window
             SplitClosePicker();
             return;
         }
+        if ((DateTime.UtcNow - _splitPickerClosedUtc).TotalMilliseconds < 250) return;
         if (_splitActive && (_splitPicking || _splitAwaitNewTab))
         {
             ExitSplitView();

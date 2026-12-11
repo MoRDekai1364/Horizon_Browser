@@ -66,6 +66,7 @@ public partial class FavoritesManagerWindow : Window
     {
         _mainWindow = mainWindow;
         InitializeComponent();
+        FullscreenGlassHelper.Attach(this, GlassBackdropHost);
         Loaded += (_, _) =>
         {
             RefreshView();

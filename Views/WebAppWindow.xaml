@@ -178,7 +178,7 @@
         <Popup x:Name="BarPopup" AllowsTransparency="True" StaysOpen="True" Focusable="False"
                Placement="Relative" PlacementTarget="{Binding ElementName=RootGrid}"
                HorizontalOffset="0" VerticalOffset="0" IsOpen="False">
-            <Grid x:Name="BarRoot" Height="36" Opacity="0">
+            <Grid x:Name="BarRoot" Height="40" Opacity="0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -192,7 +192,7 @@
                     </Border.Background>
                 </Border>
                 <Grid x:Name="BarGlassBlur" Grid.ColumnSpan="2" IsHitTestVisible="False" ClipToBounds="True" Opacity="0">
-                    <Image x:Name="BarGlassImage" Stretch="Fill" Margin="-32">
+                    <Image x:Name="BarGlassImage" Stretch="Fill" VerticalAlignment="Top" HorizontalAlignment="Stretch" Margin="0,0,0,-32">
                         <Image.Effect>
                             <BlurEffect Radius="32" KernelType="Gaussian" RenderingBias="Performance"/>
                         </Image.Effect>

@@ -11,6 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using Horizon.Stealth.Controls;
 using Horizon.Stealth.Services;
 using Microsoft.Win32;
@@ -27,18 +28,32 @@ public partial class HistoryManagerWindow : Window
         public string Subtitle { get; }
         public string TimeDisplay { get; }
         public string DateGroup { get; }
-        public ImageSource? Icon { get; }
+
+        private bool _iconResolved;
+        private ImageSource? _icon;
+        public ImageSource? Icon
+        {
+            get
+            {
+                if (!_iconResolved)
+                {
+                    _iconResolved = true;
+                    _icon = ResolveIconCached(Domain, Source.Url);
+                }
+                return _icon;
+            }
+        }
+
         public Visibility FallbackVisibility => Icon == null ? Visibility.Visible : Visibility.Collapsed;
 
-        public HistoryRowView(HistoryItem item, ImageSource? icon)
+        public HistoryRowView(HistoryItem item, DateTime now, DateTime today)
         {
             Source = item;
             DisplayTitle = string.IsNullOrWhiteSpace(item.Title) ? item.Url : item.Title;
             Domain = ExtractDomain(item.Url);
             Subtitle = string.IsNullOrEmpty(Domain) ? item.Url : $"{Domain}  \u00B7  {item.Url}";
-            TimeDisplay = FormatRelativeTime(item.Visited);
-            DateGroup = ClassifyDateGroup(item.Visited);
-            Icon = icon;
+            TimeDisplay = FormatRelativeTime(item.Visited, now, today);
+            DateGroup = ClassifyDateGroup(item.Visited, today);
         }
     }
 
@@ -46,15 +61,34 @@ public partial class HistoryManagerWindow : Window
     {
         public string Domain { get; init; } = "";
         public int Count { get; init; }
-        public ImageSource? Icon { get; init; }
+        public string SampleUrl { get; init; } = "";
+
+        private bool _iconResolved;
+        private ImageSource? _icon;
+        public ImageSource? Icon
+        {
+            get
+            {
+                if (!_iconResolved)
+                {
+                    _iconResolved = true;
+                    _icon = ResolveIconCached(Domain, SampleUrl);
+                }
+                return _icon;
+            }
+        }
     }
 
     private static HistoryManagerWindow? _instance;
     private static readonly FaviconConverter _faviconConv = new();
+    private static readonly Dictionary<string, ImageSource?> _domainIconCache = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly MainWindow _mainWindow;
+    private readonly DispatcherTimer _searchDebounceTimer;
     private string? _selectedDomainFilter;
     private bool _refreshQueued;
+    private bool _topSitesDirty = true;
+    private int _cachedUniqueSites;
 
     public static void ShowSingleton(MainWindow owner)
     {
@@ -76,17 +110,31 @@ public partial class HistoryManagerWindow : Window
     {
         _mainWindow = mainWindow;
         InitializeComponent();
+        FullscreenGlassHelper.Attach(this, GlassBackdropHost);
+
+        _searchDebounceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
+        _searchDebounceTimer.Tick += (_, _) =>
+        {
+            _searchDebounceTimer.Stop();
+            if (IsLoaded) RefreshView();
+        };
+
         HistoryService.HistoryUpdated += OnHistoryUpdated;
-        Closed += (_, _) => HistoryService.HistoryUpdated -= OnHistoryUpdated;
+        Closed += (_, _) =>
+        {
+            _searchDebounceTimer.Stop();
+            HistoryService.HistoryUpdated -= OnHistoryUpdated;
+        };
         Loaded += (_, _) =>
         {
-            RefreshView();
             TxtSearch.Focus();
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(RefreshView));
         };
     }
 
     private void OnHistoryUpdated(object? sender, EventArgs e)
     {
+        _topSitesDirty = true;
         if (_refreshQueued) return;
         _refreshQueued = true;
         Dispatcher.BeginInvoke(new Action(() =>
@@ -102,27 +150,42 @@ public partial class HistoryManagerWindow : Window
         string query = (TxtSearch.Text ?? "").Trim();
         BtnClearSearch.Visibility = query.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        // 1. Update Top Sites rail
-        var siteGroups = all
-            .Select(h => (Item: h, Domain: ExtractDomain(h.Url)))
-            .Where(x => !string.IsNullOrEmpty(x.Domain))
-            .GroupBy(x => x.Domain, StringComparer.OrdinalIgnoreCase)
-            .OrderByDescending(g => g.Count())
-            .Take(30)
-            .Select(g => new SiteSummaryRow
+        // 1. Update Top Sites rail & unique site count in a single pass (only when history changed or on first load)
+        if (_topSitesDirty)
+        {
+            var domainStats = new Dictionary<string, (int Count, string SampleUrl)>(StringComparer.OrdinalIgnoreCase);
+            foreach (var h in all)
             {
-                Domain = g.Key,
-                Count = g.Count(),
-                Icon = ResolveIcon(g.First().Item.Url)
-            })
-            .ToList();
-        LstTopSites.ItemsSource = siteGroups;
+                string dom = ExtractDomain(h.Url);
+                if (dom.Length == 0) continue;
+                if (domainStats.TryGetValue(dom, out var entry))
+                    domainStats[dom] = (entry.Count + 1, entry.SampleUrl);
+                else
+                    domainStats[dom] = (1, h.Url);
+            }
+
+            _cachedUniqueSites = domainStats.Count;
+
+            var siteGroups = domainStats
+                .OrderByDescending(kv => kv.Value.Count)
+                .Take(30)
+                .Select(kv => new SiteSummaryRow
+                {
+                    Domain = kv.Key,
+                    Count = kv.Value.Count,
+                    SampleUrl = kv.Value.SampleUrl
+                })
+                .ToList();
+            LstTopSites.ItemsSource = siteGroups;
+            _topSitesDirty = false;
+        }
 
         BtnClearSiteFilter.Visibility = string.IsNullOrEmpty(_selectedDomainFilter) ? Visibility.Collapsed : Visibility.Visible;
         BtnDeleteDomain.Visibility = string.IsNullOrEmpty(_selectedDomainFilter) ? Visibility.Collapsed : Visibility.Visible;
 
         // 2. Apply Time Range + Site + Search filters
-        DateTime today = DateTime.Today;
+        DateTime now = DateTime.Now;
+        DateTime today = now.Date;
         DateTime yesterday = today.AddDays(-1);
         DateTime weekAgo = today.AddDays(-7);
 
@@ -150,27 +213,39 @@ public partial class HistoryManagerWindow : Window
         var rows = filtered
             .OrderByDescending(h => h.Visited)
             .Take(2000)
-            .Select(h => new HistoryRowView(h, ResolveIcon(h.Url)))
+            .Select(h => new HistoryRowView(h, now, today))
             .ToList();
 
         var view = CollectionViewSource.GetDefaultView(rows);
-        view.GroupDescriptions.Clear();
-        view.GroupDescriptions.Add(new PropertyGroupDescription(
-            TabBySite.IsChecked == true ? nameof(HistoryRowView.Domain) : nameof(HistoryRowView.DateGroup)));
+        using (view.DeferRefresh())
+        {
+            view.GroupDescriptions.Clear();
+            view.GroupDescriptions.Add(new PropertyGroupDescription(
+                TabBySite.IsChecked == true ? nameof(HistoryRowView.Domain) : nameof(HistoryRowView.DateGroup)));
+        }
 
         LstHistory.ItemsSource = view;
         TxtEmpty.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        int uniqueSites = all.Select(h => ExtractDomain(h.Url)).Where(d => d.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+        int uniqueSites = _cachedUniqueSites;
         TxtStats.Text = rows.Count == all.Count
             ? $"{all.Count:N0} visits across {uniqueSites:N0} sites"
             : $"Showing {rows.Count:N0} of {all.Count:N0} visits ({uniqueSites:N0} sites total)";
     }
 
-    private static ImageSource? ResolveIcon(string url)
+    private static ImageSource? ResolveIconCached(string domain, string url)
     {
-        try { return _faviconConv.Convert(url, typeof(ImageSource), null!, CultureInfo.InvariantCulture) as ImageSource; }
-        catch { return null; }
+        if (!string.IsNullOrEmpty(domain) && _domainIconCache.TryGetValue(domain, out var cached))
+            return cached;
+
+        ImageSource? icon = null;
+        try { icon = _faviconConv.Convert(url, typeof(ImageSource), null!, CultureInfo.InvariantCulture) as ImageSource; }
+        catch { }
+
+        if (!string.IsNullOrEmpty(domain) && icon != null)
+            _domainIconCache[domain] = icon;
+
+        return icon;
     }
 
     private static string ExtractDomain(string? url)
@@ -181,22 +256,21 @@ public partial class HistoryManagerWindow : Window
         return "";
     }
 
-    private static string ClassifyDateGroup(DateTime dt)
+    private static string ClassifyDateGroup(DateTime dt, DateTime today)
     {
         DateTime d = dt.Date;
-        DateTime today = DateTime.Today;
         if (d == today) return "Today";
         if (d == today.AddDays(-1)) return "Yesterday";
         if (d >= today.AddDays(-7)) return d.ToString("dddd, MMM d");
         return d.ToString("MMMM yyyy");
     }
 
-    private static string FormatRelativeTime(DateTime dt)
+    private static string FormatRelativeTime(DateTime dt, DateTime now, DateTime today)
     {
-        var diff = DateTime.Now - dt;
+        var diff = now - dt;
         if (diff.TotalMinutes < 1) return "Just now";
         if (diff.TotalMinutes < 60) return $"{(int)diff.TotalMinutes}m ago \u00B7 {dt:HH:mm}";
-        if (dt.Date == DateTime.Today) return dt.ToString("HH:mm");
+        if (dt.Date == today) return dt.ToString("HH:mm");
         return dt.ToString("MMM d, HH:mm");
     }
 
@@ -223,7 +297,13 @@ public partial class HistoryManagerWindow : Window
         }
     }
 
-    private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e) => RefreshView();
+    private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        string query = (TxtSearch.Text ?? "").Trim();
+        BtnClearSearch.Visibility = query.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        _searchDebounceTimer.Stop();
+        _searchDebounceTimer.Start();
+    }
     private void BtnClearSearch_Click(object sender, RoutedEventArgs e) { TxtSearch.Text = ""; TxtSearch.Focus(); }
     private void ViewMode_Changed(object sender, RoutedEventArgs e) { if (IsLoaded) RefreshView(); }
     private void Range_Changed(object sender, RoutedEventArgs e) { if (IsLoaded) RefreshView(); }

@@ -71,6 +71,7 @@ public partial class PasswordsManagerWindow : Window
     {
         _mainWindow = mainWindow;
         InitializeComponent();
+        FullscreenGlassHelper.Attach(this, GlassBackdropHost);
         VaultService.OnUpdated += OnVaultUpdated;
         Closed += (_, _) => VaultService.OnUpdated -= OnVaultUpdated;
         Loaded += (_, _) =>

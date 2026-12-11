@@ -1,5 +1,5 @@
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["904"], {
-28467(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js"(module, __unused_webpack_exports, __webpack_require__) {
 /* module decorator */ module = __webpack_require__.nmd(module);
 (function (global, factory) {
   if (typeof define === "function" && define.amd) {
@@ -1222,14 +1222,15 @@
 
 
 },
-29086(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/constants.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
-  G: () => (MessageType),
-  z: () => (APP_MESSAGE_HANDLER_NAME)
+  Go: () => (MessageType),
+  Wd: () => (FULLSCREEN_STATE),
+  zk: () => (APP_MESSAGE_HANDLER_NAME)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -1264,6 +1265,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["ApplySettingsJson"] = "applySettingsJson";
     MessageType["OpenFilteringLog"] = "openFilteringLog";
     MessageType["OpenFullscreenUserRules"] = "openFullscreenUserRules";
+    MessageType["CloseFullscreenUserRules"] = "closeFullscreenUserRules";
     MessageType["UpdateFullscreenUserRulesTheme"] = "updateFullscreenUserRulesTheme";
     MessageType["ResetBlockedAdsCount"] = "resetBlockedAdsCount";
     MessageType["ResetSettings"] = "resetSettings";
@@ -1272,10 +1274,12 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["GetAllowlistDomains"] = "getAllowlistDomains";
     MessageType["SaveAllowlistDomains"] = "saveAllowlistDomains";
     MessageType["CheckFiltersUpdate"] = "checkFiltersUpdate";
+    MessageType["GetCategoriesFilters"] = "getCategoriesFilters";
     MessageType["CheckExtensionUpdateMv3"] = "checkExtensionUpdateMv3";
     MessageType["UpdateExtensionMv3"] = "updateExtensionMv3";
     MessageType["DisableFiltersGroup"] = "disableFiltersGroup";
     MessageType["DisableFilter"] = "disableFilter";
+    MessageType["ClearUnusedFiltersStatus"] = "clearUnusedFiltersStatus";
     MessageType["LoadCustomFilterInfo"] = "loadCustomFilterInfo";
     MessageType["SubscribeToCustomFilter"] = "subscribeToCustomFilter";
     MessageType["RemoveAntiBannerFilter"] = "removeAntiBannerFilter";
@@ -1287,8 +1291,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["OpenAssistant"] = "openAssistant";
     MessageType["OpenAbuseTab"] = "openAbuseTab";
     MessageType["OpenSiteReportTab"] = "openSiteReportTab";
-    MessageType["OpenComparePage"] = "openComparePage";
-    MessageType["OpenChromeExtensionsSettingsPage"] = "openChromeExtensionsSettingsPage";
+    MessageType["OpenExtensionsSettingsPage"] = "openExtensionsSettingsPage";
     MessageType["OpenExtensionDetailsPage"] = "openExtensionDetailsPage";
     MessageType["ResetUserRulesForPage"] = "resetUserRulesForPage";
     MessageType["RemoveAllowlistDomain"] = "removeAllowlistDomain";
@@ -1309,6 +1312,8 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["NotifyListeners"] = "notifyListeners";
     MessageType["AddLongLivedConnection"] = "addLongLivedConnection";
     MessageType["GetOptionsData"] = "getOptionsData";
+    MessageType["GetAutoDisableNotifications"] = "getAutoDisableNotifications";
+    MessageType["AcknowledgeAutoDisableNotifications"] = "acknowledgeAutoDisableNotifications";
     MessageType["ChangeUserSettings"] = "changeUserSetting";
     MessageType["CheckRequestFilterReady"] = "checkRequestFilterReady";
     MessageType["OpenThankYouPage"] = "openThankYouPage";
@@ -1335,6 +1340,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["ShowRuleLimitsAlert"] = "showRuleLimitsAlert";
     MessageType["ShowAlertPopup"] = "showAlertPopup";
     MessageType["ShowVersionUpdatedPopup"] = "showVersionUpdatedPopup";
+    MessageType["ShowEdgeMv3MigrationPopup"] = "showEdgeMv3MigrationPopup";
     MessageType["UpdateListeners"] = "updateListeners";
     MessageType["SetConsentedFilters"] = "setConsentedFilters";
     MessageType["GetIsConsentedFilter"] = "getIsConsentedFilter";
@@ -1342,34 +1348,43 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["SendTelemetryPageViewEvent"] = "sendTelemetryPageViewEvent";
     MessageType["AddTelemetryOpenedPage"] = "addTelemetryOpenedPage";
     MessageType["RemoveTelemetryOpenedPage"] = "removeTelemetryOpenedPage";
+    MessageType["DismissSearchPageAccessNotification"] = "dismissSearchPageAccessNotification";
     MessageType["GetRulesLimitsCountersMv3"] = "getRulesLimitsCountersMv3";
     MessageType["CanEnableStaticFilterMv3"] = "canEnableStaticFilterMv3";
     MessageType["CanEnableStaticGroupMv3"] = "canEnableStaticGroupMv3";
     MessageType["ClearRulesLimitsWarningMv3"] = "clearRulesLimitsWarningMv3";
-    MessageType["RestoreFiltersMv3"] = "restoreFiltersMv3";
     MessageType["CurrentLimitsMv3"] = "currentLimitsMv3";
     MessageType["GetExtensionStatusForPopupMV3"] = "getExtensionStatusForPopupMV3";
+    MessageType["ImportConfiguration"] = "importConfiguration";
+    MessageType["IsPendingForImport"] = "isPendingForImport";
+    MessageType["GetPendingImportBlockWebrtc"] = "getPendingImportBlockWebrtc";
+    MessageType["ApplyImportConfiguration"] = "applyImportConfiguration";
+    MessageType["CancelImportConfiguration"] = "cancelImportConfiguration";
+    MessageType["GenerateShareUrl"] = "generateShareUrl";
+    MessageType["ReapplyCanvasProtection"] = "reapplyCanvasProtection";
     return MessageType;
 }({});
+const FULLSCREEN_STATE = 'fullscreen';
+/**
+ * Id of the link to the extension settings in the Edge MV3 migration popup.
+ * The background renders the link into `userScriptsText`, the content script handles its clicks.
+ */ const EDGE_MV3_MIGRATION_SETTINGS_LINK_ID = 'adguard-edge-mv3-migration-settings-link';
 
 
 },
-8115(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Et: () => (/* reexport safe */ _message_handler__rspack_import_2.Et),
-  Go: () => (/* reexport safe */ _constants__rspack_import_0.G),
-  _z: () => (/* reexport safe */ _send_message__rspack_import_1._),
-  aC: () => (/* reexport safe */ _message_handler__rspack_import_2.aC),
-  hC: () => (/* reexport safe */ _send_message__rspack_import_1.h),
+  Go: () => (/* reexport safe */ _constants__rspack_import_0.Go),
   oL: () => (/* reexport safe */ _message_handler__rspack_import_2.oL),
-  zk: () => (/* reexport safe */ _constants__rspack_import_0.z)
+  zk: () => (/* reexport safe */ _constants__rspack_import_0.zk)
 });
-/* import */ var _constants__rspack_import_0 = __webpack_require__(29086);
-/* import */ var _send_message__rspack_import_1 = __webpack_require__(36083);
-/* import */ var _message_handler__rspack_import_2 = __webpack_require__(81125);
+/* import */ var _constants__rspack_import_0 = __webpack_require__("./Extension/src/common/messages/constants.ts");
+/* import */ var _send_message__rspack_import_1 = __webpack_require__("./Extension/src/common/messages/send-message.ts");
+/* import */ var _message_handler__rspack_import_2 = __webpack_require__("./Extension/src/common/messages/message-handler.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -1395,20 +1410,16 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-81125(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/message-handler.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Et: () => (messageHasTypeField),
-  aC: () => (MessageHandler),
   oL: () => (messageHasTypeAndDataFields)
 });
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0 = __webpack_require__(38796);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_error_cause_js__rspack_import_0);
-/* import */ var webextension_polyfill__rspack_import_1 = __webpack_require__(28467);
-/* import */ var webextension_polyfill__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_1);
-/* import */ var _constants__rspack_import_2 = __webpack_require__(29086);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -1425,21 +1436,7 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 /**
  * Type guard for messages that have a 'type' field with possible {@link MessageType}.
@@ -1466,8 +1463,12 @@ __webpack_require__.d(__webpack_exports__, {
 /**
  * API for handling Messages via {@link browser.runtime.onMessage}
  */ class MessageHandler {
+    listeners = new Map();
+    constructor(){
+        this.handleMessage = this.handleMessage.bind(this);
+    }
     init() {
-        webextension_polyfill__rspack_import_1_default().runtime.onMessage.addListener(this.handleMessage);
+        browser.runtime.onMessage.addListener(this.handleMessage);
     }
     /**
      * Add message listener.
@@ -1507,27 +1508,18 @@ __webpack_require__.d(__webpack_exports__, {
      *
      * @returns True if the message is of type {@link Message}.
      */ static isValidMessageType(message) {
-        return message.handlerName === _constants__rspack_import_2/* .APP_MESSAGE_HANDLER_NAME */.z && 'type' in message;
-    }
-    constructor(){
-        _define_property(this, "listeners", new Map());
-        this.handleMessage = this.handleMessage.bind(this);
+        return message.handlerName === APP_MESSAGE_HANDLER_NAME && 'type' in message;
     }
 }
 
 
 },
-36083(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/send-message.ts"(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 "use strict";
-__webpack_require__.d(__webpack_exports__, {
-  _: () => (sendMessage),
-  h: () => (sendTabMessage)
-});
-/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__(28467);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
-/* import */ var _constants__rspack_import_1 = __webpack_require__(29086);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -1559,8 +1551,8 @@ __webpack_require__.d(__webpack_exports__, {
  * @returns message handler response
  */ async function sendMessage(message) {
     try {
-        return await webextension_polyfill__rspack_import_0_default().runtime.sendMessage({
-            handlerName: _constants__rspack_import_1/* .APP_MESSAGE_HANDLER_NAME */.z,
+        return await browser.runtime.sendMessage({
+            handlerName: APP_MESSAGE_HANDLER_NAME,
             ...message
         });
     } catch (e) {
@@ -1576,19 +1568,19 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * @returns tab message handler response
  */ async function sendTabMessage(tabId, message) {
-    return webextension_polyfill__rspack_import_0_default().tabs.sendMessage(tabId, {
-        handlerName: _constants__rspack_import_1/* .APP_MESSAGE_HANDLER_NAME */.z,
+    return browser.tabs.sendMessage(tabId, {
+        handlerName: APP_MESSAGE_HANDLER_NAME,
         ...message
     });
 }
 
 
 },
-1110(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/a-callable.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isCallable = __webpack_require__(83513);
-var tryToString = __webpack_require__(38691);
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var tryToString = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/try-to-string.js");
 
 var $TypeError = TypeError;
 
@@ -1600,25 +1592,10 @@ module.exports = function (argument) {
 
 
 },
-96790(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/an-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isPossiblePrototype = __webpack_require__(6545);
-
-var $String = String;
-var $TypeError = TypeError;
-
-module.exports = function (argument) {
-  if (isPossiblePrototype(argument)) return argument;
-  throw new $TypeError("Can't set " + $String(argument) + ' as a prototype');
-};
-
-
-},
-55339(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
 
 var $String = String;
 var $TypeError = TypeError;
@@ -1631,12 +1608,12 @@ module.exports = function (argument) {
 
 
 },
-17909(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-includes.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toIndexedObject = __webpack_require__(94993);
-var toAbsoluteIndex = __webpack_require__(29670);
-var lengthOfArrayLike = __webpack_require__(69290);
+var toIndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js");
+var toAbsoluteIndex = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-absolute-index.js");
+var lengthOfArrayLike = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/length-of-array-like.js");
 
 // `Array.prototype.{ indexOf, includes }` methods implementation
 var createMethod = function (IS_INCLUDES) {
@@ -1670,11 +1647,11 @@ module.exports = {
 
 
 },
-84811(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-set-length.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var isArray = __webpack_require__(51076);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var isArray = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-array.js");
 
 var $TypeError = TypeError;
 // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
@@ -1702,10 +1679,10 @@ module.exports = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function (O, length) {
 
 
 },
-70788(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/classof-raw.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
 
 var toString = uncurryThis({}.toString);
 var stringSlice = uncurryThis(''.slice);
@@ -1716,48 +1693,13 @@ module.exports = function (it) {
 
 
 },
-76975(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/copy-constructor-properties.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var TO_STRING_TAG_SUPPORT = __webpack_require__(59328);
-var isCallable = __webpack_require__(83513);
-var classofRaw = __webpack_require__(70788);
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var $Object = Object;
-
-// ES3 wrong here
-var CORRECT_ARGUMENTS = classofRaw(function () { return arguments; }()) === 'Arguments';
-
-// fallback for IE11 Script Access Denied error
-var tryGet = function (it, key) {
-  try {
-    return it[key];
-  } catch (error) { /* empty */ }
-};
-
-// getting tag from ES6+ `Object.prototype.toString`
-module.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function (it) {
-  var O, tag, result;
-  return it === undefined ? 'Undefined' : it === null ? 'Null'
-    // @@toStringTag case
-    : typeof (tag = tryGet(O = $Object(it), TO_STRING_TAG)) == 'string' ? tag
-    // builtinTag case
-    : CORRECT_ARGUMENTS ? classofRaw(O)
-    // ES3 arguments fallback
-    : (result = classofRaw(O)) === 'Object' && isCallable(O.callee) ? 'Arguments' : result;
-};
-
-
-},
-4768(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var hasOwn = __webpack_require__(63477);
-var ownKeys = __webpack_require__(99379);
-var getOwnPropertyDescriptorModule = __webpack_require__(61959);
-var definePropertyModule = __webpack_require__(3597);
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var ownKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/own-keys.js");
+var getOwnPropertyDescriptorModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-descriptor.js");
+var definePropertyModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js");
 
 module.exports = function (target, source, exceptions) {
   var keys = ownKeys(source);
@@ -1773,12 +1715,12 @@ module.exports = function (target, source, exceptions) {
 
 
 },
-88663(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-non-enumerable-property.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var definePropertyModule = __webpack_require__(3597);
-var createPropertyDescriptor = __webpack_require__(34184);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var definePropertyModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js");
+var createPropertyDescriptor = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-property-descriptor.js");
 
 module.exports = DESCRIPTORS ? function (object, key, value) {
   return definePropertyModule.f(object, key, createPropertyDescriptor(1, value));
@@ -1789,7 +1731,7 @@ module.exports = DESCRIPTORS ? function (object, key, value) {
 
 
 },
-34184(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-property-descriptor.js"(module) {
 "use strict";
 
 module.exports = function (bitmap, value) {
@@ -1803,13 +1745,13 @@ module.exports = function (bitmap, value) {
 
 
 },
-59356(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-built-in.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isCallable = __webpack_require__(83513);
-var definePropertyModule = __webpack_require__(3597);
-var makeBuiltIn = __webpack_require__(58391);
-var defineGlobalProperty = __webpack_require__(24157);
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var definePropertyModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js");
+var makeBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/make-built-in.js");
+var defineGlobalProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js");
 
 module.exports = function (O, key, value, options) {
   if (!options) options = {};
@@ -1836,10 +1778,10 @@ module.exports = function (O, key, value, options) {
 
 
 },
-24157(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
 
 // eslint-disable-next-line es/no-object-defineproperty -- safe
 var defineProperty = Object.defineProperty;
@@ -1854,10 +1796,10 @@ module.exports = function (key, value) {
 
 
 },
-15144(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var fails = __webpack_require__(63195);
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 // Detect IE8's incomplete defineProperty implementation
 module.exports = !fails(function () {
@@ -1867,11 +1809,11 @@ module.exports = !fails(function () {
 
 
 },
-14475(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/document-create-element.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
 
 var document = globalThis.document;
 // typeof document.createElement is 'object' in old IE
@@ -1883,7 +1825,7 @@ module.exports = function (it) {
 
 
 },
-68785(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/does-not-exceed-safe-integer.js"(module) {
 "use strict";
 
 var $TypeError = TypeError;
@@ -1896,7 +1838,7 @@ module.exports = function (it) {
 
 
 },
-28939(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/enum-bug-keys.js"(module) {
 "use strict";
 
 // IE8- don't enum bug keys
@@ -1912,10 +1854,10 @@ module.exports = [
 
 
 },
-57427(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-user-agent.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
 
 var navigator = globalThis.navigator;
 var userAgent = navigator && navigator.userAgent;
@@ -1924,11 +1866,11 @@ module.exports = userAgent ? String(userAgent) : '';
 
 
 },
-55011(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-v8-version.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var userAgent = __webpack_require__(57427);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var userAgent = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-user-agent.js");
 
 var process = globalThis.process;
 var Deno = globalThis.Deno;
@@ -1957,72 +1899,16 @@ module.exports = version;
 
 
 },
-25109(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/export.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-
-var $Error = Error;
-var replace = uncurryThis(''.replace);
-
-var TEST = (function (arg) { return String(new $Error(arg).stack); })('zxcasd');
-// eslint-disable-next-line redos/no-vulnerable, sonarjs/slow-regex -- safe
-var V8_OR_CHAKRA_STACK_ENTRY = /\n\s*at [^:]*:[^\n]*/;
-var IS_V8_OR_CHAKRA_STACK = V8_OR_CHAKRA_STACK_ENTRY.test(TEST);
-
-module.exports = function (stack, dropEntries) {
-  if (IS_V8_OR_CHAKRA_STACK && typeof stack == 'string' && !$Error.prepareStackTrace) {
-    while (dropEntries--) stack = replace(stack, V8_OR_CHAKRA_STACK_ENTRY, '');
-  } return stack;
-};
-
-
-},
-46847(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var createNonEnumerableProperty = __webpack_require__(88663);
-var clearErrorStack = __webpack_require__(25109);
-var ERROR_STACK_INSTALLABLE = __webpack_require__(94279);
-
-// non-standard V8
-var captureStackTrace = Error.captureStackTrace;
-
-module.exports = function (error, C, stack, dropEntries) {
-  if (ERROR_STACK_INSTALLABLE) {
-    if (captureStackTrace) captureStackTrace(error, C);
-    else createNonEnumerableProperty(error, 'stack', clearErrorStack(stack, dropEntries));
-  }
-};
-
-
-},
-94279(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-var createPropertyDescriptor = __webpack_require__(34184);
-
-module.exports = !fails(function () {
-  var error = new Error('a');
-  if (!('stack' in error)) return true;
-  // eslint-disable-next-line es/no-object-defineproperty -- safe
-  Object.defineProperty(error, 'stack', createPropertyDescriptor(1, 7));
-  return error.stack !== 7;
-});
-
-
-},
-3234(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var getOwnPropertyDescriptor = (__webpack_require__(61959)/* .f */.f);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var defineBuiltIn = __webpack_require__(59356);
-var defineGlobalProperty = __webpack_require__(24157);
-var copyConstructorProperties = __webpack_require__(4768);
-var isForced = __webpack_require__(71072);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var getOwnPropertyDescriptor = (__webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-descriptor.js")/* .f */.f);
+var createNonEnumerableProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-non-enumerable-property.js");
+var defineBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-built-in.js");
+var defineGlobalProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js");
+var copyConstructorProperties = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/copy-constructor-properties.js");
+var isForced = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-forced.js");
 
 /*
   options.target         - name of the target object
@@ -2073,7 +1959,7 @@ module.exports = function (options, source) {
 
 
 },
-63195(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js"(module) {
 "use strict";
 
 module.exports = function (exec) {
@@ -2086,26 +1972,10 @@ module.exports = function (exec) {
 
 
 },
-86237(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-bind-native.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var NATIVE_BIND = __webpack_require__(40076);
-
-var FunctionPrototype = Function.prototype;
-var apply = FunctionPrototype.apply;
-var call = FunctionPrototype.call;
-
-// eslint-disable-next-line es/no-function-prototype-bind, es/no-reflect -- safe
-module.exports = typeof Reflect == 'object' && Reflect.apply || (NATIVE_BIND ? call.bind(apply) : function () {
-  return call.apply(apply, arguments);
-});
-
-
-},
-40076(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 module.exports = !fails(function () {
   // eslint-disable-next-line es/no-function-prototype-bind -- safe
@@ -2116,10 +1986,10 @@ module.exports = !fails(function () {
 
 
 },
-26673(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var NATIVE_BIND = __webpack_require__(40076);
+var NATIVE_BIND = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-bind-native.js");
 
 var call = Function.prototype.call;
 // eslint-disable-next-line es/no-function-prototype-bind -- safe
@@ -2129,11 +1999,11 @@ module.exports = NATIVE_BIND ? call.bind(call) : function () {
 
 
 },
-58634(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-name.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var hasOwn = __webpack_require__(63477);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
 
 var FunctionPrototype = Function.prototype;
 // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
@@ -2152,25 +2022,10 @@ module.exports = {
 
 
 },
-65726(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var aCallable = __webpack_require__(1110);
-
-module.exports = function (object, key, method) {
-  try {
-    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-    return uncurryThis(aCallable(Object.getOwnPropertyDescriptor(object, key)[method]));
-  } catch (error) { /* empty */ }
-};
-
-
-},
-89852(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
+var NATIVE_BIND = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-bind-native.js");
 
 var FunctionPrototype = Function.prototype;
 var call = FunctionPrototype.call;
@@ -2185,11 +2040,11 @@ module.exports = NATIVE_BIND ? uncurryThisWithBind : function (fn) {
 
 
 },
-56771(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-built-in.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 var aFunction = function (argument) {
   return isCallable(argument) ? argument : undefined;
@@ -2201,11 +2056,11 @@ module.exports = function (namespace, method) {
 
 
 },
-9386(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-method.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var aCallable = __webpack_require__(1110);
-var isNullOrUndefined = __webpack_require__(98489);
+var aCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/a-callable.js");
+var isNullOrUndefined = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-null-or-undefined.js");
 
 // `GetMethod` abstract operation
 // https://tc39.es/ecma262/#sec-getmethod
@@ -2216,7 +2071,7 @@ module.exports = function (V, P) {
 
 
 },
-95516(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 var check = function (it) {
@@ -2237,11 +2092,11 @@ module.exports =
 
 
 },
-63477(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var toObject = __webpack_require__(76945);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var toObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-object.js");
 
 var hasOwnProperty = uncurryThis({}.hasOwnProperty);
 
@@ -2254,19 +2109,19 @@ module.exports = Object.hasOwn || function hasOwn(it, key) {
 
 
 },
-10257(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/hidden-keys.js"(module) {
 "use strict";
 
 module.exports = {};
 
 
 },
-32089(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ie8-dom-define.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
-var createElement = __webpack_require__(14475);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var createElement = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/document-create-element.js");
 
 // Thanks to IE8 for its funny defineProperty
 module.exports = !DESCRIPTORS && !fails(function () {
@@ -2278,12 +2133,12 @@ module.exports = !DESCRIPTORS && !fails(function () {
 
 
 },
-74187(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/indexed-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var classof = __webpack_require__(70788);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var classof = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/classof-raw.js");
 
 var $Object = Object;
 var split = uncurryThis(''.split);
@@ -2299,36 +2154,12 @@ module.exports = fails(function () {
 
 
 },
-41627(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/inspect-source.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
-var setPrototypeOf = __webpack_require__(89883);
-
-// makes subclassing work correct for wrapped built-ins
-module.exports = function ($this, dummy, Wrapper) {
-  var NewTarget, NewTargetPrototype;
-  if (
-    // it can work only with native `setPrototypeOf`
-    setPrototypeOf &&
-    // we haven't completely correct pre-ES6 way for getting `new.target`, so use this
-    isCallable(NewTarget = dummy.constructor) &&
-    NewTarget !== Wrapper &&
-    isObject(NewTargetPrototype = NewTarget.prototype) &&
-    NewTargetPrototype !== Wrapper.prototype
-  ) setPrototypeOf($this, NewTargetPrototype);
-  return $this;
-};
-
-
-},
-1974(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var isCallable = __webpack_require__(83513);
-var store = __webpack_require__(353);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var store = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js");
 
 var functionToString = uncurryThis(Function.toString);
 
@@ -2343,33 +2174,17 @@ module.exports = store.inspectSource;
 
 
 },
-94716(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/internal-state.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-
-// `InstallErrorCause` abstract operation
-// https://tc39.es/proposal-error-cause/#sec-errorobjects-install-error-cause
-module.exports = function (O, options) {
-  if (isObject(options) && 'cause' in options) {
-    createNonEnumerableProperty(O, 'cause', options.cause);
-  }
-};
-
-
-},
-11449(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_WEAK_MAP = __webpack_require__(63546);
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var hasOwn = __webpack_require__(63477);
-var shared = __webpack_require__(353);
-var sharedKey = __webpack_require__(1291);
-var hiddenKeys = __webpack_require__(10257);
+var NATIVE_WEAK_MAP = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/weak-map-basic-detection.js");
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
+var createNonEnumerableProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-non-enumerable-property.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var shared = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js");
+var sharedKey = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-key.js");
+var hiddenKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/hidden-keys.js");
 
 var OBJECT_ALREADY_INITIALIZED = 'Object already initialized';
 var TypeError = globalThis.TypeError;
@@ -2435,10 +2250,10 @@ module.exports = {
 
 
 },
-51076(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-array.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var classof = __webpack_require__(70788);
+var classof = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/classof-raw.js");
 
 // `IsArray` abstract operation
 // https://tc39.es/ecma262/#sec-isarray
@@ -2449,7 +2264,7 @@ module.exports = Array.isArray || function isArray(argument) {
 
 
 },
-83513(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js"(module) {
 "use strict";
 
 // https://tc39.es/ecma262/#sec-IsHTMLDDA-internal-slot
@@ -2466,11 +2281,11 @@ module.exports = typeof documentAll == 'undefined' && documentAll !== undefined 
 
 
 },
-71072(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-forced.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 var replacement = /#|\.prototype\./;
 
@@ -2494,7 +2309,7 @@ module.exports = isForced;
 
 
 },
-98489(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-null-or-undefined.js"(module) {
 "use strict";
 
 // we can't use just `it == null` since of `document.all` special case
@@ -2505,10 +2320,10 @@ module.exports = function (it) {
 
 
 },
-38014(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isCallable = __webpack_require__(83513);
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 module.exports = function (it) {
   return typeof it == 'object' ? it !== null : isCallable(it);
@@ -2516,31 +2331,20 @@ module.exports = function (it) {
 
 
 },
-6545(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-
-module.exports = function (argument) {
-  return isObject(argument) || argument === null;
-};
-
-
-},
-35919(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-pure.js"(module) {
 "use strict";
 
 module.exports = false;
 
 
 },
-97153(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-symbol.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var getBuiltIn = __webpack_require__(56771);
-var isCallable = __webpack_require__(83513);
-var isPrototypeOf = __webpack_require__(8229);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
+var getBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-built-in.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var isPrototypeOf = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-is-prototype-of.js");
+var USE_SYMBOL_AS_UID = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/use-symbol-as-uid.js");
 
 var $Object = Object;
 
@@ -2553,10 +2357,10 @@ module.exports = USE_SYMBOL_AS_UID ? function (it) {
 
 
 },
-69290(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/length-of-array-like.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toLength = __webpack_require__(76538);
+var toLength = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-length.js");
 
 // `LengthOfArrayLike` abstract operation
 // https://tc39.es/ecma262/#sec-lengthofarraylike
@@ -2566,17 +2370,17 @@ module.exports = function (obj) {
 
 
 },
-58391(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/make-built-in.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
-var hasOwn = __webpack_require__(63477);
-var DESCRIPTORS = __webpack_require__(15144);
-var CONFIGURABLE_FUNCTION_NAME = (__webpack_require__(58634)/* .CONFIGURABLE */.CONFIGURABLE);
-var inspectSource = __webpack_require__(1974);
-var InternalStateModule = __webpack_require__(11449);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var CONFIGURABLE_FUNCTION_NAME = (__webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-name.js")/* .CONFIGURABLE */.CONFIGURABLE);
+var inspectSource = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/inspect-source.js");
+var InternalStateModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/internal-state.js");
 
 var enforceInternalState = InternalStateModule.enforce;
 var getInternalState = InternalStateModule.get;
@@ -2626,7 +2430,7 @@ Function.prototype.toString = makeBuiltIn(function toString() {
 
 
 },
-85705(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/math-trunc.js"(module) {
 "use strict";
 
 var ceil = Math.ceil;
@@ -2642,25 +2446,14 @@ module.exports = Math.trunc || function trunc(x) {
 
 
 },
-57943(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js"(__unused_webpack_module, exports, __webpack_require__) {
 "use strict";
 
-var toString = __webpack_require__(19419);
-
-module.exports = function (argument, $default) {
-  return argument === undefined ? arguments.length < 2 ? '' : $default : toString(argument);
-};
-
-
-},
-3597(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
-var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__(64746);
-var anObject = __webpack_require__(55339);
-var toPropertyKey = __webpack_require__(90869);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var IE8_DOM_DEFINE = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ie8-dom-define.js");
+var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/v8-prototype-define-bug.js");
+var anObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/an-object.js");
+var toPropertyKey = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-property-key.js");
 
 var $TypeError = TypeError;
 // eslint-disable-next-line es/no-object-defineproperty -- safe
@@ -2702,17 +2495,17 @@ exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P
 
 
 },
-61959(__unused_webpack_module, exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-descriptor.js"(__unused_webpack_module, exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var call = __webpack_require__(26673);
-var propertyIsEnumerableModule = __webpack_require__(24049);
-var createPropertyDescriptor = __webpack_require__(34184);
-var toIndexedObject = __webpack_require__(94993);
-var toPropertyKey = __webpack_require__(90869);
-var hasOwn = __webpack_require__(63477);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var call = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js");
+var propertyIsEnumerableModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-property-is-enumerable.js");
+var createPropertyDescriptor = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-property-descriptor.js");
+var toIndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js");
+var toPropertyKey = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-property-key.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var IE8_DOM_DEFINE = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ie8-dom-define.js");
 
 // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
 var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
@@ -2730,11 +2523,11 @@ exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDes
 
 
 },
-32516(__unused_webpack_module, exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-names.js"(__unused_webpack_module, exports, __webpack_require__) {
 "use strict";
 
-var internalObjectKeys = __webpack_require__(64048);
-var enumBugKeys = __webpack_require__(28939);
+var internalObjectKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-keys-internal.js");
+var enumBugKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/enum-bug-keys.js");
 
 var hiddenKeys = enumBugKeys.concat('length', 'prototype');
 
@@ -2747,7 +2540,7 @@ exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
 
 
 },
-33593(__unused_webpack_module, exports) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-symbols.js"(__unused_webpack_module, exports) {
 "use strict";
 
 // eslint-disable-next-line es/no-object-getownpropertysymbols -- safe
@@ -2755,23 +2548,23 @@ exports.f = Object.getOwnPropertySymbols;
 
 
 },
-8229(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-is-prototype-of.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
 
 module.exports = uncurryThis({}.isPrototypeOf);
 
 
 },
-64048(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-keys-internal.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var hasOwn = __webpack_require__(63477);
-var toIndexedObject = __webpack_require__(94993);
-var indexOf = (__webpack_require__(17909)/* .indexOf */.indexOf);
-var hiddenKeys = __webpack_require__(10257);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var toIndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js");
+var indexOf = (__webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-includes.js")/* .indexOf */.indexOf);
+var hiddenKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/hidden-keys.js");
 
 var push = uncurryThis([].push);
 
@@ -2790,7 +2583,7 @@ module.exports = function (object, names) {
 
 
 },
-24049(__unused_webpack_module, exports) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-property-is-enumerable.js"(__unused_webpack_module, exports) {
 "use strict";
 
 var $propertyIsEnumerable = {}.propertyIsEnumerable;
@@ -2809,46 +2602,12 @@ exports.f = NASHORN_BUG ? function propertyIsEnumerable(V) {
 
 
 },
-89883(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ordinary-to-primitive.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-/* eslint-disable no-proto -- safe */
-var uncurryThisAccessor = __webpack_require__(65726);
-var isObject = __webpack_require__(38014);
-var requireObjectCoercible = __webpack_require__(47930);
-var aPossiblePrototype = __webpack_require__(96790);
-
-// `Object.setPrototypeOf` method
-// https://tc39.es/ecma262/#sec-object.setprototypeof
-// Works with __proto__ only. Old v8 can't work with null proto objects.
-// eslint-disable-next-line es/no-object-setprototypeof -- safe
-module.exports = Object.setPrototypeOf || ('__proto__' in {} ? function () {
-  var CORRECT_SETTER = false;
-  var test = {};
-  var setter;
-  try {
-    setter = uncurryThisAccessor(Object.prototype, '__proto__', 'set');
-    setter(test, []);
-    CORRECT_SETTER = test instanceof Array;
-  } catch (error) { /* empty */ }
-  return function setPrototypeOf(O, proto) {
-    requireObjectCoercible(O);
-    aPossiblePrototype(proto);
-    if (!isObject(O)) return O;
-    if (CORRECT_SETTER) setter(O, proto);
-    else O.__proto__ = proto;
-    return O;
-  };
-}() : undefined);
-
-
-},
-45570(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var call = __webpack_require__(26673);
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
+var call = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
 
 var $TypeError = TypeError;
 
@@ -2864,14 +2623,14 @@ module.exports = function (input, pref) {
 
 
 },
-99379(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/own-keys.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var getBuiltIn = __webpack_require__(56771);
-var uncurryThis = __webpack_require__(89852);
-var getOwnPropertyNamesModule = __webpack_require__(32516);
-var getOwnPropertySymbolsModule = __webpack_require__(33593);
-var anObject = __webpack_require__(55339);
+var getBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-built-in.js");
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var getOwnPropertyNamesModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-names.js");
+var getOwnPropertySymbolsModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-symbols.js");
+var anObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/an-object.js");
 
 var concat = uncurryThis([].concat);
 
@@ -2884,25 +2643,10 @@ module.exports = getBuiltIn('Reflect', 'ownKeys') || function ownKeys(it) {
 
 
 },
-29268(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/require-object-coercible.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var defineProperty = (__webpack_require__(3597)/* .f */.f);
-
-module.exports = function (Target, Source, key) {
-  key in Target || defineProperty(Target, key, {
-    configurable: true,
-    get: function () { return Source[key]; },
-    set: function (it) { Source[key] = it; }
-  });
-};
-
-
-},
-47930(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isNullOrUndefined = __webpack_require__(98489);
+var isNullOrUndefined = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-null-or-undefined.js");
 
 var $TypeError = TypeError;
 
@@ -2915,11 +2659,11 @@ module.exports = function (it) {
 
 
 },
-1291(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-key.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var shared = __webpack_require__(39877);
-var uid = __webpack_require__(92172);
+var shared = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared.js");
+var uid = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/uid.js");
 
 var keys = shared('keys');
 
@@ -2929,12 +2673,12 @@ module.exports = function (key) {
 
 
 },
-353(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var IS_PURE = __webpack_require__(35919);
-var globalThis = __webpack_require__(95516);
-var defineGlobalProperty = __webpack_require__(24157);
+var IS_PURE = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-pure.js");
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var defineGlobalProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js");
 
 var SHARED = '__core-js_shared__';
 var store = module.exports = globalThis[SHARED] || defineGlobalProperty(SHARED, {});
@@ -2949,10 +2693,10 @@ var store = module.exports = globalThis[SHARED] || defineGlobalProperty(SHARED, 
 
 
 },
-39877(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var store = __webpack_require__(353);
+var store = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js");
 
 module.exports = function (key, value) {
   return store[key] || (store[key] = value || {});
@@ -2960,13 +2704,13 @@ module.exports = function (key, value) {
 
 
 },
-28515(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/symbol-constructor-detection.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 /* eslint-disable es/no-symbol -- required for testing */
-var V8_VERSION = __webpack_require__(55011);
-var fails = __webpack_require__(63195);
-var globalThis = __webpack_require__(95516);
+var V8_VERSION = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-v8-version.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
 
 var $String = globalThis.String;
 
@@ -2984,10 +2728,10 @@ module.exports = !!Object.getOwnPropertySymbols && !fails(function () {
 
 
 },
-29670(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-absolute-index.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toIntegerOrInfinity = __webpack_require__(59047);
+var toIntegerOrInfinity = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-integer-or-infinity.js");
 
 var max = Math.max;
 var min = Math.min;
@@ -3002,12 +2746,12 @@ module.exports = function (index, length) {
 
 
 },
-94993(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 // toObject with fallback for non-array-like ES3 strings
-var IndexedObject = __webpack_require__(74187);
-var requireObjectCoercible = __webpack_require__(47930);
+var IndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/indexed-object.js");
+var requireObjectCoercible = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/require-object-coercible.js");
 
 module.exports = function (it) {
   return IndexedObject(requireObjectCoercible(it));
@@ -3015,10 +2759,10 @@ module.exports = function (it) {
 
 
 },
-59047(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-integer-or-infinity.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var trunc = __webpack_require__(85705);
+var trunc = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/math-trunc.js");
 
 // `ToIntegerOrInfinity` abstract operation
 // https://tc39.es/ecma262/#sec-tointegerorinfinity
@@ -3030,10 +2774,10 @@ module.exports = function (argument) {
 
 
 },
-76538(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-length.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toIntegerOrInfinity = __webpack_require__(59047);
+var toIntegerOrInfinity = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-integer-or-infinity.js");
 
 var min = Math.min;
 
@@ -3046,10 +2790,10 @@ module.exports = function (argument) {
 
 
 },
-76945(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var requireObjectCoercible = __webpack_require__(47930);
+var requireObjectCoercible = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/require-object-coercible.js");
 
 var $Object = Object;
 
@@ -3061,15 +2805,15 @@ module.exports = function (argument) {
 
 
 },
-16037(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-primitive.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var call = __webpack_require__(26673);
-var isObject = __webpack_require__(38014);
-var isSymbol = __webpack_require__(97153);
-var getMethod = __webpack_require__(9386);
-var ordinaryToPrimitive = __webpack_require__(45570);
-var wellKnownSymbol = __webpack_require__(21735);
+var call = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
+var isSymbol = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-symbol.js");
+var getMethod = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-method.js");
+var ordinaryToPrimitive = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ordinary-to-primitive.js");
+var wellKnownSymbol = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/well-known-symbol.js");
 
 var $TypeError = TypeError;
 var TO_PRIMITIVE = wellKnownSymbol('toPrimitive');
@@ -3092,11 +2836,11 @@ module.exports = function (input, pref) {
 
 
 },
-90869(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-property-key.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toPrimitive = __webpack_require__(16037);
-var isSymbol = __webpack_require__(97153);
+var toPrimitive = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-primitive.js");
+var isSymbol = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-symbol.js");
 
 // `ToPropertyKey` abstract operation
 // https://tc39.es/ecma262/#sec-topropertykey
@@ -3107,35 +2851,7 @@ module.exports = function (argument) {
 
 
 },
-59328(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var test = {};
-
-test[TO_STRING_TAG] = 'z';
-
-module.exports = String(test) === '[object z]';
-
-
-},
-19419(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var classof = __webpack_require__(76975);
-
-var $String = String;
-
-module.exports = function (argument) {
-  if (classof(argument) === 'Symbol') throw new TypeError('Cannot convert a Symbol value to a string');
-  return $String(argument);
-};
-
-
-},
-38691(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/try-to-string.js"(module) {
 "use strict";
 
 var $String = String;
@@ -3150,10 +2866,10 @@ module.exports = function (argument) {
 
 
 },
-92172(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/uid.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
 
 var id = 0;
 var postfix = Math.random();
@@ -3165,11 +2881,11 @@ module.exports = function (key) {
 
 
 },
-56636(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/use-symbol-as-uid.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 /* eslint-disable es/no-symbol -- required for testing */
-var NATIVE_SYMBOL = __webpack_require__(28515);
+var NATIVE_SYMBOL = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/symbol-constructor-detection.js");
 
 module.exports = NATIVE_SYMBOL &&
   !Symbol.sham &&
@@ -3177,11 +2893,11 @@ module.exports = NATIVE_SYMBOL &&
 
 
 },
-64746(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/v8-prototype-define-bug.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 // V8 ~ Chrome 36-
 // https://bugs.chromium.org/p/v8/issues/detail?id=3334
@@ -3195,11 +2911,11 @@ module.exports = DESCRIPTORS && fails(function () {
 
 
 },
-63546(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/weak-map-basic-detection.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 var WeakMap = globalThis.WeakMap;
 
@@ -3207,15 +2923,15 @@ module.exports = isCallable(WeakMap) && /native code/.test(String(WeakMap));
 
 
 },
-21735(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/well-known-symbol.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var shared = __webpack_require__(39877);
-var hasOwn = __webpack_require__(63477);
-var uid = __webpack_require__(92172);
-var NATIVE_SYMBOL = __webpack_require__(28515);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var shared = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var uid = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/uid.js");
+var NATIVE_SYMBOL = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/symbol-constructor-detection.js");
+var USE_SYMBOL_AS_UID = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/use-symbol-as-uid.js");
 
 var Symbol = globalThis.Symbol;
 var WellKnownSymbolsStore = shared('wks');
@@ -3231,85 +2947,15 @@ module.exports = function (name) {
 
 
 },
-58733(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js"(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var getBuiltIn = __webpack_require__(56771);
-var hasOwn = __webpack_require__(63477);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var isPrototypeOf = __webpack_require__(8229);
-var setPrototypeOf = __webpack_require__(89883);
-var copyConstructorProperties = __webpack_require__(4768);
-var proxyAccessor = __webpack_require__(29268);
-var inheritIfRequired = __webpack_require__(41627);
-var normalizeStringArgument = __webpack_require__(57943);
-var installErrorCause = __webpack_require__(94716);
-var installErrorStack = __webpack_require__(46847);
-var DESCRIPTORS = __webpack_require__(15144);
-var IS_PURE = __webpack_require__(35919);
-
-module.exports = function (FULL_NAME, wrapper, FORCED, IS_AGGREGATE_ERROR) {
-  var STACK_TRACE_LIMIT = 'stackTraceLimit';
-  var OPTIONS_POSITION = IS_AGGREGATE_ERROR ? 2 : 1;
-  var path = FULL_NAME.split('.');
-  var ERROR_NAME = path[path.length - 1];
-  var OriginalError = getBuiltIn.apply(null, path);
-
-  if (!OriginalError) return;
-
-  var OriginalErrorPrototype = OriginalError.prototype;
-
-  // V8 9.3- bug https://bugs.chromium.org/p/v8/issues/detail?id=12006
-  if (!IS_PURE && hasOwn(OriginalErrorPrototype, 'cause')) delete OriginalErrorPrototype.cause;
-
-  if (!FORCED) return OriginalError;
-
-  var BaseError = getBuiltIn('Error');
-
-  var WrappedError = wrapper(function (a, b) {
-    var message = normalizeStringArgument(IS_AGGREGATE_ERROR ? b : a, undefined);
-    var result = IS_AGGREGATE_ERROR ? new OriginalError(a) : new OriginalError();
-    if (message !== undefined) createNonEnumerableProperty(result, 'message', message);
-    installErrorStack(result, WrappedError, result.stack, 2);
-    if (this && isPrototypeOf(OriginalErrorPrototype, this)) inheritIfRequired(result, this, WrappedError);
-    if (arguments.length > OPTIONS_POSITION) installErrorCause(result, arguments[OPTIONS_POSITION]);
-    return result;
-  });
-
-  WrappedError.prototype = OriginalErrorPrototype;
-
-  if (ERROR_NAME !== 'Error') {
-    if (setPrototypeOf) setPrototypeOf(WrappedError, BaseError);
-    else copyConstructorProperties(WrappedError, BaseError, { name: true });
-  } else if (DESCRIPTORS && STACK_TRACE_LIMIT in OriginalError) {
-    proxyAccessor(WrappedError, OriginalError, STACK_TRACE_LIMIT);
-    proxyAccessor(WrappedError, OriginalError, 'prepareStackTrace');
-  }
-
-  copyConstructorProperties(WrappedError, OriginalError);
-
-  if (!IS_PURE) try {
-    // Safari 13- bug: WebAssembly errors does not have a proper `.name`
-    if (OriginalErrorPrototype.name !== ERROR_NAME) {
-      createNonEnumerableProperty(OriginalErrorPrototype, 'name', ERROR_NAME);
-    }
-    OriginalErrorPrototype.constructor = WrappedError;
-  } catch (error) { /* empty */ }
-
-  return WrappedError;
-};
-
-
-},
-75126(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var toObject = __webpack_require__(76945);
-var lengthOfArrayLike = __webpack_require__(69290);
-var setArrayLength = __webpack_require__(84811);
-var doesNotExceedSafeInteger = __webpack_require__(68785);
-var fails = __webpack_require__(63195);
+var $ = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/export.js");
+var toObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-object.js");
+var lengthOfArrayLike = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/length-of-array-like.js");
+var setArrayLength = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-set-length.js");
+var doesNotExceedSafeInteger = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/does-not-exceed-safe-integer.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 var INCORRECT_TO_LENGTH = fails(function () {
   return [].push.call({ length: 0x100000000 }, 1) !== 4294967297;
@@ -3348,79 +2994,16 @@ $({ target: 'Array', proto: true, arity: 1, forced: FORCED }, {
 
 
 },
-38796(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable no-unused-vars -- required for functions `.length` */
-var $ = __webpack_require__(3234);
-var globalThis = __webpack_require__(95516);
-var apply = __webpack_require__(86237);
-var wrapErrorConstructorWithCause = __webpack_require__(58733);
-
-var WEB_ASSEMBLY = 'WebAssembly';
-var WebAssembly = globalThis[WEB_ASSEMBLY];
-
-// eslint-disable-next-line es/no-error-cause -- feature detection
-var FORCED = new Error('e', { cause: 7 }).cause !== 7;
-
-var exportGlobalErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  var O = {};
-  O[ERROR_NAME] = wrapErrorConstructorWithCause(ERROR_NAME, wrapper, FORCED);
-  $({ global: true, constructor: true, arity: 1, forced: FORCED }, O);
-};
-
-var exportWebAssemblyErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  if (WebAssembly && WebAssembly[ERROR_NAME]) {
-    var O = {};
-    O[ERROR_NAME] = wrapErrorConstructorWithCause(WEB_ASSEMBLY + '.' + ERROR_NAME, wrapper, FORCED);
-    $({ target: WEB_ASSEMBLY, stat: true, constructor: true, arity: 1, forced: FORCED }, O);
-  }
-};
-
-// https://tc39.es/ecma262/#sec-nativeerror
-exportGlobalErrorCauseWrapper('Error', function (init) {
-  return function Error(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('EvalError', function (init) {
-  return function EvalError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('RangeError', function (init) {
-  return function RangeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('ReferenceError', function (init) {
-  return function ReferenceError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('SyntaxError', function (init) {
-  return function SyntaxError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('TypeError', function (init) {
-  return function TypeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('URIError', function (init) {
-  return function URIError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('CompileError', function (init) {
-  return function CompileError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('LinkError', function (init) {
-  return function LinkError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('RuntimeError', function (init) {
-  return function RuntimeError(message) { return apply(init, this, arguments); };
-});
-
-
-},
-92620(__unused_webpack___webpack_module__, __unused_webpack___webpack_exports__, __webpack_require__) {
+"./Extension/pages/devtools/devtools-elements-sidebar.js"(__unused_webpack___webpack_module__, __unused_webpack___webpack_exports__, __webpack_require__) {
 "use strict";
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js
-var es_array_push = __webpack_require__(75126);
+var es_array_push = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js");
 // EXTERNAL MODULE: ./Extension/src/common/messages/index.ts
-var messages = __webpack_require__(8115);
+var messages = __webpack_require__("./Extension/src/common/messages/index.ts");
 ;// CONCATENATED MODULE: ./Extension/src/pages/devtools-elements-sidebar.js
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3715,7 +3298,7 @@ const devtoolsElementsSidebar = (()=>{
 
 ;// CONCATENATED MODULE: ./Extension/pages/devtools/devtools-elements-sidebar.js
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3740,7 +3323,7 @@ devtoolsElementsSidebar.init();
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(92620));
+var __webpack_exports__ = (__webpack_exec__("./Extension/pages/devtools/devtools-elements-sidebar.js"));
 
 }
 ]);

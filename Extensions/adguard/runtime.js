@@ -189,6 +189,7 @@ __webpack_require__.p = scriptUrl;
 })();
 // webpack/runtime/jsonp_chunk_loading
 (() => {
+__webpack_require__.b = document.baseURI || self.location.href;
 
       // object to store loaded and loading chunks
       // undefined = chunk not loaded, null = chunk preloaded/prefetched

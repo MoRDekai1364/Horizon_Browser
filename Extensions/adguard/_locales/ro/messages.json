@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Cum să îmbunătățești protecția"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Protejați întregul sistem",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Verificați pentru actualizări de filtre"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Etichete filtru"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Dezactivat ca nefolosit",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Înapoi"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Vă rugăm să încercați din nou sau contactați asistența"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL a returnat o pagina web în loc de o listă de filtre. Vă rugăm să furnizați un link direct către fișierul filtrului."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Adaugă"
     },
@@ -147,13 +158,13 @@
         "message": "Pagină principală:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Abonează-te"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
         "message": "Extensie fără egal de blocare reclame și pop-up-uri. Blochează reclame pe Facebook, YouTube și toate celelalte site-uri.",
@@ -181,7 +192,7 @@
         "message": "Listă autorizări"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard nu blochează reclamele și trackerele pe site-urile web din listă"
+        "message": "AdGuard nu blochează reclame și trackere pe site-uri web din listă"
     },
     "options_allowlist_invert": {
         "message": "Listă de autorizări inversată"
@@ -190,10 +201,16 @@
         "message": "Blochează reclamele și trackerele numai pe site-urile web permise"
     },
     "options_allowlist_alert_invert": {
-        "message": "Lista de autorizări este inversată. Reclamele sunt blocate numai pe site-urile web adăugate la aceasta. <a>Dezactivare</a>"
+        "message": "Lista de autorizări este inversată. Reclamele sunt Blocat numai pe site-urile web adăugate la aceasta."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Opriți inversarea</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Modificările dvs. la lista permisă se vor pierde"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Pentru a salva, păstrați doar domenii sau URL-uri. Acestea trebuie corectate: %entries%"
     },
     "options_userfilter": {
         "message": "Folosiți filtrul"
@@ -247,7 +264,13 @@
         "message": "Filtre"
     },
     "options_antibanner_rules_count": {
-        "message": "Număr de reguli de filtrare: %rules_count%"
+        "message": "Reguli: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Actualizat: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Ultima verificare: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Personalizat"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Salvat"
+    },
+    "options_editor_save_error": {
+        "message": "Nu s-au putut salva modificările. Încercați din nou sau contactați suportul"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Pentru a importa acest fișier de setări, permiteți-i lui AdGuard să vă modifice setările legate de confidențialitate."
@@ -439,7 +465,7 @@
         "message": "Eroare de actualizare filtre"
     },
     "options_popup_update_not_found": {
-        "message": "Nu au fost găsite actualizări"
+        "message": "Filtrele sunt actualizate"
     },
     "options_popup_update_error": {
         "message": "Eroare de obținere actualizări. Vă rugăm să încercați mai târziu."
@@ -550,7 +576,7 @@
         "message": "Jurnal de filtrare"
     },
     "filtering_log_search_string": {
-        "message": "Filtrează datele jurnalului"
+        "message": "Caută"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Căutare în file"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Actualizare"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Reîmprospătați pagina"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Personalizați"
+    },
     "filtering_clear_log_events": {
         "message": "Resetați raportul"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Acțiuni jurnal de filtrare"
     },
     "filtering_type_all": {
         "message": "Toate"
@@ -595,7 +630,7 @@
         "message": "Deschideți detaliile"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Nu s-a găsit nimic. <reset>Dezactivează filtrele</reset> sau <refresh>reîncarcă pagina</refresh> pentru a vedea înregistrările de jurnal."
+        "message": "Nu s-a găsit nimic. <reset>Dezactivați filtrele</reset> sau <refresh>reîncărcați pagina</refresh> pentru a vedea înregistrările din jurnal"
     },
     "filtering_modal_info_title": {
         "message": "Cereți detalii"
@@ -604,10 +639,10 @@
         "message": "Previzualizare"
     },
     "filtering_modal_type": {
-        "message": "Tipul:"
+        "message": "Tip"
     },
     "filtering_modal_source": {
-        "message": "Sursa:"
+        "message": "Sursă"
     },
     "filtering_modal_rule": {
         "message": "Regula:"
@@ -616,10 +651,10 @@
         "message": "Reguli:"
     },
     "filtering_modal_privacy": {
-        "message": "Protecție de urmărire:"
+        "message": "Protecție de urmărire"
     },
     "filtering_modal_filter": {
-        "message": "Filtrul:"
+        "message": "Filtru"
     },
     "filtering_modal_block": {
         "message": "Blocați"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Eliminați din lista de autorizări"
     },
-    "filtering_modal_add_title": {
-        "message": "Adăugarea unei reguli"
+    "filtering_modal_block_title": {
+        "message": "Adăugați o regulă de blocare"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Adăugați o regulă de autorizare"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Statut:"
+        "message": "Statut"
     },
     "filtering_modal_status_text_error": {
         "message": "Previzualizarea nu a putut fi încărcată. Vă rugăm să încercați din nou"
@@ -652,19 +690,22 @@
         "message": "Se încarcă..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Stare filtrare:"
+        "message": "Statut filtrare"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Textul regulii:"
+        "message": "Regulă"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Modele:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Ce ar trebui blocat"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Ce ar trebui permis"
     },
     "filtering_modal_options_desc": {
-        "message": "Opțiuni:"
+        "message": "Opțiuni"
     },
     "filtering_modal_apply_domains": {
-        "message": "Aplică această regulă la toate paginile web"
+        "message": "Aplicați la toate site-urile web"
     },
     "filtering_modal_third_party": {
         "message": "Aplicați numai cererilor venite de la părți terțe"
@@ -673,7 +714,7 @@
         "message": "Eliminați parametrii de interogare"
     },
     "filtering_modal_add_rule": {
-        "message": "Adăugați o regulă"
+        "message": "Adaugă"
     },
     "filtering_modal_exception_title": {
         "message": "Adăugați o excepție"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Detectează limba site-ului web și activează filtrele corespunzătoare"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% a fost dezactivat ca nefolosit. Astfel se eliberează spațiu pentru filtrele pe care le folosiți mai des",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% filtru de limbă a fost dezactivat ca nefolosit. Astfel se eliberează spațiu pentru filtrele pe care le folosiți mai des | %count% filtre de limbă au fost dezactivate ca nefolosite. Astfel se eliberează spațiu pentru filtrele pe care le folosiți mai des | %count% de filtre de limbă au fost dezactivate ca nefolosite. Astfel se eliberează spațiu pentru filtrele pe care le folosiți mai des",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Verificați",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Temă"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Export de setări"
+    },
+    "options_share_settings": {
+        "message": "Partajați setările"
     },
     "options_import_settings": {
         "message": "Import de setări"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Import"
     },
+    "options_user_rules_delete_all": {
+        "message": "Elimină toate"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Ștergeți totul?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Toate regulile utilizatorului vor fi șterse definitiv"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Toate regulile utilizatorului au fost șterse"
+    },
+    "options_user_rules_import_success": {
+        "message": "Regulile utilizatorului au fost importate cu succes"
+    },
+    "options_user_rules_import_error": {
+        "message": "Importul regulilor utilizatorului a eșuat. Vă rugăm să încercați din nou"
+    },
+    "options_user_rules_load_error": {
+        "message": "Încărcarea regulilor utilizatorului a eșuat. Vă rugăm să încercați din nou"
+    },
+    "options_user_rules_menu": {
+        "message": "Acțiuni reguli utilizator"
+    },
+    "options_allowlist_menu": {
+        "message": "Acțiuni listă de autorizări"
+    },
     "options_userfilter_description_key": {
         "message": "Puteți adăuga propriile reguli aici. Această opțiune este recomandată pentru utilizatorii avansați, familiarizați cu HTML/CSS. Citiți tutorialul <a>Tutorial de reguli de filtrare</a> pentru a afla cum să scrieți propriile reguli de filtrare."
     },
     "options_userfilter_subtitle_key": {
         "message": "Vă permite să adăugați propriile reguli de filtrare"
+    },
+    "options_user_rules_description_key": {
+        "message": "Regulile dvs. pentru blocarea și deblocarea reclamelor sau a întregilor site-uri web"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Încă nu există reguli"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Caută"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Goliți căutarea"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Creează regulă"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Editați regula"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Ștergeți regula"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Salvează regula"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Anulează editarea regulii"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Anulează crearea regulii"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Regulă utilizator ștearsă:"
+    },
+    "options_user_rules_undo": {
+        "message": "Anulare"
+    },
+    "options_user_rules_no_match": {
+        "message": "Nimic găsit"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Comutați la vizualizarea editor"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Comutați la vizualizarea listă"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Se evidențiază regulile…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Sfârșit de linie"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Vă place AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Cotați-ne!"
+    "options_rate_us_cta": {
+        "message": "Cotați-ne"
     },
     "options_miscellaneous_settings": {
         "message": "Setări suplimentare"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% din %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Browserul a modificat lista de filtre active"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Limita a fost atinsă — unele filtre au fost dezactivate"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Ce s-a întâmplat?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Iată ce puteți face"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Limita de reguli încorporate active a fost depășită după o actualizare sau după adăugarea unei noi extensii. Potrivit Manifest V3, browserul Chrome a reacționat prin dezactivarea tuturor filtrelor încorporate ale extensiei, cu excepția celor implicite."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Eliminați alte blocante de reclame"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Filtrele activate înainte de actualizare"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Extensiile de browser partajează aceeași limită de reguli. Eliminarea altor blocante de reclame poate elibera mai multe reguli pentru AdGuard Browser Extension"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filtre activate acum"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Gestiona extensiile"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Acțiuni posibile"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Revizuiți filtrele disponibile"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Opțiunea 1. Ștergeți extensiile în plus de blocare a reclamelor din browser. Pentru a reactiva filtrele menționate în secțiunea „Filtre activate înainte de actualizare”, faceți clic pe <a>reactivați filtrele</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Activați filtrele de care aveți nevoie. Filtrele specifice limbii și de confidențialitate pot utiliza multe reguli"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Opțiunea 2. Instalați aplicația AdGuard Ad Blocker: aceasta nu are restricții în ceea ce privește regulile de filtrare. <a>Obțineți AdGuard Ad Blocker</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Mergi la filtre"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Opțiunea 3. Dacă sunteți mulțumit de filtrul implicit activat curent, <a>închideți acest avertisment</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Instalați aplicația desktop"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Opțiunea 3. Dacă sunteți mulțumit de filtrele implicite activate curent, <a>închideți acest avertisment</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Eliminați limitele regulilor și obțineți protecție extinsă care funcționează în toate browserele"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Ați atins limita regulilor încorporate active. Browserul dvs. a modificat lista de filtre active încorporate. Numărul de filtre activate s-a modificat de la %expected% la %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Afișați informații despre versiunea completă AdGuard"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Toate statisticile privind utilizarea datelor vor fi șterse permanent"
     },
     "options_show_app_updated_notification": {
         "message": "Notifică despre actualizări extensie"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Blochează WebRTC care poate divulga adresa ta reală IP chiar dacă folosești un proxy sau VPN. Unele aplicații de mesagerie, platforme de streaming sau jocuri pot să nu mai funcționeze corect"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Previne scurgerile de Adresă IP prin WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Face ca WebRTC să folosească o politică mai strictă privind Adresa IP pentru a ajuta la ascunderea Adresei IP reale atunci când utilizați un proxy sau VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Eliminați parametrii de urmărire din adresele URL"
     },
     "options_strip_tracking_params_description": {
         "message": "Elimină parametrii de urmărire din adresele URL ale paginilor utilizând filtrul de urmărire URL AdGuard"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Blochează amprentarea digitală"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Împiedică site-urile să îți identifice browserul și dispozitivul modificând ușor imaginile ascunse"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Blocarea amprentării digitale necesită o permisiune a browserului. Activați <b>modul Dezvoltator</b> în <settings-link>setările extensiei</settings-link> din browserul dumneavoastră",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Blocarea amprentării digitale necesită o permisiune a browserului. Activați <b>Permiteți scripturi utilizator</b> în <settings-link>setările extensiei</settings-link> din browserul dumneavoastră",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Blocați trackerele"
@@ -1184,8 +1339,11 @@
     "options_about": {
         "message": "Despre"
     },
+    "options_adguard_products": {
+        "message": "Produse AdGuard"
+    },
     "options_privacy_policy": {
-        "message": "Politică Confidențialitate"
+        "message": "Politică Intimitate"
     },
     "options_acknowledgment": {
         "message": "Mulțumiri"
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Versiune"
+    },
+    "options_about_update_available": {
+        "message": "Versiunea %version% este disponibilă. Va fi descărcată și instalată automat."
     },
     "options_about_libs": {
         "message": "Biblioteci utilizate"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Comparați"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Extensia protejează doar browserul"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Aplicații precum Spotify, Discord sau Zoom pot încă să afișeze reclame și să vă urmărească activitatea"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Aplicația desktop vă poate proteja de acestea"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Obțineți AdGuard pentru Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Obțineți AdGuard pentru Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Obțineți AdGuard pentru Linux"
     },
     "options_filters_search": {
         "message": "Caută"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Resetați setările?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Toate setările vor fi resetate la valorile implicite"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Resetare"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Inversați lista de permisiuni?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Reclamele și trackerele vor fi blocate doar pe site-urile web din allowlist"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Inversează"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Anulare"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Import de setări"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Setările importate le vor înlocui pe cele actuale. Alte setări nu vor fi afectate"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Import"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Se importă..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Înlocuirea setărilor actuale cu cele importate. Filtrarea este dezactivată în timpul importului"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Totul este gata"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Setările au fost importate cu succes"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Închideți"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Setările nu s-au putut salva"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Vă rugăm să verificați linkul de import și să încercați din nou. Dacă nu ajută, contactați suportul"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Închideți"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Înfrumusețare"
@@ -1290,7 +1514,7 @@
         "message": "Încercați din nou"
     },
     "filtering_log_tag_request_source": {
-        "message": "Sursa solicitării"
+        "message": "Origine solicitare"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Solicitare primară"
@@ -1299,7 +1523,7 @@
         "message": "Solicitare terță"
     },
     "filtering_log_tag_request_status": {
-        "message": "Starea cererii"
+        "message": "Statut filtrare"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Cereri procesate fără filtrare"
@@ -1452,7 +1676,7 @@
         "message": "Încercați din nou"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Regula aplicată: | Reguli aplicate: | Reguli aplicate:",
+        "message": "| Regulă aplicată | Reguli aplicate | Reguli aplicate",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "Regula DNR:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Pentru a bloca reclamele din căutare, permiteți accesul la rezultatele paginii de căutare în setările browserului"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Mergeți la Setări"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Nu mai arăta"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "Extensia AdGuard a migrat la Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Setările, filtrele și regulile dvs. sunt păstrate. Browserele limitează acum ceea ce pot face blocantele de reclame. Reclamele și trackerele sunt încă blocate, dar pot fi aplicate mai puține reguli"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Utilizați filtre personalizate și reguli de utilizator? Pentru a le menține funcționale, activați <b>Permiteți scripturi utilizator</b> în <a>setările extensiei</a> browserului"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Eliminați limitele — obțineți aplicația desktop"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Obțineți 30%% reducere"
     }
 }

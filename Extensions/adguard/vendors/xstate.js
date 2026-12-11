@@ -1,10 +1,10 @@
 "use strict";
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["433"], {
-50649(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/actors/dist/xstate-actors.esm.js"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 __webpack_require__.d(__webpack_exports__, {
   Sx: () => (fromPromise)
 });
-/* import */ var _dist_raise_c17ec2bc_esm_js__rspack_import_0 = __webpack_require__(92287);
+/* import */ var _dist_raise_c17ec2bc_esm_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/raise-c17ec2bc.esm.js");
 
 
 
@@ -841,11 +841,11 @@ function createEmptyActor() {
 
 
 },
-45801(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/log-2a773d37.esm.js"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 __webpack_require__.d(__webpack_exports__, {
   a: () => (assign)
 });
-/* import */ var _raise_c17ec2bc_esm_js__rspack_import_0 = __webpack_require__(92287);
+/* import */ var _raise_c17ec2bc_esm_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/raise-c17ec2bc.esm.js");
 
 
 function createSpawner(actorScope, {
@@ -1353,7 +1353,7 @@ function log(value = ({
 
 
 },
-92287(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/raise-c17ec2bc.esm.js"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -4070,13 +4070,13 @@ function raise_c17ec2bc_esm_raise(eventOrExpr, options) {
 
 
 },
-19131(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/xstate.esm.js"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 __webpack_require__.d(__webpack_exports__, {
   mj: () => (setup)
 });
-/* import */ var _actors_dist_xstate_actors_esm_js__rspack_import_0 = __webpack_require__(50649);
-/* import */ var _raise_c17ec2bc_esm_js__rspack_import_1 = __webpack_require__(92287);
-/* import */ var _log_2a773d37_esm_js__rspack_import_2 = __webpack_require__(45801);
+/* import */ var _actors_dist_xstate_actors_esm_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/actors/dist/xstate-actors.esm.js");
+/* import */ var _raise_c17ec2bc_esm_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/raise-c17ec2bc.esm.js");
+/* import */ var _log_2a773d37_esm_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/log-2a773d37.esm.js");
 
 
 
@@ -5015,7 +5015,7 @@ function waitFor(actorRef, predicate, options) {
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(19131));
+var __webpack_exports__ = (__webpack_exec__("./node_modules/.pnpm/xstate@5.19.0/node_modules/xstate/dist/xstate.esm.js"));
 
 }
 ]);

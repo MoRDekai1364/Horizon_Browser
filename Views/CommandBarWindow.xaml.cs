@@ -158,6 +158,10 @@ public partial class CommandBarWindow : Window
         CardClipHost.SizeChanged += (_, _) => UpdateCardClip();
         AttachNativeBlur();
 
+        OuterGrid.Opacity = 0;
+        OuterGrid.RenderTransformOrigin = new Point(0.5, 0.5);
+        OuterGrid.RenderTransform = new ScaleTransform(0.97, 0.97);
+
         Loaded += CommandBarWindow_Loaded;
     }
 
@@ -203,6 +207,17 @@ public partial class CommandBarWindow : Window
         UpdateSnapshotCrop();
         PopulateItems("");
         TxtSearch.Focus();
+
+        var dur = TimeSpan.FromMilliseconds(140);
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+        double targetTop = Top;
+        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(targetTop - 14, targetTop, dur) { EasingFunction = ease });
+        OuterGrid.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, dur) { EasingFunction = ease });
+        if (OuterGrid.RenderTransform is ScaleTransform st)
+        {
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
+        }
     }
 
     private void DragArea_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -1390,12 +1405,39 @@ public partial class CommandBarWindow : Window
     }
 
     private bool _isClosing;
+    private bool _isAnimatingOut;
+    private bool _allowImmediateClose;
 
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
     {
         _isClosing = true;
         Owner = null;
-        base.OnClosing(e);
+        if (_allowImmediateClose)
+        {
+            base.OnClosing(e);
+            return;
+        }
+        e.Cancel = true;
+        if (_isAnimatingOut) return;
+        _isAnimatingOut = true;
+        IsHitTestVisible = false;
+
+        var dur = TimeSpan.FromMilliseconds(115);
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn };
+        double curTop = Top;
+        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(curTop, curTop - 12, dur) { EasingFunction = ease });
+        if (OuterGrid.RenderTransform is ScaleTransform st)
+        {
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
+        }
+        var fadeOut = new System.Windows.Media.Animation.DoubleAnimation(OuterGrid.Opacity, 0, dur) { EasingFunction = ease };
+        fadeOut.Completed += (_, _) =>
+        {
+            _allowImmediateClose = true;
+            try { Close(); } catch { }
+        };
+        OuterGrid.BeginAnimation(UIElement.OpacityProperty, fadeOut);
     }
 
     private void Window_Deactivated(object sender, EventArgs e)

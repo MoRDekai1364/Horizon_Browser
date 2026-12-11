@@ -1,6 +1,6 @@
 (() => {
 var __webpack_modules__ = ({
-28467(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js"(module, __unused_webpack_exports, __webpack_require__) {
 /* module decorator */ module = __webpack_require__.nmd(module);
 (function (global, factory) {
   if (typeof define === "function" && define.amd) {
@@ -1223,2106 +1223,6 @@ var __webpack_modules__ = ({
 
 
 },
-1110(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-var tryToString = __webpack_require__(38691);
-
-var $TypeError = TypeError;
-
-// `Assert: IsCallable(argument) is true`
-module.exports = function (argument) {
-  if (isCallable(argument)) return argument;
-  throw new $TypeError(tryToString(argument) + ' is not a function');
-};
-
-
-},
-96790(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isPossiblePrototype = __webpack_require__(6545);
-
-var $String = String;
-var $TypeError = TypeError;
-
-module.exports = function (argument) {
-  if (isPossiblePrototype(argument)) return argument;
-  throw new $TypeError("Can't set " + $String(argument) + ' as a prototype');
-};
-
-
-},
-35681(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var wellKnownSymbol = __webpack_require__(21735);
-var create = __webpack_require__(88156);
-var defineProperty = (__webpack_require__(3597)/* .f */.f);
-
-var UNSCOPABLES = wellKnownSymbol('unscopables');
-var ArrayPrototype = Array.prototype;
-
-// Array.prototype[@@unscopables]
-// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
-if (ArrayPrototype[UNSCOPABLES] === undefined) {
-  defineProperty(ArrayPrototype, UNSCOPABLES, {
-    configurable: true,
-    value: create(null)
-  });
-}
-
-// add a key to Array.prototype[@@unscopables]
-module.exports = function (key) {
-  ArrayPrototype[UNSCOPABLES][key] = true;
-};
-
-
-},
-55339(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-
-var $String = String;
-var $TypeError = TypeError;
-
-// `Assert: Type(argument) is Object`
-module.exports = function (argument) {
-  if (isObject(argument)) return argument;
-  throw new $TypeError($String(argument) + ' is not an object');
-};
-
-
-},
-17909(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toIndexedObject = __webpack_require__(94993);
-var toAbsoluteIndex = __webpack_require__(29670);
-var lengthOfArrayLike = __webpack_require__(69290);
-
-// `Array.prototype.{ indexOf, includes }` methods implementation
-var createMethod = function (IS_INCLUDES) {
-  return function ($this, el, fromIndex) {
-    var O = toIndexedObject($this);
-    var length = lengthOfArrayLike(O);
-    if (length === 0) return !IS_INCLUDES && -1;
-    var index = toAbsoluteIndex(fromIndex, length);
-    var value;
-    // Array#includes uses SameValueZero equality algorithm
-    // eslint-disable-next-line no-self-compare -- NaN check
-    if (IS_INCLUDES && el !== el) while (length > index) {
-      value = O[index++];
-      // eslint-disable-next-line no-self-compare -- NaN check
-      if (value !== value) return true;
-    // Array#indexOf ignores holes, Array#includes - not
-    } else for (;length > index; index++) {
-      if ((IS_INCLUDES || index in O) && O[index] === el) return IS_INCLUDES || index || 0;
-    } return !IS_INCLUDES && -1;
-  };
-};
-
-module.exports = {
-  // `Array.prototype.includes` method
-  // https://tc39.es/ecma262/#sec-array.prototype.includes
-  includes: createMethod(true),
-  // `Array.prototype.indexOf` method
-  // https://tc39.es/ecma262/#sec-array.prototype.indexof
-  indexOf: createMethod(false)
-};
-
-
-},
-37402(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-
-module.exports = function (METHOD_NAME, argument) {
-  var method = [][METHOD_NAME];
-  return !!method && fails(function () {
-    // eslint-disable-next-line no-useless-call -- required for testing
-    method.call(null, argument || function () { return 1; }, 1);
-  });
-};
-
-
-},
-19450(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var aCallable = __webpack_require__(1110);
-var toObject = __webpack_require__(76945);
-var IndexedObject = __webpack_require__(74187);
-var lengthOfArrayLike = __webpack_require__(69290);
-
-var $TypeError = TypeError;
-
-var REDUCE_EMPTY = 'Reduce of empty array with no initial value';
-
-// `Array.prototype.{ reduce, reduceRight }` methods implementation
-var createMethod = function (IS_RIGHT) {
-  return function (that, callbackfn, argumentsLength, memo) {
-    var O = toObject(that);
-    var self = IndexedObject(O);
-    var length = lengthOfArrayLike(O);
-    aCallable(callbackfn);
-    if (length === 0 && argumentsLength < 2) throw new $TypeError(REDUCE_EMPTY);
-    var index = IS_RIGHT ? length - 1 : 0;
-    var i = IS_RIGHT ? -1 : 1;
-    if (argumentsLength < 2) while (true) {
-      if (index in self) {
-        memo = self[index];
-        index += i;
-        break;
-      }
-      index += i;
-      if (IS_RIGHT ? index < 0 : length <= index) {
-        throw new $TypeError(REDUCE_EMPTY);
-      }
-    }
-    for (;IS_RIGHT ? index >= 0 : length > index; index += i) if (index in self) {
-      memo = callbackfn(memo, self[index], index, O);
-    }
-    return memo;
-  };
-};
-
-module.exports = {
-  // `Array.prototype.reduce` method
-  // https://tc39.es/ecma262/#sec-array.prototype.reduce
-  left: createMethod(false),
-  // `Array.prototype.reduceRight` method
-  // https://tc39.es/ecma262/#sec-array.prototype.reduceright
-  right: createMethod(true)
-};
-
-
-},
-70788(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-var toString = uncurryThis({}.toString);
-var stringSlice = uncurryThis(''.slice);
-
-module.exports = function (it) {
-  return stringSlice(toString(it), 8, -1);
-};
-
-
-},
-76975(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var TO_STRING_TAG_SUPPORT = __webpack_require__(59328);
-var isCallable = __webpack_require__(83513);
-var classofRaw = __webpack_require__(70788);
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var $Object = Object;
-
-// ES3 wrong here
-var CORRECT_ARGUMENTS = classofRaw(function () { return arguments; }()) === 'Arguments';
-
-// fallback for IE11 Script Access Denied error
-var tryGet = function (it, key) {
-  try {
-    return it[key];
-  } catch (error) { /* empty */ }
-};
-
-// getting tag from ES6+ `Object.prototype.toString`
-module.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function (it) {
-  var O, tag, result;
-  return it === undefined ? 'Undefined' : it === null ? 'Null'
-    // @@toStringTag case
-    : typeof (tag = tryGet(O = $Object(it), TO_STRING_TAG)) == 'string' ? tag
-    // builtinTag case
-    : CORRECT_ARGUMENTS ? classofRaw(O)
-    // ES3 arguments fallback
-    : (result = classofRaw(O)) === 'Object' && isCallable(O.callee) ? 'Arguments' : result;
-};
-
-
-},
-4768(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var hasOwn = __webpack_require__(63477);
-var ownKeys = __webpack_require__(99379);
-var getOwnPropertyDescriptorModule = __webpack_require__(61959);
-var definePropertyModule = __webpack_require__(3597);
-
-module.exports = function (target, source, exceptions) {
-  var keys = ownKeys(source);
-  var defineProperty = definePropertyModule.f;
-  var getOwnPropertyDescriptor = getOwnPropertyDescriptorModule.f;
-  for (var i = 0; i < keys.length; i++) {
-    var key = keys[i];
-    if (!hasOwn(target, key) && !(exceptions && hasOwn(exceptions, key))) {
-      defineProperty(target, key, getOwnPropertyDescriptor(source, key));
-    }
-  }
-};
-
-
-},
-88663(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var definePropertyModule = __webpack_require__(3597);
-var createPropertyDescriptor = __webpack_require__(34184);
-
-module.exports = DESCRIPTORS ? function (object, key, value) {
-  return definePropertyModule.f(object, key, createPropertyDescriptor(1, value));
-} : function (object, key, value) {
-  object[key] = value;
-  return object;
-};
-
-
-},
-34184(module) {
-"use strict";
-
-module.exports = function (bitmap, value) {
-  return {
-    enumerable: !(bitmap & 1),
-    configurable: !(bitmap & 2),
-    writable: !(bitmap & 4),
-    value: value
-  };
-};
-
-
-},
-55390(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var makeBuiltIn = __webpack_require__(58391);
-var defineProperty = __webpack_require__(3597);
-
-module.exports = function (target, name, descriptor) {
-  if (descriptor.get) makeBuiltIn(descriptor.get, name, { getter: true });
-  if (descriptor.set) makeBuiltIn(descriptor.set, name, { setter: true });
-  return defineProperty.f(target, name, descriptor);
-};
-
-
-},
-59356(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-var definePropertyModule = __webpack_require__(3597);
-var makeBuiltIn = __webpack_require__(58391);
-var defineGlobalProperty = __webpack_require__(24157);
-
-module.exports = function (O, key, value, options) {
-  if (!options) options = {};
-  var simple = options.enumerable;
-  var name = options.name !== undefined ? options.name : key;
-  if (isCallable(value)) makeBuiltIn(value, name, options);
-  if (options.global) {
-    if (simple) O[key] = value;
-    else defineGlobalProperty(key, value);
-  } else {
-    try {
-      if (!options.unsafe) delete O[key];
-      else if (O[key]) simple = true;
-    } catch (error) { /* empty */ }
-    if (simple) O[key] = value;
-    else definePropertyModule.f(O, key, {
-      value: value,
-      enumerable: false,
-      configurable: !options.nonConfigurable,
-      writable: !options.nonWritable
-    });
-  } return O;
-};
-
-
-},
-24157(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var defineProperty = Object.defineProperty;
-
-module.exports = function (key, value) {
-  try {
-    defineProperty(globalThis, key, { value: value, configurable: true, writable: true });
-  } catch (error) {
-    globalThis[key] = value;
-  } return value;
-};
-
-
-},
-15144(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-
-// Detect IE8's incomplete defineProperty implementation
-module.exports = !fails(function () {
-  // eslint-disable-next-line es/no-object-defineproperty -- required for testing
-  return Object.defineProperty({}, 1, { get: function () { return 7; } })[1] !== 7;
-});
-
-
-},
-14475(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
-
-var document = globalThis.document;
-// typeof document.createElement is 'object' in old IE
-var EXISTS = isObject(document) && isObject(document.createElement);
-
-module.exports = function (it) {
-  return EXISTS ? document.createElement(it) : {};
-};
-
-
-},
-28939(module) {
-"use strict";
-
-// IE8- don't enum bug keys
-module.exports = [
-  'constructor',
-  'hasOwnProperty',
-  'isPrototypeOf',
-  'propertyIsEnumerable',
-  'toLocaleString',
-  'toString',
-  'valueOf'
-];
-
-
-},
-41573(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var ENVIRONMENT = __webpack_require__(35803);
-
-module.exports = ENVIRONMENT === 'NODE';
-
-
-},
-57427(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-
-var navigator = globalThis.navigator;
-var userAgent = navigator && navigator.userAgent;
-
-module.exports = userAgent ? String(userAgent) : '';
-
-
-},
-55011(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var userAgent = __webpack_require__(57427);
-
-var process = globalThis.process;
-var Deno = globalThis.Deno;
-var versions = process && process.versions || Deno && Deno.version;
-var v8 = versions && versions.v8;
-var match, version;
-
-if (v8) {
-  match = v8.split('.');
-  // in old Chrome, versions of V8 isn't V8 = Chrome / 10
-  // but their correct versions are not interesting for us
-  version = match[0] > 0 && match[0] < 4 ? 1 : +(match[0] + match[1]);
-}
-
-// BrowserFS NodeJS `process` polyfill incorrectly set `.v8` to `0.0`
-// so check `userAgent` even if `.v8` exists, but 0
-if (!version && userAgent) {
-  match = userAgent.match(/Edge\/(\d+)/);
-  if (!match || match[1] >= 74) {
-    match = userAgent.match(/Chrome\/(\d+)/);
-    if (match) version = +match[1];
-  }
-}
-
-module.exports = version;
-
-
-},
-35803(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* global Bun, Deno -- detection */
-var globalThis = __webpack_require__(95516);
-var userAgent = __webpack_require__(57427);
-var classof = __webpack_require__(70788);
-
-var userAgentStartsWith = function (string) {
-  return userAgent.slice(0, string.length) === string;
-};
-
-module.exports = (function () {
-  if (userAgentStartsWith('Bun/')) return 'BUN';
-  if (userAgentStartsWith('Cloudflare-Workers')) return 'CLOUDFLARE';
-  if (userAgentStartsWith('Deno/')) return 'DENO';
-  if (userAgentStartsWith('Node.js/')) return 'NODE';
-  if (globalThis.Bun && typeof Bun.version == 'string') return 'BUN';
-  if (globalThis.Deno && typeof Deno.version == 'object') return 'DENO';
-  if (classof(globalThis.process) === 'process') return 'NODE';
-  if (globalThis.window && globalThis.document) return 'BROWSER';
-  return 'REST';
-})();
-
-
-},
-25109(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-var $Error = Error;
-var replace = uncurryThis(''.replace);
-
-var TEST = (function (arg) { return String(new $Error(arg).stack); })('zxcasd');
-// eslint-disable-next-line redos/no-vulnerable, sonarjs/slow-regex -- safe
-var V8_OR_CHAKRA_STACK_ENTRY = /\n\s*at [^:]*:[^\n]*/;
-var IS_V8_OR_CHAKRA_STACK = V8_OR_CHAKRA_STACK_ENTRY.test(TEST);
-
-module.exports = function (stack, dropEntries) {
-  if (IS_V8_OR_CHAKRA_STACK && typeof stack == 'string' && !$Error.prepareStackTrace) {
-    while (dropEntries--) stack = replace(stack, V8_OR_CHAKRA_STACK_ENTRY, '');
-  } return stack;
-};
-
-
-},
-46847(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var createNonEnumerableProperty = __webpack_require__(88663);
-var clearErrorStack = __webpack_require__(25109);
-var ERROR_STACK_INSTALLABLE = __webpack_require__(94279);
-
-// non-standard V8
-var captureStackTrace = Error.captureStackTrace;
-
-module.exports = function (error, C, stack, dropEntries) {
-  if (ERROR_STACK_INSTALLABLE) {
-    if (captureStackTrace) captureStackTrace(error, C);
-    else createNonEnumerableProperty(error, 'stack', clearErrorStack(stack, dropEntries));
-  }
-};
-
-
-},
-94279(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-var createPropertyDescriptor = __webpack_require__(34184);
-
-module.exports = !fails(function () {
-  var error = new Error('a');
-  if (!('stack' in error)) return true;
-  // eslint-disable-next-line es/no-object-defineproperty -- safe
-  Object.defineProperty(error, 'stack', createPropertyDescriptor(1, 7));
-  return error.stack !== 7;
-});
-
-
-},
-3234(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var getOwnPropertyDescriptor = (__webpack_require__(61959)/* .f */.f);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var defineBuiltIn = __webpack_require__(59356);
-var defineGlobalProperty = __webpack_require__(24157);
-var copyConstructorProperties = __webpack_require__(4768);
-var isForced = __webpack_require__(71072);
-
-/*
-  options.target         - name of the target object
-  options.global         - target is the global object
-  options.stat           - export as static methods of target
-  options.proto          - export as prototype methods of target
-  options.real           - real prototype method for the `pure` version
-  options.forced         - export even if the native feature is available
-  options.bind           - bind methods to the target, required for the `pure` version
-  options.wrap           - wrap constructors to preventing global pollution, required for the `pure` version
-  options.unsafe         - use the simple assignment of property instead of delete + defineProperty
-  options.sham           - add a flag to not completely full polyfills
-  options.enumerable     - export as enumerable property
-  options.dontCallGetSet - prevent calling a getter on target
-  options.name           - the .name of the function if it does not match the key
-*/
-module.exports = function (options, source) {
-  var TARGET = options.target;
-  var GLOBAL = options.global;
-  var STATIC = options.stat;
-  var FORCED, target, key, targetProperty, sourceProperty, descriptor;
-  if (GLOBAL) {
-    target = globalThis;
-  } else if (STATIC) {
-    target = globalThis[TARGET] || defineGlobalProperty(TARGET, {});
-  } else {
-    target = globalThis[TARGET] && globalThis[TARGET].prototype;
-  }
-  if (target) for (key in source) {
-    sourceProperty = source[key];
-    if (options.dontCallGetSet) {
-      descriptor = getOwnPropertyDescriptor(target, key);
-      targetProperty = descriptor && descriptor.value;
-    } else targetProperty = target[key];
-    FORCED = isForced(GLOBAL ? key : TARGET + (STATIC ? '.' : '#') + key, options.forced);
-    // contained in target
-    if (!FORCED && targetProperty !== undefined) {
-      if (typeof sourceProperty == typeof targetProperty) continue;
-      copyConstructorProperties(sourceProperty, targetProperty);
-    }
-    // add a flag to not completely full polyfills
-    if (options.sham || (targetProperty && targetProperty.sham)) {
-      createNonEnumerableProperty(sourceProperty, 'sham', true);
-    }
-    defineBuiltIn(target, key, sourceProperty, options);
-  }
-};
-
-
-},
-63195(module) {
-"use strict";
-
-module.exports = function (exec) {
-  try {
-    return !!exec();
-  } catch (error) {
-    return true;
-  }
-};
-
-
-},
-86237(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
-
-var FunctionPrototype = Function.prototype;
-var apply = FunctionPrototype.apply;
-var call = FunctionPrototype.call;
-
-// eslint-disable-next-line es/no-function-prototype-bind, es/no-reflect -- safe
-module.exports = typeof Reflect == 'object' && Reflect.apply || (NATIVE_BIND ? call.bind(apply) : function () {
-  return call.apply(apply, arguments);
-});
-
-
-},
-40076(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-
-module.exports = !fails(function () {
-  // eslint-disable-next-line es/no-function-prototype-bind -- safe
-  var test = (function () { /* empty */ }).bind();
-  // eslint-disable-next-line no-prototype-builtins -- safe
-  return typeof test != 'function' || test.hasOwnProperty('prototype');
-});
-
-
-},
-26673(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
-
-var call = Function.prototype.call;
-// eslint-disable-next-line es/no-function-prototype-bind -- safe
-module.exports = NATIVE_BIND ? call.bind(call) : function () {
-  return call.apply(call, arguments);
-};
-
-
-},
-58634(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var hasOwn = __webpack_require__(63477);
-
-var FunctionPrototype = Function.prototype;
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var getDescriptor = DESCRIPTORS && Object.getOwnPropertyDescriptor;
-
-var EXISTS = hasOwn(FunctionPrototype, 'name');
-// additional protection from minified / mangled / dropped function names
-var PROPER = EXISTS && (function something() { /* empty */ }).name === 'something';
-var CONFIGURABLE = EXISTS && (!DESCRIPTORS || (DESCRIPTORS && getDescriptor(FunctionPrototype, 'name').configurable));
-
-module.exports = {
-  EXISTS: EXISTS,
-  PROPER: PROPER,
-  CONFIGURABLE: CONFIGURABLE
-};
-
-
-},
-65726(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var aCallable = __webpack_require__(1110);
-
-module.exports = function (object, key, method) {
-  try {
-    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-    return uncurryThis(aCallable(Object.getOwnPropertyDescriptor(object, key)[method]));
-  } catch (error) { /* empty */ }
-};
-
-
-},
-89852(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
-
-var FunctionPrototype = Function.prototype;
-var call = FunctionPrototype.call;
-// eslint-disable-next-line es/no-function-prototype-bind -- safe
-var uncurryThisWithBind = NATIVE_BIND && FunctionPrototype.bind.bind(call, call);
-
-module.exports = NATIVE_BIND ? uncurryThisWithBind : function (fn) {
-  return function () {
-    return call.apply(fn, arguments);
-  };
-};
-
-
-},
-56771(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
-
-var aFunction = function (argument) {
-  return isCallable(argument) ? argument : undefined;
-};
-
-module.exports = function (namespace, method) {
-  return arguments.length < 2 ? aFunction(globalThis[namespace]) : globalThis[namespace] && globalThis[namespace][method];
-};
-
-
-},
-9386(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var aCallable = __webpack_require__(1110);
-var isNullOrUndefined = __webpack_require__(98489);
-
-// `GetMethod` abstract operation
-// https://tc39.es/ecma262/#sec-getmethod
-module.exports = function (V, P) {
-  var func = V[P];
-  return isNullOrUndefined(func) ? undefined : aCallable(func);
-};
-
-
-},
-95516(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var check = function (it) {
-  return it && it.Math === Math && it;
-};
-
-// https://github.com/zloirock/core-js/issues/86#issuecomment-115759028
-module.exports =
-  // eslint-disable-next-line es/no-global-this -- safe
-  check(typeof globalThis == 'object' && globalThis) ||
-  check(typeof window == 'object' && window) ||
-  // eslint-disable-next-line no-restricted-globals -- safe
-  check(typeof self == 'object' && self) ||
-  check(typeof __webpack_require__.g == 'object' && __webpack_require__.g) ||
-  check(typeof this == 'object' && this) ||
-  // eslint-disable-next-line no-new-func -- fallback
-  (function () { return this; })() || Function('return this')();
-
-
-},
-63477(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var toObject = __webpack_require__(76945);
-
-var hasOwnProperty = uncurryThis({}.hasOwnProperty);
-
-// `HasOwnProperty` abstract operation
-// https://tc39.es/ecma262/#sec-hasownproperty
-// eslint-disable-next-line es/no-object-hasown -- safe
-module.exports = Object.hasOwn || function hasOwn(it, key) {
-  return hasOwnProperty(toObject(it), key);
-};
-
-
-},
-10257(module) {
-"use strict";
-
-module.exports = {};
-
-
-},
-78473(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-
-module.exports = getBuiltIn('document', 'documentElement');
-
-
-},
-32089(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
-var createElement = __webpack_require__(14475);
-
-// Thanks to IE8 for its funny defineProperty
-module.exports = !DESCRIPTORS && !fails(function () {
-  // eslint-disable-next-line es/no-object-defineproperty -- required for testing
-  return Object.defineProperty(createElement('div'), 'a', {
-    get: function () { return 7; }
-  }).a !== 7;
-});
-
-
-},
-74187(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var classof = __webpack_require__(70788);
-
-var $Object = Object;
-var split = uncurryThis(''.split);
-
-// fallback for non-array-like ES3 and non-enumerable old V8 strings
-module.exports = fails(function () {
-  // throws an error in rhino, see https://github.com/mozilla/rhino/issues/346
-  // eslint-disable-next-line no-prototype-builtins -- safe
-  return !$Object('z').propertyIsEnumerable(0);
-}) ? function (it) {
-  return classof(it) === 'String' ? split(it, '') : $Object(it);
-} : $Object;
-
-
-},
-41627(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
-var setPrototypeOf = __webpack_require__(89883);
-
-// makes subclassing work correct for wrapped built-ins
-module.exports = function ($this, dummy, Wrapper) {
-  var NewTarget, NewTargetPrototype;
-  if (
-    // it can work only with native `setPrototypeOf`
-    setPrototypeOf &&
-    // we haven't completely correct pre-ES6 way for getting `new.target`, so use this
-    isCallable(NewTarget = dummy.constructor) &&
-    NewTarget !== Wrapper &&
-    isObject(NewTargetPrototype = NewTarget.prototype) &&
-    NewTargetPrototype !== Wrapper.prototype
-  ) setPrototypeOf($this, NewTargetPrototype);
-  return $this;
-};
-
-
-},
-1974(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var isCallable = __webpack_require__(83513);
-var store = __webpack_require__(353);
-
-var functionToString = uncurryThis(Function.toString);
-
-// this helper broken in `core-js@3.4.1-3.4.4`, so we can't use `shared` helper
-if (!isCallable(store.inspectSource)) {
-  store.inspectSource = function (it) {
-    return functionToString(it);
-  };
-}
-
-module.exports = store.inspectSource;
-
-
-},
-94716(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-
-// `InstallErrorCause` abstract operation
-// https://tc39.es/proposal-error-cause/#sec-errorobjects-install-error-cause
-module.exports = function (O, options) {
-  if (isObject(options) && 'cause' in options) {
-    createNonEnumerableProperty(O, 'cause', options.cause);
-  }
-};
-
-
-},
-11449(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_WEAK_MAP = __webpack_require__(63546);
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var hasOwn = __webpack_require__(63477);
-var shared = __webpack_require__(353);
-var sharedKey = __webpack_require__(1291);
-var hiddenKeys = __webpack_require__(10257);
-
-var OBJECT_ALREADY_INITIALIZED = 'Object already initialized';
-var TypeError = globalThis.TypeError;
-var WeakMap = globalThis.WeakMap;
-var set, get, has;
-
-var enforce = function (it) {
-  return has(it) ? get(it) : set(it, {});
-};
-
-var getterFor = function (TYPE) {
-  return function (it) {
-    var state;
-    if (!isObject(it) || (state = get(it)).type !== TYPE) {
-      throw new TypeError('Incompatible receiver, ' + TYPE + ' required');
-    } return state;
-  };
-};
-
-if (NATIVE_WEAK_MAP || shared.state) {
-  var store = shared.state || (shared.state = new WeakMap());
-  /* eslint-disable no-self-assign -- prototype methods protection */
-  store.get = store.get;
-  store.has = store.has;
-  store.set = store.set;
-  /* eslint-enable no-self-assign -- prototype methods protection */
-  set = function (it, metadata) {
-    if (store.has(it)) throw new TypeError(OBJECT_ALREADY_INITIALIZED);
-    metadata.facade = it;
-    store.set(it, metadata);
-    return metadata;
-  };
-  get = function (it) {
-    return store.get(it) || {};
-  };
-  has = function (it) {
-    return store.has(it);
-  };
-} else {
-  var STATE = sharedKey('state');
-  hiddenKeys[STATE] = true;
-  set = function (it, metadata) {
-    if (hasOwn(it, STATE)) throw new TypeError(OBJECT_ALREADY_INITIALIZED);
-    metadata.facade = it;
-    createNonEnumerableProperty(it, STATE, metadata);
-    return metadata;
-  };
-  get = function (it) {
-    return hasOwn(it, STATE) ? it[STATE] : {};
-  };
-  has = function (it) {
-    return hasOwn(it, STATE);
-  };
-}
-
-module.exports = {
-  set: set,
-  get: get,
-  has: has,
-  enforce: enforce,
-  getterFor: getterFor
-};
-
-
-},
-83513(module) {
-"use strict";
-
-// https://tc39.es/ecma262/#sec-IsHTMLDDA-internal-slot
-var documentAll = typeof document == 'object' && document.all;
-
-// `IsCallable` abstract operation
-// https://tc39.es/ecma262/#sec-iscallable
-// eslint-disable-next-line unicorn/no-typeof-undefined -- required for testing
-module.exports = typeof documentAll == 'undefined' && documentAll !== undefined ? function (argument) {
-  return typeof argument == 'function' || argument === documentAll;
-} : function (argument) {
-  return typeof argument == 'function';
-};
-
-
-},
-71072(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
-
-var replacement = /#|\.prototype\./;
-
-var isForced = function (feature, detection) {
-  var value = data[normalize(feature)];
-  return value === POLYFILL ? true
-    : value === NATIVE ? false
-    : isCallable(detection) ? fails(detection)
-    : !!detection;
-};
-
-var normalize = isForced.normalize = function (string) {
-  return String(string).replace(replacement, '.').toLowerCase();
-};
-
-var data = isForced.data = {};
-var NATIVE = isForced.NATIVE = 'N';
-var POLYFILL = isForced.POLYFILL = 'P';
-
-module.exports = isForced;
-
-
-},
-98489(module) {
-"use strict";
-
-// we can't use just `it == null` since of `document.all` special case
-// https://tc39.es/ecma262/#sec-IsHTMLDDA-internal-slot-aec
-module.exports = function (it) {
-  return it === null || it === undefined;
-};
-
-
-},
-38014(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-
-module.exports = function (it) {
-  return typeof it == 'object' ? it !== null : isCallable(it);
-};
-
-
-},
-6545(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-
-module.exports = function (argument) {
-  return isObject(argument) || argument === null;
-};
-
-
-},
-35919(module) {
-"use strict";
-
-module.exports = false;
-
-
-},
-97153(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-var isCallable = __webpack_require__(83513);
-var isPrototypeOf = __webpack_require__(8229);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
-
-var $Object = Object;
-
-module.exports = USE_SYMBOL_AS_UID ? function (it) {
-  return typeof it == 'symbol';
-} : function (it) {
-  var $Symbol = getBuiltIn('Symbol');
-  return isCallable($Symbol) && isPrototypeOf($Symbol.prototype, $Object(it));
-};
-
-
-},
-69290(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toLength = __webpack_require__(76538);
-
-// `LengthOfArrayLike` abstract operation
-// https://tc39.es/ecma262/#sec-lengthofarraylike
-module.exports = function (obj) {
-  return toLength(obj.length);
-};
-
-
-},
-58391(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
-var hasOwn = __webpack_require__(63477);
-var DESCRIPTORS = __webpack_require__(15144);
-var CONFIGURABLE_FUNCTION_NAME = (__webpack_require__(58634)/* .CONFIGURABLE */.CONFIGURABLE);
-var inspectSource = __webpack_require__(1974);
-var InternalStateModule = __webpack_require__(11449);
-
-var enforceInternalState = InternalStateModule.enforce;
-var getInternalState = InternalStateModule.get;
-var $String = String;
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var defineProperty = Object.defineProperty;
-var stringSlice = uncurryThis(''.slice);
-var replace = uncurryThis(''.replace);
-var join = uncurryThis([].join);
-
-var CONFIGURABLE_LENGTH = DESCRIPTORS && !fails(function () {
-  return defineProperty(function () { /* empty */ }, 'length', { value: 8 }).length !== 8;
-});
-
-var TEMPLATE = String(String).split('String');
-
-var makeBuiltIn = module.exports = function (value, name, options) {
-  if (stringSlice($String(name), 0, 7) === 'Symbol(') {
-    name = '[' + replace($String(name), /^Symbol\(([^)]*)\).*$/, '$1') + ']';
-  }
-  if (options && options.getter) name = 'get ' + name;
-  if (options && options.setter) name = 'set ' + name;
-  if (!hasOwn(value, 'name') || (CONFIGURABLE_FUNCTION_NAME && value.name !== name)) {
-    if (DESCRIPTORS) defineProperty(value, 'name', { value: name, configurable: true });
-    else value.name = name;
-  }
-  if (CONFIGURABLE_LENGTH && options && hasOwn(options, 'arity') && value.length !== options.arity) {
-    defineProperty(value, 'length', { value: options.arity });
-  }
-  try {
-    if (options && hasOwn(options, 'constructor') && options.constructor) {
-      if (DESCRIPTORS) defineProperty(value, 'prototype', { writable: false });
-    // in V8 ~ Chrome 53, prototypes of some methods, like `Array.prototype.values`, are non-writable
-    } else if (value.prototype) value.prototype = undefined;
-  } catch (error) { /* empty */ }
-  var state = enforceInternalState(value);
-  if (!hasOwn(state, 'source')) {
-    state.source = join(TEMPLATE, typeof name == 'string' ? name : '');
-  } return value;
-};
-
-// add fake Function#toString for correct work wrapped methods / constructors with methods like LoDash isNative
-// eslint-disable-next-line no-extend-native -- required
-Function.prototype.toString = makeBuiltIn(function toString() {
-  return isCallable(this) && getInternalState(this).source || inspectSource(this);
-}, 'toString');
-
-
-},
-85705(module) {
-"use strict";
-
-var ceil = Math.ceil;
-var floor = Math.floor;
-
-// `Math.trunc` method
-// https://tc39.es/ecma262/#sec-math.trunc
-// eslint-disable-next-line es/no-math-trunc -- safe
-module.exports = Math.trunc || function trunc(x) {
-  var n = +x;
-  return (n > 0 ? floor : ceil)(n);
-};
-
-
-},
-57943(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toString = __webpack_require__(19419);
-
-module.exports = function (argument, $default) {
-  return argument === undefined ? arguments.length < 2 ? '' : $default : toString(argument);
-};
-
-
-},
-88156(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* global ActiveXObject -- old IE, WSH */
-var anObject = __webpack_require__(55339);
-var definePropertiesModule = __webpack_require__(77557);
-var enumBugKeys = __webpack_require__(28939);
-var hiddenKeys = __webpack_require__(10257);
-var html = __webpack_require__(78473);
-var documentCreateElement = __webpack_require__(14475);
-var sharedKey = __webpack_require__(1291);
-
-var GT = '>';
-var LT = '<';
-var PROTOTYPE = 'prototype';
-var SCRIPT = 'script';
-var IE_PROTO = sharedKey('IE_PROTO');
-
-var EmptyConstructor = function () { /* empty */ };
-
-var scriptTag = function (content) {
-  return LT + SCRIPT + GT + content + LT + '/' + SCRIPT + GT;
-};
-
-// Create object with fake `null` prototype: use ActiveX Object with cleared prototype
-var NullProtoObjectViaActiveX = function (activeXDocument) {
-  activeXDocument.write(scriptTag(''));
-  activeXDocument.close();
-  var temp = activeXDocument.parentWindow.Object;
-  // eslint-disable-next-line no-useless-assignment -- avoid memory leak
-  activeXDocument = null;
-  return temp;
-};
-
-// Create object with fake `null` prototype: use iframe Object with cleared prototype
-var NullProtoObjectViaIFrame = function () {
-  // Thrash, waste and sodomy: IE GC bug
-  var iframe = documentCreateElement('iframe');
-  var JS = 'java' + SCRIPT + ':';
-  var iframeDocument;
-  iframe.style.display = 'none';
-  html.appendChild(iframe);
-  // https://github.com/zloirock/core-js/issues/475
-  iframe.src = String(JS);
-  iframeDocument = iframe.contentWindow.document;
-  iframeDocument.open();
-  iframeDocument.write(scriptTag('document.F=Object'));
-  iframeDocument.close();
-  return iframeDocument.F;
-};
-
-// Check for document.domain and active x support
-// No need to use active x approach when document.domain is not set
-// see https://github.com/es-shims/es5-shim/issues/150
-// variation of https://github.com/kitcambridge/es5-shim/commit/4f738ac066346
-// avoid IE GC bug
-var activeXDocument;
-var NullProtoObject = function () {
-  try {
-    activeXDocument = new ActiveXObject('htmlfile');
-  } catch (error) { /* ignore */ }
-  NullProtoObject = typeof document != 'undefined'
-    ? document.domain && activeXDocument
-      ? NullProtoObjectViaActiveX(activeXDocument) // old IE
-      : NullProtoObjectViaIFrame()
-    : NullProtoObjectViaActiveX(activeXDocument); // WSH
-  var length = enumBugKeys.length;
-  while (length--) delete NullProtoObject[PROTOTYPE][enumBugKeys[length]];
-  return NullProtoObject();
-};
-
-hiddenKeys[IE_PROTO] = true;
-
-// `Object.create` method
-// https://tc39.es/ecma262/#sec-object.create
-// eslint-disable-next-line es/no-object-create -- safe
-module.exports = Object.create || function create(O, Properties) {
-  var result;
-  if (O !== null) {
-    EmptyConstructor[PROTOTYPE] = anObject(O);
-    result = new EmptyConstructor();
-    EmptyConstructor[PROTOTYPE] = null;
-    // add "__proto__" for Object.getPrototypeOf polyfill
-    result[IE_PROTO] = O;
-  } else result = NullProtoObject();
-  return Properties === undefined ? result : definePropertiesModule.f(result, Properties);
-};
-
-
-},
-77557(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__(64746);
-var definePropertyModule = __webpack_require__(3597);
-var anObject = __webpack_require__(55339);
-var toIndexedObject = __webpack_require__(94993);
-var objectKeys = __webpack_require__(22740);
-
-// `Object.defineProperties` method
-// https://tc39.es/ecma262/#sec-object.defineproperties
-// eslint-disable-next-line es/no-object-defineproperties -- safe
-exports.f = DESCRIPTORS && !V8_PROTOTYPE_DEFINE_BUG ? Object.defineProperties : function defineProperties(O, Properties) {
-  anObject(O);
-  var props = toIndexedObject(Properties);
-  var keys = objectKeys(Properties);
-  var length = keys.length;
-  var index = 0;
-  var key;
-  while (length > index) definePropertyModule.f(O, key = keys[index++], props[key]);
-  return O;
-};
-
-
-},
-3597(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
-var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__(64746);
-var anObject = __webpack_require__(55339);
-var toPropertyKey = __webpack_require__(90869);
-
-var $TypeError = TypeError;
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var $defineProperty = Object.defineProperty;
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-var ENUMERABLE = 'enumerable';
-var CONFIGURABLE = 'configurable';
-var WRITABLE = 'writable';
-
-// `Object.defineProperty` method
-// https://tc39.es/ecma262/#sec-object.defineproperty
-exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P, Attributes) {
-  anObject(O);
-  P = toPropertyKey(P);
-  anObject(Attributes);
-  if (typeof O === 'function' && P === 'prototype' && 'value' in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
-    var current = $getOwnPropertyDescriptor(O, P);
-    if (current && current[WRITABLE]) {
-      O[P] = Attributes.value;
-      Attributes = {
-        configurable: CONFIGURABLE in Attributes ? Attributes[CONFIGURABLE] : current[CONFIGURABLE],
-        enumerable: ENUMERABLE in Attributes ? Attributes[ENUMERABLE] : current[ENUMERABLE],
-        writable: false
-      };
-    }
-  } return $defineProperty(O, P, Attributes);
-} : $defineProperty : function defineProperty(O, P, Attributes) {
-  anObject(O);
-  P = toPropertyKey(P);
-  anObject(Attributes);
-  if (IE8_DOM_DEFINE) try {
-    return $defineProperty(O, P, Attributes);
-  } catch (error) { /* empty */ }
-  if ('get' in Attributes || 'set' in Attributes) throw new $TypeError('Accessors not supported');
-  if ('value' in Attributes) O[P] = Attributes.value;
-  return O;
-};
-
-
-},
-61959(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var call = __webpack_require__(26673);
-var propertyIsEnumerableModule = __webpack_require__(24049);
-var createPropertyDescriptor = __webpack_require__(34184);
-var toIndexedObject = __webpack_require__(94993);
-var toPropertyKey = __webpack_require__(90869);
-var hasOwn = __webpack_require__(63477);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
-
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-
-// `Object.getOwnPropertyDescriptor` method
-// https://tc39.es/ecma262/#sec-object.getownpropertydescriptor
-exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P) {
-  O = toIndexedObject(O);
-  P = toPropertyKey(P);
-  if (IE8_DOM_DEFINE) try {
-    return $getOwnPropertyDescriptor(O, P);
-  } catch (error) { /* empty */ }
-  if (hasOwn(O, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P), O[P]);
-};
-
-
-},
-32516(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var internalObjectKeys = __webpack_require__(64048);
-var enumBugKeys = __webpack_require__(28939);
-
-var hiddenKeys = enumBugKeys.concat('length', 'prototype');
-
-// `Object.getOwnPropertyNames` method
-// https://tc39.es/ecma262/#sec-object.getownpropertynames
-// eslint-disable-next-line es/no-object-getownpropertynames -- safe
-exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
-  return internalObjectKeys(O, hiddenKeys);
-};
-
-
-},
-33593(__unused_webpack_module, exports) {
-"use strict";
-
-// eslint-disable-next-line es/no-object-getownpropertysymbols -- safe
-exports.f = Object.getOwnPropertySymbols;
-
-
-},
-8229(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-module.exports = uncurryThis({}.isPrototypeOf);
-
-
-},
-64048(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var hasOwn = __webpack_require__(63477);
-var toIndexedObject = __webpack_require__(94993);
-var indexOf = (__webpack_require__(17909)/* .indexOf */.indexOf);
-var hiddenKeys = __webpack_require__(10257);
-
-var push = uncurryThis([].push);
-
-module.exports = function (object, names) {
-  var O = toIndexedObject(object);
-  var i = 0;
-  var result = [];
-  var key;
-  for (key in O) !hasOwn(hiddenKeys, key) && hasOwn(O, key) && push(result, key);
-  // Don't enum bug & hidden keys
-  while (names.length > i) if (hasOwn(O, key = names[i++])) {
-    ~indexOf(result, key) || push(result, key);
-  }
-  return result;
-};
-
-
-},
-22740(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var internalObjectKeys = __webpack_require__(64048);
-var enumBugKeys = __webpack_require__(28939);
-
-// `Object.keys` method
-// https://tc39.es/ecma262/#sec-object.keys
-// eslint-disable-next-line es/no-object-keys -- safe
-module.exports = Object.keys || function keys(O) {
-  return internalObjectKeys(O, enumBugKeys);
-};
-
-
-},
-24049(__unused_webpack_module, exports) {
-"use strict";
-
-var $propertyIsEnumerable = {}.propertyIsEnumerable;
-// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-
-// Nashorn ~ JDK8 bug
-var NASHORN_BUG = getOwnPropertyDescriptor && !$propertyIsEnumerable.call({ 1: 2 }, 1);
-
-// `Object.prototype.propertyIsEnumerable` method implementation
-// https://tc39.es/ecma262/#sec-object.prototype.propertyisenumerable
-exports.f = NASHORN_BUG ? function propertyIsEnumerable(V) {
-  var descriptor = getOwnPropertyDescriptor(this, V);
-  return !!descriptor && descriptor.enumerable;
-} : $propertyIsEnumerable;
-
-
-},
-89883(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable no-proto -- safe */
-var uncurryThisAccessor = __webpack_require__(65726);
-var isObject = __webpack_require__(38014);
-var requireObjectCoercible = __webpack_require__(47930);
-var aPossiblePrototype = __webpack_require__(96790);
-
-// `Object.setPrototypeOf` method
-// https://tc39.es/ecma262/#sec-object.setprototypeof
-// Works with __proto__ only. Old v8 can't work with null proto objects.
-// eslint-disable-next-line es/no-object-setprototypeof -- safe
-module.exports = Object.setPrototypeOf || ('__proto__' in {} ? function () {
-  var CORRECT_SETTER = false;
-  var test = {};
-  var setter;
-  try {
-    setter = uncurryThisAccessor(Object.prototype, '__proto__', 'set');
-    setter(test, []);
-    CORRECT_SETTER = test instanceof Array;
-  } catch (error) { /* empty */ }
-  return function setPrototypeOf(O, proto) {
-    requireObjectCoercible(O);
-    aPossiblePrototype(proto);
-    if (!isObject(O)) return O;
-    if (CORRECT_SETTER) setter(O, proto);
-    else O.__proto__ = proto;
-    return O;
-  };
-}() : undefined);
-
-
-},
-45570(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var call = __webpack_require__(26673);
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
-
-var $TypeError = TypeError;
-
-// `OrdinaryToPrimitive` abstract operation
-// https://tc39.es/ecma262/#sec-ordinarytoprimitive
-module.exports = function (input, pref) {
-  var fn, val;
-  if (pref === 'string' && isCallable(fn = input.toString) && !isObject(val = call(fn, input))) return val;
-  if (isCallable(fn = input.valueOf) && !isObject(val = call(fn, input))) return val;
-  if (pref !== 'string' && isCallable(fn = input.toString) && !isObject(val = call(fn, input))) return val;
-  throw new $TypeError("Can't convert object to primitive value");
-};
-
-
-},
-99379(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-var uncurryThis = __webpack_require__(89852);
-var getOwnPropertyNamesModule = __webpack_require__(32516);
-var getOwnPropertySymbolsModule = __webpack_require__(33593);
-var anObject = __webpack_require__(55339);
-
-var concat = uncurryThis([].concat);
-
-// all object keys, includes non-enumerable and symbols
-module.exports = getBuiltIn('Reflect', 'ownKeys') || function ownKeys(it) {
-  var keys = getOwnPropertyNamesModule.f(anObject(it));
-  var getOwnPropertySymbols = getOwnPropertySymbolsModule.f;
-  return getOwnPropertySymbols ? concat(keys, getOwnPropertySymbols(it)) : keys;
-};
-
-
-},
-29268(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var defineProperty = (__webpack_require__(3597)/* .f */.f);
-
-module.exports = function (Target, Source, key) {
-  key in Target || defineProperty(Target, key, {
-    configurable: true,
-    get: function () { return Source[key]; },
-    set: function (it) { Source[key] = it; }
-  });
-};
-
-
-},
-47930(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isNullOrUndefined = __webpack_require__(98489);
-
-var $TypeError = TypeError;
-
-// `RequireObjectCoercible` abstract operation
-// https://tc39.es/ecma262/#sec-requireobjectcoercible
-module.exports = function (it) {
-  if (isNullOrUndefined(it)) throw new $TypeError("Can't call method on " + it);
-  return it;
-};
-
-
-},
-1291(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var shared = __webpack_require__(39877);
-var uid = __webpack_require__(92172);
-
-var keys = shared('keys');
-
-module.exports = function (key) {
-  return keys[key] || (keys[key] = uid(key));
-};
-
-
-},
-353(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var IS_PURE = __webpack_require__(35919);
-var globalThis = __webpack_require__(95516);
-var defineGlobalProperty = __webpack_require__(24157);
-
-var SHARED = '__core-js_shared__';
-var store = module.exports = globalThis[SHARED] || defineGlobalProperty(SHARED, {});
-
-(store.versions || (store.versions = [])).push({
-  version: '3.40.0',
-  mode: IS_PURE ? 'pure' : 'global',
-  copyright: '© 2014-2025 Denis Pushkarev (zloirock.ru)',
-  license: 'https://github.com/zloirock/core-js/blob/v3.40.0/LICENSE',
-  source: 'https://github.com/zloirock/core-js'
-});
-
-
-},
-39877(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var store = __webpack_require__(353);
-
-module.exports = function (key, value) {
-  return store[key] || (store[key] = value || {});
-};
-
-
-},
-28515(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable es/no-symbol -- required for testing */
-var V8_VERSION = __webpack_require__(55011);
-var fails = __webpack_require__(63195);
-var globalThis = __webpack_require__(95516);
-
-var $String = globalThis.String;
-
-// eslint-disable-next-line es/no-object-getownpropertysymbols -- required for testing
-module.exports = !!Object.getOwnPropertySymbols && !fails(function () {
-  var symbol = Symbol('symbol detection');
-  // Chrome 38 Symbol has incorrect toString conversion
-  // `get-own-property-symbols` polyfill symbols converted to object are not Symbol instances
-  // nb: Do not call `String` directly to avoid this being optimized out to `symbol+''` which will,
-  // of course, fail.
-  return !$String(symbol) || !(Object(symbol) instanceof Symbol) ||
-    // Chrome 38-40 symbols are not inherited from DOM collections prototypes to instances
-    !Symbol.sham && V8_VERSION && V8_VERSION < 41;
-});
-
-
-},
-29670(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toIntegerOrInfinity = __webpack_require__(59047);
-
-var max = Math.max;
-var min = Math.min;
-
-// Helper for a popular repeating case of the spec:
-// Let integer be ? ToInteger(index).
-// If integer < 0, let result be max((length + integer), 0); else let result be min(integer, length).
-module.exports = function (index, length) {
-  var integer = toIntegerOrInfinity(index);
-  return integer < 0 ? max(integer + length, 0) : min(integer, length);
-};
-
-
-},
-94993(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-// toObject with fallback for non-array-like ES3 strings
-var IndexedObject = __webpack_require__(74187);
-var requireObjectCoercible = __webpack_require__(47930);
-
-module.exports = function (it) {
-  return IndexedObject(requireObjectCoercible(it));
-};
-
-
-},
-59047(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var trunc = __webpack_require__(85705);
-
-// `ToIntegerOrInfinity` abstract operation
-// https://tc39.es/ecma262/#sec-tointegerorinfinity
-module.exports = function (argument) {
-  var number = +argument;
-  // eslint-disable-next-line no-self-compare -- NaN check
-  return number !== number || number === 0 ? 0 : trunc(number);
-};
-
-
-},
-76538(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toIntegerOrInfinity = __webpack_require__(59047);
-
-var min = Math.min;
-
-// `ToLength` abstract operation
-// https://tc39.es/ecma262/#sec-tolength
-module.exports = function (argument) {
-  var len = toIntegerOrInfinity(argument);
-  return len > 0 ? min(len, 0x1FFFFFFFFFFFFF) : 0; // 2 ** 53 - 1 == 9007199254740991
-};
-
-
-},
-76945(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var requireObjectCoercible = __webpack_require__(47930);
-
-var $Object = Object;
-
-// `ToObject` abstract operation
-// https://tc39.es/ecma262/#sec-toobject
-module.exports = function (argument) {
-  return $Object(requireObjectCoercible(argument));
-};
-
-
-},
-16037(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var call = __webpack_require__(26673);
-var isObject = __webpack_require__(38014);
-var isSymbol = __webpack_require__(97153);
-var getMethod = __webpack_require__(9386);
-var ordinaryToPrimitive = __webpack_require__(45570);
-var wellKnownSymbol = __webpack_require__(21735);
-
-var $TypeError = TypeError;
-var TO_PRIMITIVE = wellKnownSymbol('toPrimitive');
-
-// `ToPrimitive` abstract operation
-// https://tc39.es/ecma262/#sec-toprimitive
-module.exports = function (input, pref) {
-  if (!isObject(input) || isSymbol(input)) return input;
-  var exoticToPrim = getMethod(input, TO_PRIMITIVE);
-  var result;
-  if (exoticToPrim) {
-    if (pref === undefined) pref = 'default';
-    result = call(exoticToPrim, input, pref);
-    if (!isObject(result) || isSymbol(result)) return result;
-    throw new $TypeError("Can't convert object to primitive value");
-  }
-  if (pref === undefined) pref = 'number';
-  return ordinaryToPrimitive(input, pref);
-};
-
-
-},
-90869(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var toPrimitive = __webpack_require__(16037);
-var isSymbol = __webpack_require__(97153);
-
-// `ToPropertyKey` abstract operation
-// https://tc39.es/ecma262/#sec-topropertykey
-module.exports = function (argument) {
-  var key = toPrimitive(argument, 'string');
-  return isSymbol(key) ? key : key + '';
-};
-
-
-},
-59328(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var test = {};
-
-test[TO_STRING_TAG] = 'z';
-
-module.exports = String(test) === '[object z]';
-
-
-},
-19419(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var classof = __webpack_require__(76975);
-
-var $String = String;
-
-module.exports = function (argument) {
-  if (classof(argument) === 'Symbol') throw new TypeError('Cannot convert a Symbol value to a string');
-  return $String(argument);
-};
-
-
-},
-38691(module) {
-"use strict";
-
-var $String = String;
-
-module.exports = function (argument) {
-  try {
-    return $String(argument);
-  } catch (error) {
-    return 'Object';
-  }
-};
-
-
-},
-92172(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-var id = 0;
-var postfix = Math.random();
-var toString = uncurryThis(1.0.toString);
-
-module.exports = function (key) {
-  return 'Symbol(' + (key === undefined ? '' : key) + ')_' + toString(++id + postfix, 36);
-};
-
-
-},
-56636(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable es/no-symbol -- required for testing */
-var NATIVE_SYMBOL = __webpack_require__(28515);
-
-module.exports = NATIVE_SYMBOL &&
-  !Symbol.sham &&
-  typeof Symbol.iterator == 'symbol';
-
-
-},
-64746(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
-
-// V8 ~ Chrome 36-
-// https://bugs.chromium.org/p/v8/issues/detail?id=3334
-module.exports = DESCRIPTORS && fails(function () {
-  // eslint-disable-next-line es/no-object-defineproperty -- required for testing
-  return Object.defineProperty(function () { /* empty */ }, 'prototype', {
-    value: 42,
-    writable: false
-  }).prototype !== 42;
-});
-
-
-},
-63546(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
-
-var WeakMap = globalThis.WeakMap;
-
-module.exports = isCallable(WeakMap) && /native code/.test(String(WeakMap));
-
-
-},
-21735(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var shared = __webpack_require__(39877);
-var hasOwn = __webpack_require__(63477);
-var uid = __webpack_require__(92172);
-var NATIVE_SYMBOL = __webpack_require__(28515);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
-
-var Symbol = globalThis.Symbol;
-var WellKnownSymbolsStore = shared('wks');
-var createWellKnownSymbol = USE_SYMBOL_AS_UID ? Symbol['for'] || Symbol : Symbol && Symbol.withoutSetter || uid;
-
-module.exports = function (name) {
-  if (!hasOwn(WellKnownSymbolsStore, name)) {
-    WellKnownSymbolsStore[name] = NATIVE_SYMBOL && hasOwn(Symbol, name)
-      ? Symbol[name]
-      : createWellKnownSymbol('Symbol.' + name);
-  } return WellKnownSymbolsStore[name];
-};
-
-
-},
-58733(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var getBuiltIn = __webpack_require__(56771);
-var hasOwn = __webpack_require__(63477);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var isPrototypeOf = __webpack_require__(8229);
-var setPrototypeOf = __webpack_require__(89883);
-var copyConstructorProperties = __webpack_require__(4768);
-var proxyAccessor = __webpack_require__(29268);
-var inheritIfRequired = __webpack_require__(41627);
-var normalizeStringArgument = __webpack_require__(57943);
-var installErrorCause = __webpack_require__(94716);
-var installErrorStack = __webpack_require__(46847);
-var DESCRIPTORS = __webpack_require__(15144);
-var IS_PURE = __webpack_require__(35919);
-
-module.exports = function (FULL_NAME, wrapper, FORCED, IS_AGGREGATE_ERROR) {
-  var STACK_TRACE_LIMIT = 'stackTraceLimit';
-  var OPTIONS_POSITION = IS_AGGREGATE_ERROR ? 2 : 1;
-  var path = FULL_NAME.split('.');
-  var ERROR_NAME = path[path.length - 1];
-  var OriginalError = getBuiltIn.apply(null, path);
-
-  if (!OriginalError) return;
-
-  var OriginalErrorPrototype = OriginalError.prototype;
-
-  // V8 9.3- bug https://bugs.chromium.org/p/v8/issues/detail?id=12006
-  if (!IS_PURE && hasOwn(OriginalErrorPrototype, 'cause')) delete OriginalErrorPrototype.cause;
-
-  if (!FORCED) return OriginalError;
-
-  var BaseError = getBuiltIn('Error');
-
-  var WrappedError = wrapper(function (a, b) {
-    var message = normalizeStringArgument(IS_AGGREGATE_ERROR ? b : a, undefined);
-    var result = IS_AGGREGATE_ERROR ? new OriginalError(a) : new OriginalError();
-    if (message !== undefined) createNonEnumerableProperty(result, 'message', message);
-    installErrorStack(result, WrappedError, result.stack, 2);
-    if (this && isPrototypeOf(OriginalErrorPrototype, this)) inheritIfRequired(result, this, WrappedError);
-    if (arguments.length > OPTIONS_POSITION) installErrorCause(result, arguments[OPTIONS_POSITION]);
-    return result;
-  });
-
-  WrappedError.prototype = OriginalErrorPrototype;
-
-  if (ERROR_NAME !== 'Error') {
-    if (setPrototypeOf) setPrototypeOf(WrappedError, BaseError);
-    else copyConstructorProperties(WrappedError, BaseError, { name: true });
-  } else if (DESCRIPTORS && STACK_TRACE_LIMIT in OriginalError) {
-    proxyAccessor(WrappedError, OriginalError, STACK_TRACE_LIMIT);
-    proxyAccessor(WrappedError, OriginalError, 'prepareStackTrace');
-  }
-
-  copyConstructorProperties(WrappedError, OriginalError);
-
-  if (!IS_PURE) try {
-    // Safari 13- bug: WebAssembly errors does not have a proper `.name`
-    if (OriginalErrorPrototype.name !== ERROR_NAME) {
-      createNonEnumerableProperty(OriginalErrorPrototype, 'name', ERROR_NAME);
-    }
-    OriginalErrorPrototype.constructor = WrappedError;
-  } catch (error) { /* empty */ }
-
-  return WrappedError;
-};
-
-
-},
-45403(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var $includes = (__webpack_require__(17909)/* .includes */.includes);
-var fails = __webpack_require__(63195);
-var addToUnscopables = __webpack_require__(35681);
-
-// FF99+ bug
-var BROKEN_ON_SPARSE = fails(function () {
-  // eslint-disable-next-line es/no-array-prototype-includes -- detection
-  return !Array(1).includes();
-});
-
-// `Array.prototype.includes` method
-// https://tc39.es/ecma262/#sec-array.prototype.includes
-$({ target: 'Array', proto: true, forced: BROKEN_ON_SPARSE }, {
-  includes: function includes(el /* , fromIndex = 0 */) {
-    return $includes(this, el, arguments.length > 1 ? arguments[1] : undefined);
-  }
-});
-
-// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
-addToUnscopables('includes');
-
-
-},
-80852(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var $reduce = (__webpack_require__(19450)/* .left */.left);
-var arrayMethodIsStrict = __webpack_require__(37402);
-var CHROME_VERSION = __webpack_require__(55011);
-var IS_NODE = __webpack_require__(41573);
-
-// Chrome 80-82 has a critical bug
-// https://bugs.chromium.org/p/chromium/issues/detail?id=1049982
-var CHROME_BUG = !IS_NODE && CHROME_VERSION > 79 && CHROME_VERSION < 83;
-var FORCED = CHROME_BUG || !arrayMethodIsStrict('reduce');
-
-// `Array.prototype.reduce` method
-// https://tc39.es/ecma262/#sec-array.prototype.reduce
-$({ target: 'Array', proto: true, forced: FORCED }, {
-  reduce: function reduce(callbackfn /* , initialValue */) {
-    var length = arguments.length;
-    return $reduce(this, callbackfn, length, length > 1 ? arguments[1] : undefined);
-  }
-});
-
-
-},
-38796(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable no-unused-vars -- required for functions `.length` */
-var $ = __webpack_require__(3234);
-var globalThis = __webpack_require__(95516);
-var apply = __webpack_require__(86237);
-var wrapErrorConstructorWithCause = __webpack_require__(58733);
-
-var WEB_ASSEMBLY = 'WebAssembly';
-var WebAssembly = globalThis[WEB_ASSEMBLY];
-
-// eslint-disable-next-line es/no-error-cause -- feature detection
-var FORCED = new Error('e', { cause: 7 }).cause !== 7;
-
-var exportGlobalErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  var O = {};
-  O[ERROR_NAME] = wrapErrorConstructorWithCause(ERROR_NAME, wrapper, FORCED);
-  $({ global: true, constructor: true, arity: 1, forced: FORCED }, O);
-};
-
-var exportWebAssemblyErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  if (WebAssembly && WebAssembly[ERROR_NAME]) {
-    var O = {};
-    O[ERROR_NAME] = wrapErrorConstructorWithCause(WEB_ASSEMBLY + '.' + ERROR_NAME, wrapper, FORCED);
-    $({ target: WEB_ASSEMBLY, stat: true, constructor: true, arity: 1, forced: FORCED }, O);
-  }
-};
-
-// https://tc39.es/ecma262/#sec-nativeerror
-exportGlobalErrorCauseWrapper('Error', function (init) {
-  return function Error(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('EvalError', function (init) {
-  return function EvalError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('RangeError', function (init) {
-  return function RangeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('ReferenceError', function (init) {
-  return function ReferenceError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('SyntaxError', function (init) {
-  return function SyntaxError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('TypeError', function (init) {
-  return function TypeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('URIError', function (init) {
-  return function URIError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('CompileError', function (init) {
-  return function CompileError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('LinkError', function (init) {
-  return function LinkError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('RuntimeError', function (init) {
-  return function RuntimeError(message) { return apply(init, this, arguments); };
-});
-
-
-},
-73175(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var globalThis = __webpack_require__(95516);
-var defineBuiltInAccessor = __webpack_require__(55390);
-var DESCRIPTORS = __webpack_require__(15144);
-
-var $TypeError = TypeError;
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var defineProperty = Object.defineProperty;
-var INCORRECT_VALUE = globalThis.self !== globalThis;
-
-// `self` getter
-// https://html.spec.whatwg.org/multipage/window-object.html#dom-self
-try {
-  if (DESCRIPTORS) {
-    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-    var descriptor = Object.getOwnPropertyDescriptor(globalThis, 'self');
-    // some engines have `self`, but with incorrect descriptor
-    // https://github.com/denoland/deno/issues/15765
-    if (INCORRECT_VALUE || !descriptor || !descriptor.get || !descriptor.enumerable) {
-      defineBuiltInAccessor(globalThis, 'self', {
-        get: function self() {
-          return globalThis;
-        },
-        set: function self(value) {
-          if (this !== globalThis) throw new $TypeError('Illegal invocation');
-          defineProperty(globalThis, 'self', {
-            value: value,
-            writable: true,
-            configurable: true,
-            enumerable: true
-          });
-        },
-        configurable: true,
-        enumerable: true
-      });
-    }
-  } else $({ global: true, simple: true, forced: INCORRECT_VALUE }, {
-    self: globalThis
-  });
-} catch (error) { /* empty */ }
-
-
-},
 
 });
 // The module cache
@@ -3374,17 +1274,6 @@ __webpack_require__.d = (exports, definition) => {
     }
 };
 })();
-// webpack/runtime/global
-(() => {
-__webpack_require__.g = (() => {
-	if (typeof globalThis === 'object') return globalThis;
-	try {
-		return this || new Function('return this')();
-	} catch (e) {
-		if (typeof window === 'object') return window;
-	}
-})();
-})();
 // webpack/runtime/has_own_property
 (() => {
 __webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
@@ -3405,44 +1294,11 @@ __webpack_require__.rv = () => ("1.6.6")
 (() => {
 __webpack_require__.ruid = "bundler=rspack@1.6.6";
 })();
-var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
 (() => {
 "use strict";
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js
-var browser_polyfill = __webpack_require__(28467);
-var browser_polyfill_default = /*#__PURE__*/__webpack_require__.n(browser_polyfill);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/common/message-constants.js
-/**
- * @file
- * This file contains constants for communication between background and content scripts.
- * This constants are separated from message.ts to reduce bundle size,
- * because rollup cannot tree-shake tswebextension library code.
- */
-/**
- * Name of the message handler.
- * It is needed for determining specific tswebextension message from other messages.
- */
-const MESSAGE_HANDLER_NAME = 'tsWebExtension';
-/**
- * Message types for communication between background and content scripts.
- */
-var message_constants_MessageType;
-(function (MessageType) {
-    MessageType["ProcessShouldCollapse"] = "processShouldCollapse";
-    MessageType["GetCosmeticData"] = "getCosmeticData";
-    MessageType["GetCookieRules"] = "getCookieRules";
-    MessageType["SaveCookieLogEvent"] = "saveCookieLogEvent";
-    MessageType["InitAssistant"] = "initAssistant";
-    MessageType["CloseAssistant"] = "closeAssistant";
-    MessageType["AssistantCreateRule"] = "assistantCreateRule";
-    MessageType["SaveCssHitsStats"] = "saveCssHitsStats";
-})(message_constants_MessageType || (message_constants_MessageType = {}));
-
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+logger@2.0.0/node_modules/@adguard/logger/dist/es/index.mjs
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+logger@2.0.1/node_modules/@adguard/logger/dist/es/index.mjs
 /**
  * Checks if error has message.
  *
@@ -3753,7 +1609,7 @@ class Logger {
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/common/logger.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/common/logger.js
 
 
 /**
@@ -3774,122 +1630,8 @@ const stringifyObjectWithoutKeys = (obj, excludedKeys) => {
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/common/send-app-message.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/common/selector-validator.js
 
-
-
-// TODO check if we can return typed message here
-/**
- * Sends message to the background page.
- *
- * @param message Message to send.
- * @param message.payload Payload of the message.
- * @param message.type Message type.
- *
- * @returns Promise resolved with response from the background page.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const sendAppMessage = async (message) => {
-    return browser_polyfill.runtime.sendMessage({ handlerName: MESSAGE_HANDLER_NAME, ...message });
-};
-
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/common/cookie-controller.js
-
-
-
-
-
-/**
- * @file Contains simple type guards to prevent bundle zod library, because
- * content-script should be as tiny as possible to fastest injection.
- */
-/**
- * Checks if the given message has a 'type' field.
- *
- * @param message The message to check.
- *
- * @returns `true` if the message is an object with a 'type' field, otherwise `false`.
- */
-const hasTypeField = (message) => {
-    return typeof message === 'object' && message !== null && 'type' in message;
-};
-
-/**
- * @file
- * In the content script, we need access to @adguard/assistant only when
- * the user clicks 'block ad manually'.
- * Therefore, we exclude @adguard/assistant from the bundled content-script code
- * and load it on-demand. We also added a required field to the configuration
- * object to ensure the assistant is bundled inside the final extension,
- * allowing tswebextension to load it on-demand.
- *
- * Schema:
- * - Buildtime:
- *  -- [tswebext]  Script to inject assistant from the URL provided by the extension.
- *  -- [tswebext]  Assistant management script for interacting with the assistant.
- *  -- [tswebext]  Assistant messages listener on the content-script side. <--- current file.
- *  -- [extension] Entry point script for injecting the assistant
- * - Runtime:
- *  -- [tswebext] Content script injects into every new tab without the assistant.
- *  -- [tswebext] On-demand content script dynamically injects the assistant.
- *  -- [tswebext] After injection, the content script interacts with the assistant.
- *
- * Reference code: ASSISTANT_INJECT.
- */
-const customWindow = window;
-/**
- * Creates handlers for assistant messages.
- */
-const createAssistantMessageListener = () => {
-    // Check, that script executed in the top frame
-    if (window.top !== window || !(document.documentElement instanceof HTMLElement)) {
-        return;
-    }
-    // Create assistant message listener only once.
-    if (customWindow.isAssistantInitiated) {
-        return;
-    }
-    browser_polyfill.runtime.onMessage.addListener(async (message) => {
-        if (!hasTypeField(message)) {
-            logger.warn('[tsweb.assistant-listener]: message do not contain required field "type": ', message);
-            return;
-        }
-        switch (message.type) {
-            case message_constants_MessageType.InitAssistant: {
-                // If there is no assistant on the window after execute
-                // loading script - throw error.
-                if (window.adguardAssistant === undefined) {
-                    throw new Error('adguardAssistant not found in the window object.');
-                }
-                else {
-                    window.adguardAssistant.close();
-                }
-                window.adguardAssistant.start(null, async (ruleText) => {
-                    const res = await sendAppMessage({
-                        type: message_constants_MessageType.AssistantCreateRule,
-                        payload: { ruleText },
-                    });
-                    if (!res) {
-                        logger.warn(`[tsweb.assistant-listener]: rule '${ruleText}' has not been applied.`);
-                    }
-                });
-                break;
-            }
-            case message_constants_MessageType.CloseAssistant: {
-                if (window.adguardAssistant) {
-                    window.adguardAssistant.close();
-                }
-                break;
-            }
-            default: {
-                logger.error(`[tsweb.assistant-listener]: not found handler for message type '${message.type}'`);
-            }
-        }
-    });
-    customWindow.isAssistantInitiated = true;
-};
 
 /**
  * This class applies cookie rules in page context.
@@ -4085,27 +1827,716 @@ let CookieController$1 = class CookieController {
     }
 };
 
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+extended-css@2.1.1/node_modules/@adguard/extended-css/dist/extended-css.esm.js
 /**
- * @adguard/extended-css - v2.1.1 - Thu Dec 19 2024
- * https://github.com/AdguardTeam/ExtendedCss#homepage
- * Copyright (c) 2024 AdGuard. Licensed GPL-3.0
+ * CSS.supports() function name for selector validation.
  */
-function _defineProperty(obj, key, value) {
-  if (key in obj) {
-    Object.defineProperty(obj, key, {
-      value: value,
-      enumerable: true,
-      configurable: true,
-      writable: true
-    });
-  } else {
-    obj[key] = value;
-  }
+const SELECTOR_FUNCTION = 'selector';
+/**
+ * Splits a CSS selector list at top-level commas, respecting quoted strings
+ * and parenthesized/bracketed groups.
+ *
+ * "Top-level" means a comma that is NOT inside:
+ * - Quotes (single or double).
+ * - Parentheses (e.g., `:is(...)`, `:has(...)`).
+ * - Square brackets (e.g., `[attr="..."]`).
+ *
+ * We use a hand-written parser instead of `@adguard/css-tokenizer` because
+ * this code runs in content scripts where the tokenizer is not bundled.
+ *
+ * @param selectorList A single selector or comma-separated selector list.
+ *
+ * @returns Array of trimmed individual selector strings.
+ */
+function splitSelectorList(selectorList) {
+    const parts = [];
+    let current = 0;
+    let parenDepth = 0;
+    let bracketDepth = 0;
+    let inDoubleQuote = false;
+    let inSingleQuote = false;
+    let lastSplit = 0;
+    while (current < selectorList.length) {
+        const ch = selectorList[current];
+        if (ch === '\\') {
+            // Skip escaped character
+            current += 2;
+            continue;
+        }
+        if (inDoubleQuote) {
+            if (ch === '"') {
+                inDoubleQuote = false;
+            }
+        }
+        else if (inSingleQuote) {
+            if (ch === "'") {
+                inSingleQuote = false;
+            }
+        }
+        else {
+            switch (ch) {
+                case '"':
+                    inDoubleQuote = true;
+                    break;
+                case "'":
+                    inSingleQuote = true;
+                    break;
+                case '(':
+                    parenDepth += 1;
+                    break;
+                case ')':
+                    parenDepth -= 1;
+                    break;
+                case '[':
+                    bracketDepth += 1;
+                    break;
+                case ']':
+                    bracketDepth -= 1;
+                    break;
+                case ',':
+                    if (parenDepth === 0 && bracketDepth === 0) {
+                        parts.push(selectorList.slice(lastSplit, current).trim());
+                        lastSplit = current + 1;
+                    }
+                    break;
+            }
+        }
+        current += 1;
+    }
+    parts.push(selectorList.slice(lastSplit).trim());
+    return parts;
+}
+/**
+ * Tests whether a CSS selector (or space-joined group) is valid via CSS.supports().
+ * Returns false on any exception or invalid syntax.
+ *
+ * @param selector Selector string to validate.
+ *
+ * @returns True if the browser considers the selector valid.
+ */
+function isSelectorSupported(selector) {
+    try {
+        return CSS.supports(`${SELECTOR_FUNCTION}(${selector})`);
+    }
+    catch (e) {
+        logger.debug(`[tsweb.selector-validator]: CSS.supports threw for "${selector}":`, e);
+        return false;
+    }
+}
+/**
+ * Validates a single selector that may be a comma-separated list.
+ * Splits at top-level commas and validates each part individually because
+ * `CSS.supports('selector(A, B)')` fails due to comma ambiguity.
+ *
+ * @param selector A possibly comma-containing selector string.
+ *
+ * @returns True if the selector (or all parts of the list) is valid.
+ */
+function validateCommaSelector(selector) {
+    const parts = splitSelectorList(selector);
+    if (parts.length > 1) {
+        // True comma-separated list — ALL parts must be valid (matches browser behavior).
+        return parts.every((part) => part.length > 0 && isSelectorSupported(part));
+    }
+    // Contains comma but not at top level (e.g., `[attr="a,b"]`) — validate as-is.
+    return isSelectorSupported(selector);
+}
+/**
+ * Validates a batch of CSS selectors using a two-tier approach:
+ * - Fast path: validates all selectors joined as a selector list at once.
+ * - Slow path: if the batch is invalid, validates each selector individually
+ *   to identify and exclude the broken ones.
+ *
+ * For selectors that are comma-separated lists (e.g., `.a, .b`), each part
+ * is validated individually because `CSS.supports('selector(A, B)')` fails
+ * in browsers due to comma ambiguity.
+ *
+ * Must be called in page/content script context — `CSS.supports()` is not
+ * available in service workers or background pages.
+ *
+ * @param selectors Array of individual CSS selectors.
+ *
+ * @returns Object with `valid` and `invalid` selector arrays.
+ */
+function validateSelectors(selectors) {
+    if (selectors.length === 0) {
+        return { valid: [], invalid: [] };
+    }
+    // Fast path: try batch validation first.
+    // Joining selectors with spaces creates a valid compound selector argument
+    // for CSS.supports('selector(A B C)'). Commas inside pseudo-classes like
+    // `:is(.a, .b)` do NOT break this because browsers parse them as part of
+    // the balanced parentheses within the `selector()` function argument.
+    // Only TRUE top-level commas (e.g., `.a, .b`) cause CSS.supports to fail
+    // because they are ambiguous with CSS.supports' own argument separators.
+    // Since ~99% of real filter selectors have no top-level commas, this single
+    // call handles the vast majority of page loads with zero overhead.
+    if (isSelectorSupported(selectors.join(' '))) {
+        return { valid: selectors, invalid: [] };
+    }
+    // Batch failed — either a selector is genuinely invalid, or a selector
+    // contains a top-level comma which made CSS.supports reject the batch.
+    // Strategy: partition selectors into "has comma" vs "no comma" groups.
+    // If a comma-containing selector caused the failure, re-batching the
+    // non-comma group will pass and we avoid O(n) individual checks for them.
+    const noCommaSelectors = [];
+    let hasCommaSelector = false;
+    for (const selector of selectors) {
+        if (selector.includes(',')) {
+            hasCommaSelector = true;
+        }
+        else {
+            noCommaSelectors.push(selector);
+        }
+    }
+    // Re-batch the non-comma group. If this passes, all non-comma selectors
+    // are valid and we only need individual checks for comma-containing ones.
+    // We skip this when there are no comma selectors because in that case the
+    // initial batch failure means at least one non-comma selector is invalid
+    // and we must check them individually anyway.
+    const allNoCommaValid = hasCommaSelector
+        && noCommaSelectors.length > 0
+        && isSelectorSupported(noCommaSelectors.join(' '));
+    // Build result arrays preserving original order.
+    const valid = [];
+    const invalid = [];
+    for (const selector of selectors) {
+        let isValid;
+        if (!selector.includes(',')) {
+            isValid = allNoCommaValid || isSelectorSupported(selector);
+        }
+        else {
+            isValid = validateCommaSelector(selector);
+        }
+        if (isValid) {
+            valid.push(selector);
+        }
+        else {
+            invalid.push(selector);
+            logger.warn(`[tsweb.selector-validator]: Invalid CSS selector skipped: "${selector}"`);
+        }
+    }
+    return { valid, invalid };
+}
 
-  return obj;
+
+
+// EXTERNAL MODULE: ./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js
+var browser_polyfill = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+var browser_polyfill_default = /*#__PURE__*/__webpack_require__.n(browser_polyfill);
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/common/message-constants.js
+/**
+ * @file
+ * This file contains constants for communication between background and content scripts.
+ * This constants are separated from message.ts to reduce bundle size,
+ * because rollup cannot tree-shake tswebextension library code.
+ */
+/**
+ * Name of the message handler.
+ * It is needed for determining specific tswebextension message from other messages.
+ */
+const MESSAGE_HANDLER_NAME = 'tsWebExtension';
+/**
+ * Message types for communication between background and content scripts.
+ */
+var message_constants_MessageType;
+(function (MessageType) {
+    MessageType["ProcessShouldCollapse"] = "processShouldCollapse";
+    MessageType["GetCosmeticData"] = "getCosmeticData";
+    MessageType["GetCookieRules"] = "getCookieRules";
+    MessageType["SaveCookieLogEvent"] = "saveCookieLogEvent";
+    MessageType["InitAssistant"] = "initAssistant";
+    MessageType["CloseAssistant"] = "closeAssistant";
+    MessageType["AssistantCreateRule"] = "assistantCreateRule";
+    MessageType["SaveCssHitsStats"] = "saveCssHitsStats";
+})(message_constants_MessageType || (message_constants_MessageType = {}));
+
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/common/send-app-message.js
+
+
+
+// TODO check if we can return typed message here
+/**
+ * Sends message to the background page.
+ *
+ * @param message Message to send.
+ * @param message.payload Payload of the message.
+ * @param message.type Message type.
+ *
+ * @returns Promise resolved with response from the background page.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const sendAppMessage = async (message) => {
+    return browser_polyfill.runtime.sendMessage({ handlerName: MESSAGE_HANDLER_NAME, ...message });
+};
+
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+extended-css@2.3.0/node_modules/@adguard/extended-css/dist/extended-css.esm.js
+/**
+ * @adguard/extended-css - v2.3.0 - Thu Oct 15 2026
+ * https://github.com/AdGuardSoftwareLimited/ext-extended-css#readme
+ * Copyright (c) 2026 AdGuard. Licensed GPL-3.0
+ */
+const EXTENDED_CSS_VERSION = '2.3.0';
+const LEFT_SQUARE_BRACKET = '[';
+const RIGHT_SQUARE_BRACKET = ']';
+const LEFT_PARENTHESIS = '(';
+const RIGHT_PARENTHESIS = ')';
+const LEFT_CURLY_BRACKET = '{';
+const RIGHT_CURLY_BRACKET = '}';
+const BRACKET = {
+  SQUARE: {
+    LEFT: LEFT_SQUARE_BRACKET,
+    RIGHT: RIGHT_SQUARE_BRACKET
+  },
+  PARENTHESES: {
+    LEFT: LEFT_PARENTHESIS,
+    RIGHT: RIGHT_PARENTHESIS
+  },
+  CURLY: {
+    LEFT: LEFT_CURLY_BRACKET,
+    RIGHT: RIGHT_CURLY_BRACKET
+  }
+};
+const SLASH = '/';
+const BACKSLASH = '\\';
+const SPACE = ' ';
+const COMMA = ',';
+const DOT = '.';
+const SEMICOLON = ';';
+const COLON = ':';
+const SINGLE_QUOTE = '\'';
+const DOUBLE_QUOTE = '"';
+
+// do not consider hyphen `-` as separated mark
+// to avoid pseudo-class names splitting
+// e.g. 'matches-css' or 'if-not'
+
+const CARET = '^';
+const DOLLAR_SIGN = '$';
+const EQUAL_SIGN = '=';
+const TAB = '\t';
+const CARRIAGE_RETURN = '\r';
+const LINE_FEED = '\n';
+const FORM_FEED = '\f';
+const WHITE_SPACE_CHARACTERS = [SPACE, TAB, CARRIAGE_RETURN, LINE_FEED, FORM_FEED];
+
+// for universal selector and attributes
+const ASTERISK = '*';
+const ID_MARKER = '#';
+const CLASS_MARKER = DOT;
+const DESCENDANT_COMBINATOR = SPACE;
+const CHILD_COMBINATOR = '>';
+const NEXT_SIBLING_COMBINATOR = '+';
+const SUBSEQUENT_SIBLING_COMBINATOR = '~';
+const COMBINATORS = [DESCENDANT_COMBINATOR, CHILD_COMBINATOR, NEXT_SIBLING_COMBINATOR, SUBSEQUENT_SIBLING_COMBINATOR];
+const SUPPORTED_SELECTOR_MARKS = [LEFT_SQUARE_BRACKET, RIGHT_SQUARE_BRACKET, LEFT_PARENTHESIS, RIGHT_PARENTHESIS, LEFT_CURLY_BRACKET, RIGHT_CURLY_BRACKET, SLASH, BACKSLASH, SEMICOLON, COLON, COMMA, SINGLE_QUOTE, DOUBLE_QUOTE, CARET, DOLLAR_SIGN, ASTERISK, ID_MARKER, CLASS_MARKER, DESCENDANT_COMBINATOR, CHILD_COMBINATOR, NEXT_SIBLING_COMBINATOR, SUBSEQUENT_SIBLING_COMBINATOR, TAB, CARRIAGE_RETURN, LINE_FEED, FORM_FEED];
+
+/**
+ * Limited list of available symbols before slash `/`
+ * to check whether it is valid regexp pattern opening.
+ */
+const POSSIBLE_MARKS_BEFORE_REGEXP = {
+  COMMON: [
+  // e.g. ':matches-attr(/data-/)'
+  LEFT_PARENTHESIS,
+  // e.g. `:matches-attr('/data-/')`
+  SINGLE_QUOTE,
+  // e.g. ':matches-attr("/data-/")'
+  DOUBLE_QUOTE,
+  // e.g. ':matches-attr(check=/data-v-/)'
+  EQUAL_SIGN,
+  // e.g. ':matches-property(inner./_test/=null)'
+  DOT,
+  // e.g. ':matches-css(height:/20px/)'
+  COLON,
+  // ':matches-css-after( content  :   /(\\d+\\s)*me/  )'
+  SPACE],
+  CONTAINS: [
+  // e.g. ':contains(/text/)'
+  LEFT_PARENTHESIS,
+  // e.g. `:contains('/text/')`
+  SINGLE_QUOTE,
+  // e.g. ':contains("/text/")'
+  DOUBLE_QUOTE]
+};
+const SUPPORTED_STYLE_DECLARATION_MARKS = [
+// divider between property and value in declaration
+COLON,
+// divider between declarations
+SEMICOLON,
+// sometimes is needed for value wrapping
+// e.g. 'content: "-"'
+SINGLE_QUOTE, DOUBLE_QUOTE,
+// needed for quote escaping inside the same-type quotes
+BACKSLASH,
+// whitespaces
+SPACE, TAB, CARRIAGE_RETURN, LINE_FEED, FORM_FEED];
+
+// absolute:
+const CONTAINS_PSEUDO = 'contains';
+const HAS_TEXT_PSEUDO = 'has-text';
+const ABP_CONTAINS_PSEUDO = '-abp-contains';
+const MATCHES_CSS_PSEUDO = 'matches-css';
+const MATCHES_CSS_BEFORE_PSEUDO = 'matches-css-before';
+const MATCHES_CSS_AFTER_PSEUDO = 'matches-css-after';
+const MATCHES_ATTR_PSEUDO_CLASS_MARKER = 'matches-attr';
+const MATCHES_PROPERTY_PSEUDO_CLASS_MARKER = 'matches-property';
+const XPATH_PSEUDO_CLASS_MARKER = 'xpath';
+const NTH_ANCESTOR_PSEUDO_CLASS_MARKER = 'nth-ancestor';
+const CONTAINS_PSEUDO_NAMES = [CONTAINS_PSEUDO, HAS_TEXT_PSEUDO, ABP_CONTAINS_PSEUDO];
+
+/**
+ * Pseudo-class :upward() can get number or selector arg
+ * and if the arg is selector it should be standard, not extended
+ * so :upward pseudo-class is always absolute.
+ */
+const UPWARD_PSEUDO_CLASS_MARKER = 'upward';
+
+/**
+ * Pseudo-class `:remove()` and pseudo-property `remove`
+ * are used for element actions, not for element selecting.
+ *
+ * Selector text should not contain the pseudo-class
+ * so selector parser should consider it as invalid
+ * and both are handled by stylesheet parser.
+ */
+const REMOVE_PSEUDO_MARKER = 'remove';
+
+/**
+ * Pseudo-classes `:remove-attr()` and `:remove-class()` are action operators:
+ * they remove matching attributes or classes instead of selecting elements.
+ *
+ * Selector text should not contain these pseudo-classes,
+ * so the selector parser considers them invalid,
+ * and they are handled by the stylesheet parser.
+ */
+const REMOVE_ATTR_PSEUDO_MARKER = 'remove-attr';
+const REMOVE_CLASS_PSEUDO_MARKER = 'remove-class';
+
+/**
+ * Action pseudo-class markers which are handled by the stylesheet parser
+ * and should never reach the selector parser.
+ */
+const ACTION_PSEUDO_MARKERS = [REMOVE_PSEUDO_MARKER, REMOVE_ATTR_PSEUDO_MARKER, REMOVE_CLASS_PSEUDO_MARKER];
+/**
+ * Action pseudo-class markers which are stored in rule styles
+ * and are not CSS properties.
+ */
+const ACTION_STYLE_MARKERS = [REMOVE_ATTR_PSEUDO_MARKER, REMOVE_CLASS_PSEUDO_MARKER];
+// relative:
+const HAS_PSEUDO_CLASS_MARKER = 'has';
+const ABP_HAS_PSEUDO_CLASS_MARKER = '-abp-has';
+const HAS_PSEUDO_CLASS_MARKERS = [HAS_PSEUDO_CLASS_MARKER, ABP_HAS_PSEUDO_CLASS_MARKER];
+const IS_PSEUDO_CLASS_MARKER = 'is';
+const NOT_PSEUDO_CLASS_MARKER = 'not';
+
+// standalone (no-argument pseudo-classes that test the element
+// itself, not a selector-list of related elements):
+const EMPTY_TRIMMED_PSEUDO_CLASS_MARKER = 'empty-trimmed';
+const STANDALONE_PSEUDO_CLASSES = [EMPTY_TRIMMED_PSEUDO_CLASS_MARKER];
+const ABSOLUTE_PSEUDO_CLASSES = [CONTAINS_PSEUDO, HAS_TEXT_PSEUDO, ABP_CONTAINS_PSEUDO, MATCHES_CSS_PSEUDO, MATCHES_CSS_BEFORE_PSEUDO, MATCHES_CSS_AFTER_PSEUDO, MATCHES_ATTR_PSEUDO_CLASS_MARKER, MATCHES_PROPERTY_PSEUDO_CLASS_MARKER, XPATH_PSEUDO_CLASS_MARKER, NTH_ANCESTOR_PSEUDO_CLASS_MARKER, UPWARD_PSEUDO_CLASS_MARKER];
+const RELATIVE_PSEUDO_CLASSES = [...HAS_PSEUDO_CLASS_MARKERS, IS_PSEUDO_CLASS_MARKER, NOT_PSEUDO_CLASS_MARKER];
+const SUPPORTED_PSEUDO_CLASSES = [...ABSOLUTE_PSEUDO_CLASSES, ...RELATIVE_PSEUDO_CLASSES, ...STANDALONE_PSEUDO_CLASSES];
+
+// these pseudo-classes should be part of RegularSelector value
+// if its arg does not contain extended selectors.
+// the ast will be checked after the selector is completely parsed
+const OPTIMIZATION_PSEUDO_CLASSES = [NOT_PSEUDO_CLASS_MARKER, IS_PSEUDO_CLASS_MARKER];
+
+/**
+ * ':scope' is used for extended pseudo-class :has(), if-not(), :is() and :not().
+ */
+const SCOPE_CSS_PSEUDO_CLASS = ':scope';
+
+/**
+ * ':after' and ':before' are needed for :matches-css() pseudo-class
+ * all other are needed for :has() limitation after regular pseudo-elements.
+ *
+ * @see {@link https://bugs.chromium.org/p/chromium/issues/detail?id=669058#c54} [case 3]
+ */
+const REGULAR_PSEUDO_ELEMENTS = {
+  AFTER: 'after',
+  BACKDROP: 'backdrop',
+  BEFORE: 'before',
+  CUE: 'cue',
+  CUE_REGION: 'cue-region',
+  FIRST_LETTER: 'first-letter',
+  FIRST_LINE: 'first-line',
+  FILE_SELECTION_BUTTON: 'file-selector-button',
+  GRAMMAR_ERROR: 'grammar-error',
+  MARKER: 'marker',
+  PART: 'part',
+  PLACEHOLDER: 'placeholder',
+  SELECTION: 'selection',
+  SLOTTED: 'slotted',
+  SPELLING_ERROR: 'spelling-error',
+  TARGET_TEXT: 'target-text'
+};
+
+// ExtendedCss does not support at-rules
+// https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule
+const AT_RULE_MARKER = '@';
+const CONTENT_CSS_PROPERTY = 'content';
+const PSEUDO_PROPERTY_POSITIVE_VALUE = 'true';
+const DEBUG_PSEUDO_PROPERTY_GLOBAL_VALUE = 'global';
+const STANDALONE_ERROR_PREFIX = {
+  NO_ARGUMENTS: 'Standalone pseudo-class does not accept arguments'
+};
+const NO_SELECTOR_ERROR_PREFIX = 'Selector should be defined';
+const STYLE_ERROR_PREFIX = {
+  NO_STYLE: 'No style declaration found',
+  NO_SELECTOR: `${NO_SELECTOR_ERROR_PREFIX} before style declaration in stylesheet`,
+  INVALID_STYLE: 'Invalid style declaration',
+  UNCLOSED_STYLE: 'Unclosed style declaration',
+  NO_PROPERTY: 'Missing style property in declaration',
+  NO_VALUE: 'Missing style value in declaration',
+  NO_STYLE_OR_ACTION: 'Style should be declared or action pseudo-class should be used',
+  NO_COMMENT: 'Comments are not supported'
+};
+const NO_AT_RULE_ERROR_PREFIX = 'At-rules are not supported';
+
+/**
+ * Error message shape shared by all action pseudo-classes.
+ */
+
+/**
+ * Creates error messages for an action pseudo-class.
+ *
+ * @param marker Action pseudo-class marker, e.g. 'remove-attr'.
+ *
+ * @returns Error messages of the action pseudo-class.
+ */
+const createActionErrorPrefix = marker => {
+  return {
+    INVALID_ACTION: `Invalid :${marker}() pseudo-class in selector`,
+    NO_TARGET_SELECTOR: `${NO_SELECTOR_ERROR_PREFIX} before :${marker}() pseudo-class`,
+    MULTIPLE_USAGE: `Pseudo-class :${marker}() appears more than once in selector`,
+    INVALID_POSITION: `Pseudo-class :${marker}() should be at the end of selector`,
+    INVALID_ARG: `Invalid argument of :${marker}() pseudo-class`
+  };
+};
+const REMOVE_ERROR_PREFIX = createActionErrorPrefix(REMOVE_PSEUDO_MARKER);
+const REMOVE_ATTR_ERROR_PREFIX = createActionErrorPrefix(REMOVE_ATTR_PSEUDO_MARKER);
+const REMOVE_CLASS_ERROR_PREFIX = createActionErrorPrefix(REMOVE_CLASS_PSEUDO_MARKER);
+
+/**
+ * Maps an action pseudo-class marker to its error messages.
+ */
+const ACTION_ERROR_PREFIXES = {
+  [REMOVE_PSEUDO_MARKER]: REMOVE_ERROR_PREFIX,
+  [REMOVE_ATTR_PSEUDO_MARKER]: REMOVE_ATTR_ERROR_PREFIX,
+  [REMOVE_CLASS_PSEUDO_MARKER]: REMOVE_CLASS_ERROR_PREFIX
+};
+
+/**
+ * Quote mark of a quoted string.
+ */
+
+const MATCHING_ELEMENT_ERROR_PREFIX = 'Error while matching element';
+const MAX_STYLE_PROTECTION_COUNT = 50;
+
+/**
+ * Maximum number of times an action (e.g. `:remove-attr()`) is applied
+ * to the same element with the same argument.
+ * Needed to avoid an endless loop if the page keeps re-adding
+ * the removed attribute or class.
+ */
+const MAX_ACTION_REMOVALS_COUNT = 50;
+const ID_ATTRIBUTE = 'id';
+const CLASS_ATTRIBUTE = 'class';
+const STYLE_ATTRIBUTE = 'style';
+
+/**
+ * Regexp that matches backward compatible syntaxes.
+ */
+const REGEXP_VALID_OLD_SYNTAX = /\[-(?:ext)-([a-z-_]+)=(["'])((?:(?=(\\?))\4.)*?)\2\]/g;
+
+/**
+ * Marker for checking invalid selector after old-syntax normalizing by selector converter.
+ */
+const INVALID_OLD_SYNTAX_MARKER = '[-ext-';
+
+/**
+ * Complex replacement function.
+ * Undo quote escaping inside of an extended selector.
+ *
+ * @param match     Whole matched string.
+ * @param name      Group 1.
+ * @param quoteChar Group 2.
+ * @param rawValue  Group 3.
+ *
+ * @returns Converted string.
+ */
+const evaluateMatch = (match, name, quoteChar, rawValue) => {
+  // Unescape quotes
+  const re = new RegExp(`([^\\\\]|^)\\\\${quoteChar}`, 'g');
+  const value = rawValue.replace(re, `$1${quoteChar}`);
+  return `:${name}(${value})`;
+};
+
+// ':scope' pseudo may be at start of :has() argument
+// but ExtCssDocument.querySelectorAll() already use it for selecting exact element descendants
+const SCOPE_MARKER_REGEXP = /\(:scope >/g;
+const SCOPE_REPLACER = '(>';
+const MATCHES_CSS_PSEUDO_ELEMENT_REGEXP = /(:matches-css)-(before|after)\(/g;
+const convertMatchesCss = (match, extendedPseudoClass, regularPseudoElement) => {
+  // ':matches-css-before('  -->  ':matches-css(before, '
+  // ':matches-css-after('   -->  ':matches-css(after, '
+  return `${extendedPseudoClass}${BRACKET.PARENTHESES.LEFT}${regularPseudoElement}${COMMA}`;
+};
+
+/**
+ * Handles old syntax and :scope inside :has().
+ *
+ * @param selector Trimmed selector to normalize.
+ *
+ * @returns Normalized selector.
+ * @throws An error on invalid old extended syntax selector.
+ */
+const normalize = selector => {
+  const normalizedSelector = selector.replace(REGEXP_VALID_OLD_SYNTAX, evaluateMatch).replace(SCOPE_MARKER_REGEXP, SCOPE_REPLACER).replace(MATCHES_CSS_PSEUDO_ELEMENT_REGEXP, convertMatchesCss);
+
+  // validate old syntax after normalizing
+  // e.g. '[-ext-matches-css-before=\'content:  /^[A-Z][a-z]'
+  if (normalizedSelector.includes(INVALID_OLD_SYNTAX_MARKER)) {
+    throw new Error(`Invalid extended-css old syntax selector: '${selector}'`);
+  }
+  return normalizedSelector;
+};
+
+/**
+ * Prepares the rawSelector before tokenization:
+ * 1. Trims it.
+ * 2. Converts old syntax `[-ext-pseudo-class="..."]` to new one `:pseudo-class(...)`.
+ * 3. Handles :scope pseudo inside :has() pseudo-class arg.
+ *
+ * @param rawSelector Selector with no style declaration.
+ * @returns Prepared selector with no style declaration.
+ */
+const convert = rawSelector => {
+  const trimmedSelector = rawSelector.trim();
+  return normalize(trimmedSelector);
+};
+
+/**
+ * Possible token types.
+ *
+ * IMPORTANT: it is used as 'const' instead of 'enum' to avoid side effects
+ * during ExtendedCss import into other libraries.
+ */
+const TOKEN_TYPE = {
+  MARK: 'mark',
+  WORD: 'word'
+};
+/**
+ * Splits `input` string into tokens.
+ *
+ * @param input Input string to tokenize.
+ * @param supportedMarks Array of supported marks to considered as `TOKEN_TYPE.MARK`;
+ * all other will be considered as `TOKEN_TYPE.WORD`.
+ *
+ * @returns Array of tokens.
+ */
+const tokenize = (input, supportedMarks) => {
+  // buffer is needed for words collecting while iterating
+  let wordBuffer = '';
+  // result collection
+  const tokens = [];
+  const selectorSymbols = input.split('');
+  // iterate through selector chars and collect tokens
+  selectorSymbols.forEach(symbol => {
+    if (supportedMarks.includes(symbol)) {
+      // if anything was collected to the buffer before
+      if (wordBuffer.length > 0) {
+        // now it is time to stop buffer collecting and save is as "word"
+        tokens.push({
+          type: TOKEN_TYPE.WORD,
+          value: wordBuffer
+        });
+        // reset the buffer
+        wordBuffer = '';
+      }
+      // save current symbol as "mark"
+      tokens.push({
+        type: TOKEN_TYPE.MARK,
+        value: symbol
+      });
+      return;
+    }
+    // otherwise collect symbol to the buffer
+    wordBuffer += symbol;
+  });
+
+  // save the last collected word
+  if (wordBuffer.length > 0) {
+    tokens.push({
+      type: TOKEN_TYPE.WORD,
+      value: wordBuffer
+    });
+  }
+  return tokens;
+};
+
+/**
+ * Prepares `rawSelector` and splits it into tokens.
+ *
+ * @param rawSelector Raw css selector.
+ *
+ * @returns Array of tokens supported for selector.
+ */
+const tokenizeSelector = rawSelector => {
+  const selector = convert(rawSelector);
+  return tokenize(selector, SUPPORTED_SELECTOR_MARKS);
+};
+
+/**
+ * Splits `attribute` into tokens.
+ *
+ * @param attribute Input attribute.
+ *
+ * @returns Array of tokens supported for attribute.
+ */
+const tokenizeAttribute = attribute => {
+  // equal sigh `=` in attribute is considered as `TOKEN_TYPE.MARK`
+  return tokenize(attribute, [...SUPPORTED_SELECTOR_MARKS, EQUAL_SIGN]);
+};
+
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+
+function toPrimitive(t, r) {
+  if ("object" != _typeof(t) || !t) return t;
+  var e = t[Symbol.toPrimitive];
+  if (void 0 !== e) {
+    var i = e.call(t, r || "default");
+    if ("object" != _typeof(i)) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r ? String : Number)(t);
+}
+
+function toPropertyKey(t) {
+  var i = toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+
+function _defineProperty(e, r, t) {
+  return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
 }
 
 /**
@@ -4124,6 +2555,10 @@ const NODE = {
 };
 
 /**
+ * Universal interface for all node types.
+ */
+
+/**
  * Class needed for creating ast nodes while selector parsing.
  * Used for SelectorList, Selector, ExtendedSelector.
  */
@@ -4135,25 +2570,22 @@ class AnySelectorNode {
    */
   constructor(type) {
     _defineProperty(this, "children", []);
-
     this.type = type;
   }
+
   /**
    * Adds child node to children array.
    *
    * @param child Ast node.
    */
-
-
   addChild(child) {
     this.children.push(child);
   }
-
 }
+
 /**
  * Class needed for creating RegularSelector ast node while selector parsing.
  */
-
 class RegularSelectorNode extends AnySelectorNode {
   /**
    * Creates RegularSelector ast node.
@@ -4164,12 +2596,11 @@ class RegularSelectorNode extends AnySelectorNode {
     super(NODE.REGULAR_SELECTOR);
     this.value = value;
   }
-
 }
+
 /**
  * Class needed for creating RelativePseudoClass ast node while selector parsing.
  */
-
 class RelativePseudoClassNode extends AnySelectorNode {
   /**
    * Creates RegularSelector ast node.
@@ -4180,12 +2611,11 @@ class RelativePseudoClassNode extends AnySelectorNode {
     super(NODE.RELATIVE_PSEUDO_CLASS);
     this.name = name;
   }
-
 }
+
 /**
  * Class needed for creating AbsolutePseudoClass ast node while selector parsing.
  */
-
 class AbsolutePseudoClassNode extends AnySelectorNode {
   /**
    * Creates AbsolutePseudoClass ast node.
@@ -4194,13 +2624,11 @@ class AbsolutePseudoClassNode extends AnySelectorNode {
    */
   constructor(name) {
     super(NODE.ABSOLUTE_PSEUDO_CLASS);
-
     _defineProperty(this, "value", '');
-
     this.name = name;
   }
-
 }
+
 /* eslint-disable jsdoc/require-description-complete-sentence */
 
 /**
@@ -4262,6 +2690,7 @@ class AbsolutePseudoClassNode extends AnySelectorNode {
  *   : SelectorList
  *   ;
  */
+
 //
 //  ast example
 //
@@ -4281,328 +2710,6 @@ class AbsolutePseudoClassNode extends AnySelectorNode {
 //          RegularSelector - a img.ad
 //
 
-var extended_css_esm_version = "2.1.1";
-
-const EXTENDED_CSS_VERSION = (/* unused pure expression or super */ null && (extended_css_esm_version));
-const LEFT_SQUARE_BRACKET = '[';
-const RIGHT_SQUARE_BRACKET = ']';
-const LEFT_PARENTHESIS = '(';
-const RIGHT_PARENTHESIS = ')';
-const LEFT_CURLY_BRACKET = '{';
-const RIGHT_CURLY_BRACKET = '}';
-const BRACKET = {
-  SQUARE: {
-    LEFT: LEFT_SQUARE_BRACKET,
-    RIGHT: RIGHT_SQUARE_BRACKET
-  },
-  PARENTHESES: {
-    LEFT: LEFT_PARENTHESIS,
-    RIGHT: RIGHT_PARENTHESIS
-  },
-  CURLY: {
-    LEFT: LEFT_CURLY_BRACKET,
-    RIGHT: RIGHT_CURLY_BRACKET
-  }
-};
-const SLASH = '/';
-const BACKSLASH = '\\';
-const SPACE = ' ';
-const COMMA = ',';
-const DOT = '.';
-const SEMICOLON = ';';
-const COLON = ':';
-const SINGLE_QUOTE = '\'';
-const DOUBLE_QUOTE = '"'; // do not consider hyphen `-` as separated mark
-// to avoid pseudo-class names splitting
-// e.g. 'matches-css' or 'if-not'
-
-const CARET = '^';
-const DOLLAR_SIGN = '$';
-const EQUAL_SIGN = '=';
-const TAB = '\t';
-const CARRIAGE_RETURN = '\r';
-const LINE_FEED = '\n';
-const FORM_FEED = '\f';
-const WHITE_SPACE_CHARACTERS = [SPACE, TAB, CARRIAGE_RETURN, LINE_FEED, FORM_FEED]; // for universal selector and attributes
-
-const ASTERISK = '*';
-const ID_MARKER = '#';
-const CLASS_MARKER = DOT;
-const DESCENDANT_COMBINATOR = SPACE;
-const CHILD_COMBINATOR = '>';
-const NEXT_SIBLING_COMBINATOR = '+';
-const SUBSEQUENT_SIBLING_COMBINATOR = '~';
-const COMBINATORS = [DESCENDANT_COMBINATOR, CHILD_COMBINATOR, NEXT_SIBLING_COMBINATOR, SUBSEQUENT_SIBLING_COMBINATOR];
-const SUPPORTED_SELECTOR_MARKS = [LEFT_SQUARE_BRACKET, RIGHT_SQUARE_BRACKET, LEFT_PARENTHESIS, RIGHT_PARENTHESIS, LEFT_CURLY_BRACKET, RIGHT_CURLY_BRACKET, SLASH, BACKSLASH, SEMICOLON, COLON, COMMA, SINGLE_QUOTE, DOUBLE_QUOTE, CARET, DOLLAR_SIGN, ASTERISK, ID_MARKER, CLASS_MARKER, DESCENDANT_COMBINATOR, CHILD_COMBINATOR, NEXT_SIBLING_COMBINATOR, SUBSEQUENT_SIBLING_COMBINATOR, TAB, CARRIAGE_RETURN, LINE_FEED, FORM_FEED];
-const SUPPORTED_STYLE_DECLARATION_MARKS = [// divider between property and value in declaration
-COLON, // divider between declarations
-SEMICOLON, // sometimes is needed for value wrapping
-// e.g. 'content: "-"'
-SINGLE_QUOTE, DOUBLE_QUOTE, // needed for quote escaping inside the same-type quotes
-BACKSLASH, // whitespaces
-SPACE, TAB, CARRIAGE_RETURN, LINE_FEED, FORM_FEED]; // absolute:
-
-const CONTAINS_PSEUDO = 'contains';
-const HAS_TEXT_PSEUDO = 'has-text';
-const ABP_CONTAINS_PSEUDO = '-abp-contains';
-const MATCHES_CSS_PSEUDO = 'matches-css';
-const MATCHES_CSS_BEFORE_PSEUDO = 'matches-css-before';
-const MATCHES_CSS_AFTER_PSEUDO = 'matches-css-after';
-const MATCHES_ATTR_PSEUDO_CLASS_MARKER = 'matches-attr';
-const MATCHES_PROPERTY_PSEUDO_CLASS_MARKER = 'matches-property';
-const XPATH_PSEUDO_CLASS_MARKER = 'xpath';
-const NTH_ANCESTOR_PSEUDO_CLASS_MARKER = 'nth-ancestor';
-const CONTAINS_PSEUDO_NAMES = [CONTAINS_PSEUDO, HAS_TEXT_PSEUDO, ABP_CONTAINS_PSEUDO];
-/**
- * Pseudo-class :upward() can get number or selector arg
- * and if the arg is selector it should be standard, not extended
- * so :upward pseudo-class is always absolute.
- */
-
-const UPWARD_PSEUDO_CLASS_MARKER = 'upward';
-/**
- * Pseudo-class `:remove()` and pseudo-property `remove`
- * are used for element actions, not for element selecting.
- *
- * Selector text should not contain the pseudo-class
- * so selector parser should consider it as invalid
- * and both are handled by stylesheet parser.
- */
-
-const REMOVE_PSEUDO_MARKER = 'remove'; // relative:
-
-const HAS_PSEUDO_CLASS_MARKER = 'has';
-const ABP_HAS_PSEUDO_CLASS_MARKER = '-abp-has';
-const HAS_PSEUDO_CLASS_MARKERS = [HAS_PSEUDO_CLASS_MARKER, ABP_HAS_PSEUDO_CLASS_MARKER];
-const IS_PSEUDO_CLASS_MARKER = 'is';
-const NOT_PSEUDO_CLASS_MARKER = 'not';
-const ABSOLUTE_PSEUDO_CLASSES = [CONTAINS_PSEUDO, HAS_TEXT_PSEUDO, ABP_CONTAINS_PSEUDO, MATCHES_CSS_PSEUDO, MATCHES_CSS_BEFORE_PSEUDO, MATCHES_CSS_AFTER_PSEUDO, MATCHES_ATTR_PSEUDO_CLASS_MARKER, MATCHES_PROPERTY_PSEUDO_CLASS_MARKER, XPATH_PSEUDO_CLASS_MARKER, NTH_ANCESTOR_PSEUDO_CLASS_MARKER, UPWARD_PSEUDO_CLASS_MARKER];
-const RELATIVE_PSEUDO_CLASSES = [...HAS_PSEUDO_CLASS_MARKERS, IS_PSEUDO_CLASS_MARKER, NOT_PSEUDO_CLASS_MARKER];
-const SUPPORTED_PSEUDO_CLASSES = [...ABSOLUTE_PSEUDO_CLASSES, ...RELATIVE_PSEUDO_CLASSES]; // these pseudo-classes should be part of RegularSelector value
-// if its arg does not contain extended selectors.
-// the ast will be checked after the selector is completely parsed
-
-const OPTIMIZATION_PSEUDO_CLASSES = [NOT_PSEUDO_CLASS_MARKER, IS_PSEUDO_CLASS_MARKER];
-/**
- * ':scope' is used for extended pseudo-class :has(), if-not(), :is() and :not().
- */
-
-const SCOPE_CSS_PSEUDO_CLASS = ':scope';
-/**
- * ':after' and ':before' are needed for :matches-css() pseudo-class
- * all other are needed for :has() limitation after regular pseudo-elements.
- *
- * @see {@link https://bugs.chromium.org/p/chromium/issues/detail?id=669058#c54} [case 3]
- */
-
-const REGULAR_PSEUDO_ELEMENTS = {
-  AFTER: 'after',
-  BACKDROP: 'backdrop',
-  BEFORE: 'before',
-  CUE: 'cue',
-  CUE_REGION: 'cue-region',
-  FIRST_LETTER: 'first-letter',
-  FIRST_LINE: 'first-line',
-  FILE_SELECTION_BUTTON: 'file-selector-button',
-  GRAMMAR_ERROR: 'grammar-error',
-  MARKER: 'marker',
-  PART: 'part',
-  PLACEHOLDER: 'placeholder',
-  SELECTION: 'selection',
-  SLOTTED: 'slotted',
-  SPELLING_ERROR: 'spelling-error',
-  TARGET_TEXT: 'target-text'
-}; // ExtendedCss does not support at-rules
-// https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule
-
-const AT_RULE_MARKER = '@';
-const CONTENT_CSS_PROPERTY = 'content';
-const PSEUDO_PROPERTY_POSITIVE_VALUE = 'true';
-const DEBUG_PSEUDO_PROPERTY_GLOBAL_VALUE = 'global';
-const NO_SELECTOR_ERROR_PREFIX = 'Selector should be defined';
-const STYLE_ERROR_PREFIX = {
-  NO_STYLE: 'No style declaration found',
-  NO_SELECTOR: `${NO_SELECTOR_ERROR_PREFIX} before style declaration in stylesheet`,
-  INVALID_STYLE: 'Invalid style declaration',
-  UNCLOSED_STYLE: 'Unclosed style declaration',
-  NO_PROPERTY: 'Missing style property in declaration',
-  NO_VALUE: 'Missing style value in declaration',
-  NO_STYLE_OR_REMOVE: 'Style should be declared or :remove() pseudo-class should used',
-  NO_COMMENT: 'Comments are not supported'
-};
-const NO_AT_RULE_ERROR_PREFIX = 'At-rules are not supported';
-const REMOVE_ERROR_PREFIX = {
-  INVALID_REMOVE: 'Invalid :remove() pseudo-class in selector',
-  NO_TARGET_SELECTOR: `${NO_SELECTOR_ERROR_PREFIX} before :remove() pseudo-class`,
-  MULTIPLE_USAGE: 'Pseudo-class :remove() appears more than once in selector',
-  INVALID_POSITION: 'Pseudo-class :remove() should be at the end of selector'
-};
-const MATCHING_ELEMENT_ERROR_PREFIX = 'Error while matching element';
-const MAX_STYLE_PROTECTION_COUNT = 50;
-
-/**
- * Regexp that matches backward compatible syntaxes.
- */
-
-const REGEXP_VALID_OLD_SYNTAX = /\[-(?:ext)-([a-z-_]+)=(["'])((?:(?=(\\?))\4.)*?)\2\]/g;
-/**
- * Marker for checking invalid selector after old-syntax normalizing by selector converter.
- */
-
-const INVALID_OLD_SYNTAX_MARKER = '[-ext-';
-/**
- * Complex replacement function.
- * Undo quote escaping inside of an extended selector.
- *
- * @param match     Whole matched string.
- * @param name      Group 1.
- * @param quoteChar Group 2.
- * @param rawValue  Group 3.
- *
- * @returns Converted string.
- */
-
-const evaluateMatch = (match, name, quoteChar, rawValue) => {
-  // Unescape quotes
-  const re = new RegExp(`([^\\\\]|^)\\\\${quoteChar}`, 'g');
-  const value = rawValue.replace(re, `$1${quoteChar}`);
-  return `:${name}(${value})`;
-}; // ':scope' pseudo may be at start of :has() argument
-// but ExtCssDocument.querySelectorAll() already use it for selecting exact element descendants
-
-
-const SCOPE_MARKER_REGEXP = /\(:scope >/g;
-const SCOPE_REPLACER = '(>';
-const MATCHES_CSS_PSEUDO_ELEMENT_REGEXP = /(:matches-css)-(before|after)\(/g;
-
-const convertMatchesCss = (match, extendedPseudoClass, regularPseudoElement) => {
-  // ':matches-css-before('  -->  ':matches-css(before, '
-  // ':matches-css-after('   -->  ':matches-css(after, '
-  return `${extendedPseudoClass}${BRACKET.PARENTHESES.LEFT}${regularPseudoElement}${COMMA}`;
-};
-/**
- * Handles old syntax and :scope inside :has().
- *
- * @param selector Trimmed selector to normalize.
- *
- * @returns Normalized selector.
- * @throws An error on invalid old extended syntax selector.
- */
-
-
-const normalize = selector => {
-  const normalizedSelector = selector.replace(REGEXP_VALID_OLD_SYNTAX, evaluateMatch).replace(SCOPE_MARKER_REGEXP, SCOPE_REPLACER).replace(MATCHES_CSS_PSEUDO_ELEMENT_REGEXP, convertMatchesCss); // validate old syntax after normalizing
-  // e.g. '[-ext-matches-css-before=\'content:  /^[A-Z][a-z]'
-
-  if (normalizedSelector.includes(INVALID_OLD_SYNTAX_MARKER)) {
-    throw new Error(`Invalid extended-css old syntax selector: '${selector}'`);
-  }
-
-  return normalizedSelector;
-};
-/**
- * Prepares the rawSelector before tokenization:
- * 1. Trims it.
- * 2. Converts old syntax `[-ext-pseudo-class="..."]` to new one `:pseudo-class(...)`.
- * 3. Handles :scope pseudo inside :has() pseudo-class arg.
- *
- * @param rawSelector Selector with no style declaration.
- * @returns Prepared selector with no style declaration.
- */
-
-
-const convert = rawSelector => {
-  const trimmedSelector = rawSelector.trim();
-  return normalize(trimmedSelector);
-};
-
-/**
- * Possible token types.
- *
- * IMPORTANT: it is used as 'const' instead of 'enum' to avoid side effects
- * during ExtendedCss import into other libraries.
- */
-const TOKEN_TYPE = {
-  MARK: 'mark',
-  WORD: 'word'
-};
-
-/**
- * Splits `input` string into tokens.
- *
- * @param input Input string to tokenize.
- * @param supportedMarks Array of supported marks to considered as `TOKEN_TYPE.MARK`;
- * all other will be considered as `TOKEN_TYPE.WORD`.
- *
- * @returns Array of tokens.
- */
-const tokenize = (input, supportedMarks) => {
-  // buffer is needed for words collecting while iterating
-  let wordBuffer = ''; // result collection
-
-  const tokens = [];
-  const selectorSymbols = input.split(''); // iterate through selector chars and collect tokens
-
-  selectorSymbols.forEach(symbol => {
-    if (supportedMarks.includes(symbol)) {
-      // if anything was collected to the buffer before
-      if (wordBuffer.length > 0) {
-        // now it is time to stop buffer collecting and save is as "word"
-        tokens.push({
-          type: TOKEN_TYPE.WORD,
-          value: wordBuffer
-        }); // reset the buffer
-
-        wordBuffer = '';
-      } // save current symbol as "mark"
-
-
-      tokens.push({
-        type: TOKEN_TYPE.MARK,
-        value: symbol
-      });
-      return;
-    } // otherwise collect symbol to the buffer
-
-
-    wordBuffer += symbol;
-  }); // save the last collected word
-
-  if (wordBuffer.length > 0) {
-    tokens.push({
-      type: TOKEN_TYPE.WORD,
-      value: wordBuffer
-    });
-  }
-
-  return tokens;
-};
-
-/**
- * Prepares `rawSelector` and splits it into tokens.
- *
- * @param rawSelector Raw css selector.
- *
- * @returns Array of tokens supported for selector.
- */
-
-const tokenizeSelector = rawSelector => {
-  const selector = convert(rawSelector);
-  return tokenize(selector, SUPPORTED_SELECTOR_MARKS);
-};
-/**
- * Splits `attribute` into tokens.
- *
- * @param attribute Input attribute.
- *
- * @returns Array of tokens supported for attribute.
- */
-
-const tokenizeAttribute = attribute => {
-  // equal sigh `=` in attribute is considered as `TOKEN_TYPE.MARK`
-  return tokenize(attribute, [...SUPPORTED_SELECTOR_MARKS, EQUAL_SIGN]);
-};
-
 /**
  * Some browsers do not support Array.prototype.flat()
  * e.g. Opera 42 which is used for browserstack tests.
@@ -4618,26 +2725,23 @@ const flatten = input => {
   const stack = [];
   input.forEach(el => stack.push(el));
   const res = [];
-
   while (stack.length) {
     // pop value from stack
     const next = stack.pop();
-
     if (!next) {
       throw new Error('Unable to make array flat');
     }
-
     if (Array.isArray(next)) {
       // push back array items, won't modify the original input
       next.forEach(el => stack.push(el));
     } else {
       res.push(next);
     }
-  } // reverse to restore input order
-
-
+  }
+  // reverse to restore input order
   return res.reverse();
 };
+
 /**
  * Returns first item from `array`.
  *
@@ -4645,10 +2749,10 @@ const flatten = input => {
  *
  * @returns First array item, or `undefined` if there is no such item.
  */
-
 const getFirst = array => {
   return array[0];
 };
+
 /**
  * Returns last item from array.
  *
@@ -4656,10 +2760,10 @@ const getFirst = array => {
  *
  * @returns Last array item, or `undefined` if there is no such item.
  */
-
 const getLast = array => {
   return array[array.length - 1];
 };
+
 /**
  * Returns array item which is previous to the last one
  * e.g. for `[5, 6, 7, 8]` returns `7`.
@@ -4668,10 +2772,10 @@ const getLast = array => {
  *
  * @returns Previous to last array item, or `undefined` if there is no such item.
  */
-
 const getPrevToLast = array => {
   return array[array.length - 2];
 };
+
 /**
  * Takes array of ast node `children` and returns the child by the `index`.
  *
@@ -4682,18 +2786,16 @@ const getPrevToLast = array => {
  * @returns Array item at `index` position.
  * @throws An error if there is no child with specified `index` in array.
  */
-
 const getItemByIndex = (array, index, errorMessage) => {
   const indexChild = array[index];
-
   if (!indexChild) {
     throw new Error(errorMessage || `No array item found by index ${index}`);
   }
-
   return indexChild;
 };
 
 const NO_REGULAR_SELECTOR_ERROR = 'At least one of Selector node children should be RegularSelector';
+
 /**
  * Checks whether the type of `astNode` is SelectorList.
  *
@@ -4701,10 +2803,10 @@ const NO_REGULAR_SELECTOR_ERROR = 'At least one of Selector node children should
  *
  * @returns True if astNode.type === SelectorList.
  */
-
 const isSelectorListNode = astNode => {
   return (astNode === null || astNode === void 0 ? void 0 : astNode.type) === NODE.SELECTOR_LIST;
 };
+
 /**
  * Checks whether the type of `astNode` is Selector.
  *
@@ -4712,10 +2814,10 @@ const isSelectorListNode = astNode => {
  *
  * @returns True if astNode.type === Selector.
  */
-
 const isSelectorNode = astNode => {
   return (astNode === null || astNode === void 0 ? void 0 : astNode.type) === NODE.SELECTOR;
 };
+
 /**
  * Checks whether the type of `astNode` is RegularSelector.
  *
@@ -4723,10 +2825,10 @@ const isSelectorNode = astNode => {
  *
  * @returns True if astNode.type === RegularSelector.
  */
-
 const isRegularSelectorNode = astNode => {
   return (astNode === null || astNode === void 0 ? void 0 : astNode.type) === NODE.REGULAR_SELECTOR;
 };
+
 /**
  * Checks whether the type of `astNode` is ExtendedSelector.
  *
@@ -4734,10 +2836,10 @@ const isRegularSelectorNode = astNode => {
  *
  * @returns True if astNode.type === ExtendedSelector.
  */
-
 const isExtendedSelectorNode = astNode => {
   return astNode.type === NODE.EXTENDED_SELECTOR;
 };
+
 /**
  * Checks whether the type of `astNode` is AbsolutePseudoClass.
  *
@@ -4745,10 +2847,10 @@ const isExtendedSelectorNode = astNode => {
  *
  * @returns True if astNode.type === AbsolutePseudoClass.
  */
-
 const isAbsolutePseudoClassNode = astNode => {
   return (astNode === null || astNode === void 0 ? void 0 : astNode.type) === NODE.ABSOLUTE_PSEUDO_CLASS;
 };
+
 /**
  * Checks whether the type of `astNode` is RelativePseudoClass.
  *
@@ -4756,10 +2858,10 @@ const isAbsolutePseudoClassNode = astNode => {
  *
  * @returns True if astNode.type === RelativePseudoClass.
  */
-
 const isRelativePseudoClassNode = astNode => {
   return (astNode === null || astNode === void 0 ? void 0 : astNode.type) === NODE.RELATIVE_PSEUDO_CLASS;
 };
+
 /**
  * Returns name of `astNode`.
  *
@@ -4768,22 +2870,19 @@ const isRelativePseudoClassNode = astNode => {
  * @returns Name of `astNode`.
  * @throws An error on unsupported ast node or no name found.
  */
-
 const getNodeName = astNode => {
   if (astNode === null) {
     throw new Error('Ast node should be defined');
   }
-
   if (!isAbsolutePseudoClassNode(astNode) && !isRelativePseudoClassNode(astNode)) {
     throw new Error('Only AbsolutePseudoClass or RelativePseudoClass ast node can have a name');
   }
-
   if (!astNode.name) {
     throw new Error('Extended pseudo-class should have a name');
   }
-
   return astNode.name;
 };
+
 /**
  * Returns value of `astNode`.
  *
@@ -4793,22 +2892,19 @@ const getNodeName = astNode => {
  * @returns Value of `astNode`.
  * @throws An error on unsupported ast node or no value found.
  */
-
 const getNodeValue = (astNode, errorMessage) => {
   if (astNode === null) {
     throw new Error('Ast node should be defined');
   }
-
   if (!isRegularSelectorNode(astNode) && !isAbsolutePseudoClassNode(astNode)) {
     throw new Error('Only RegularSelector ot AbsolutePseudoClass ast node can have a value');
   }
-
   if (!astNode.value) {
     throw new Error(errorMessage || 'Ast RegularSelector ot AbsolutePseudoClass node should have a value');
   }
-
   return astNode.value;
 };
+
 /**
  * Returns only RegularSelector nodes from `children`.
  *
@@ -4816,10 +2912,10 @@ const getNodeValue = (astNode, errorMessage) => {
  *
  * @returns Array of RegularSelector nodes.
  */
-
 const getRegularSelectorNodes = children => {
   return children.filter(isRegularSelectorNode);
 };
+
 /**
  * Returns the first RegularSelector node from `children`.
  *
@@ -4829,18 +2925,15 @@ const getRegularSelectorNodes = children => {
  * @returns Ast RegularSelector node.
  * @throws An error if no RegularSelector node found.
  */
-
-
 const getFirstRegularChild = (children, errorMessage) => {
   const regularSelectorNodes = getRegularSelectorNodes(children);
   const firstRegularSelectorNode = getFirst(regularSelectorNodes);
-
   if (!firstRegularSelectorNode) {
     throw new Error(errorMessage || NO_REGULAR_SELECTOR_ERROR);
   }
-
   return firstRegularSelectorNode;
 };
+
 /**
  * Returns the last RegularSelector node from `children`.
  *
@@ -4849,17 +2942,15 @@ const getFirstRegularChild = (children, errorMessage) => {
  * @returns Ast RegularSelector node.
  * @throws An error if no RegularSelector node found.
  */
-
 const getLastRegularChild = children => {
   const regularSelectorNodes = getRegularSelectorNodes(children);
   const lastRegularSelectorNode = getLast(regularSelectorNodes);
-
   if (!lastRegularSelectorNode) {
     throw new Error(NO_REGULAR_SELECTOR_ERROR);
   }
-
   return lastRegularSelectorNode;
 };
+
 /**
  * Returns the only child of `node`.
  *
@@ -4869,20 +2960,17 @@ const getLastRegularChild = children => {
  * @returns The only child of ast node.
  * @throws An error if none or more than one child found.
  */
-
 const getNodeOnlyChild = (node, errorMessage) => {
   if (node.children.length !== 1) {
     throw new Error(errorMessage);
   }
-
   const onlyChild = getFirst(node.children);
-
   if (!onlyChild) {
     throw new Error(errorMessage);
   }
-
   return onlyChild;
 };
+
 /**
  * Takes ExtendedSelector node and returns its only child.
  *
@@ -4891,10 +2979,10 @@ const getNodeOnlyChild = (node, errorMessage) => {
  * @returns AbsolutePseudoClass or RelativePseudoClass.
  * @throws An error if there is no specific pseudo-class ast node.
  */
-
 const getPseudoClassNode = extendedSelectorNode => {
   return getNodeOnlyChild(extendedSelectorNode, 'Extended selector should be specified');
 };
+
 /**
  * Takes RelativePseudoClass node and returns its only child
  * which is relative SelectorList node.
@@ -4904,35 +2992,15 @@ const getPseudoClassNode = extendedSelectorNode => {
  * @returns Relative SelectorList node.
  * @throws An error if no selector list found.
  */
-
 const getRelativeSelectorListNode = pseudoClassNode => {
   if (!isRelativePseudoClassNode(pseudoClassNode)) {
     throw new Error('Only RelativePseudoClass node can have relative SelectorList node as child');
   }
-
   return getNodeOnlyChild(pseudoClassNode, `Missing arg for :${getNodeName(pseudoClassNode)}() pseudo-class`);
 };
 
 const ATTRIBUTE_CASE_INSENSITIVE_FLAG = 'i';
-/**
- * Limited list of available symbols before slash `/`
- * to check whether it is valid regexp pattern opening.
- */
 
-const POSSIBLE_MARKS_BEFORE_REGEXP = {
-  COMMON: [// e.g. ':matches-attr(/data-/)'
-  BRACKET.PARENTHESES.LEFT, // e.g. `:matches-attr('/data-/')`
-  SINGLE_QUOTE, // e.g. ':matches-attr("/data-/")'
-  DOUBLE_QUOTE, // e.g. ':matches-attr(check=/data-v-/)'
-  EQUAL_SIGN, // e.g. ':matches-property(inner./_test/=null)'
-  DOT, // e.g. ':matches-css(height:/20px/)'
-  COLON, // ':matches-css-after( content  :   /(\\d+\\s)*me/  )'
-  SPACE],
-  CONTAINS: [// e.g. ':contains(/text/)'
-  BRACKET.PARENTHESES.LEFT, // e.g. `:contains('/text/')`
-  SINGLE_QUOTE, // e.g. ':contains("/text/")'
-  DOUBLE_QUOTE]
-};
 /**
  * Checks whether the passed token is supported extended pseudo-class.
  *
@@ -4940,10 +3008,10 @@ const POSSIBLE_MARKS_BEFORE_REGEXP = {
  *
  * @returns True if `tokenValue` is one of supported extended pseudo-class names.
  */
-
 const isSupportedPseudoClass = tokenValue => {
   return SUPPORTED_PSEUDO_CLASSES.includes(tokenValue);
 };
+
 /**
  * Checks whether the passed pseudo-class `name` should be optimized,
  * i.e. :not() and :is().
@@ -4952,10 +3020,10 @@ const isSupportedPseudoClass = tokenValue => {
  *
  * @returns True if `name` is one if pseudo-class which should be optimized.
  */
-
 const isOptimizationPseudoClass = name => {
   return OPTIMIZATION_PSEUDO_CLASSES.includes(name);
 };
+
 /**
  * Checks whether next to "space" token is a continuation of regular selector being processed.
  *
@@ -4964,19 +3032,22 @@ const isOptimizationPseudoClass = name => {
  *
  * @returns True if next token seems to be a part of current regular selector.
  */
-
 const doesRegularContinueAfterSpace = (nextTokenType, nextTokenValue) => {
   // regular selector does not continues after the current token
   if (!nextTokenType || !nextTokenValue) {
     return false;
   }
-
-  return COMBINATORS.includes(nextTokenValue) || nextTokenType === TOKEN_TYPE.WORD // e.g. '#main *:has(> .ad)'
-  || nextTokenValue === ASTERISK || nextTokenValue === ID_MARKER || nextTokenValue === CLASS_MARKER // e.g. 'div :where(.content)'
-  || nextTokenValue === COLON // e.g. "div[class*=' ']"
-  || nextTokenValue === SINGLE_QUOTE // e.g. 'div[class*=" "]'
+  return COMBINATORS.includes(nextTokenValue) || nextTokenType === TOKEN_TYPE.WORD
+  // e.g. '#main *:has(> .ad)'
+  || nextTokenValue === ASTERISK || nextTokenValue === ID_MARKER || nextTokenValue === CLASS_MARKER
+  // e.g. 'div :where(.content)'
+  || nextTokenValue === COLON
+  // e.g. "div[class*=' ']"
+  || nextTokenValue === SINGLE_QUOTE
+  // e.g. 'div[class*=" "]'
   || nextTokenValue === DOUBLE_QUOTE || nextTokenValue === BRACKET.SQUARE.LEFT;
 };
+
 /**
  * Checks whether the regexp pattern for pseudo-class arg starts.
  * Needed for `context.isRegexpOpen` flag.
@@ -4988,31 +3059,28 @@ const doesRegularContinueAfterSpace = (nextTokenType, nextTokenValue) => {
  * @returns True if current token seems to be a start of regexp pseudo-class arg pattern.
  * @throws An error on invalid regexp pattern.
  */
-
 const isRegexpOpening = (context, prevTokenValue, bufferNodeValue) => {
   const lastExtendedPseudoClassName = getLast(context.extendedPseudoNamesStack);
-
   if (!lastExtendedPseudoClassName) {
     throw new Error('Regexp pattern allowed only in arg of extended pseudo-class');
-  } // for regexp pattens the slash should not be escaped
+  }
+  // for regexp pattens the slash should not be escaped
   // const isRegexpPatternSlash = prevTokenValue !== BACKSLASH;
   // regexp pattern can be set as arg of pseudo-class
   // which means limited list of available symbols before slash `/`;
   // for :contains() pseudo-class regexp pattern should be at the beginning of arg
-
-
   if (CONTAINS_PSEUDO_NAMES.includes(lastExtendedPseudoClassName)) {
     return POSSIBLE_MARKS_BEFORE_REGEXP.CONTAINS.includes(prevTokenValue);
   }
-
   if (prevTokenValue === SLASH && lastExtendedPseudoClassName !== XPATH_PSEUDO_CLASS_MARKER) {
     const rawArgDesc = bufferNodeValue ? `in arg part: '${bufferNodeValue}'` : 'arg';
     throw new Error(`Invalid regexp pattern for :${lastExtendedPseudoClassName}() pseudo-class ${rawArgDesc}`);
-  } // for other pseudo-classes regexp pattern can be either the whole arg or its part
+  }
 
-
+  // for other pseudo-classes regexp pattern can be either the whole arg or its part
   return POSSIBLE_MARKS_BEFORE_REGEXP.COMMON.includes(prevTokenValue);
 };
+
 /**
  * Checks whether the attribute starts.
  *
@@ -5021,10 +3089,10 @@ const isRegexpOpening = (context, prevTokenValue, bufferNodeValue) => {
  *
  * @returns True if combination of current and previous token seems to be **a start** of attribute.
  */
-
 const isAttributeOpening = (tokenValue, prevTokenValue) => {
   return tokenValue === BRACKET.SQUARE.LEFT && prevTokenValue !== BACKSLASH;
 };
+
 /**
  * Checks whether the attribute ends.
  *
@@ -5033,49 +3101,43 @@ const isAttributeOpening = (tokenValue, prevTokenValue) => {
  * @returns True if combination of current and previous token seems to be **an end** of attribute.
  * @throws An error on invalid attribute.
  */
-
 const isAttributeClosing = context => {
   var _getPrevToLast;
-
   if (!context.isAttributeBracketsOpen) {
     return false;
-  } // valid attributes may have extra spaces inside.
+  }
+  // valid attributes may have extra spaces inside.
   // we get rid of them just to simplify the checking and they are skipped only here:
   //   - spaces will be collected to the ast with spaces as they were declared is selector
   //   - extra spaces in attribute are not relevant to attribute syntax validity
   //     e.g. 'a[ title ]' is the same as 'a[title]'
   //          'div[style *= "MARGIN" i]' is the same as 'div[style*="MARGIN"i]'
-
-
-  const noSpaceAttr = context.attributeBuffer.split(SPACE).join(''); // tokenize the prepared attribute string
-
+  const noSpaceAttr = context.attributeBuffer.split(SPACE).join('');
+  // tokenize the prepared attribute string
   const attrTokens = tokenizeAttribute(noSpaceAttr);
   const firstAttrToken = getFirst(attrTokens);
   const firstAttrTokenType = firstAttrToken === null || firstAttrToken === void 0 ? void 0 : firstAttrToken.type;
-  const firstAttrTokenValue = firstAttrToken === null || firstAttrToken === void 0 ? void 0 : firstAttrToken.value; // signal an error on any mark-type token except backslash
+  const firstAttrTokenValue = firstAttrToken === null || firstAttrToken === void 0 ? void 0 : firstAttrToken.value;
+  // signal an error on any mark-type token except backslash
   // e.g. '[="margin"]'
-
-  if (firstAttrTokenType === TOKEN_TYPE.MARK // backslash is allowed at start of attribute
+  if (firstAttrTokenType === TOKEN_TYPE.MARK
+  // backslash is allowed at start of attribute
   // e.g. '[\\:data-service-slot]'
   && firstAttrTokenValue !== BACKSLASH) {
     // eslint-disable-next-line max-len
     throw new Error(`'[${context.attributeBuffer}]' is not a valid attribute due to '${firstAttrTokenValue}' at start of it`);
   }
-
   const lastAttrToken = getLast(attrTokens);
   const lastAttrTokenType = lastAttrToken === null || lastAttrToken === void 0 ? void 0 : lastAttrToken.type;
   const lastAttrTokenValue = lastAttrToken === null || lastAttrToken === void 0 ? void 0 : lastAttrToken.value;
-
   if (lastAttrTokenValue === EQUAL_SIGN) {
     // e.g. '[style=]'
     throw new Error(`'[${context.attributeBuffer}]' is not a valid attribute due to '${EQUAL_SIGN}'`);
   }
-
   const equalSignIndex = attrTokens.findIndex(token => {
     return token.type === TOKEN_TYPE.MARK && token.value === EQUAL_SIGN;
   });
   const prevToLastAttrTokenValue = (_getPrevToLast = getPrevToLast(attrTokens)) === null || _getPrevToLast === void 0 ? void 0 : _getPrevToLast.value;
-
   if (equalSignIndex === -1) {
     // if there is no '=' inside attribute,
     // it must be just attribute name which means the word-type token before closing bracket
@@ -5083,56 +3145,160 @@ const isAttributeClosing = context => {
     if (lastAttrTokenType === TOKEN_TYPE.WORD) {
       return true;
     }
-
-    return prevToLastAttrTokenValue === BACKSLASH // some weird attribute are valid too
+    return prevToLastAttrTokenValue === BACKSLASH
+    // some weird attribute are valid too
     // e.g. '[class\\"ads-article\\"]'
-    && (lastAttrTokenValue === DOUBLE_QUOTE // e.g. "[class\\'ads-article\\']"
+    && (lastAttrTokenValue === DOUBLE_QUOTE
+    // e.g. "[class\\'ads-article\\']"
     || lastAttrTokenValue === SINGLE_QUOTE);
-  } // get the value of token next to `=`
+  }
 
-
+  // get the value of token next to `=`
   const nextToEqualSignToken = getItemByIndex(attrTokens, equalSignIndex + 1);
-  const nextToEqualSignTokenValue = nextToEqualSignToken.value; // check whether the attribute value wrapper in quotes
+  const nextToEqualSignTokenValue = nextToEqualSignToken.value;
+  // check whether the attribute value wrapper in quotes
+  const isAttrValueQuote = nextToEqualSignTokenValue === SINGLE_QUOTE || nextToEqualSignTokenValue === DOUBLE_QUOTE;
 
-  const isAttrValueQuote = nextToEqualSignTokenValue === SINGLE_QUOTE || nextToEqualSignTokenValue === DOUBLE_QUOTE; // for no quotes after `=` the last token before `]` should be a word-type one
+  // for no quotes after `=` the last token before `]` should be a word-type one
   // e.g. 'div[style*=margin]'
   //      'div[style*=MARGIN i]'
-
   if (!isAttrValueQuote) {
     if (lastAttrTokenType === TOKEN_TYPE.WORD) {
       return true;
-    } // otherwise signal an error
+    }
+    // otherwise signal an error
     // e.g. 'table[style*=border: 0px"]'
-
-
     throw new Error(`'[${context.attributeBuffer}]' is not a valid attribute`);
-  } // otherwise if quotes for value are present
-  // the last token before `]` can still be word-type token
-  // e.g. 'div[style*="MARGIN" i]'
-
-
-  if (lastAttrTokenType === TOKEN_TYPE.WORD && (lastAttrTokenValue === null || lastAttrTokenValue === void 0 ? void 0 : lastAttrTokenValue.toLocaleLowerCase()) === ATTRIBUTE_CASE_INSENSITIVE_FLAG) {
-    return prevToLastAttrTokenValue === nextToEqualSignTokenValue;
-  } // eventually if there is quotes for attribute value and last token is not a word,
-  // the closing mark should be the same quote as opening one
-
-
-  return lastAttrTokenValue === nextToEqualSignTokenValue;
-};
-/**
- * Checks whether the `tokenValue` is a whitespace character.
- *
- * @param tokenValue Token value.
- *
- * @returns True if `tokenValue` is a whitespace character.
- */
-
-const isWhiteSpaceChar = tokenValue => {
-  if (!tokenValue) {
-    return false;
   }
 
-  return WHITE_SPACE_CHARACTERS.includes(tokenValue);
+  // otherwise if quotes for value are present
+  // the last token before `]` can still be word-type token
+  // e.g. 'div[style*="MARGIN" i]'
+  if (lastAttrTokenType === TOKEN_TYPE.WORD && (lastAttrTokenValue === null || lastAttrTokenValue === void 0 ? void 0 : lastAttrTokenValue.toLocaleLowerCase()) === ATTRIBUTE_CASE_INSENSITIVE_FLAG) {
+    return prevToLastAttrTokenValue === nextToEqualSignTokenValue;
+  }
+
+  // eventually if there is quotes for attribute value and last token is not a word,
+  // the closing mark should be the same quote as opening one
+  return lastAttrTokenValue === nextToEqualSignTokenValue;
+};
+
+/**
+ * Checks whether the character is a whitespace character.
+ *
+ * @param char Character to check.
+ *
+ * @returns True if the character is a whitespace character.
+ */
+const isWhiteSpaceChar = char => {
+  return char !== undefined && WHITE_SPACE_CHARACTERS.includes(char);
+};
+
+/**
+ * Returns string without suffix.
+ *
+ * @param str Input string.
+ * @param suffix Needed to remove.
+ *
+ * @returns String without suffix.
+ */
+const removeSuffix = (str, suffix) => {
+  const index = str.indexOf(suffix, str.length - suffix.length);
+  if (index >= 0) {
+    return str.substring(0, index);
+  }
+  return str;
+};
+
+/**
+ * Replaces all `pattern`s with `replacement` in `input` string.
+ * String.replaceAll() polyfill because it is not supported by old browsers, e.g. Chrome 55.
+ *
+ * @see {@link https://caniuse.com/?search=String.replaceAll}
+ *
+ * @param input Input string to process.
+ * @param pattern Find in the input string.
+ * @param replacement Replace the pattern with.
+ *
+ * @returns Modified string.
+ */
+const replaceAll = (input, pattern, replacement) => {
+  if (!input) {
+    return input;
+  }
+  return input.split(pattern).join(replacement);
+};
+
+/**
+ * Converts string pattern to regular expression.
+ *
+ * @param str String to convert.
+ *
+ * @returns Regular expression converted from pattern `str`.
+ */
+const toRegExp = str => {
+  if (str.startsWith(SLASH) && str.endsWith(SLASH)) {
+    return new RegExp(str.slice(1, -1));
+  }
+  const escaped = str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(escaped);
+};
+
+/**
+ * Converts any simple type value to string type,
+ * e.g. `undefined` -> `'undefined'`.
+ *
+ * @param value Any type value.
+ *
+ * @returns String representation of `value`.
+ */
+const convertTypeIntoString = value => {
+  let output;
+  switch (value) {
+    case undefined:
+      output = 'undefined';
+      break;
+    case null:
+      output = 'null';
+      break;
+    default:
+      output = value.toString();
+  }
+  return output;
+};
+
+/**
+ * Converts instance of string value into other simple types,
+ * e.g. `'null'` -> `null`, `'true'` -> `true`.
+ *
+ * @param value String-type value.
+ *
+ * @returns Its own type representation of string-type `value`.
+ */
+const convertTypeFromString = value => {
+  const numValue = Number(value);
+  let output;
+  if (!Number.isNaN(numValue)) {
+    output = numValue;
+  } else {
+    switch (value) {
+      case 'undefined':
+        output = undefined;
+        break;
+      case 'null':
+        output = null;
+        break;
+      case 'true':
+        output = true;
+        break;
+      case 'false':
+        output = false;
+        break;
+      default:
+        output = value;
+    }
+  }
+  return output;
 };
 
 /**
@@ -5143,10 +3309,10 @@ const isWhiteSpaceChar = tokenValue => {
  *
  * @returns True if `str` is one of absolute extended pseudo-class names.
  */
-
 const isAbsolutePseudoClass = str => {
   return ABSOLUTE_PSEUDO_CLASSES.includes(str);
 };
+
 /**
  * Checks whether the passed `str` is a name of supported relative extended pseudo-class,
  * e.g. :has(), :not() etc.
@@ -5155,9 +3321,170 @@ const isAbsolutePseudoClass = str => {
  *
  * @returns True if `str` is one of relative extended pseudo-class names.
  */
-
 const isRelativePseudoClass = str => {
   return RELATIVE_PSEUDO_CLASSES.includes(str);
+};
+
+/**
+ * Checks whether the passed `str` is a name of standalone extended pseudo-class,
+ * i.e. a no-argument pseudo-class that tests the element itself (e.g. :empty-trimmed).
+ *
+ * @param str Token value to check.
+ *
+ * @returns True if `str` is one of standalone pseudo-class names.
+ */
+const isStandalonePseudoClass = str => {
+  return STANDALONE_PSEUDO_CLASSES.includes(str);
+};
+
+/**
+ * Regexp literal action argument, e.g. `/^data-/i`.
+ * The second capture group contains the regexp flags.
+ */
+const REGEXP_ACTION_ARG = /^\/(.+)\/([imu]*)$/;
+
+/**
+ * Plain action argument: no whitespace, parentheses, quotes or commas.
+ */
+const PLAIN_ACTION_ARG = /^[^\s()'",]+$/;
+
+/**
+ * Checks whether the string is an action pseudo-class marker.
+ *
+ * @param marker Marker to check.
+ *
+ * @returns True if the string is an action pseudo-class marker.
+ */
+const isActionPseudoMarker = marker => {
+  return ACTION_PSEUDO_MARKERS.includes(marker);
+};
+
+/**
+ * Checks whether the string is an action pseudo-class marker stored in styles.
+ *
+ * @param marker Marker to check.
+ *
+ * @returns True if the string is an action style marker.
+ */
+const isActionStyleMarker = marker => {
+  return ACTION_STYLE_MARKERS.includes(marker);
+};
+
+/**
+ * Throws an error for invalid action pseudo-class usage.
+ *
+ * @param marker Action pseudo-class marker.
+ * @param messageKey Key of the error message.
+ * @param selector Selector which caused the error.
+ *
+ * @throws An error with the message for the action pseudo-class.
+ */
+const throwActionError = (marker, messageKey, selector) => {
+  throw new Error(`${ACTION_ERROR_PREFIXES[marker][messageKey]}: '${selector}'`);
+};
+
+/**
+ * Maximum number of cached action argument matchers.
+ * The cache is bounded because the `beforeStyleApplied` callback
+ * can supply new arguments on every pass.
+ */
+const MAX_ACTION_ARG_MATCHERS_COUNT = 100;
+
+/**
+ * Cache of compiled action argument matchers.
+ * Entries are evicted in least-recently-used order when the cache is full.
+ */
+const actionArgMatchers = new Map();
+
+/**
+ * Checks whether a regexp literal argument compiles.
+ *
+ * @param arg Regexp literal argument.
+ *
+ * @returns True if the regexp is valid.
+ */
+const isValidRegexpArg = arg => {
+  const match = arg.match(REGEXP_ACTION_ARG);
+  if (!match) {
+    return false;
+  }
+  try {
+    new RegExp(match[1], match[2]);
+    return true;
+  } catch (e) {
+    return false;
+  }
+};
+
+/**
+ * Normalizes an action argument: strips quotes, validates plain args
+ * and compiles regexp literals.
+ *
+ * @param rawArg Raw action argument.
+ *
+ * @returns Normalized argument or an empty string if the argument is invalid.
+ */
+const normalizeActionArg = rawArg => {
+  const arg = rawArg.trim();
+  if (!arg) {
+    return '';
+  }
+  if (arg.startsWith(SLASH)) {
+    return isValidRegexpArg(arg) ? arg : '';
+  }
+  if (arg.length > 1 && (arg.startsWith(SINGLE_QUOTE) && arg.endsWith(SINGLE_QUOTE) || arg.startsWith(DOUBLE_QUOTE) && arg.endsWith(DOUBLE_QUOTE))) {
+    const unquoted = arg.slice(1, -1);
+    return PLAIN_ACTION_ARG.test(unquoted) ? unquoted : '';
+  }
+  return PLAIN_ACTION_ARG.test(arg) ? arg : '';
+};
+
+/**
+ * Creates a matcher for an action argument.
+ *
+ * Plain arguments match exactly; regexp literal arguments match as regexps.
+ * Invalid regexp arguments produce a matcher which never matches.
+ *
+ * @param arg Normalized action argument.
+ *
+ * @returns Matcher function for attribute or class names.
+ */
+const createActionArgMatcher = arg => {
+  const cached = actionArgMatchers.get(arg);
+  if (cached) {
+    // refresh the entry to keep the cache least-recently-used
+    actionArgMatchers.delete(arg);
+    actionArgMatchers.set(arg, cached);
+    return cached;
+  }
+  let matcher;
+  const match = arg.match(REGEXP_ACTION_ARG);
+  if (match) {
+    try {
+      const regexp = new RegExp(match[1], match[2]);
+      matcher = value => {
+        return regexp.test(value);
+      };
+    } catch (e) {
+      matcher = () => {
+        return false;
+      };
+    }
+  } else {
+    matcher = value => {
+      return value === arg;
+    };
+  }
+
+  // evict the least recently used entry if the cache is full
+  if (actionArgMatchers.size >= MAX_ACTION_ARG_MATCHERS_COUNT) {
+    const oldestArg = actionArgMatchers.keys().next().value;
+    if (oldestArg !== undefined) {
+      actionArgMatchers.delete(oldestArg);
+    }
+  }
+  actionArgMatchers.set(arg, matcher);
+  return matcher;
 };
 
 /**
@@ -5168,15 +3495,14 @@ const isRelativePseudoClass = str => {
  *
  * @returns Buffer node or null.
  */
-
 const getBufferNode = context => {
   if (context.pathToBufferNode.length === 0) {
     return null;
-  } // buffer node is always the last in the pathToBufferNode stack
-
-
+  }
+  // buffer node is always the last in the pathToBufferNode stack
   return getLast(context.pathToBufferNode) || null;
 };
+
 /**
  * Returns the parent node to the 'buffer node' — which is the one being collected —
  * or null if there is no such one.
@@ -5185,18 +3511,17 @@ const getBufferNode = context => {
  *
  * @returns Parent node of buffer node or null.
  */
-
 const getBufferNodeParent = context => {
   // at least two nodes should exist — the buffer node and its parent
   // otherwise return null
   if (context.pathToBufferNode.length < 2) {
     return null;
-  } // since the buffer node is always the last in the pathToBufferNode stack
+  }
+  // since the buffer node is always the last in the pathToBufferNode stack
   // its parent is previous to it in the stack
-
-
   return getPrevToLast(context.pathToBufferNode) || null;
 };
+
 /**
  * Returns last RegularSelector ast node.
  * Needed for parsing of the complex selector with extended pseudo-class inside it.
@@ -5209,22 +3534,19 @@ const getBufferNodeParent = context => {
  * - type of bufferNode is unsupported;
  * - no RegularSelector in bufferNode.
  */
-
 const getContextLastRegularSelectorNode = context => {
   const bufferNode = getBufferNode(context);
-
   if (!bufferNode) {
     throw new Error('No bufferNode found');
   }
-
   if (!isSelectorNode(bufferNode)) {
     throw new Error('Unsupported bufferNode type');
   }
-
   const lastRegularSelectorNode = getLastRegularChild(bufferNode.children);
   context.pathToBufferNode.push(lastRegularSelectorNode);
   return lastRegularSelectorNode;
 };
+
 /**
  * Updates needed buffer node value while tokens iterating.
  * For RegularSelector also collects token values to context.attributeBuffer
@@ -5237,19 +3559,15 @@ const getContextLastRegularSelectorNode = context => {
  * - no bufferNode;
  * - bufferNode.type is not RegularSelector or AbsolutePseudoClass.
  */
-
 const updateBufferNode = (context, tokenValue) => {
   const bufferNode = getBufferNode(context);
-
   if (bufferNode === null) {
     throw new Error('No bufferNode to update');
   }
-
   if (isAbsolutePseudoClassNode(bufferNode)) {
     bufferNode.value += tokenValue;
   } else if (isRegularSelectorNode(bufferNode)) {
     bufferNode.value += tokenValue;
-
     if (context.isAttributeBracketsOpen) {
       context.attributeBuffer += tokenValue;
     }
@@ -5258,17 +3576,18 @@ const updateBufferNode = (context, tokenValue) => {
     throw new Error(`${bufferNode.type} node cannot be updated. Only RegularSelector and AbsolutePseudoClass are supported`);
   }
 };
+
 /**
  * Adds SelectorList node to context.ast at the start of ast collecting.
  *
  * @param context Selector parser context.
  */
-
 const addSelectorListNode = context => {
   const selectorListNode = new AnySelectorNode(NODE.SELECTOR_LIST);
   context.ast = selectorListNode;
   context.pathToBufferNode.push(selectorListNode);
 };
+
 /**
  * Adds new node to buffer node children.
  * New added node will be considered as buffer node after it.
@@ -5279,17 +3598,13 @@ const addSelectorListNode = context => {
  *
  * @throws An error if no bufferNode.
  */
-
 const addAstNodeByType = function (context, type) {
   let tokenValue = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
   const bufferNode = getBufferNode(context);
-
   if (bufferNode === null) {
     throw new Error('No buffer node');
   }
-
   let node;
-
   if (type === NODE.REGULAR_SELECTOR) {
     node = new RegularSelectorNode(tokenValue);
   } else if (type === NODE.ABSOLUTE_PSEUDO_CLASS) {
@@ -5300,36 +3615,36 @@ const addAstNodeByType = function (context, type) {
     // SelectorList || Selector || ExtendedSelector
     node = new AnySelectorNode(type);
   }
-
   bufferNode.addChild(node);
   context.pathToBufferNode.push(node);
 };
+
 /**
  * The very beginning of ast collecting.
  *
  * @param context Selector parser context.
  * @param tokenValue Value of regular selector.
  */
-
 const initAst = (context, tokenValue) => {
   addSelectorListNode(context);
-  addAstNodeByType(context, NODE.SELECTOR); // RegularSelector node is always the first child of Selector node
-
+  addAstNodeByType(context, NODE.SELECTOR);
+  // RegularSelector node is always the first child of Selector node
   addAstNodeByType(context, NODE.REGULAR_SELECTOR, tokenValue);
 };
+
 /**
  * Inits selector list subtree for relative extended pseudo-classes, e.g. :has(), :not().
  *
  * @param context Selector parser context.
  * @param tokenValue Optional, defaults to `''`, value of inner regular selector.
  */
-
 const initRelativeSubtree = function (context) {
   let tokenValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
   addAstNodeByType(context, NODE.SELECTOR_LIST);
   addAstNodeByType(context, NODE.SELECTOR);
   addAstNodeByType(context, NODE.REGULAR_SELECTOR, tokenValue);
 };
+
 /**
  * Goes to closest parent specified by type.
  * Actually updates path to buffer node for proper ast collecting of selectors while parsing.
@@ -5337,17 +3652,16 @@ const initRelativeSubtree = function (context) {
  * @param context Selector parser context.
  * @param parentType Type of needed parent node in ast.
  */
-
 const upToClosest = (context, parentType) => {
   for (let i = context.pathToBufferNode.length - 1; i >= 0; i -= 1) {
     var _context$pathToBuffer;
-
     if (((_context$pathToBuffer = context.pathToBufferNode[i]) === null || _context$pathToBuffer === void 0 ? void 0 : _context$pathToBuffer.type) === parentType) {
       context.pathToBufferNode = context.pathToBufferNode.slice(0, i + 1);
       break;
     }
   }
 };
+
 /**
  * Returns needed buffer node updated due to complex selector parsing.
  *
@@ -5356,7 +3670,6 @@ const upToClosest = (context, parentType) => {
  * @returns Ast node for following selector parsing.
  * @throws An error if there is no upper SelectorNode is ast.
  */
-
 const getUpdatedBufferNode = context => {
   // it may happen during the parsing of selector list
   // which is an argument of relative pseudo-class
@@ -5365,25 +3678,21 @@ const getUpdatedBufferNode = context => {
   // so if after the comma the buffer node type is SelectorList and parent type is RelativePseudoClass
   // we should simply return the current buffer node
   const bufferNode = getBufferNode(context);
-
   if (bufferNode && isSelectorListNode(bufferNode) && isRelativePseudoClassNode(getBufferNodeParent(context))) {
     return bufferNode;
   }
-
   upToClosest(context, NODE.SELECTOR);
   const selectorNode = getBufferNode(context);
-
   if (!selectorNode) {
     throw new Error('No SelectorNode, impossible to continue selector parsing by ExtendedCss');
   }
-
   const lastSelectorNodeChild = getLast(selectorNode.children);
-  const hasExtended = lastSelectorNodeChild && isExtendedSelectorNode(lastSelectorNodeChild) // parser position might be inside standard pseudo-class brackets which has space
+  const hasExtended = lastSelectorNodeChild && isExtendedSelectorNode(lastSelectorNodeChild)
+  // parser position might be inside standard pseudo-class brackets which has space
   // e.g. 'div:contains(/а/):nth-child(100n + 2)'
   && context.standardPseudoBracketsStack.length === 0;
   const supposedPseudoClassNode = hasExtended && getFirst(lastSelectorNodeChild.children);
   let newNeededBufferNode = selectorNode;
-
   if (supposedPseudoClassNode) {
     // name of pseudo-class for last extended-node child for Selector node
     const lastExtendedPseudoName = hasExtended && supposedPseudoClassNode.name;
@@ -5391,7 +3700,6 @@ const getUpdatedBufferNode = context => {
     const isLastExtendedNameAbsolute = lastExtendedPseudoName && isAbsolutePseudoClass(lastExtendedPseudoName);
     const hasRelativeExtended = isLastExtendedNameRelative && context.extendedPseudoBracketsStack.length > 0 && context.extendedPseudoBracketsStack.length === context.extendedPseudoNamesStack.length;
     const hasAbsoluteExtended = isLastExtendedNameAbsolute && lastExtendedPseudoName === getLast(context.extendedPseudoNamesStack);
-
     if (hasRelativeExtended) {
       // return relative selector node to update later
       context.pathToBufferNode.push(lastSelectorNodeChild);
@@ -5407,17 +3715,17 @@ const getUpdatedBufferNode = context => {
   } else {
     // otherwise return last regular selector node to update later
     newNeededBufferNode = getContextLastRegularSelectorNode(context);
-  } // update the path to buffer node properly
-
-
+  }
+  // update the path to buffer node properly
   context.pathToBufferNode.push(newNeededBufferNode);
   return newNeededBufferNode;
 };
+
 /**
  * Checks values of few next tokens on colon token `:` and:
  *  - updates buffer node for following standard pseudo-class;
  *  - adds extended selector ast node for following extended pseudo-class;
- *  - validates some cases of `:remove()` and `:has()` usage.
+ *  - validates some cases of action pseudo-classes and `:has()` usage.
  *
  * @param context Selector parser context.
  * @param selector Selector.
@@ -5425,33 +3733,38 @@ const getUpdatedBufferNode = context => {
  * @param nextTokenValue Value of token next to current one.
  * @param nextToNextTokenValue Value of token next to next to current one.
  *
- * @throws An error on :remove() pseudo-class in selector
+ * @throws An error on action pseudo-class in selector
  * or :has() inside regular pseudo limitation.
  */
-
 const handleNextTokenOnColon = (context, selector, tokenValue, nextTokenValue, nextToNextTokenValue) => {
+  if (context.quoteCharacter) {
+    // the colon is inside a quoted value and is not a pseudo-class start,
+    // e.g. ':upward([data-x=":remove-attr(title)"])'
+    updateBufferNode(context, tokenValue);
+    return;
+  }
   if (!nextTokenValue) {
     throw new Error(`Invalid colon ':' at the end of selector: '${selector}'`);
   }
-
   if (!isSupportedPseudoClass(nextTokenValue.toLowerCase())) {
-    if (nextTokenValue.toLowerCase() === REMOVE_PSEUDO_MARKER) {
-      // :remove() pseudo-class should be handled before
-      // as it is not about element selecting but actions with elements
+    const actionMarker = nextTokenValue.toLowerCase();
+    if (isActionPseudoMarker(actionMarker)) {
+      // Action pseudo-classes should be handled before
+      // as they are not about element selecting but actions with elements
       // e.g. 'body > div:empty:remove()'
-      throw new Error(`${REMOVE_ERROR_PREFIX.INVALID_REMOVE}: '${selector}'`);
-    } // if following token is not an extended pseudo
+      throwActionError(actionMarker, 'INVALID_ACTION', selector);
+    }
+    // if following token is not an extended pseudo
     // the colon should be collected to value of RegularSelector
     // e.g. '.entry_text:nth-child(2)'
-
-
-    updateBufferNode(context, tokenValue); // check the token after the pseudo and do balance parentheses later
+    updateBufferNode(context, tokenValue);
+    // check the token after the pseudo and do balance parentheses later
     // only if it is functional pseudo-class (standard with brackets, e.g. ':lang()').
     // no brackets balance needed for such case,
     // parser position is on first colon after the 'div':
     // e.g. 'div:last-child:has(button.privacy-policy__btn)'
-
-    if (nextToNextTokenValue && nextToNextTokenValue === BRACKET.PARENTHESES.LEFT // no brackets balance needed for parentheses inside attribute value
+    if (nextToNextTokenValue && nextToNextTokenValue === BRACKET.PARENTHESES.LEFT
+    // no brackets balance needed for parentheses inside attribute value
     // e.g. 'a[href="javascript:void(0)"]'   <-- parser position is on colon `:`
     // before `void`           ↑
     && !context.isAttributeBracketsOpen) {
@@ -5466,16 +3779,17 @@ const handleNextTokenOnColon = (context, selector, tokenValue, nextTokenValue, n
       throw new Error(`Usage of :${nextTokenValue}() pseudo-class is not allowed inside regular pseudo: '${getLast(context.standardPseudoNamesStack)}'`);
     } else {
       // stop RegularSelector value collecting
-      upToClosest(context, NODE.SELECTOR); // add ExtendedSelector to Selector children
-
+      upToClosest(context, NODE.SELECTOR);
+      // add ExtendedSelector to Selector children
       addAstNodeByType(context, NODE.EXTENDED_SELECTOR);
     }
   }
 };
 
+// limit applying of wildcard :is() and :not() pseudo-class only to html children
 // e.g. ':is(.page, .main) > .banner' or '*:not(span):not(p)'
-
 const IS_OR_NOT_PSEUDO_SELECTING_ROOT = `html ${ASTERISK}`;
+
 /**
  * Checks if there are any ExtendedSelector node in selector list.
  *
@@ -5483,7 +3797,6 @@ const IS_OR_NOT_PSEUDO_SELECTING_ROOT = `html ${ASTERISK}`;
  *
  * @returns True if `selectorList` has any inner ExtendedSelector node.
  */
-
 const hasExtendedSelector = selectorList => {
   return selectorList.children.some(selectorNode => {
     return selectorNode.children.some(selectorNodeChild => {
@@ -5491,6 +3804,7 @@ const hasExtendedSelector = selectorList => {
     });
   });
 };
+
 /**
  * Converts selector list of RegularSelector nodes to string.
  *
@@ -5498,8 +3812,6 @@ const hasExtendedSelector = selectorList => {
  *
  * @returns String representation for selector list of regular selectors.
  */
-
-
 const selectorListOfRegularsToString = selectorList => {
   // if there is no ExtendedSelector in relative SelectorList
   // it means that each Selector node has single child — RegularSelector node
@@ -5510,6 +3822,7 @@ const selectorListOfRegularsToString = selectorList => {
   });
   return standardCssSelectors.join(`${COMMA}${SPACE}`);
 };
+
 /**
  * Updates children of `node` replacing them with `newChildren`.
  * Important: modifies input `node` which is passed by reference.
@@ -5519,12 +3832,11 @@ const selectorListOfRegularsToString = selectorList => {
  *
  * @returns Updated ast node.
  */
-
-
 const updateNodeChildren = (node, newChildren) => {
   node.children = newChildren;
   return node;
 };
+
 /**
  * Recursively checks whether the ExtendedSelector node should be optimized.
  * It has to be recursive because RelativePseudoClass has inner SelectorList node.
@@ -5533,53 +3845,51 @@ const updateNodeChildren = (node, newChildren) => {
  *
  * @returns True is ExtendedSelector should be optimized.
  */
-
-
 const shouldOptimizeExtendedSelector = currExtendedSelectorNode => {
   if (currExtendedSelectorNode === null) {
     return false;
   }
-
   const extendedPseudoClassNode = getPseudoClassNode(currExtendedSelectorNode);
   const pseudoName = getNodeName(extendedPseudoClassNode);
-
   if (isAbsolutePseudoClass(pseudoName)) {
     return false;
   }
-
+  // Standalone pseudo-classes (e.g. :empty-trimmed) do not have selector-list args.
+  // They cannot be optimized and should remain as standalone ExtendedSelector nodes.
+  if (isStandalonePseudoClass(pseudoName)) {
+    return false;
+  }
   const relativeSelectorList = getRelativeSelectorListNode(extendedPseudoClassNode);
-  const innerSelectorNodes = relativeSelectorList.children; // simple checking for standard selectors in arg of :not() or :is() pseudo-class
+  const innerSelectorNodes = relativeSelectorList.children;
+  // simple checking for standard selectors in arg of :not() or :is() pseudo-class
   // e.g. 'div > *:is(div, a, span)'
-
   if (isOptimizationPseudoClass(pseudoName)) {
     const areAllSelectorNodeChildrenRegular = innerSelectorNodes.every(selectorNode => {
       try {
-        const selectorOnlyChild = getNodeOnlyChild(selectorNode, 'Selector node should have RegularSelector'); // it means that the only child is RegularSelector and it can be optimized
-
+        const selectorOnlyChild = getNodeOnlyChild(selectorNode, 'Selector node should have RegularSelector');
+        // it means that the only child is RegularSelector and it can be optimized
         return isRegularSelectorNode(selectorOnlyChild);
       } catch (e) {
         return false;
       }
     });
-
     if (areAllSelectorNodeChildrenRegular) {
       return true;
     }
-  } // for other extended pseudo-classes than :not() and :is()
-
-
+  }
+  // for other extended pseudo-classes than :not() and :is()
   return innerSelectorNodes.some(selectorNode => {
     return selectorNode.children.some(selectorNodeChild => {
       if (!isExtendedSelectorNode(selectorNodeChild)) {
         return false;
-      } // check inner ExtendedSelector recursively
+      }
+      // check inner ExtendedSelector recursively
       // e.g. 'div:has(*:not(.header))'
-
-
       return shouldOptimizeExtendedSelector(selectorNodeChild);
     });
   });
 };
+
 /**
  * Returns optimized ExtendedSelector node if it can be optimized
  * or null if ExtendedSelector is fully optimized while function execution
@@ -5590,33 +3900,30 @@ const shouldOptimizeExtendedSelector = currExtendedSelectorNode => {
  *
  * @returns Ast node or null.
  */
-
-
 const getOptimizedExtendedSelector = (currExtendedSelectorNode, prevRegularSelectorNode) => {
   if (!currExtendedSelectorNode) {
     return null;
   }
-
   const extendedPseudoClassNode = getPseudoClassNode(currExtendedSelectorNode);
   const relativeSelectorList = getRelativeSelectorListNode(extendedPseudoClassNode);
   const hasInnerExtendedSelector = hasExtendedSelector(relativeSelectorList);
-
   if (!hasInnerExtendedSelector) {
     // if there is no extended selectors for :not() or :is()
     // e.g. 'div:not(.content, .main)'
     const relativeSelectorListStr = selectorListOfRegularsToString(relativeSelectorList);
-    const pseudoName = getNodeName(extendedPseudoClassNode); // eslint-disable-next-line max-len
-
+    const pseudoName = getNodeName(extendedPseudoClassNode);
+    // eslint-disable-next-line max-len
     const optimizedExtendedStr = `${COLON}${pseudoName}${BRACKET.PARENTHESES.LEFT}${relativeSelectorListStr}${BRACKET.PARENTHESES.RIGHT}`;
     prevRegularSelectorNode.value = `${getNodeValue(prevRegularSelectorNode)}${optimizedExtendedStr}`;
     return null;
-  } // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  }
 
-
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
   const optimizedRelativeSelectorList = optimizeSelectorListNode(relativeSelectorList);
   const optimizedExtendedPseudoClassNode = updateNodeChildren(extendedPseudoClassNode, [optimizedRelativeSelectorList]);
   return updateNodeChildren(currExtendedSelectorNode, [optimizedExtendedPseudoClassNode]);
 };
+
 /**
  * Combines values of `previous` and `current` RegularSelector nodes.
  * It may happen during the optimization when ExtendedSelector between RegularSelector node was optimized.
@@ -5624,11 +3931,10 @@ const getOptimizedExtendedSelector = (currExtendedSelectorNode, prevRegularSelec
  * @param current Current RegularSelector node.
  * @param previous Previous RegularSelector node.
  */
-
-
 const optimizeCurrentRegularSelector = (current, previous) => {
   previous.value = `${getNodeValue(previous)}${SPACE}${getNodeValue(current)}`;
 };
+
 /**
  * Optimizes ast Selector node.
  *
@@ -5637,56 +3943,51 @@ const optimizeCurrentRegularSelector = (current, previous) => {
  * @returns Optimized ast node.
  * @throws An error while collecting optimized nodes.
  */
-
-
 const optimizeSelectorNode = selectorNode => {
   // non-optimized list of SelectorNode children
-  const rawSelectorNodeChildren = selectorNode.children; // for collecting optimized children list
-
+  const rawSelectorNodeChildren = selectorNode.children;
+  // for collecting optimized children list
   const optimizedChildrenList = [];
-  let currentIndex = 0; // iterate through all children in non-optimized ast Selector node
-
+  let currentIndex = 0;
+  // iterate through all children in non-optimized ast Selector node
   while (currentIndex < rawSelectorNodeChildren.length) {
-    const currentChild = getItemByIndex(rawSelectorNodeChildren, currentIndex, 'currentChild should be specified'); // no need to optimize the very first child which is always RegularSelector node
-
+    const currentChild = getItemByIndex(rawSelectorNodeChildren, currentIndex, 'currentChild should be specified');
+    // no need to optimize the very first child which is always RegularSelector node
     if (currentIndex === 0) {
       optimizedChildrenList.push(currentChild);
     } else {
       const prevRegularChild = getLastRegularChild(optimizedChildrenList);
-
       if (isExtendedSelectorNode(currentChild)) {
         // start checking with point is null
-        let optimizedExtendedSelector = null; // check whether the optimization is needed
-
-        let isOptimizationNeeded = shouldOptimizeExtendedSelector(currentChild); // update optimizedExtendedSelector so it can be optimized recursively
+        let optimizedExtendedSelector = null;
+        // check whether the optimization is needed
+        let isOptimizationNeeded = shouldOptimizeExtendedSelector(currentChild);
+        // update optimizedExtendedSelector so it can be optimized recursively
         // i.e. `getOptimizedExtendedSelector(optimizedExtendedSelector)` below
-
         optimizedExtendedSelector = currentChild;
-
         while (isOptimizationNeeded) {
           // recursively optimize ExtendedSelector until no optimization needed
           // e.g. div > *:is(.banner:not(.block))
           optimizedExtendedSelector = getOptimizedExtendedSelector(optimizedExtendedSelector, prevRegularChild);
           isOptimizationNeeded = shouldOptimizeExtendedSelector(optimizedExtendedSelector);
-        } // if it was simple :not() of :is() with standard selector arg
+        }
+        // if it was simple :not() of :is() with standard selector arg
         // e.g. 'div:not([class][id])'
         // or   '.main > *:is([data-loaded], .banner)'
         // after the optimization the ExtendedSelector node become part of RegularSelector
         // so nothing to save eventually
         // otherwise the optimized ExtendedSelector should be saved
         // e.g. 'div:has(:not([class]))'
-
-
         if (optimizedExtendedSelector !== null) {
-          optimizedChildrenList.push(optimizedExtendedSelector); // if optimization is not needed
-
+          optimizedChildrenList.push(optimizedExtendedSelector);
+          // if optimization is not needed
           const optimizedPseudoClass = getPseudoClassNode(optimizedExtendedSelector);
-          const optimizedPseudoName = getNodeName(optimizedPseudoClass); // parent element checking is used to apply :is() and :not() pseudo-classes as extended.
+          const optimizedPseudoName = getNodeName(optimizedPseudoClass);
+          // parent element checking is used to apply :is() and :not() pseudo-classes as extended.
           // as there is no parentNode for root element (html)
           // so element selection should be limited to it's children
           // e.g. '*:is(:has(.page))' -> 'html *:is(has(.page))'
           // or   '*:not(:has(span))' -> 'html *:not(:has(span))'
-
           if (getNodeValue(prevRegularChild) === ASTERISK && isOptimizationPseudoClass(optimizedPseudoName)) {
             prevRegularChild.value = IS_OR_NOT_PSEUDO_SELECTING_ROOT;
           }
@@ -5710,18 +4011,16 @@ const optimizeSelectorNode = selectorNode => {
         // ]
         // here we check **children of selectorNode** after previous optimization if it was
         const lastOptimizedChild = getLast(optimizedChildrenList) || null;
-
         if (isRegularSelectorNode(lastOptimizedChild)) {
           optimizeCurrentRegularSelector(currentChild, prevRegularChild);
         }
       }
     }
-
     currentIndex += 1;
   }
-
   return updateNodeChildren(selectorNode, optimizedChildrenList);
 };
+
 /**
  * Optimizes ast SelectorList node.
  *
@@ -5729,11 +4028,10 @@ const optimizeSelectorNode = selectorNode => {
  *
  * @returns Optimized ast node.
  */
-
-
 const optimizeSelectorListNode = selectorListNode => {
   return updateNodeChildren(selectorListNode, selectorListNode.children.map(s => optimizeSelectorNode(s)));
 };
+
 /**
  * Optimizes ast:
  * If arg of :not() and :is() pseudo-classes does not contain extended selectors,
@@ -5745,17 +4043,454 @@ const optimizeSelectorListNode = selectorListNode => {
  *
  * @returns Optimized ast.
  */
-
-
 const optimizeAst = ast => {
   // ast is basically the selector list of selectors
   return optimizeSelectorListNode(ast);
 };
 
-// https://github.com/AdguardTeam/ExtendedCss/issues/115
+/**
+ * State of the selector scanner.
+ */
 
+/**
+ * Handlers for structural marks found by the selector scanner.
+ */
+
+/**
+ * Creates initial state of the selector scanner.
+ *
+ * @returns Initial scanner state.
+ */
+const createSelectorScannerState = () => {
+  return {
+    pseudoStack: [],
+    quote: undefined,
+    inRegexp: false,
+    inRegexpCharClass: false,
+    prevChar: undefined,
+    prevNonWhitespaceChar: undefined,
+    pendingPseudo: undefined
+  };
+};
+
+/**
+ * Saves a processed character as the previous one.
+ *
+ * @param state Scanner state.
+ * @param char Processed character.
+ */
+const setPrevChar = (state, char) => {
+  state.prevChar = char;
+  if (char && !isWhiteSpaceChar(char)) {
+    state.prevNonWhitespaceChar = char;
+  }
+};
+
+/**
+ * Checks whether the scanner is inside an `:xpath()` argument.
+ *
+ * @param state Scanner state.
+ *
+ * @returns True if the scanner is inside an `:xpath()` argument.
+ */
+const isInsideXPathArg = state => {
+  return state.pseudoStack.includes(XPATH_PSEUDO_CLASS_MARKER);
+};
+
+/**
+ * Checks whether the scanner is inside a `:contains()`-like argument.
+ *
+ * @param state Scanner state.
+ *
+ * @returns True if the scanner is inside a `:contains()`-like argument.
+ */
+const isInsideContainsArg$1 = state => {
+  return state.pseudoStack.some(name => CONTAINS_PSEUDO_NAMES.includes(name));
+};
+
+/**
+ * Checks whether a quoted string can start at the current scanner position.
+ *
+ * A quoted string can start only where a string is allowed:
+ * - at the beginning of a pseudo-class argument, e.g. `:remove-attr("title")`;
+ * - after `=` or `:`, e.g. `[data-x="1"]` or `:matches-css(content: "a)b")`;
+ * - after `=` or `:` (possibly followed by whitespace),
+ *   e.g. `[data-x = "1"]` or `:upward(div[title = ":remove-attr(x)"])`.
+ *
+ * Plain text arguments of `:contains()`-like pseudo-classes
+ * (e.g. `:contains(the '90s)`) cannot contain quoted strings.
+ *
+ * @param prevChar Character preceding a quote.
+ * @param prevNonWhitespaceChar Last non-whitespace character preceding a quote.
+ * @param inContainsArg True if scanning is inside a `:contains()`-like argument.
+ *
+ * @returns True if a quoted string can start at the current position.
+ */
+const canOpenQuote = function (prevChar, prevNonWhitespaceChar) {
+  let inContainsArg = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  if (inContainsArg) {
+    return false;
+  }
+  if (prevChar === BRACKET.PARENTHESES.LEFT || prevChar === EQUAL_SIGN || prevChar === COLON) {
+    return true;
+  }
+  return isWhiteSpaceChar(prevChar) && (prevNonWhitespaceChar === EQUAL_SIGN || prevNonWhitespaceChar === COLON);
+};
+
+/**
+ * Checks whether a regexp literal can start in the current scanner state.
+ *
+ * A regexp can start only inside an argument of a pseudo-class which accepts it:
+ * at the argument beginning for `:contains()`-like pseudo-classes,
+ * after certain marks for other pseudo-classes,
+ * and never inside `:xpath()`.
+ *
+ * @param state Scanner state.
+ *
+ * @returns True if a regexp literal can start.
+ */
+const canOpenRegexp = state => {
+  const pseudoName = state.pseudoStack[state.pseudoStack.length - 1];
+  if (!pseudoName) {
+    return false;
+  }
+  if (pseudoName === XPATH_PSEUDO_CLASS_MARKER) {
+    return false;
+  }
+  if (CONTAINS_PSEUDO_NAMES.includes(pseudoName)) {
+    return state.prevChar === BRACKET.PARENTHESES.LEFT;
+  }
+  return POSSIBLE_MARKS_BEFORE_REGEXP.COMMON.includes(state.prevChar) || isWhiteSpaceChar(state.prevChar);
+};
+
+/**
+ * Reads a pseudo-class name after a colon.
+ *
+ * @param input Scanned string.
+ * @param colonIndex Index of the colon.
+ *
+ * @returns Pseudo-class name or an empty string.
+ */
+const readPseudoClassName = (input, colonIndex) => {
+  let name = '';
+  for (let i = colonIndex + 1; i < input.length; i += 1) {
+    const char = input[i];
+    if (/[a-zA-Z0-9-]/.test(char)) {
+      name += char;
+    } else {
+      break;
+    }
+  }
+  return name;
+};
+
+/**
+ * Processes the character at `index` and updates the scanner state.
+ *
+ * Escaped characters are consumed as a whole (together with the next character),
+ * so the returned index can be greater than `index`.
+ * Regexp literals and quoted strings are tracked character by character.
+ *
+ * @param input Scanned string.
+ * @param index Index of the character to process.
+ * @param state Scanner state.
+ *
+ * @returns Index of the last consumed character.
+ */
+const updateSelectorScannerState = (input, index, state) => {
+  const char = input[index];
+  if (state.inRegexp) {
+    if (char === BACKSLASH) {
+      setPrevChar(state, char);
+      return index + 1;
+    }
+    if (char === BRACKET.SQUARE.LEFT) {
+      state.inRegexpCharClass = true;
+    } else if (char === BRACKET.SQUARE.RIGHT) {
+      state.inRegexpCharClass = false;
+    } else if (char === SLASH && !state.inRegexpCharClass) {
+      state.inRegexp = false;
+    }
+    setPrevChar(state, char);
+    return index;
+  }
+  if (state.quote) {
+    if (char === BACKSLASH) {
+      setPrevChar(state, char);
+      return index + 1;
+    }
+    if (char === state.quote) {
+      state.quote = undefined;
+    }
+    setPrevChar(state, char);
+    return index;
+  }
+  if (char === BACKSLASH) {
+    setPrevChar(state, char);
+    return index + 1;
+  }
+  if (char === SINGLE_QUOTE || char === DOUBLE_QUOTE) {
+    // quoted strings can start only where a string is allowed;
+    // inside `:xpath()` arguments strings can start anywhere
+    if (isInsideXPathArg(state) || canOpenQuote(state.prevChar, state.prevNonWhitespaceChar, isInsideContainsArg$1(state))) {
+      state.quote = char;
+    }
+    setPrevChar(state, char);
+    return index;
+  }
+  if (char === SLASH && canOpenRegexp(state)) {
+    state.inRegexp = true;
+    setPrevChar(state, char);
+    return index;
+  }
+  if (char === BRACKET.PARENTHESES.LEFT) {
+    state.pseudoStack.push(state.pendingPseudo ?? '');
+    state.pendingPseudo = undefined;
+    setPrevChar(state, char);
+    return index;
+  }
+  if (char === BRACKET.PARENTHESES.RIGHT) {
+    state.pseudoStack.pop();
+    setPrevChar(state, char);
+    return index;
+  }
+  if (char === COLON) {
+    const name = readPseudoClassName(input, index);
+    if (name && input[index + 1 + name.length] === BRACKET.PARENTHESES.LEFT) {
+      state.pendingPseudo = name.toLowerCase();
+    }
+    setPrevChar(state, char);
+    return index;
+  }
+  setPrevChar(state, char);
+  return index;
+};
+
+/**
+ * Scans a selector-like string and calls handlers for its structural marks.
+ *
+ * @param input Scanned string.
+ * @param handlers Handlers for found marks.
+ */
+const scanSelector = (input, handlers) => {
+  const state = createSelectorScannerState();
+  for (let i = 0; i < input.length; i += 1) {
+    i = updateSelectorScannerState(input, i, state);
+    if (state.quote !== undefined || state.inRegexp) {
+      // the character is a part of a quoted string or regexp literal
+      continue;
+    }
+    if (input[i] === COLON && state.pseudoStack.length === 0 && handlers.onTopLevelColon) {
+      const nextIndex = handlers.onTopLevelColon(i);
+      if (typeof nextIndex === 'number') {
+        // the handler skipped a part of the input, e.g. an action argument
+        i = nextIndex;
+        state.pendingPseudo = undefined;
+        setPrevChar(state, input[i] ?? '');
+      }
+    } else if (input[i] === BRACKET.CURLY.LEFT && handlers.onStyleBlockStart) {
+      handlers.onStyleBlockStart(i);
+      if (handlers.stopAfterFirstStyleBlockStart) {
+        break;
+      }
+    }
+  }
+};
+
+/**
+ * Finds the index of the closing parenthesis of an action argument.
+ *
+ * @param input Scanned string.
+ * @param startIndex Index of the first argument character.
+ * @param pseudoName Action pseudo-class name.
+ *
+ * @returns Index of the closing parenthesis or -1 if it is not found.
+ */
+const findClosingParenthesis = (input, startIndex, pseudoName) => {
+  const state = createSelectorScannerState();
+  state.pseudoStack = [pseudoName];
+  state.prevChar = BRACKET.PARENTHESES.LEFT;
+  for (let i = startIndex; i < input.length; i += 1) {
+    i = updateSelectorScannerState(input, i, state);
+    if (state.pseudoStack.length === 0) {
+      return i;
+    }
+  }
+
+  // the argument is not closed, e.g. an unclosed regexp literal;
+  // `parseActionSelector()` rejects such arguments
+  return -1;
+};
+
+/**
+ * Finds the end of an action pseudo-class argument at the given colon.
+ *
+ * @param input Scanned string.
+ * @param colonIndex Index of the action pseudo-class colon.
+ *
+ * @returns Index of the closing parenthesis or undefined
+ * if there is no complete action pseudo-class at the colon.
+ */
+const findActionArgumentEnd = (input, colonIndex) => {
+  for (const marker of ACTION_PSEUDO_MARKERS) {
+    const markerText = `${marker}${BRACKET.PARENTHESES.LEFT}`;
+    const candidate = input.substring(colonIndex + 1, colonIndex + 1 + markerText.length);
+    if (candidate.toLowerCase() !== markerText) {
+      continue;
+    }
+    const argStartIndex = colonIndex + 1 + markerText.length;
+    const closingIndex = findClosingParenthesis(input, argStartIndex, marker);
+    return closingIndex === -1 ? undefined : closingIndex;
+  }
+  return undefined;
+};
+
+/**
+ * Regexp matching characters which can start a quoted string,
+ * a regexp literal or an escape sequence.
+ */
+const REGEXP_SPECIAL_CHARS = /['"\\/]/;
+
+/**
+ * Regexp matching an action pseudo-class marker followed by an opening bracket,
+ * e.g. `:remove(`, `:remove-attr(` or `:remove-class(`.
+ */
+const ACTION_MARKER_REGEXP = new RegExp(`:(?:${ACTION_PSEUDO_MARKERS.join('|')})\\(`, 'i');
+
+/**
+ * Checks whether a prefix cannot contain an open quoted string,
+ * regexp literal or action pseudo-class argument:
+ * without quotes, slashes and backslashes no string or regexp literal can start,
+ * and action pseudo-classes are detected by their markers case-insensitively.
+ *
+ * @param input Scanned string.
+ * @param endIndex Index before which the input should be checked.
+ *
+ * @returns True if the prefix contains no special characters.
+ */
+const isSimplePrefix = (input, endIndex) => {
+  const prefix = input.slice(0, endIndex);
+  return !REGEXP_SPECIAL_CHARS.test(prefix) && !ACTION_MARKER_REGEXP.test(prefix);
+};
+
+/**
+ * Finds indexes of `{` marks which may start a style block.
+ *
+ * Braces inside quoted strings, regexp literals and action pseudo-class
+ * arguments are skipped.
+ *
+ * @param input Scanned string.
+ *
+ * @returns Array of left curly bracket indexes.
+ */
+const findStyleBlockStarts = input => {
+  const indexes = [];
+  if (!input.includes(BRACKET.CURLY.LEFT)) {
+    return indexes;
+  }
+  if (isSimplePrefix(input, input.length)) {
+    let index = input.indexOf(BRACKET.CURLY.LEFT);
+    while (index !== -1) {
+      indexes.push(index);
+      index = input.indexOf(BRACKET.CURLY.LEFT, index + 1);
+    }
+    return indexes;
+  }
+  scanSelector(input, {
+    onTopLevelColon: index => {
+      return findActionArgumentEnd(input, index);
+    },
+    onStyleBlockStart: index => {
+      indexes.push(index);
+    }
+  });
+  return indexes;
+};
+
+/**
+ * Finds the index of the first `{` mark which may start a style block.
+ *
+ * Unlike `findStyleBlockStarts()`, the scan stops at the first `{` mark,
+ * so the call is linear for the scanned prefix.
+ *
+ * @param input Scanned string.
+ *
+ * @returns Index of the first left curly bracket or -1 if it is not found.
+ */
+const findStyleBlockStart = input => {
+  const braceIndex = input.indexOf(BRACKET.CURLY.LEFT);
+  // a `{` is required to start a style block
+  if (braceIndex === -1) {
+    return -1;
+  }
+  // if no quoted string, regexp literal or action argument can be open
+  // before the first `{`, it starts a style block;
+  // the check is limited by the first `{` to keep parsing linear
+  if (isSimplePrefix(input, braceIndex)) {
+    return braceIndex;
+  }
+  let foundIndex = -1;
+  scanSelector(input, {
+    onTopLevelColon: index => {
+      return findActionArgumentEnd(input, index);
+    },
+    onStyleBlockStart: index => {
+      foundIndex = index;
+    },
+    stopAfterFirstStyleBlockStart: true
+  });
+  return foundIndex;
+};
+
+// limit applying of :xpath() pseudo-class to 'any' element
+// https://github.com/AdguardTeam/ExtendedCss/issues/115
 const XPATH_PSEUDO_SELECTING_ROOT = 'body';
 const NO_WHITESPACE_ERROR_PREFIX = 'No white space is allowed before or after extended pseudo-class name in selector';
+
+/**
+ * Checks whether the parser is inside a `:contains()`-like argument.
+ *
+ * @param context Parser context.
+ *
+ * @returns True if the parser is inside a `:contains()`-like argument.
+ */
+const isInsideContainsArg = context => {
+  return context.extendedPseudoNamesStack.some(name => CONTAINS_PSEUDO_NAMES.includes(name));
+};
+
+/**
+ * Normalizes a token value for quote opening checks:
+ * `=` is not a separate token, so it can be a part of a word
+ * (e.g. `data-x=`), and such a token should be treated as `=`.
+ *
+ * @param value Token value.
+ *
+ * @returns Normalized character or the token value as is.
+ */
+const normalizeQuoteChar = value => {
+  if (value !== null && value !== void 0 && value.endsWith(EQUAL_SIGN)) {
+    return EQUAL_SIGN;
+  }
+  return value;
+};
+
+/**
+ * Checks whether the token is escaped by an odd number of backslashes.
+ *
+ * @param tokens Selector tokens.
+ * @param index Index of the token.
+ *
+ * @returns True if the token is escaped.
+ */
+const isEscapedToken = (tokens, index) => {
+  let backslashCount = 0;
+  for (let i = index - 1; i >= 0 && ((_tokens$i = tokens[i]) === null || _tokens$i === void 0 ? void 0 : _tokens$i.value) === BACKSLASH; i -= 1) {
+    var _tokens$i;
+    backslashCount += 1;
+  }
+  return backslashCount % 2 === 1;
+};
+
 /**
  * Parses selector into ast for following element selection.
  *
@@ -5764,7 +4499,6 @@ const NO_WHITESPACE_ERROR_PREFIX = 'No white space is allowed before or after ex
  * @returns Parsed ast.
  * @throws An error on invalid selector.
  */
-
 const parse = selector => {
   const tokens = tokenizeSelector(selector);
   const context = {
@@ -5777,44 +4511,58 @@ const parse = selector => {
     isAttributeBracketsOpen: false,
     attributeBuffer: '',
     isRegexpOpen: false,
+    quoteCharacter: undefined,
     shouldOptimize: false
   };
-  let i = 0;
 
+  // the last non-whitespace token value, needed for quote opening checks
+  // e.g. '[data-x = ":remove-attr(title)"]'
+  let prevNonWhitespaceTokenValue;
+  let i = 0;
   while (i < tokens.length) {
     const token = tokens[i];
-
     if (!token) {
       break;
-    } // Token to process
+    }
+    // Token to process
+    const tokenType = token.type,
+      tokenValue = token.value;
 
-
-    const {
-      type: tokenType,
-      value: tokenValue
-    } = token; // needed for SPACE and COLON tokens checking
-
+    // needed for SPACE and COLON tokens checking
     const nextToken = tokens[i + 1];
     const nextTokenType = nextToken === null || nextToken === void 0 ? void 0 : nextToken.type;
-    const nextTokenValue = nextToken === null || nextToken === void 0 ? void 0 : nextToken.value; // needed for limitations
+    const nextTokenValue = nextToken === null || nextToken === void 0 ? void 0 : nextToken.value;
+
+    // needed for limitations
     // - :not() and :is() root element
     // - :has() usage
     // - white space before and after pseudo-class name
-
     const nextToNextToken = tokens[i + 2];
-    const nextToNextTokenValue = nextToNextToken === null || nextToNextToken === void 0 ? void 0 : nextToNextToken.value; // needed for COLON token checking for none-specified regular selector before extended one
+    const nextToNextTokenValue = nextToNextToken === null || nextToNextToken === void 0 ? void 0 : nextToNextToken.value;
+
+    // needed for COLON token checking for none-specified regular selector before extended one
     // e.g. 'p, :hover'
     // or   '.banner, :contains(ads)'
-
     const previousToken = tokens[i - 1];
     const prevTokenType = previousToken === null || previousToken === void 0 ? void 0 : previousToken.type;
-    const prevTokenValue = previousToken === null || previousToken === void 0 ? void 0 : previousToken.value; // needed for proper parsing of regexp pattern arg
-    // e.g. ':matches-css(background-image: /^url\(https:\/\/example\.org\//)'
+    const prevTokenValue = previousToken === null || previousToken === void 0 ? void 0 : previousToken.value;
 
+    // needed for proper parsing of regexp pattern arg
+    // e.g. ':matches-css(background-image: /^url\(https:\/\/example\.org\//)'
     const previousToPreviousToken = tokens[i - 2];
     const prevToPrevTokenValue = previousToPreviousToken === null || previousToPreviousToken === void 0 ? void 0 : previousToPreviousToken.value;
-    let bufferNode = getBufferNode(context);
 
+    // track quoted strings to not treat their contents as selector syntax,
+    // e.g. ':upward([data-x=":remove-attr(title)"])';
+    // quotes in plain text, e.g. ':contains(Don't)', should not open a string
+    if ((tokenValue === SINGLE_QUOTE || tokenValue === DOUBLE_QUOTE) && !isEscapedToken(tokens, i) && !context.isRegexpOpen) {
+      if (context.quoteCharacter === tokenValue) {
+        context.quoteCharacter = undefined;
+      } else if (context.quoteCharacter === undefined && canOpenQuote(normalizeQuoteChar(prevTokenValue), normalizeQuoteChar(prevNonWhitespaceTokenValue), isInsideContainsArg(context))) {
+        context.quoteCharacter = tokenValue;
+      }
+    }
+    let bufferNode = getBufferNode(context);
     switch (tokenType) {
       case TOKEN_TYPE.WORD:
         if (bufferNode === null) {
@@ -5834,22 +4582,34 @@ const parse = selector => {
           if (isWhiteSpaceChar(nextTokenValue) && nextToNextTokenValue === BRACKET.PARENTHESES.LEFT) {
             throw new Error(`${NO_WHITESPACE_ERROR_PREFIX}: '${selector}'`);
           }
-
-          const lowerCaseTokenValue = tokenValue.toLowerCase(); // save pseudo-class name for brackets balance checking
-
-          context.extendedPseudoNamesStack.push(lowerCaseTokenValue); // extended pseudo-class name are parsed in lower case
+          const lowerCaseTokenValue = tokenValue.toLowerCase();
+          const isStandalonePseudo = isStandalonePseudoClass(lowerCaseTokenValue);
+          // save pseudo-class name for brackets balance checking only for functional pseudo-classes.
+          if (!isStandalonePseudo) {
+            context.extendedPseudoNamesStack.push(lowerCaseTokenValue);
+          }
+          // extended pseudo-class name are parsed in lower case
           // as they should be case-insensitive
           // https://www.w3.org/TR/selectors-4/#pseudo-classes
-
           if (isAbsolutePseudoClass(lowerCaseTokenValue)) {
             addAstNodeByType(context, NODE.ABSOLUTE_PSEUDO_CLASS, lowerCaseTokenValue);
           } else {
             // if it is not absolute pseudo-class, it must be relative one
             // add RelativePseudoClass with tokenValue as pseudo-class name to ExtendedSelector children
-            addAstNodeByType(context, NODE.RELATIVE_PSEUDO_CLASS, lowerCaseTokenValue); // for :not() and :is() pseudo-classes parsed ast should be optimized later
-
+            addAstNodeByType(context, NODE.RELATIVE_PSEUDO_CLASS, lowerCaseTokenValue);
+            // for :not() and :is() pseudo-classes parsed ast should be optimized later
             if (isOptimizationPseudoClass(lowerCaseTokenValue)) {
               context.shouldOptimize = true;
+            }
+            // standalone pseudo-class is complete right after its name.
+            if (isStandalonePseudo) {
+              // standalone pseudo-classes must not have arguments
+              // check if next token is opening parenthesis
+              if (nextTokenValue === BRACKET.PARENTHESES.LEFT) {
+                // eslint-disable-next-line max-len
+                throw new Error(`${STANDALONE_ERROR_PREFIX.NO_ARGUMENTS}: ':${lowerCaseTokenValue}'`);
+              }
+              upToClosest(context, NODE.SELECTOR);
             }
           }
         } else if (isAbsolutePseudoClassNode(bufferNode)) {
@@ -5858,9 +4618,7 @@ const parse = selector => {
         } else if (isRelativePseudoClassNode(bufferNode)) {
           initRelativeSubtree(context, tokenValue);
         }
-
         break;
-
       case TOKEN_TYPE.MARK:
         switch (tokenValue) {
           case COMMA:
@@ -5886,9 +4644,7 @@ const parse = selector => {
               // if parser position is on Selector node
               upToClosest(context, NODE.SELECTOR_LIST);
             }
-
             break;
-
           case SPACE:
             // it might be complex selector with extended pseudo-class inside it
             // and the space is between that complex selector and following regular selector
@@ -5896,13 +4652,13 @@ const parse = selector => {
             // e.g. 'div:has(img).banner span'
             // so we need to check whether the new ast node should be added (example above)
             // or previous regular selector node should be updated
-            if (isRegularSelectorNode(bufferNode) // no need to update the buffer node if attribute value is being parsed
+            if (isRegularSelectorNode(bufferNode)
+            // no need to update the buffer node if attribute value is being parsed
             // e.g. 'div:not([id])[style="position: absolute; z-index: 10000;"]'
             // parser position inside attribute    ↑
             && !context.isAttributeBracketsOpen) {
               bufferNode = getUpdatedBufferNode(context);
             }
-
             if (isRegularSelectorNode(bufferNode)) {
               // standard selectors with white space between colon and name of pseudo
               // are invalid for native document.querySelectorAll() anyway,
@@ -5910,38 +4666,37 @@ const parse = selector => {
               // than proper parsing of invalid selector and passing it further.
               // first of all do not check attributes
               // e.g. div[style="text-align: center"]
-              if (!context.isAttributeBracketsOpen // check the space after the colon and before the pseudo
+              if (!context.isAttributeBracketsOpen
+              // check the space after the colon and before the pseudo
               // e.g. '.block: nth-child(2)
-              && (prevTokenValue === COLON && nextTokenType === TOKEN_TYPE.WORD // or after the pseudo and before the opening parenthesis
+              && (prevTokenValue === COLON && nextTokenType === TOKEN_TYPE.WORD
+              // or after the pseudo and before the opening parenthesis
               // e.g. '.block:nth-child (2)
               || prevTokenType === TOKEN_TYPE.WORD && nextTokenValue === BRACKET.PARENTHESES.LEFT)) {
                 throw new Error(`'${selector}' is not a valid selector`);
-              } // collect current tokenValue to value of RegularSelector
+              }
+              // collect current tokenValue to value of RegularSelector
               // if it is the last token or standard selector continues after the space.
               // otherwise it will be skipped
-
-
-              if (!nextTokenValue || doesRegularContinueAfterSpace(nextTokenType, nextTokenValue) // we also should collect space inside attribute value
+              if (!nextTokenValue || doesRegularContinueAfterSpace(nextTokenType, nextTokenValue)
+              // we also should collect space inside attribute value
               // e.g. `[onclick^="window.open ('https://example.com/share?url="]`
               // parser position             ↑
               || context.isAttributeBracketsOpen) {
                 updateBufferNode(context, tokenValue);
               }
             }
-
             if (isAbsolutePseudoClassNode(bufferNode)) {
               // space inside extended pseudo-class arg
               // e.g. 'span:contains(some text)'
               updateBufferNode(context, tokenValue);
             }
-
             if (isRelativePseudoClassNode(bufferNode)) {
               // init with empty value RegularSelector
               // as the space is not needed for selector value
               // e.g. 'p:not( .content )'
               initRelativeSubtree(context);
             }
-
             if (isSelectorNode(bufferNode)) {
               // do NOT add RegularSelector if parser position on space BEFORE the comma in selector list
               // e.g. '.block:has(> img) , .banner)'
@@ -5954,9 +4709,7 @@ const parse = selector => {
                 addAstNodeByType(context, NODE.REGULAR_SELECTOR);
               }
             }
-
             break;
-
           case DESCENDANT_COMBINATOR:
           case CHILD_COMBINATOR:
           case NEXT_SIBLING_COMBINATOR:
@@ -5989,10 +4742,8 @@ const parse = selector => {
                 // but may be validated by FilterCompiler so error message should be appropriate
                 throw new Error(`'${selector}' is not a valid selector`);
               }
-
               bufferNode = getUpdatedBufferNode(context);
             }
-
             if (bufferNode === null) {
               // no ast collecting has been started
               // e.g. '.banner > p'
@@ -6000,7 +4751,6 @@ const parse = selector => {
               // or   '[class][style][attr]'
               // or   '*:not(span)'
               initAst(context, tokenValue);
-
               if (isAttributeOpening(tokenValue, prevTokenValue)) {
                 // e.g. '[class^="banner-"]'
                 context.isAttributeBracketsOpen = true;
@@ -6009,11 +4759,9 @@ const parse = selector => {
               if (tokenValue === BRACKET.CURLY.LEFT && !(context.isAttributeBracketsOpen || context.isRegexpOpen)) {
                 // e.g. 'div { content: "'
                 throw new Error(`'${selector}' is not a valid selector`);
-              } // collect the mark to the value of RegularSelector node
-
-
+              }
+              // collect the mark to the value of RegularSelector node
               updateBufferNode(context, tokenValue);
-
               if (isAttributeOpening(tokenValue, prevTokenValue)) {
                 // needed for proper handling element attribute value with comma
                 // e.g. 'div[data-comma="0,1"]'
@@ -6021,8 +4769,8 @@ const parse = selector => {
               }
             } else if (isAbsolutePseudoClassNode(bufferNode)) {
               // collect the mark to the arg of AbsolutePseudoClass node
-              updateBufferNode(context, tokenValue); // 'isRegexpOpen' flag is needed for brackets balancing inside extended pseudo-class arg
-
+              updateBufferNode(context, tokenValue);
+              // 'isRegexpOpen' flag is needed for brackets balancing inside extended pseudo-class arg
               if (tokenValue === SLASH && context.extendedPseudoNamesStack.length > 0) {
                 if (prevTokenValue === SLASH && prevToPrevTokenValue === BACKSLASH) {
                   // it may be specific url regexp pattern in arg of pseudo-class
@@ -6041,7 +4789,6 @@ const parse = selector => {
             } else if (isRelativePseudoClassNode(bufferNode)) {
               // add SelectorList to children of RelativePseudoClass node
               initRelativeSubtree(context, tokenValue);
-
               if (isAttributeOpening(tokenValue, prevTokenValue)) {
                 // besides of creating the relative subtree
                 // opening square bracket means start of attribute
@@ -6064,7 +4811,6 @@ const parse = selector => {
                 // so we need to get last regular selector node and update its value
                 bufferNode = getContextLastRegularSelectorNode(context);
                 updateBufferNode(context, tokenValue);
-
                 if (isAttributeOpening(tokenValue, prevTokenValue)) {
                   // handle attribute in compound selector after extended pseudo-class
                   // e.g. 'div:not(.top)[style="z-index: 10000;"]'
@@ -6074,19 +4820,16 @@ const parse = selector => {
               }
             } else if (isSelectorListNode(bufferNode)) {
               // add Selector to SelectorList
-              addAstNodeByType(context, NODE.SELECTOR); // and RegularSelector as it is always the first child of Selector
-
+              addAstNodeByType(context, NODE.SELECTOR);
+              // and RegularSelector as it is always the first child of Selector
               addAstNodeByType(context, NODE.REGULAR_SELECTOR, tokenValue);
-
               if (isAttributeOpening(tokenValue, prevTokenValue)) {
                 // handle simple attribute selector in selector list
                 // e.g. '.banner, [class^="ad-"]'
                 context.isAttributeBracketsOpen = true;
               }
             }
-
             break;
-
           case BRACKET.SQUARE.RIGHT:
             if (isRegularSelectorNode(bufferNode)) {
               // unescaped `]` in regular selector allowed only inside attribute value
@@ -6094,29 +4837,24 @@ const parse = selector => {
                 // e.g. 'div]'
                 // eslint-disable-next-line max-len
                 throw new Error(`'${selector}' is not a valid selector due to '${tokenValue}' after '${getNodeValue(bufferNode)}'`);
-              } // needed for proper parsing regular selectors after the attributes with comma
+              }
+              // needed for proper parsing regular selectors after the attributes with comma
               // e.g. 'div[data-comma="0,1"] > img'
-
-
               if (isAttributeClosing(context)) {
-                context.isAttributeBracketsOpen = false; // reset attribute buffer on closing `]`
-
+                context.isAttributeBracketsOpen = false;
+                // reset attribute buffer on closing `]`
                 context.attributeBuffer = '';
-              } // collect the bracket to the value of RegularSelector node
-
-
+              }
+              // collect the bracket to the value of RegularSelector node
               updateBufferNode(context, tokenValue);
             }
-
             if (isAbsolutePseudoClassNode(bufferNode)) {
               // :xpath() expended pseudo-class arg might contain square bracket
               // so it should be collected
               // e.g. 'div:xpath(//h3[contains(text(),"Share it!")]/..)'
               updateBufferNode(context, tokenValue);
             }
-
             break;
-
           case COLON:
             // No white space is allowed between the colon and the following name of the pseudo-class
             // https://www.w3.org/TR/selectors-4/#pseudo-classes
@@ -6124,7 +4862,6 @@ const parse = selector => {
             if (isWhiteSpaceChar(nextTokenValue) && nextToNextTokenValue && SUPPORTED_PSEUDO_CLASSES.includes(nextToNextTokenValue)) {
               throw new Error(`${NO_WHITESPACE_ERROR_PREFIX}: '${selector}'`);
             }
-
             if (bufferNode === null) {
               // no ast collecting has been started
               if (nextTokenValue === XPATH_PSEUDO_CLASS_MARKER) {
@@ -6141,24 +4878,22 @@ const parse = selector => {
                 // e.g. ':has(a)' -> '*:has(a)'
                 // or   ':empty'  -> '*:empty'
                 initAst(context, ASTERISK);
-              } // bufferNode should be updated for following checking
+              }
 
-
+              // bufferNode should be updated for following checking
               bufferNode = getBufferNode(context);
             }
-
             if (isSelectorListNode(bufferNode)) {
               // bufferNode is SelectorList after comma has been parsed.
               // parser position is on colon now:
               // e.g. 'img,:not(.content)'
-              addAstNodeByType(context, NODE.SELECTOR); // add empty value RegularSelector anyway as any selector should start with it
+              addAstNodeByType(context, NODE.SELECTOR);
+              // add empty value RegularSelector anyway as any selector should start with it
               // and check previous token on the next step
-
-              addAstNodeByType(context, NODE.REGULAR_SELECTOR); // bufferNode should be updated for following checking
-
+              addAstNodeByType(context, NODE.REGULAR_SELECTOR);
+              // bufferNode should be updated for following checking
               bufferNode = getBufferNode(context);
             }
-
             if (isRegularSelectorNode(bufferNode)) {
               // it can be extended or standard pseudo
               // e.g. '#share, :contains(share it)'
@@ -6169,31 +4904,30 @@ const parse = selector => {
                 // is covered by 'bufferNode === null' above at start of COLON checking
                 updateBufferNode(context, ASTERISK);
               }
-
               handleNextTokenOnColon(context, selector, tokenValue, nextTokenValue, nextToNextTokenValue);
             }
-
             if (isSelectorNode(bufferNode)) {
               // e.g. 'div:contains(text):'
               if (!nextTokenValue) {
                 throw new Error(`Invalid colon ':' at the end of selector: '${selector}'`);
-              } // after the extended pseudo closing parentheses
+              }
+              // after the extended pseudo closing parentheses
               // parser position is on Selector node
               // and there is might be another extended selector.
               // parser position is on colon before 'upward':
               // e.g. 'p:contains(PR):upward(2)'
-
-
               if (isSupportedPseudoClass(nextTokenValue.toLowerCase())) {
                 // if supported extended pseudo-class is next to colon
                 // add ExtendedSelector to Selector children
                 addAstNodeByType(context, NODE.EXTENDED_SELECTOR);
-              } else if (nextTokenValue.toLowerCase() === REMOVE_PSEUDO_MARKER) {
-                // :remove() pseudo-class should be handled before
-                // as it is not about element selecting but actions with elements
-                // e.g. '#banner:upward(2):remove()'
-                throw new Error(`${REMOVE_ERROR_PREFIX.INVALID_REMOVE}: '${selector}'`);
               } else {
+                const actionMarker = nextTokenValue.toLowerCase();
+                if (!context.quoteCharacter && isActionPseudoMarker(actionMarker)) {
+                  // Action pseudo-classes should be handled before
+                  // as they are not about element selecting but actions with elements
+                  // e.g. '#banner:upward(2):remove()'
+                  throwActionError(actionMarker, 'INVALID_ACTION', selector);
+                }
                 // otherwise it is standard pseudo after extended pseudo-class in complex selector
                 // and colon should be collected to value of previous RegularSelector
                 // e.g. 'body *:not(input)::selection'
@@ -6202,36 +4936,45 @@ const parse = selector => {
                 handleNextTokenOnColon(context, selector, tokenValue, nextTokenType, nextToNextTokenValue);
               }
             }
-
             if (isAbsolutePseudoClassNode(bufferNode)) {
               // :xpath() pseudo-class should be the last of extended pseudo-classes
               if (getNodeName(bufferNode) === XPATH_PSEUDO_CLASS_MARKER && nextTokenValue && SUPPORTED_PSEUDO_CLASSES.includes(nextTokenValue) && nextToNextTokenValue === BRACKET.PARENTHESES.LEFT) {
                 throw new Error(`:xpath() pseudo-class should be the last in selector: '${selector}'`);
-              } // collecting arg for absolute pseudo-class
+              }
+              // Action pseudo-classes are not allowed inside :upward() arg
+              // as it accepts only standard selectors
+              // e.g. 'div:upward(:remove-attr(href))'
+              const actionMarker = nextTokenValue === null || nextTokenValue === void 0 ? void 0 : nextTokenValue.toLowerCase();
+              if (!context.quoteCharacter && getNodeName(bufferNode) === UPWARD_PSEUDO_CLASS_MARKER && actionMarker && isActionPseudoMarker(actionMarker)) {
+                throwActionError(actionMarker, 'INVALID_ACTION', selector);
+              }
+              // collecting arg for absolute pseudo-class
               // e.g. 'div:matches-css(width:400px)'
-
-
               updateBufferNode(context, tokenValue);
             }
-
             if (isRelativePseudoClassNode(bufferNode)) {
               if (!nextTokenValue) {
                 // e.g. 'div:has(:'
                 throw new Error(`Invalid pseudo-class arg at the end of selector: '${selector}'`);
-              } // make it more obvious if selector starts with pseudo with no tag specified
+              }
+              // make it more obvious if selector starts with pseudo with no tag specified
               // parser position is on colon inside :has() arg
               // e.g. 'div:has(:contains(text))'
               // or   'div:not(:empty)'
-
-
               initRelativeSubtree(context, ASTERISK);
-
               if (!isSupportedPseudoClass(nextTokenValue.toLowerCase())) {
+                const actionMarker = nextTokenValue.toLowerCase();
+                if (!context.quoteCharacter && isActionPseudoMarker(actionMarker)) {
+                  // Action pseudo-classes are not allowed inside relative pseudo-classes
+                  // as they are not about element selecting but actions with elements
+                  // e.g. 'div:has(:remove-attr(href))'
+                  throwActionError(actionMarker, 'INVALID_ACTION', selector);
+                }
                 // collect the colon to value of RegularSelector
                 // e.g. 'div:not(:empty)'
-                updateBufferNode(context, tokenValue); // parentheses should be balanced only for functional pseudo-classes
+                updateBufferNode(context, tokenValue);
+                // parentheses should be balanced only for functional pseudo-classes
                 // e.g. '.yellow:not(:nth-child(3))'
-
                 if (nextToNextTokenValue === BRACKET.PARENTHESES.LEFT) {
                   context.standardPseudoNamesStack.push(nextTokenValue);
                 }
@@ -6242,9 +4985,7 @@ const parse = selector => {
                 addAstNodeByType(context, NODE.EXTENDED_SELECTOR);
               }
             }
-
             break;
-
           case BRACKET.PARENTHESES.LEFT:
             // start of pseudo-class arg
             if (isAbsolutePseudoClassNode(bufferNode)) {
@@ -6259,38 +5000,33 @@ const parse = selector => {
               } else {
                 // otherwise brackets should be balanced
                 // e.g. 'div:xpath(//h3[contains(text(),"Share it!")]/..)'
-                context.extendedPseudoBracketsStack.push(tokenValue); // eslint-disable-next-line max-len
-
+                context.extendedPseudoBracketsStack.push(tokenValue);
+                // eslint-disable-next-line max-len
                 if (context.extendedPseudoBracketsStack.length > context.extendedPseudoNamesStack.length) {
                   updateBufferNode(context, tokenValue);
                 }
               }
             }
-
             if (isRegularSelectorNode(bufferNode)) {
               // continue RegularSelector value collecting for standard pseudo-classes
               // e.g. '.banner:where(div)'
               if (context.standardPseudoNamesStack.length > 0) {
                 updateBufferNode(context, tokenValue);
                 context.standardPseudoBracketsStack.push(tokenValue);
-              } // parentheses inside attribute value should be part of RegularSelector value
+              }
+              // parentheses inside attribute value should be part of RegularSelector value
               // e.g. 'div:not([href*="window.print()"])'   <-- parser position
               // is on the `(` after `print`       ↑
-
-
               if (context.isAttributeBracketsOpen) {
                 updateBufferNode(context, tokenValue);
               }
             }
-
             if (isRelativePseudoClassNode(bufferNode)) {
               // save opening bracket for balancing
               // e.g. 'div:not()'  // position is on `(`
               context.extendedPseudoBracketsStack.push(tokenValue);
             }
-
             break;
-
           case BRACKET.PARENTHESES.RIGHT:
             if (isAbsolutePseudoClassNode(bufferNode)) {
               // no brackets balancing needed inside
@@ -6305,12 +5041,11 @@ const parse = selector => {
                 // e.g. 'h3:contains((Ads))'
                 // or   'div:xpath(//h3[contains(text(),"Share it!")]/..)'
                 context.extendedPseudoBracketsStack.pop();
-
                 if (getNodeName(bufferNode) !== XPATH_PSEUDO_CLASS_MARKER) {
                   // for all other absolute pseudo-classes except :xpath()
                   // remove stacked name of extended pseudo-class
-                  context.extendedPseudoNamesStack.pop(); // eslint-disable-next-line max-len
-
+                  context.extendedPseudoNamesStack.pop();
+                  // eslint-disable-next-line max-len
                   if (context.extendedPseudoBracketsStack.length > context.extendedPseudoNamesStack.length) {
                     // if brackets stack is not empty yet,
                     // save tokenValue to arg of AbsolutePseudoClass
@@ -6338,7 +5073,6 @@ const parse = selector => {
                 }
               }
             }
-
             if (isRegularSelectorNode(bufferNode)) {
               if (context.isAttributeBracketsOpen) {
                 // parentheses inside attribute value should be part of RegularSelector value
@@ -6350,20 +5084,19 @@ const parse = selector => {
                 // collect the closing bracket to value of RegularSelector
                 // parser position is on bracket after 'class' now:
                 // e.g. 'div:where(.class)'
-                updateBufferNode(context, tokenValue); // remove bracket and pseudo name from stacks
-
+                updateBufferNode(context, tokenValue);
+                // remove bracket and pseudo name from stacks
                 context.standardPseudoBracketsStack.pop();
                 const lastStandardPseudo = context.standardPseudoNamesStack.pop();
-
                 if (!lastStandardPseudo) {
                   // standard pseudo should be in standardPseudoNamesStack
                   // as related to standardPseudoBracketsStack
                   throw new Error(`Parsing error. Invalid selector: ${selector}`);
-                } // Disallow :has() after regular pseudo-elements
+                }
+                // Disallow :has() after regular pseudo-elements
                 // https://bugs.chromium.org/p/chromium/issues/detail?id=669058#c54 [3]
-
-
-                if (Object.values(REGULAR_PSEUDO_ELEMENTS).includes(lastStandardPseudo) // check token which is next to closing parentheses and token after it
+                if (Object.values(REGULAR_PSEUDO_ELEMENTS).includes(lastStandardPseudo)
+                // check token which is next to closing parentheses and token after it
                 // parser position is on bracket after 'foo' now:
                 // e.g. '::part(foo):has(.a)'
                 && nextTokenValue === COLON && nextToNextTokenValue && HAS_PSEUDO_CLASS_MARKERS.includes(nextToNextTokenValue)) {
@@ -6376,13 +5109,12 @@ const parse = selector => {
                 // remove bracket and pseudo name from stacks
                 context.extendedPseudoBracketsStack.pop();
                 context.extendedPseudoNamesStack.pop();
-                upToClosest(context, NODE.EXTENDED_SELECTOR); // go to upper selector for possible selector continuation after extended pseudo-class
+                upToClosest(context, NODE.EXTENDED_SELECTOR);
+                // go to upper selector for possible selector continuation after extended pseudo-class
                 // e.g. 'div:has(h3) > img'
-
                 upToClosest(context, NODE.SELECTOR);
               }
             }
-
             if (isSelectorNode(bufferNode)) {
               // after inner extended pseudo-class bufferNode is Selector.
               // parser position is on last bracket now:
@@ -6392,7 +5124,6 @@ const parse = selector => {
               upToClosest(context, NODE.EXTENDED_SELECTOR);
               upToClosest(context, NODE.SELECTOR);
             }
-
             if (isRelativePseudoClassNode(bufferNode)) {
               // save opening bracket for balancing
               // e.g. 'div:not()'  // position is on `)`
@@ -6402,16 +5133,13 @@ const parse = selector => {
                 context.extendedPseudoNamesStack.pop();
               }
             }
-
             break;
-
           case LINE_FEED:
           case FORM_FEED:
           case CARRIAGE_RETURN:
             // such characters at start and end of selector should be trimmed
             // so is there is one them among tokens, it is not valid selector
             throw new Error(`'${selector}' is not a valid selector`);
-
           case TAB:
             // allow tab only inside attribute value
             // as there are such valid rules in filter lists
@@ -6423,47 +5151,42 @@ const parse = selector => {
               // otherwise not valid
               throw new Error(`'${selector}' is not a valid selector`);
             }
-
         }
-
         break;
       // no default statement for Marks as they are limited to SUPPORTED_SELECTOR_MARKS
       // and all other symbol combinations are tokenized as Word
       // so error for invalid Word will be thrown later while element selecting by parsed ast
-
       default:
         throw new Error(`Unknown type of token: '${tokenValue}'`);
     }
-
+    if (!isWhiteSpaceChar(tokenValue)) {
+      prevNonWhitespaceTokenValue = tokenValue;
+    }
     i += 1;
   }
-
   if (context.ast === null) {
     throw new Error(`'${selector}' is not a valid selector`);
   }
-
   if (context.extendedPseudoNamesStack.length > 0 || context.extendedPseudoBracketsStack.length > 0) {
     // eslint-disable-next-line max-len
     throw new Error(`Unbalanced brackets for extended pseudo-class: '${getLast(context.extendedPseudoNamesStack)}'`);
   }
-
   if (context.isAttributeBracketsOpen) {
     throw new Error(`Unbalanced attribute brackets in selector: '${selector}'`);
   }
-
   return context.shouldOptimize ? optimizeAst(context.ast) : context.ast;
 };
 
 const natives = {
   MutationObserver: window.MutationObserver || window.WebKitMutationObserver
 };
+
 /**
  * Class NativeTextContent is needed to intercept and save the native Node textContent getter
  * for proper work of :contains() pseudo-class as it may be mocked.
  *
  * @see {@link https://github.com/AdguardTeam/ExtendedCss/issues/127}
  */
-
 class NativeTextContent {
   /**
    * Native Node.
@@ -6479,17 +5202,14 @@ class NativeTextContent {
   constructor() {
     this.nativeNode = window.Node || Node;
   }
+
   /**
    * Sets native Node textContext getter to `getter` class field.
    */
-
-
   setGetter() {
     var _Object$getOwnPropert;
-
     this.getter = (_Object$getOwnPropert = Object.getOwnPropertyDescriptor(this.nativeNode.prototype, 'textContent')) === null || _Object$getOwnPropert === void 0 ? void 0 : _Object$getOwnPropert.get;
   }
-
 }
 const nativeTextContent = new NativeTextContent();
 
@@ -6500,16 +5220,15 @@ const nativeTextContent = new NativeTextContent();
  *
  * @returns DOM element textContent.
  */
-
 const getNodeTextContent = domElement => {
   if (nativeTextContent.getter) {
     return nativeTextContent.getter.apply(domElement);
-  } // if ExtendedCss.init() has not been executed and there is no nodeTextContentGetter,
+  }
+  // if ExtendedCss.init() has not been executed and there is no nodeTextContentGetter,
   // use simple approach, especially when init() is not really needed, e.g. local tests
-
-
   return domElement.textContent || '';
 };
+
 /**
  * Returns element selector text based on it's tagName and attributes.
  *
@@ -6517,7 +5236,6 @@ const getNodeTextContent = domElement => {
  *
  * @returns String representation of `element`.
  */
-
 const getElementSelectorDesc = element => {
   let selectorText = element.tagName.toLowerCase();
   selectorText += Array.from(element.attributes).map(attr => {
@@ -6525,6 +5243,7 @@ const getElementSelectorDesc = element => {
   }).join('');
   return selectorText;
 };
+
 /**
  * Returns path to a DOM element as a selector string.
  *
@@ -6533,47 +5252,39 @@ const getElementSelectorDesc = element => {
  * @returns String path to a DOM element.
  * @throws An error if `inputEl` in not instance of `Element`.
  */
-
 const getElementSelectorPath = inputEl => {
   if (!(inputEl instanceof Element)) {
     throw new Error('Function received argument with wrong type');
   }
-
   let el;
   el = inputEl;
-  const path = []; // we need to check '!!el' first because it is possible
+  const path = [];
+  // we need to check '!!el' first because it is possible
   // that some ancestor of the inputEl was removed before it
-
   while (!!el && el.nodeType === Node.ELEMENT_NODE) {
     let selector = el.nodeName.toLowerCase();
-
     if (el.id && typeof el.id === 'string') {
       selector += `#${el.id}`;
       path.unshift(selector);
       break;
     }
-
     let sibling = el;
     let nth = 1;
-
     while (sibling.previousElementSibling) {
       sibling = sibling.previousElementSibling;
-
       if (sibling.nodeType === Node.ELEMENT_NODE && sibling.nodeName.toLowerCase() === selector) {
         nth += 1;
       }
     }
-
     if (nth !== 1) {
       selector += `:nth-of-type(${nth})`;
     }
-
     path.unshift(selector);
     el = el.parentElement;
   }
-
   return path.join(' > ');
 };
+
 /**
  * Checks whether the element is instance of HTMLElement.
  *
@@ -6581,10 +5292,10 @@ const getElementSelectorPath = inputEl => {
  *
  * @returns True if `element` is HTMLElement.
  */
-
 const isHtmlElement = element => {
   return element instanceof HTMLElement;
 };
+
 /**
  * Takes `element` and returns its parent element.
  *
@@ -6594,16 +5305,11 @@ const isHtmlElement = element => {
  * @returns Parent of `element`.
  * @throws An error if element has no parent element.
  */
-
 const getParent = (element, errorMessage) => {
-  const {
-    parentElement
-  } = element;
-
+  const parentElement = element.parentElement;
   if (!parentElement) {
     throw new Error(errorMessage || 'Element does no have parent element');
   }
-
   return parentElement;
 };
 
@@ -6617,6 +5323,7 @@ const getParent = (element, errorMessage) => {
 const extended_css_esm_isErrorWithMessage = error => {
   return typeof error === 'object' && error !== null && 'message' in error && typeof error.message === 'string';
 };
+
 /**
  * Converts `maybeError` to error object with message.
  *
@@ -6624,13 +5331,10 @@ const extended_css_esm_isErrorWithMessage = error => {
  *
  * @returns Error object with defined `message` property.
  */
-
-
 const extended_css_esm_toErrorWithMessage = maybeError => {
   if (extended_css_esm_isErrorWithMessage(maybeError)) {
     return maybeError;
   }
-
   try {
     return new Error(JSON.stringify(maybeError));
   } catch {
@@ -6639,6 +5343,7 @@ const extended_css_esm_toErrorWithMessage = maybeError => {
     return new Error(String(maybeError));
   }
 };
+
 /**
  * Returns error message from `error`.
  * May be helpful to handle caught errors.
@@ -6647,8 +5352,6 @@ const extended_css_esm_toErrorWithMessage = maybeError => {
  *
  * @returns Message of `error`.
  */
-
-
 const extended_css_esm_getErrorMessage = error => {
   return extended_css_esm_toErrorWithMessage(error).message;
 };
@@ -6658,137 +5361,15 @@ const extended_css_esm_logger = {
    * Safe console.error version.
    */
   error: typeof console !== 'undefined' && console.error && console.error.bind ? console.error.bind(window.console) : console.error,
-
   /**
    * Safe console.info version.
    */
   info: typeof console !== 'undefined' && console.info && console.info.bind ? console.info.bind(window.console) : console.info
 };
 
-/**
- * Returns string without suffix.
- *
- * @param str Input string.
- * @param suffix Needed to remove.
- *
- * @returns String without suffix.
- */
-
-const removeSuffix = (str, suffix) => {
-  const index = str.indexOf(suffix, str.length - suffix.length);
-
-  if (index >= 0) {
-    return str.substring(0, index);
-  }
-
-  return str;
-};
-/**
- * Replaces all `pattern`s with `replacement` in `input` string.
- * String.replaceAll() polyfill because it is not supported by old browsers, e.g. Chrome 55.
- *
- * @see {@link https://caniuse.com/?search=String.replaceAll}
- *
- * @param input Input string to process.
- * @param pattern Find in the input string.
- * @param replacement Replace the pattern with.
- *
- * @returns Modified string.
- */
-
-const replaceAll = (input, pattern, replacement) => {
-  if (!input) {
-    return input;
-  }
-
-  return input.split(pattern).join(replacement);
-};
-/**
- * Converts string pattern to regular expression.
- *
- * @param str String to convert.
- *
- * @returns Regular expression converted from pattern `str`.
- */
-
-const toRegExp = str => {
-  if (str.startsWith(SLASH) && str.endsWith(SLASH)) {
-    return new RegExp(str.slice(1, -1));
-  }
-
-  const escaped = str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(escaped);
-};
-/**
- * Converts any simple type value to string type,
- * e.g. `undefined` -> `'undefined'`.
- *
- * @param value Any type value.
- *
- * @returns String representation of `value`.
- */
-
-const convertTypeIntoString = value => {
-  let output;
-
-  switch (value) {
-    case undefined:
-      output = 'undefined';
-      break;
-
-    case null:
-      output = 'null';
-      break;
-
-    default:
-      output = value.toString();
-  }
-
-  return output;
-};
-/**
- * Converts instance of string value into other simple types,
- * e.g. `'null'` -> `null`, `'true'` -> `true`.
- *
- * @param value String-type value.
- *
- * @returns Its own type representation of string-type `value`.
- */
-
-const convertTypeFromString = value => {
-  const numValue = Number(value);
-  let output;
-
-  if (!Number.isNaN(numValue)) {
-    output = numValue;
-  } else {
-    switch (value) {
-      case 'undefined':
-        output = undefined;
-        break;
-
-      case 'null':
-        output = null;
-        break;
-
-      case 'true':
-        output = true;
-        break;
-
-      case 'false':
-        output = false;
-        break;
-
-      default:
-        output = value;
-    }
-  }
-
-  return output;
-};
-
 const SAFARI_USER_AGENT_REGEXP = /\sVersion\/(\d{2}\.\d)(.+\s|\s)(Safari)\//;
 const isSafariBrowser = SAFARI_USER_AGENT_REGEXP.test(navigator.userAgent);
+
 /**
  * Checks whether the browser userAgent is supported.
  *
@@ -6796,21 +5377,19 @@ const isSafariBrowser = SAFARI_USER_AGENT_REGEXP.test(navigator.userAgent);
  *
  * @returns False only for Internet Explorer.
  */
-
 const isUserAgentSupported = userAgent => {
   // do not support Internet Explorer
   if (userAgent.includes('MSIE') || userAgent.includes('Trident/')) {
     return false;
   }
-
   return true;
 };
+
 /**
  * Checks whether the current browser is supported.
  *
  * @returns False for Internet Explorer, otherwise true.
  */
-
 const isBrowserSupported = () => {
   return isUserAgentSupported(navigator.userAgent);
 };
@@ -6821,7 +5400,6 @@ const isBrowserSupported = () => {
  * IMPORTANT: it is used as 'const' instead of 'enum' to avoid side effects
  * during ExtendedCss import into other libraries.
  */
-
 const CSS_PROPERTY = {
   BACKGROUND: 'background',
   BACKGROUND_IMAGE: 'background-image',
@@ -6830,7 +5408,6 @@ const CSS_PROPERTY = {
 };
 const REGEXP_ANY_SYMBOL = '.*';
 const REGEXP_WITH_FLAGS_REGEXP = /^\s*\/.*\/[gmisuy]*\s*$/;
-
 /**
  * Removes quotes for specified content value.
  *
@@ -6847,6 +5424,7 @@ const REGEXP_WITH_FLAGS_REGEXP = /^\s*\/.*\/[gmisuy]*\s*$/;
 const removeContentQuotes = str => {
   return str.replace(/^(["'])([\s\S]*)\1$/, '$2');
 };
+
 /**
  * Adds quotes for specified background url value.
  *
@@ -6862,21 +5440,17 @@ const removeContentQuotes = str => {
  *
  * @returns String with unified quotes for background url value.
  */
-
-
 const addUrlPropertyQuotes = str => {
   if (!str.includes('url("')) {
     const re = /url\((.*?)\)/g;
     return str.replace(re, 'url("$1")');
   }
-
   return str;
 };
+
 /**
  * Adds quotes to url arg for consistent property value matching.
  */
-
-
 const addUrlQuotesTo = {
   regexpArg: str => {
     // e.g. /^url\\([a-z]{4}:[a-z]{5}/
@@ -6886,6 +5460,7 @@ const addUrlQuotesTo = {
   },
   noneRegexpArg: addUrlPropertyQuotes
 };
+
 /**
  * Escapes regular expression string.
  *
@@ -6895,7 +5470,6 @@ const addUrlQuotesTo = {
  *
  * @returns Escaped regular expression string.
  */
-
 const escapeRegExp = str => {
   // should be escaped . * + ? ^ $ { } ( ) | [ ] / \
   // except of * | ^
@@ -6903,6 +5477,7 @@ const escapeRegExp = str => {
   const specialsRegex = new RegExp(`[${specials.join('\\')}]`, 'g');
   return str.replace(specialsRegex, '\\$&');
 };
+
 /**
  * Converts :matches-css() arg property value match to regexp.
  *
@@ -6910,11 +5485,8 @@ const escapeRegExp = str => {
  *
  * @returns Arg of :matches-css() converted to regular expression.
  */
-
-
 const convertStyleMatchValueToRegexp = rawValue => {
   let value;
-
   if (rawValue.startsWith(SLASH) && rawValue.endsWith(SLASH)) {
     // For regex patterns double quotes `"` and backslashes `\` should be escaped
     value = addUrlQuotesTo.regexpArg(rawValue);
@@ -6924,13 +5496,13 @@ const convertStyleMatchValueToRegexp = rawValue => {
     // should be unescaped, because their escaping in filter rules is required
     value = addUrlQuotesTo.noneRegexpArg(rawValue);
     value = value.replace(/\\([\\()[\]"])/g, '$1');
-    value = escapeRegExp(value); // e.g. div:matches-css(background-image: url(data:*))
-
+    value = escapeRegExp(value);
+    // e.g. div:matches-css(background-image: url(data:*))
     value = replaceAll(value, ASTERISK, REGEXP_ANY_SYMBOL);
   }
-
   return new RegExp(value, 'i');
 };
+
 /**
  * Makes some properties values compatible.
  *
@@ -6939,11 +5511,8 @@ const convertStyleMatchValueToRegexp = rawValue => {
  *
  * @returns Normalized values for some CSS properties.
  */
-
-
 const normalizePropertyValue = (propertyName, propertyValue) => {
   let normalized = '';
-
   switch (propertyName) {
     case CSS_PROPERTY.BACKGROUND:
     case CSS_PROPERTY.BACKGROUND_IMAGE:
@@ -6951,22 +5520,19 @@ const normalizePropertyValue = (propertyName, propertyValue) => {
       // so we add them for consistent matching
       normalized = addUrlPropertyQuotes(propertyValue);
       break;
-
     case CSS_PROPERTY.CONTENT:
       normalized = removeContentQuotes(propertyValue);
       break;
-
     case CSS_PROPERTY.OPACITY:
       // https://bugs.webkit.org/show_bug.cgi?id=93445
       normalized = isSafariBrowser ? (Math.round(parseFloat(propertyValue) * 100) / 100).toString() : propertyValue;
       break;
-
     default:
       normalized = propertyValue;
   }
-
   return normalized;
 };
+
 /**
  * Returns domElement style property value
  * by css property name and standard pseudo-element.
@@ -6977,14 +5543,11 @@ const normalizePropertyValue = (propertyName, propertyValue) => {
  *
  * @returns String containing the value of a specified CSS property.
  */
-
-
 const getComputedStylePropertyValue = (domElement, propertyName, regularPseudoElement) => {
   const style = window.getComputedStyle(domElement, regularPseudoElement);
   const propertyValue = style.getPropertyValue(propertyName);
   return normalizePropertyValue(propertyName, propertyValue);
 };
-
 /**
  * Parses arg of absolute pseudo-class into 'name' and 'value' if set.
  *
@@ -7000,20 +5563,17 @@ const getPseudoArgData = (pseudoArg, separator) => {
   const index = pseudoArg.indexOf(separator);
   let name;
   let value;
-
   if (index > -1) {
     name = pseudoArg.substring(0, index).trim();
     value = pseudoArg.substring(index + 1).trim();
   } else {
     name = pseudoArg;
   }
-
   return {
     name,
     value
   };
 };
-
 /**
  * Parses :matches-css() pseudo-class arg
  * where regular pseudo-element can be a part of arg
@@ -7026,36 +5586,35 @@ const getPseudoArgData = (pseudoArg, separator) => {
  * @throws An error on invalid `rawArg`.
  */
 const parseStyleMatchArg = (pseudoName, rawArg) => {
-  const {
-    name,
-    value
-  } = getPseudoArgData(rawArg, COMMA);
+  const _getPseudoArgData = getPseudoArgData(rawArg, COMMA),
+    name = _getPseudoArgData.name,
+    value = _getPseudoArgData.value;
   let regularPseudoElement = name;
-  let styleMatchArg = value; // check whether the string part before the separator is valid regular pseudo-element,
-  // otherwise `regularPseudoElement` is null, and `styleMatchArg` is rawArg
+  let styleMatchArg = value;
 
+  // check whether the string part before the separator is valid regular pseudo-element,
+  // otherwise `regularPseudoElement` is null, and `styleMatchArg` is rawArg
   if (!Object.values(REGULAR_PSEUDO_ELEMENTS).includes(name)) {
     regularPseudoElement = null;
     styleMatchArg = rawArg;
   }
-
   if (!styleMatchArg) {
     throw new Error(`Required style property argument part is missing in :${pseudoName}() arg: '${rawArg}'`);
-  } // if regularPseudoElement is not `null`
+  }
 
-
+  // if regularPseudoElement is not `null`
   if (regularPseudoElement) {
     // pseudo-element should have two colon marks for Window.getComputedStyle() due to the syntax:
     // https://www.w3.org/TR/selectors-4/#pseudo-element-syntax
     // ':matches-css(before, content: ads)' ->> '::before'
     regularPseudoElement = `${COLON}${COLON}${regularPseudoElement}`;
   }
-
   return {
     regularPseudoElement,
     styleMatchArg
   };
 };
+
 /**
  * Checks whether the domElement is matched by :matches-css() arg.
  *
@@ -7064,39 +5623,30 @@ const parseStyleMatchArg = (pseudoName, rawArg) => {
  @returns True if DOM element is matched.
  * @throws An error on invalid pseudo-class arg.
  */
-
-
 const isStyleMatched = argsData => {
-  const {
-    pseudoName,
-    pseudoArg,
-    domElement
-  } = argsData;
-  const {
-    regularPseudoElement,
-    styleMatchArg
-  } = parseStyleMatchArg(pseudoName, pseudoArg);
-  const {
-    name: matchName,
-    value: matchValue
-  } = getPseudoArgData(styleMatchArg, COLON);
-
+  const pseudoName = argsData.pseudoName,
+    pseudoArg = argsData.pseudoArg,
+    domElement = argsData.domElement;
+  const _parseStyleMatchArg = parseStyleMatchArg(pseudoName, pseudoArg),
+    regularPseudoElement = _parseStyleMatchArg.regularPseudoElement,
+    styleMatchArg = _parseStyleMatchArg.styleMatchArg;
+  const _getPseudoArgData2 = getPseudoArgData(styleMatchArg, COLON),
+    matchName = _getPseudoArgData2.name,
+    matchValue = _getPseudoArgData2.value;
   if (!matchName || !matchValue) {
     throw new Error(`Required property name or value is missing in :${pseudoName}() arg: '${styleMatchArg}'`);
   }
-
   let valueRegexp;
-
   try {
     valueRegexp = convertStyleMatchValueToRegexp(matchValue);
   } catch (e) {
     extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
     throw new Error(`Invalid argument of :${pseudoName}() pseudo-class: '${styleMatchArg}'`);
   }
-
   const value = getComputedStylePropertyValue(domElement, matchName, regularPseudoElement);
   return valueRegexp && valueRegexp.test(value);
 };
+
 /**
  * Validates string arg for :matches-attr() and :matches-property().
  *
@@ -7104,46 +5654,40 @@ const isStyleMatched = argsData => {
  *
  * @returns True if 'matches' pseudo-class string arg is valid.
  */
-
 const validateStrMatcherArg = arg => {
   if (arg.includes(SLASH)) {
     return false;
   }
-
   if (!/^[\w-]+$/.test(arg)) {
     return false;
   }
-
   return true;
 };
+
 /**
  * Returns valid arg for :matches-attr() and :matcher-property().
  *
  * @param rawArg Arg pattern.
- * @param [isWildcardAllowed=false] Flag for wildcard (`*`) using as pseudo-class arg.
+ * @param isWildcardAllowed Flag for wildcard (`*`) using as pseudo-class arg (defaults to false).
  *
  * @returns Valid arg for :matches-attr() and :matcher-property().
  * @throws An error on invalid `rawArg`.
  */
-
-
 const getValidMatcherArg = function (rawArg) {
   let isWildcardAllowed = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
   // if rawArg is missing for pseudo-class
   // e.g. :matches-attr()
   // error will be thrown before getValidMatcherArg() is called:
   // name or arg is missing in AbsolutePseudoClass
-  let arg;
 
+  let arg;
   if (rawArg.length > 1 && rawArg.startsWith(DOUBLE_QUOTE) && rawArg.endsWith(DOUBLE_QUOTE)) {
     rawArg = rawArg.slice(1, -1);
   }
-
   if (rawArg === '') {
     // e.g. :matches-property("")
     throw new Error('Argument should be specified. Empty arg is invalid.');
   }
-
   if (rawArg.startsWith(SLASH) && rawArg.endsWith(SLASH)) {
     // e.g. :matches-property("//")
     if (rawArg.length > 2) {
@@ -7156,20 +5700,16 @@ const getValidMatcherArg = function (rawArg) {
       // e.g. :matches-attr(*)
       throw new Error(`Argument should be more specific than ${rawArg}`);
     }
-
     arg = replaceAll(rawArg, ASTERISK, REGEXP_ANY_SYMBOL);
     arg = new RegExp(arg);
   } else {
     if (!validateStrMatcherArg(rawArg)) {
       throw new Error(`Invalid argument: '${rawArg}'`);
     }
-
     arg = rawArg;
   }
-
   return arg;
 };
-
 /**
  * Parses pseudo-class argument and returns parsed data.
  *
@@ -7180,20 +5720,18 @@ const getValidMatcherArg = function (rawArg) {
  * @throws An error if attribute name is missing in pseudo-class arg.
  */
 const getRawMatchingData = (pseudoName, pseudoArg) => {
-  const {
-    name: rawName,
-    value: rawValue
-  } = getPseudoArgData(pseudoArg, EQUAL_SIGN);
-
+  const _getPseudoArgData3 = getPseudoArgData(pseudoArg, EQUAL_SIGN),
+    rawName = _getPseudoArgData3.name,
+    rawValue = _getPseudoArgData3.value;
   if (!rawName) {
     throw new Error(`Required attribute name is missing in :${pseudoName} arg: ${pseudoArg}`);
   }
-
   return {
     rawName,
     rawValue
   };
 };
+
 /**
  * Checks whether the domElement is matched by :matches-attr() arg.
  *
@@ -7202,25 +5740,19 @@ const getRawMatchingData = (pseudoName, pseudoArg) => {
  @returns True if DOM element is matched.
  * @throws An error on invalid arg of pseudo-class.
  */
-
 const isAttributeMatched = argsData => {
-  const {
-    pseudoName,
-    pseudoArg,
-    domElement
-  } = argsData;
-  const elementAttributes = domElement.attributes; // no match if dom element has no attributes
-
+  const pseudoName = argsData.pseudoName,
+    pseudoArg = argsData.pseudoArg,
+    domElement = argsData.domElement;
+  const elementAttributes = domElement.attributes;
+  // no match if dom element has no attributes
   if (elementAttributes.length === 0) {
     return false;
   }
-
-  const {
-    rawName: rawAttrName,
-    rawValue: rawAttrValue
-  } = getRawMatchingData(pseudoName, pseudoArg);
+  const _getRawMatchingData = getRawMatchingData(pseudoName, pseudoArg),
+    rawAttrName = _getRawMatchingData.rawName,
+    rawAttrValue = _getRawMatchingData.rawValue;
   let attrNameMatch;
-
   try {
     attrNameMatch = getValidMatcherArg(rawAttrName);
   } catch (e) {
@@ -7228,26 +5760,20 @@ const isAttributeMatched = argsData => {
     extended_css_esm_logger.error(errorMessage);
     throw new SyntaxError(errorMessage);
   }
-
   let isMatched = false;
   let i = 0;
-
   while (i < elementAttributes.length && !isMatched) {
     const attr = elementAttributes[i];
-
     if (!attr) {
       break;
     }
-
     const isNameMatched = attrNameMatch instanceof RegExp ? attrNameMatch.test(attr.name) : attrNameMatch === attr.name;
-
     if (!rawAttrValue) {
       // for rules with no attribute value specified
       // e.g. :matches-attr("/regex/") or :matches-attr("attr-name")
       isMatched = isNameMatched;
     } else {
       let attrValueMatch;
-
       try {
         attrValueMatch = getValidMatcherArg(rawAttrValue);
       } catch (e) {
@@ -7255,16 +5781,14 @@ const isAttributeMatched = argsData => {
         extended_css_esm_logger.error(errorMessage);
         throw new SyntaxError(errorMessage);
       }
-
       const isValueMatched = attrValueMatch instanceof RegExp ? attrValueMatch.test(attr.value) : attrValueMatch === attr.value;
       isMatched = isNameMatched && isValueMatched;
     }
-
     i += 1;
   }
-
   return isMatched;
 };
+
 /**
  * Parses raw :matches-property() arg which may be chain of properties.
  *
@@ -7273,21 +5797,17 @@ const isAttributeMatched = argsData => {
  * @returns Arg of :matches-property() as array of strings or regular expressions.
  * @throws An error on invalid chain.
  */
-
 const parseRawPropChain = input => {
   if (input.length > 1 && input.startsWith(DOUBLE_QUOTE) && input.endsWith(DOUBLE_QUOTE)) {
     input = input.slice(1, -1);
   }
-
   const chainChunks = input.split(DOT);
   const chainPatterns = [];
   let patternBuffer = '';
   let isRegexpPattern = false;
   let i = 0;
-
   while (i < chainChunks.length) {
     const chunk = getItemByIndex(chainChunks, i, `Invalid pseudo-class arg: '${input}'`);
-
     if (chunk.startsWith(SLASH) && chunk.endsWith(SLASH) && chunk.length > 2) {
       // regexp pattern with no dot in it, e.g. /propName/
       chainPatterns.push(chunk);
@@ -7296,9 +5816,9 @@ const parseRawPropChain = input => {
       isRegexpPattern = true;
       patternBuffer += chunk;
     } else if (chunk.endsWith(SLASH)) {
-      isRegexpPattern = false; // restore dot removed while splitting
+      isRegexpPattern = false;
+      // restore dot removed while splitting
       // e.g. testProp./.{1,5}/
-
       patternBuffer += `.${chunk}`;
       chainPatterns.push(patternBuffer);
       patternBuffer = '';
@@ -7312,50 +5832,41 @@ const parseRawPropChain = input => {
         chainPatterns.push(chunk);
       }
     }
-
     i += 1;
   }
-
   if (patternBuffer.length > 0) {
     throw new Error(`Invalid regexp property pattern '${input}'`);
   }
-
   const chainMatchPatterns = chainPatterns.map(pattern => {
     if (pattern.length === 0) {
       // e.g. '.prop.id' or 'nested..test'
       throw new Error(`Empty pattern '${pattern}' is invalid in chain '${input}'`);
     }
-
     let validPattern;
-
     try {
       validPattern = getValidMatcherArg(pattern, true);
     } catch (e) {
       extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
       throw new Error(`Invalid property pattern '${pattern}' in property chain '${input}'`);
     }
-
     return validPattern;
   });
   return chainMatchPatterns;
 };
-
 /**
  * Checks if the property exists in the base object (recursively).
  *
  * @param base Element to check.
  * @param chain Array of objects - parsed string property chain.
- * @param [output=[]] Result acc.
+ * @param output Result accumulator (defaults to []).
  *
  * @returns Array of parsed data — representation of `base`-related `chain`.
  */
 const filterRootsByRegexpChain = function (base, chain) {
   let output = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
   const tempProp = getFirst(chain);
-
   if (chain.length === 1) {
     let key;
-
     for (key in base) {
       if (tempProp instanceof RegExp) {
         if (tempProp.test(key)) {
@@ -7373,44 +5884,37 @@ const filterRootsByRegexpChain = function (base, chain) {
         });
       }
     }
-
     return output;
-  } // if there is a regexp prop in input chain
+  }
+
+  // if there is a regexp prop in input chain
   // e.g. 'unit./^ad.+/.src' for 'unit.ad-1gf2.src unit.ad-fgd34.src'),
   // every base keys should be tested by regexp and it can be more that one results
-
-
   if (tempProp instanceof RegExp) {
     const nextProp = chain.slice(1);
     const baseKeys = [];
-
     for (const key in base) {
       if (tempProp.test(key)) {
         baseKeys.push(key);
       }
     }
-
     baseKeys.forEach(key => {
       var _Object$getOwnPropert;
-
       const item = (_Object$getOwnPropert = Object.getOwnPropertyDescriptor(base, key)) === null || _Object$getOwnPropert === void 0 ? void 0 : _Object$getOwnPropert.value;
       filterRootsByRegexpChain(item, nextProp, output);
     });
   }
-
   if (base && typeof tempProp === 'string') {
     var _Object$getOwnPropert2;
-
     const nextBase = (_Object$getOwnPropert2 = Object.getOwnPropertyDescriptor(base, tempProp)) === null || _Object$getOwnPropert2 === void 0 ? void 0 : _Object$getOwnPropert2.value;
     chain = chain.slice(1);
-
     if (nextBase !== undefined) {
       filterRootsByRegexpChain(nextBase, chain, output);
     }
   }
-
   return output;
 };
+
 /**
  * Checks whether the domElement is matched by :matches-property() arg.
  *
@@ -7419,26 +5923,20 @@ const filterRootsByRegexpChain = function (base, chain) {
  @returns True if DOM element is matched.
  * @throws An error on invalid prop in chain.
  */
-
-
 const isPropertyMatched = argsData => {
-  const {
-    pseudoName,
-    pseudoArg,
-    domElement
-  } = argsData;
-  const {
-    rawName: rawPropertyName,
-    rawValue: rawPropertyValue
-  } = getRawMatchingData(pseudoName, pseudoArg); // chained property name cannot include '/' or '.'
-  // so regex prop names with such escaped characters are invalid
+  const pseudoName = argsData.pseudoName,
+    pseudoArg = argsData.pseudoArg,
+    domElement = argsData.domElement;
+  const _getRawMatchingData2 = getRawMatchingData(pseudoName, pseudoArg),
+    rawPropertyName = _getRawMatchingData2.rawName,
+    rawPropertyValue = _getRawMatchingData2.rawValue;
 
+  // chained property name cannot include '/' or '.'
+  // so regex prop names with such escaped characters are invalid
   if (rawPropertyName.includes('\\/') || rawPropertyName.includes('\\.')) {
     throw new Error(`Invalid :${pseudoName} name pattern: ${rawPropertyName}`);
   }
-
   let propChainMatches;
-
   try {
     propChainMatches = parseRawPropChain(rawPropertyName);
   } catch (e) {
@@ -7446,18 +5944,13 @@ const isPropertyMatched = argsData => {
     extended_css_esm_logger.error(errorMessage);
     throw new SyntaxError(errorMessage);
   }
-
   const ownerObjArr = filterRootsByRegexpChain(domElement, propChainMatches);
-
   if (ownerObjArr.length === 0) {
     return false;
   }
-
   let isMatched = true;
-
   if (rawPropertyValue) {
     let propValueMatch;
-
     try {
       propValueMatch = getValidMatcherArg(rawPropertyValue);
     } catch (e) {
@@ -7465,13 +5958,10 @@ const isPropertyMatched = argsData => {
       extended_css_esm_logger.error(errorMessage);
       throw new SyntaxError(errorMessage);
     }
-
     if (propValueMatch) {
       for (let i = 0; i < ownerObjArr.length; i += 1) {
         var _ownerObjArr$i;
-
         const realValue = (_ownerObjArr$i = ownerObjArr[i]) === null || _ownerObjArr$i === void 0 ? void 0 : _ownerObjArr$i.value;
-
         if (propValueMatch instanceof RegExp) {
           isMatched = propValueMatch.test(convertTypeIntoString(realValue));
         } else {
@@ -7480,19 +5970,17 @@ const isPropertyMatched = argsData => {
             isMatched = propValueMatch === realValue;
             break;
           }
-
           isMatched = convertTypeFromString(propValueMatch) === realValue;
         }
-
         if (isMatched) {
           break;
         }
       }
     }
   }
-
   return isMatched;
 };
+
 /**
  * Checks whether the textContent is matched by :contains arg.
  *
@@ -7501,37 +5989,30 @@ const isPropertyMatched = argsData => {
  @returns True if DOM element is matched.
  * @throws An error on invalid arg of pseudo-class.
  */
-
 const isTextMatched = argsData => {
-  const {
-    pseudoName,
-    pseudoArg,
-    domElement
-  } = argsData;
+  const pseudoName = argsData.pseudoName,
+    pseudoArg = argsData.pseudoArg,
+    domElement = argsData.domElement;
   const textContent = getNodeTextContent(domElement);
   let isTextContentMatched;
   let pseudoArgToMatch = pseudoArg;
-
   if (pseudoArgToMatch.startsWith(SLASH) && REGEXP_WITH_FLAGS_REGEXP.test(pseudoArgToMatch)) {
     // regexp arg
     const flagsIndex = pseudoArgToMatch.lastIndexOf('/');
     const flagsStr = pseudoArgToMatch.substring(flagsIndex + 1);
     pseudoArgToMatch = pseudoArgToMatch.substring(0, flagsIndex + 1).slice(1, -1).replace(/\\([\\"])/g, '$1');
     let regex;
-
     try {
       regex = new RegExp(pseudoArgToMatch, flagsStr);
     } catch (e) {
       throw new Error(`Invalid argument of :${pseudoName}() pseudo-class: ${pseudoArg}`);
     }
-
     isTextContentMatched = regex.test(textContent);
   } else {
     // none-regexp arg
     pseudoArgToMatch = pseudoArgToMatch.replace(/\\([\\()[\]"])/g, '$1');
     isTextContentMatched = textContent.includes(pseudoArgToMatch);
   }
-
   return isTextContentMatched;
 };
 
@@ -7546,13 +6027,12 @@ const isTextMatched = argsData => {
  */
 const getValidNumberAncestorArg = (rawArg, pseudoName) => {
   const deep = Number(rawArg);
-
   if (Number.isNaN(deep) || deep < 1 || deep >= 256) {
     throw new Error(`Invalid argument of :${pseudoName} pseudo-class: '${rawArg}'`);
   }
-
   return deep;
 };
+
 /**
  * Returns nth ancestor by 'deep' number arg OR undefined if ancestor range limit exceeded.
  *
@@ -7563,24 +6043,20 @@ const getValidNumberAncestorArg = (rawArg, pseudoName) => {
  * @returns Ancestor element found in DOM, or null if not found.
  * @throws An error on invalid `nth` arg.
  */
-
 const getNthAncestor = (domElement, nth, pseudoName) => {
   let ancestor = null;
   let i = 0;
-
   while (i < nth) {
     ancestor = domElement.parentElement;
-
     if (!ancestor) {
       throw new Error(`Out of DOM: Argument of :${pseudoName}() pseudo-class is too big — '${nth}'.`);
     }
-
     domElement = ancestor;
     i += 1;
   }
-
   return ancestor;
 };
+
 /**
  * Validates standard CSS selector.
  *
@@ -7588,17 +6064,14 @@ const getNthAncestor = (domElement, nth, pseudoName) => {
  *
  * @returns True if standard CSS selector is valid.
  */
-
 const validateStandardSelector = selector => {
   let isValid;
-
   try {
     document.querySelectorAll(selector);
     isValid = true;
   } catch (e) {
     isValid = false;
   }
-
   return isValid;
 };
 
@@ -7615,16 +6088,15 @@ const validateStandardSelector = selector => {
  */
 const matcherWrapper = (callback, argsData, errorMessage) => {
   let isMatched;
-
   try {
     isMatched = callback(argsData);
   } catch (e) {
     extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
     throw new Error(errorMessage);
   }
-
   return isMatched;
 };
+
 /**
  * Generates common error message to throw while matching element `propDesc`.
  *
@@ -7634,12 +6106,11 @@ const matcherWrapper = (callback, argsData, errorMessage) => {
  *
  * @returns Generated error message string.
  */
-
-
 const getAbsolutePseudoError = (propDesc, pseudoName, pseudoArg) => {
   // eslint-disable-next-line max-len
   return `${MATCHING_ELEMENT_ERROR_PREFIX} ${propDesc}, may be invalid :${pseudoName}() pseudo-class arg: '${pseudoArg}'`;
 };
+
 /**
  * Checks whether the domElement is matched by absolute extended pseudo-class argument.
  *
@@ -7650,13 +6121,10 @@ const getAbsolutePseudoError = (propDesc, pseudoName, pseudoArg) => {
  * @returns True if `domElement` is matched by absolute pseudo-class.
  * @throws An error on unknown absolute pseudo-class.
  */
-
-
 const isMatchedByAbsolutePseudo = (domElement, pseudoName, pseudoArg) => {
   let argsData;
   let errorMessage;
   let callback;
-
   switch (pseudoName) {
     case CONTAINS_PSEUDO:
     case HAS_TEXT_PSEUDO:
@@ -7669,7 +6137,6 @@ const isMatchedByAbsolutePseudo = (domElement, pseudoName, pseudoArg) => {
       };
       errorMessage = getAbsolutePseudoError('text content', pseudoName, pseudoArg);
       break;
-
     case MATCHES_CSS_PSEUDO:
     case MATCHES_CSS_AFTER_PSEUDO:
     case MATCHES_CSS_BEFORE_PSEUDO:
@@ -7681,7 +6148,6 @@ const isMatchedByAbsolutePseudo = (domElement, pseudoName, pseudoArg) => {
       };
       errorMessage = getAbsolutePseudoError('style', pseudoName, pseudoArg);
       break;
-
     case MATCHES_ATTR_PSEUDO_CLASS_MARKER:
       callback = isAttributeMatched;
       argsData = {
@@ -7691,7 +6157,6 @@ const isMatchedByAbsolutePseudo = (domElement, pseudoName, pseudoArg) => {
       };
       errorMessage = getAbsolutePseudoError('attributes', pseudoName, pseudoArg);
       break;
-
     case MATCHES_PROPERTY_PSEUDO_CLASS_MARKER:
       callback = isPropertyMatched;
       argsData = {
@@ -7701,11 +6166,9 @@ const isMatchedByAbsolutePseudo = (domElement, pseudoName, pseudoArg) => {
       };
       errorMessage = getAbsolutePseudoError('properties', pseudoName, pseudoArg);
       break;
-
     default:
       throw new Error(`Unknown absolute pseudo-class :${pseudoName}()`);
   }
-
   return matcherWrapper(callback, argsData, errorMessage);
 };
 const findByAbsolutePseudoPseudo = {
@@ -7722,18 +6185,15 @@ const findByAbsolutePseudoPseudo = {
     const deep = getValidNumberAncestorArg(rawPseudoArg, pseudoName);
     const ancestors = domElements.map(domElement => {
       let ancestor = null;
-
       try {
         ancestor = getNthAncestor(domElement, deep, pseudoName);
       } catch (e) {
         extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
       }
-
       return ancestor;
     }).filter(isHtmlElement);
     return ancestors;
   },
-
   /**
    * Returns list of elements by xpath expression, evaluated on every dom node from domElements list.
    *
@@ -7746,29 +6206,23 @@ const findByAbsolutePseudoPseudo = {
     const foundElements = domElements.map(domElement => {
       const result = [];
       let xpathResult;
-
       try {
         xpathResult = document.evaluate(rawPseudoArg, domElement, null, window.XPathResult.UNORDERED_NODE_ITERATOR_TYPE, null);
       } catch (e) {
         extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
         throw new Error(`Invalid argument of :xpath() pseudo-class: '${rawPseudoArg}'`);
       }
-
       let node = xpathResult.iterateNext();
-
       while (node) {
         if (isHtmlElement(node)) {
           result.push(node);
         }
-
         node = xpathResult.iterateNext();
       }
-
       return result;
     });
     return flatten(foundElements);
   },
-
   /**
    * Returns list of closest ancestors relative to every dom node from domElements list.
    *
@@ -7782,16 +6236,13 @@ const findByAbsolutePseudoPseudo = {
     if (!validateStandardSelector(rawPseudoArg)) {
       throw new Error(`Invalid argument of :upward pseudo-class: '${rawPseudoArg}'`);
     }
-
     const closestAncestors = domElements.map(domElement => {
       // closest to parent element should be found
       // otherwise `.base:upward(.base)` will return itself too, not only ancestor
       const parent = domElement.parentElement;
-
       if (!parent) {
         return null;
       }
-
       return parent.closest(rawPseudoArg);
     }).filter(isHtmlElement);
     return closestAncestors;
@@ -7815,11 +6266,12 @@ const findByAbsolutePseudoPseudo = {
  * Combined `:scope` pseudo-class and **child** combinator — `:scope>`.
  */
 const scopeDirectChildren = `${SCOPE_CSS_PSEUDO_CLASS}${CHILD_COMBINATOR}`;
+
 /**
  * Combined `:scope` pseudo-class and **descendant** combinator — `:scope `.
  */
-
 const scopeAnyChildren = `${SCOPE_CSS_PSEUDO_CLASS}${DESCENDANT_COMBINATOR}`;
+
 /**
  * Type for relative pseudo-class helpers args.
  */
@@ -7834,9 +6286,10 @@ const scopeAnyChildren = `${SCOPE_CSS_PSEUDO_CLASS}${DESCENDANT_COMBINATOR}`;
  */
 const getFirstInnerRegularChild = (selectorNode, pseudoName) => {
   return getFirstRegularChild(selectorNode.children, `RegularSelector is missing for :${pseudoName}() pseudo-class`);
-}; // TODO: fix for <forgiving-relative-selector-list>
-// https://github.com/AdguardTeam/ExtendedCss/issues/154
+};
 
+// TODO: fix for <forgiving-relative-selector-list>
+// https://github.com/AdguardTeam/ExtendedCss/issues/154
 /**
  * Checks whether the element has all relative elements specified by pseudo-class arg.
  * Used for :has() pseudo-class.
@@ -7845,22 +6298,18 @@ const getFirstInnerRegularChild = (selectorNode, pseudoName) => {
  *
  * @returns True if **all selectors** from argsData.relativeSelectorList is **matched** for argsData.element.
  */
-
-
 const hasRelativesBySelectorList = argsData => {
-  const {
-    element,
-    relativeSelectorList,
-    pseudoName
-  } = argsData;
-  return relativeSelectorList.children // Array.every() is used here as each Selector node from SelectorList should exist on page
+  const element = argsData.element,
+    relativeSelectorList = argsData.relativeSelectorList,
+    pseudoName = argsData.pseudoName;
+  return relativeSelectorList.children
+  // Array.every() is used here as each Selector node from SelectorList should exist on page
   .every(selectorNode => {
     // selectorList.children always starts with regular selector as any selector generally
     const relativeRegularSelector = getFirstInnerRegularChild(selectorNode, pseudoName);
     let specifiedSelector = '';
     let rootElement = null;
     const regularSelector = getNodeValue(relativeRegularSelector);
-
     if (regularSelector.startsWith(NEXT_SIBLING_COMBINATOR) || regularSelector.startsWith(SUBSEQUENT_SIBLING_COMBINATOR)) {
       /**
        * For matching the element by "element:has(+ next-sibling)" and "element:has(~ sibling)"
@@ -7893,25 +6342,22 @@ const hasRelativesBySelectorList = argsData => {
       specifiedSelector = `${scopeAnyChildren}${regularSelector}`;
       rootElement = element;
     }
-
     if (!rootElement) {
       throw new Error(`Selection by :${pseudoName}() pseudo-class is not possible`);
     }
-
     let relativeElements;
-
     try {
       // eslint-disable-next-line @typescript-eslint/no-use-before-define
       relativeElements = getElementsForSelectorNode(selectorNode, rootElement, specifiedSelector);
     } catch (e) {
-      extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e)); // fail for invalid selector
-
+      extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
+      // fail for invalid selector
       throw new Error(`Invalid selector for :${pseudoName}() pseudo-class: '${regularSelector}'`);
     }
-
     return relativeElements.length > 0;
   });
 };
+
 /**
  * Checks whether the element is an any element specified by pseudo-class arg.
  * Used for :is() pseudo-class.
@@ -7920,47 +6366,44 @@ const hasRelativesBySelectorList = argsData => {
  *
  * @returns True if **any selector** from argsData.relativeSelectorList is **matched** for argsData.element.
  */
-
-
 const isAnyElementBySelectorList = argsData => {
-  const {
-    element,
-    relativeSelectorList,
-    pseudoName
-  } = argsData;
-  return relativeSelectorList.children // Array.some() is used here as any selector from selector list should exist on page
+  const element = argsData.element,
+    relativeSelectorList = argsData.relativeSelectorList,
+    pseudoName = argsData.pseudoName;
+  return relativeSelectorList.children
+  // Array.some() is used here as any selector from selector list should exist on page
   .some(selectorNode => {
     // selectorList.children always starts with regular selector
     const relativeRegularSelector = getFirstInnerRegularChild(selectorNode, pseudoName);
+
     /**
      * For checking the element by 'div:is(.banner)'
      * we check whether the element's parentElement has any specific direct child.
      */
-
     const rootElement = getParent(element, `Selection by :${pseudoName}() pseudo-class is not possible`);
+
     /**
      * So we calculate the element "description" by it's tagname and attributes for targeting
      * and use it to specify the selection
      * e.g. `div:is(.banner)` --> `divNode.parentElement.querySelectorAll(':scope > .banner')`.
      */
-
     const specifiedSelector = `${scopeDirectChildren}${getNodeValue(relativeRegularSelector)}`;
     let anyElements;
-
     try {
       // eslint-disable-next-line @typescript-eslint/no-use-before-define
       anyElements = getElementsForSelectorNode(selectorNode, rootElement, specifiedSelector);
     } catch (e) {
       // do not fail on invalid selectors for :is()
       return false;
-    } // TODO: figure out how to handle complex selectors with extended pseudo-classes
+    }
+
+    // TODO: figure out how to handle complex selectors with extended pseudo-classes
     // (check readme - extended-css-is-limitations)
     // because `element` and `anyElements` may be from different DOM levels
-
-
     return anyElements.includes(element);
   });
 };
+
 /**
  * Checks whether the element is not an element specified by pseudo-class arg.
  * Used for :not() pseudo-class.
@@ -7969,73 +6412,67 @@ const isAnyElementBySelectorList = argsData => {
  *
  * @returns True if **any selector** from argsData.relativeSelectorList is **not matched** for argsData.element.
  */
-
-
 const notElementBySelectorList = argsData => {
-  const {
-    element,
-    relativeSelectorList,
-    pseudoName
-  } = argsData;
-  return relativeSelectorList.children // Array.every() is used here as element should not be selected by any selector from selector list
+  const element = argsData.element,
+    relativeSelectorList = argsData.relativeSelectorList,
+    pseudoName = argsData.pseudoName;
+  return relativeSelectorList.children
+  // Array.every() is used here as element should not be selected by any selector from selector list
   .every(selectorNode => {
     // selectorList.children always starts with regular selector
     const relativeRegularSelector = getFirstInnerRegularChild(selectorNode, pseudoName);
+
     /**
      * For checking the element by 'div:not([data="content"])
      * we check whether the element's parentElement has any specific direct child.
      */
-
     const rootElement = getParent(element, `Selection by :${pseudoName}() pseudo-class is not possible`);
+
     /**
      * So we calculate the element "description" by it's tagname and attributes for targeting
      * and use it to specify the selection
      * e.g. `div:not(.banner)` --> `divNode.parentElement.querySelectorAll(':scope > .banner')`.
      */
-
     const specifiedSelector = `${scopeDirectChildren}${getNodeValue(relativeRegularSelector)}`;
     let anyElements;
-
     try {
       // eslint-disable-next-line @typescript-eslint/no-use-before-define
       anyElements = getElementsForSelectorNode(selectorNode, rootElement, specifiedSelector);
     } catch (e) {
       // fail on invalid selectors for :not()
-      extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e)); // eslint-disable-next-line max-len
-
+      extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
+      // eslint-disable-next-line max-len
       throw new Error(`Invalid selector for :${pseudoName}() pseudo-class: '${getNodeValue(relativeRegularSelector)}'`);
-    } // TODO: figure out how to handle up-looking pseudo-classes inside :not()
+    }
+
+    // TODO: figure out how to handle up-looking pseudo-classes inside :not()
     // (check readme - extended-css-not-limitations)
     // because `element` and `anyElements` may be from different DOM levels
-
-
     return !anyElements.includes(element);
   });
 };
+
 /**
  * Selects dom elements by value of RegularSelector.
  *
  * @param regularSelectorNode RegularSelector node.
  * @param root Root DOM element.
- * @param specifiedSelector @see {@link SpecifiedSelector}.
+ * @param specifiedSelector {@link SpecifiedSelector}.
  *
  * @returns Array of DOM elements.
  * @throws An error if RegularSelector node value is an invalid selector.
  */
-
-
 const getByRegularSelector = (regularSelectorNode, root, specifiedSelector) => {
   const selectorText = specifiedSelector ? specifiedSelector : getNodeValue(regularSelectorNode);
   let selectedElements = [];
-
   try {
     selectedElements = Array.from(root.querySelectorAll(selectorText));
   } catch (e) {
     throw new Error(`Error: unable to select by '${selectorText}' — ${extended_css_esm_getErrorMessage(e)}`);
   }
-
   return selectedElements;
 };
+
 /**
  * Returns list of dom elements filtered or selected by ExtendedSelector node.
  *
@@ -8046,16 +6483,13 @@ const getByRegularSelector = (regularSelectorNode, root, specifiedSelector) => {
  * @throws An error on unknown pseudo-class,
  * absent or invalid arg of extended pseudo-class, etc.
  */
-
 const getByExtendedSelector = (domElements, extendedSelectorNode) => {
   let foundElements = [];
   const extendedPseudoClassNode = getPseudoClassNode(extendedSelectorNode);
   const pseudoName = getNodeName(extendedPseudoClassNode);
-
   if (isAbsolutePseudoClass(pseudoName)) {
     // absolute extended pseudo-classes should have an argument
     const absolutePseudoArg = getNodeValue(extendedPseudoClassNode, `Missing arg for :${pseudoName}() pseudo-class`);
-
     if (pseudoName === NTH_ANCESTOR_PSEUDO_CLASS_MARKER) {
       // :nth-ancestor()
       foundElements = findByAbsolutePseudoPseudo.nthAncestor(domElements, absolutePseudoArg, pseudoName);
@@ -8066,7 +6500,6 @@ const getByExtendedSelector = (domElements, extendedSelectorNode) => {
       } catch (e) {
         throw new Error(`Invalid argument of :${pseudoName}() pseudo-class: '${absolutePseudoArg}'`);
       }
-
       foundElements = findByAbsolutePseudoPseudo.xpath(domElements, absolutePseudoArg);
     } else if (pseudoName === UPWARD_PSEUDO_CLASS_MARKER) {
       // :upward()
@@ -8086,7 +6519,6 @@ const getByExtendedSelector = (domElements, extendedSelectorNode) => {
   } else if (isRelativePseudoClass(pseudoName)) {
     const relativeSelectorList = getRelativeSelectorListNode(extendedPseudoClassNode);
     let relativePredicate;
-
     switch (pseudoName) {
       case HAS_PSEUDO_CLASS_MARKER:
       case ABP_HAS_PSEUDO_CLASS_MARKER:
@@ -8095,39 +6527,48 @@ const getByExtendedSelector = (domElements, extendedSelectorNode) => {
           relativeSelectorList,
           pseudoName
         });
-
         break;
-
       case IS_PSEUDO_CLASS_MARKER:
         relativePredicate = element => isAnyElementBySelectorList({
           element,
           relativeSelectorList,
           pseudoName
         });
-
         break;
-
       case NOT_PSEUDO_CLASS_MARKER:
         relativePredicate = element => notElementBySelectorList({
           element,
           relativeSelectorList,
           pseudoName
         });
-
         break;
-
       default:
         throw new Error(`Unknown relative pseudo-class: '${pseudoName}'`);
     }
-
     foundElements = domElements.filter(relativePredicate);
+  } else if (isStandalonePseudoClass(pseudoName)) {
+    let standalonePredicate;
+    switch (pseudoName) {
+      case EMPTY_TRIMMED_PSEUDO_CLASS_MARKER:
+        standalonePredicate = element => {
+          const textContent = element.textContent ?? '';
+          // String.prototype.trim() removes all Unicode whitespace per the ECMAScript spec,
+          // including \u00A0 (non-breaking space / &nbsp;).
+          // See https://tc39.es/ecma262/#sec-string.prototype.trim
+          return textContent.trim().length === 0;
+        };
+        break;
+      default:
+        throw new Error(`Unknown standalone pseudo-class: '${pseudoName}'`);
+    }
+    foundElements = domElements.filter(standalonePredicate);
   } else {
     // extra check is parser missed something
     throw new Error(`Unknown extended pseudo-class: '${pseudoName}'`);
   }
-
   return foundElements;
 };
+
 /**
  * Returns list of dom elements which is selected by RegularSelector value.
  *
@@ -8137,12 +6578,10 @@ const getByExtendedSelector = (domElements, extendedSelectorNode) => {
  * @returns Array of DOM elements.
  * @throws An error if RegularSelector has not value.
  */
-
 const getByFollowingRegularSelector = (domElements, regularSelectorNode) => {
   // array of arrays because of Array.map() later
   let foundElements = [];
   const value = getNodeValue(regularSelectorNode);
-
   if (value.startsWith(CHILD_COMBINATOR)) {
     // e.g. div:has(> img) > .banner
     foundElements = domElements.map(root => {
@@ -8154,13 +6593,11 @@ const getByFollowingRegularSelector = (domElements, regularSelectorNode) => {
     // or   div:has(> img) ~ .banner
     foundElements = domElements.map(element => {
       const rootElement = element.parentElement;
-
       if (!rootElement) {
         // do not throw error if there in no parent for element
         // e.g. '*:contains(text)' selects `html` which has no parentElement
         return [];
       }
-
       const elementSelectorText = getElementSelectorDesc(element);
       const specifiedSelector = `${scopeDirectChildren}${elementSelectorText}${value}`;
       const selected = getByRegularSelector(regularSelectorNode, rootElement, specifiedSelector);
@@ -8173,12 +6610,12 @@ const getByFollowingRegularSelector = (domElements, regularSelectorNode) => {
       const specifiedSelector = `${scopeAnyChildren}${getNodeValue(regularSelectorNode)}`;
       return getByRegularSelector(regularSelectorNode, root, specifiedSelector);
     });
-  } // foundElements should be flattened
+  }
+  // foundElements should be flattened
   // as getByRegularSelector() returns elements array, and Array.map() collects them to array
-
-
   return flatten(foundElements);
 };
+
 /**
  * Returns elements nodes for Selector node.
  * As far as any selector always starts with regular part,
@@ -8198,14 +6635,11 @@ const getByFollowingRegularSelector = (domElements, regularSelectorNode) => {
  * @returns Array of DOM elements.
  * @throws An error if there is no selectorNodeChild.
  */
-
 const getElementsForSelectorNode = (selectorNode, root, specifiedSelector) => {
   let selectedElements = [];
   let i = 0;
-
   while (i < selectorNode.children.length) {
     const selectorNodeChild = getItemByIndex(selectorNode.children, i, 'selectorNodeChild should be specified');
-
     if (i === 0) {
       // any selector always starts with regular selector
       selectedElements = getByRegularSelector(selectorNodeChild, root, specifiedSelector);
@@ -8215,10 +6649,8 @@ const getElementsForSelectorNode = (selectorNode, root, specifiedSelector) => {
     } else if (isRegularSelectorNode(selectorNodeChild)) {
       selectedElements = getByFollowingRegularSelector(selectedElements, selectorNodeChild);
     }
-
     i += 1;
   }
-
   return selectedElements;
 };
 
@@ -8230,24 +6662,23 @@ const getElementsForSelectorNode = (selectorNode, root, specifiedSelector) => {
  *
  * @returns Array of DOM elements.
  */
-
 const selectElementsByAst = function (ast) {
   let doc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : document;
-  const selectedElements = []; // ast root is SelectorList node;
+  const selectedElements = [];
+  // ast root is SelectorList node;
   // it has Selector nodes as children which should be processed separately
-
   ast.children.forEach(selectorNode => {
     selectedElements.push(...getElementsForSelectorNode(selectorNode, doc));
-  }); // selectedElements should be flattened as it is array of arrays with elements
-
+  });
+  // selectedElements should be flattened as it is array of arrays with elements
   const uniqueElements = [...new Set(flatten(selectedElements))];
   return uniqueElements;
 };
+
 /**
  * Class of ExtCssDocument is needed for caching.
  * For making cache related to each new instance of class, not global.
  */
-
 class ExtCssDocument {
   /**
    * Cache with selectors and their AST parsing results.
@@ -8259,17 +6690,17 @@ class ExtCssDocument {
   constructor() {
     this.astCache = new Map();
   }
+
   /**
    * Saves selector and it's ast to cache.
    *
    * @param selector Standard or extended selector.
    * @param ast Selector ast.
    */
-
-
   saveAstToCache(selector, ast) {
     this.astCache.set(selector, ast);
   }
+
   /**
    * Returns ast from cache for given selector.
    *
@@ -8277,12 +6708,11 @@ class ExtCssDocument {
    *
    * @returns Previously parsed ast found in cache, or null if not found.
    */
-
-
   getAstFromCache(selector) {
     const cachedAst = this.astCache.get(selector) || null;
     return cachedAst;
   }
+
   /**
    * Returns selector ast:
    * - if cached ast exists — returns it;
@@ -8292,18 +6722,15 @@ class ExtCssDocument {
    *
    * @returns Ast for `selector`.
    */
-
-
   getSelectorAst(selector) {
     let ast = this.getAstFromCache(selector);
-
     if (!ast) {
       ast = parse(selector);
     }
-
     this.saveAstToCache(selector, ast);
     return ast;
   }
+
   /**
    * Selects elements by selector.
    *
@@ -8311,15 +6738,66 @@ class ExtCssDocument {
    *
    * @returns Array of DOM elements.
    */
-
-
   querySelectorAll(selector) {
     const ast = this.getSelectorAst(selector);
     return selectElementsByAst(ast);
   }
-
 }
 const extCssDocument = new ExtCssDocument();
+
+function _arrayWithHoles(r) {
+  if (Array.isArray(r)) return r;
+}
+
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (null != t) {
+    var e,
+      n,
+      i,
+      u,
+      a = [],
+      f = !0,
+      o = !1;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        f = !1;
+      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+    } catch (r) {
+      o = !0, n = r;
+    } finally {
+      try {
+        if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
+      } finally {
+        if (o) throw n;
+      }
+    }
+    return a;
+  }
+}
+
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+
+function _slicedToArray(r, e) {
+  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
 
 /**
  * Converts array of `entries` to object.
@@ -8335,72 +6813,121 @@ const extCssDocument = new ExtCssDocument();
 const getObjectFromEntries = entries => {
   const object = {};
   entries.forEach(el => {
-    const [key, value] = el;
+    const _el = _slicedToArray(el, 2),
+      key = _el[0],
+      value = _el[1];
     object[key] = value;
   });
   return object;
 };
 
 const DEBUG_PSEUDO_PROPERTY_KEY = 'debug';
+
 /**
- * Checks the presence of :remove() pseudo-class and validates it while parsing the selector part of css rule.
- *
- * @param rawSelector Selector which may contain :remove() pseudo-class.
- *
- * @returns Parsed selector data with selector and styles.
- * @throws An error on invalid :remove() position.
+ * Info about an action pseudo-class found in a selector.
  */
 
-const parseRemoveSelector = rawSelector => {
-  /**
-   * No error will be thrown on invalid selector as it will be validated later
-   * so it's better to explicitly specify 'any' selector for :remove() pseudo-class by '*',
-   * e.g. '.banner > *:remove()' instead of '.banner > :remove()'.
-   */
-  // ':remove()'
-  // eslint-disable-next-line max-len
-  const VALID_REMOVE_MARKER = `${COLON}${REMOVE_PSEUDO_MARKER}${BRACKET.PARENTHESES.LEFT}${BRACKET.PARENTHESES.RIGHT}`; // ':remove(' - needed for validation rules like 'div:remove(2)'
-
-  const INVALID_REMOVE_MARKER = `${COLON}${REMOVE_PSEUDO_MARKER}${BRACKET.PARENTHESES.LEFT}`;
-  let selector;
-  let shouldRemove = false;
-  const firstIndex = rawSelector.indexOf(VALID_REMOVE_MARKER);
-
-  if (firstIndex === 0) {
-    // e.g. ':remove()'
-    throw new Error(`${REMOVE_ERROR_PREFIX.NO_TARGET_SELECTOR}: '${rawSelector}'`);
-  } else if (firstIndex > 0) {
-    if (firstIndex !== rawSelector.lastIndexOf(VALID_REMOVE_MARKER)) {
-      // rule with more than one :remove() pseudo-class is invalid
-      // e.g. '.block:remove() > .banner:remove()'
-      throw new Error(`${REMOVE_ERROR_PREFIX.MULTIPLE_USAGE}: '${rawSelector}'`);
-    } else if (firstIndex + VALID_REMOVE_MARKER.length < rawSelector.length) {
-      // remove pseudo-class should be last in the rule
-      // e.g. '.block:remove():upward(2)'
-      throw new Error(`${REMOVE_ERROR_PREFIX.INVALID_POSITION}: '${rawSelector}'`);
-    } else {
-      // valid :remove() pseudo-class position
-      selector = rawSelector.substring(0, firstIndex);
-      shouldRemove = true;
+/**
+ * Finds top-level action pseudo-classes in the raw selector.
+ *
+ * Action pseudo-classes nested in other pseudo-classes are ignored here
+ * and rejected later by the selector parser.
+ *
+ * @param rawSelector Raw selector text.
+ *
+ * @returns Found action pseudo-classes in the order of appearance.
+ */
+const findActionSelectors = rawSelector => {
+  const found = [];
+  scanSelector(rawSelector, {
+    onTopLevelColon: index => {
+      const marker = ACTION_PSEUDO_MARKERS.find(name => {
+        const markerText = `${name}${BRACKET.PARENTHESES.LEFT}`;
+        const candidate = rawSelector.substring(index + 1, index + 1 + markerText.length);
+        return candidate.toLowerCase() === markerText;
+      });
+      if (!marker) {
+        return;
+      }
+      const argStartIndex = index + marker.length + 2;
+      const closingIndex = findClosingParenthesis(rawSelector, argStartIndex, marker);
+      found.push({
+        marker,
+        startIndex: index,
+        arg: closingIndex === -1 ? rawSelector.substring(argStartIndex) : rawSelector.substring(argStartIndex, closingIndex),
+        endIndex: closingIndex === -1 ? -1 : closingIndex + 1
+      });
+      if (closingIndex !== -1) {
+        return closingIndex;
+      }
     }
-  } else if (rawSelector.includes(INVALID_REMOVE_MARKER)) {
-    // it is not valid if ':remove()' is absent in rule but just ':remove(' is present
-    // e.g. 'div:remove(0)'
-    throw new Error(`${REMOVE_ERROR_PREFIX.INVALID_REMOVE}: '${rawSelector}'`);
-  } else {
-    // there is no :remove() pseudo-class in rule
-    selector = rawSelector;
-  }
+  });
+  return found;
+};
 
-  const stylesOfSelector = shouldRemove ? [{
-    property: REMOVE_PSEUDO_MARKER,
-    value: PSEUDO_PROPERTY_POSITIVE_VALUE
-  }] : [];
+/**
+ * Checks the presence of action pseudo-classes and validates them
+ * while parsing the selector part of a CSS rule.
+ *
+ * Action pseudo-classes are not about element selecting but about actions
+ * with elements, so they are stripped from the selector and returned
+ * as synthetic style declarations.
+ *
+ * @param rawSelector Selector which may contain an action pseudo-class.
+ *
+ * @returns Parsed selector data with selector and styles.
+ * @throws An error on invalid action pseudo-class usage.
+ */
+const parseActionSelector = rawSelector => {
+  const actions = findActionSelectors(rawSelector);
+  if (actions.length === 0) {
+    return {
+      selector: rawSelector,
+      stylesOfSelector: []
+    };
+  }
+  const action = actions[0];
+  if (actions.length > 1) {
+    throwActionError(action.marker, 'MULTIPLE_USAGE', rawSelector);
+  }
+  if (action.endIndex === -1) {
+    // an unclosed regexp literal is an argument error,
+    // while any other unclosed argument is an action error
+    const messageKey = action.arg.trim().startsWith(SLASH) ? 'INVALID_ARG' : 'INVALID_ACTION';
+    throwActionError(action.marker, messageKey, rawSelector);
+  }
+  if (action.startIndex === 0) {
+    throwActionError(action.marker, 'NO_TARGET_SELECTOR', rawSelector);
+  }
+  if (action.endIndex < rawSelector.length) {
+    throwActionError(action.marker, 'INVALID_POSITION', rawSelector);
+  }
+  const selector = rawSelector.substring(0, action.startIndex);
+  if (action.marker === REMOVE_PSEUDO_MARKER) {
+    if (action.arg !== '') {
+      throwActionError(action.marker, 'INVALID_ARG', rawSelector);
+    }
+    return {
+      selector,
+      stylesOfSelector: [{
+        property: REMOVE_PSEUDO_MARKER,
+        value: PSEUDO_PROPERTY_POSITIVE_VALUE
+      }]
+    };
+  }
+  const arg = normalizeActionArg(action.arg);
+  if (!arg) {
+    throwActionError(action.marker, 'INVALID_ARG', rawSelector);
+  }
   return {
     selector,
-    stylesOfSelector
+    stylesOfSelector: [{
+      property: action.marker,
+      value: arg
+    }]
   };
 };
+
 /**
  * Parses cropped selector part found before `{`.
  *
@@ -8410,38 +6937,31 @@ const parseRemoveSelector = rawSelector => {
  * @returns Parsed validation data for cropped part of stylesheet which may be a selector.
  * @throws An error on unsupported CSS features, e.g. at-rules.
  */
-
 const parseSelectorRulePart = (selectorBuffer, extCssDoc) => {
   let selector = selectorBuffer.trim();
-
   if (selector.startsWith(AT_RULE_MARKER)) {
     throw new Error(`${NO_AT_RULE_ERROR_PREFIX}: '${selector}'.`);
   }
-
-  let removeSelectorData;
-
+  let actionSelectorData;
   try {
-    removeSelectorData = parseRemoveSelector(selector);
+    actionSelectorData = parseActionSelector(selector);
   } catch (e) {
     extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
-    throw new Error(`${REMOVE_ERROR_PREFIX.INVALID_REMOVE}: '${selector}'`);
+    throw e;
   }
-
   let stylesOfSelector = [];
   let success = false;
   let ast;
-
   try {
-    selector = removeSelectorData.selector;
-    stylesOfSelector = removeSelectorData.stylesOfSelector; // validate found selector by parsing it to ast
+    selector = actionSelectorData.selector;
+    stylesOfSelector = actionSelectorData.stylesOfSelector;
+    // validate found selector by parsing it to ast
     // so if it is invalid error will be thrown
-
     ast = extCssDoc.getSelectorAst(selector);
     success = true;
   } catch (e) {
     success = false;
   }
-
   return {
     success,
     selector,
@@ -8449,6 +6969,7 @@ const parseSelectorRulePart = (selectorBuffer, extCssDoc) => {
     stylesOfSelector
   };
 };
+
 /**
  * Creates a map for storing raw results of css rules parsing.
  * Used for merging styles for same selector.
@@ -8456,10 +6977,10 @@ const parseSelectorRulePart = (selectorBuffer, extCssDoc) => {
  * @returns Map where **key** is `selector`
  * and **value** is object with `ast` and `styles`.
  */
-
 const createRawResultsMap = () => {
   return new Map();
 };
+
 /**
  * Saves rules data for unique selectors.
  *
@@ -8468,33 +6989,32 @@ const createRawResultsMap = () => {
  *
  * @throws An error if there is no rawRuleData.styles or rawRuleData.ast.
  */
-
 const saveToRawResults = (rawResults, rawRuleData) => {
-  const {
-    selector,
-    ast,
-    rawStyles
-  } = rawRuleData;
-
+  const selector = rawRuleData.selector,
+    ast = rawRuleData.ast,
+    rawStyles = rawRuleData.rawStyles,
+    hasActionPseudoClass = rawRuleData.hasActionPseudoClass;
   if (!rawStyles) {
     throw new Error(`No style declaration for selector: '${selector}'`);
   }
-
   if (!ast) {
     throw new Error(`No ast parsed for selector: '${selector}'`);
   }
-
+  const styleGroup = {
+    styles: rawStyles,
+    hasActionPseudoClass: !!hasActionPseudoClass
+  };
   const storedRuleData = rawResults.get(selector);
-
   if (!storedRuleData) {
     rawResults.set(selector, {
       ast,
-      styles: rawStyles
+      styleGroups: [styleGroup]
     });
   } else {
-    storedRuleData.styles.push(...rawStyles);
+    storedRuleData.styleGroups.push(styleGroup);
   }
 };
+
 /**
  * Checks whether the 'remove' property positively set in styles
  * with only one positive value - 'true'.
@@ -8503,12 +7023,65 @@ const saveToRawResults = (rawResults, rawRuleData) => {
  *
  * @returns True if there is 'remove' property with 'true' value in `styles`.
  */
-
 const isRemoveSetInStyles = styles => {
   return styles.some(s => {
     return s.property === REMOVE_PSEUDO_MARKER && s.value === PSEUDO_PROPERTY_POSITIVE_VALUE;
   });
 };
+
+/**
+ * Checks whether styles contain action pseudo-class declarations.
+ *
+ * @param styles Array of styles.
+ *
+ * @returns True if styles contain action pseudo-class declarations.
+ */
+const hasActionPseudoStyles = styles => {
+  return styles.some(s => isActionPseudoMarker(s.property));
+};
+
+/**
+ * Filters styles declared together with an action pseudo-class:
+ * such styles are ignored except `content` and `debug` needed for internal usage.
+ *
+ * @param styles Array of styles.
+ *
+ * @returns Styles which should be kept.
+ */
+const filterActionRuleStyles = styles => {
+  return styles.filter(s => {
+    return s.property === CONTENT_CSS_PROPERTY || s.property === DEBUG_PSEUDO_PROPERTY_KEY;
+  });
+};
+
+/**
+ * Removes action pseudo-class declarations from style block styles:
+ * `remove-attr` and `remove-class` are supported only as pseudo-classes.
+ *
+ * @param styles Array of styles.
+ *
+ * @returns Styles without action pseudo-class declarations.
+ */
+const filterStyleBlockActionDeclarations = styles => {
+  return styles.filter(s => !isActionStyleMarker(s.property));
+};
+
+/**
+ * Filters style-block declarations of a rule according to its selector:
+ * if the selector contains an action pseudo-class, styles declared in the block
+ * are ignored except `content` and `debug`;
+ * otherwise action declarations (`remove-attr` and `remove-class`)
+ * are removed as they are supported only as pseudo-classes.
+ *
+ * @param styles Parsed style-block declarations.
+ * @param hasActionStyles True if the selector contains an action pseudo-class.
+ *
+ * @returns Styles which should be kept for the rule.
+ */
+const filterStyleBlockDeclarations = (styles, hasActionStyles) => {
+  return hasActionStyles ? filterActionRuleStyles(styles) : filterStyleBlockActionDeclarations(styles);
+};
+
 /**
  * Returns 'debug' property value which is set in styles.
  *
@@ -8517,92 +7090,125 @@ const isRemoveSetInStyles = styles => {
  * @returns Value of 'debug' property if it is set in `styles`,
  * or `undefined` if the property is not found.
  */
-
-
 const getDebugStyleValue = styles => {
   const debugStyle = styles.find(s => {
     return s.property === DEBUG_PSEUDO_PROPERTY_KEY;
   });
   return debugStyle === null || debugStyle === void 0 ? void 0 : debugStyle.value;
 };
+
+/**
+ * Data of rules with the same selector needed to prepare the final rule data.
+ */
+
 /**
  * Prepares final RuleData.
- * Handles `debug` and `remove` in raw rule data styles.
+ * Handles `debug` and action pseudo-classes in raw rule data styles:
+ * action declarations are moved to `actionStyles`,
+ * regular styles of rules with the same selector are kept in `style`,
+ * and `content` of action rules is kept in `style` only for `beforeStyleApplied`.
  *
  * @param rawRuleData Raw data of selector css rule parsing.
  *
  * @returns Parsed ExtendedCss rule data.
- * @throws An error if rawRuleData.ast or rawRuleData.rawStyles not defined.
+ * @throws An error if rawRuleData.ast or rawRuleData.styleGroups not defined.
  */
-
-
 const prepareRuleData = rawRuleData => {
-  const {
-    selector,
-    ast,
-    rawStyles
-  } = rawRuleData;
-
+  const selector = rawRuleData.selector,
+    ast = rawRuleData.ast,
+    styleGroups = rawRuleData.styleGroups;
   if (!ast) {
     throw new Error(`AST should be parsed for selector: '${selector}'`);
   }
-
-  if (!rawStyles) {
+  if (!styleGroups) {
     throw new Error(`Styles should be parsed for selector: '${selector}'`);
   }
-
   const ruleData = {
     selector,
     ast
   };
-  const debugValue = getDebugStyleValue(rawStyles);
-  const shouldRemove = isRemoveSetInStyles(rawStyles);
-  let styles = rawStyles;
 
-  if (debugValue) {
-    // get rid of 'debug' from styles
-    styles = rawStyles.filter(s => s.property !== DEBUG_PSEUDO_PROPERTY_KEY); // and set it as separate property only if its value is valid
-    // which is 'true' or 'global'
-
-    if (debugValue === PSEUDO_PROPERTY_POSITIVE_VALUE || debugValue === DEBUG_PSEUDO_PROPERTY_GLOBAL_VALUE) {
-      ruleData.debug = debugValue;
-    }
+  // split styles by their source:
+  // action pseudo-class declarations, styles of rules without action pseudo-classes,
+  // and internal styles of action rules (`content` and `debug` only)
+  const actionStyles = [];
+  const regularStyles = [];
+  const actionRuleStyles = [];
+  const allRawStyles = [];
+  styleGroups.forEach(group => {
+    allRawStyles.push(...group.styles);
+    group.styles.forEach(style => {
+      if (style.property === DEBUG_PSEUDO_PROPERTY_KEY) {
+        // `debug` is handled as a separate property
+        return;
+      }
+      if (group.hasActionPseudoClass) {
+        if (isActionStyleMarker(style.property)) {
+          actionStyles.push(style);
+        } else if (!isActionPseudoMarker(style.property)) {
+          actionRuleStyles.push(style);
+        }
+        // the 'remove' pseudo-class declaration is handled via `shouldRemove`
+      } else {
+        regularStyles.push(style);
+      }
+    });
+  });
+  const debugValue = getDebugStyleValue(allRawStyles);
+  // set `debug` as separate property only if its value is valid
+  // which is 'true' or 'global'
+  if (debugValue === PSEUDO_PROPERTY_POSITIVE_VALUE || debugValue === DEBUG_PSEUDO_PROPERTY_GLOBAL_VALUE) {
+    ruleData.debug = debugValue;
   }
-
-  if (shouldRemove) {
-    // no other styles are needed to apply if 'remove' is set
-    ruleData.style = {
-      [REMOVE_PSEUDO_MARKER]: PSEUDO_PROPERTY_POSITIVE_VALUE
-    };
-    /**
-     * 'content' property is needed for ExtCssConfiguration.beforeStyleApplied().
-     *
-     * @see {@link BeforeStyleAppliedCallback}
-     */
-
-    const contentStyle = styles.find(s => s.property === CONTENT_CSS_PROPERTY);
-
-    if (contentStyle) {
-      ruleData.style[CONTENT_CSS_PROPERTY] = contentStyle.value;
+  const shouldRemove = isRemoveSetInStyles(allRawStyles);
+  if (shouldRemove || actionStyles.length > 0) {
+    const actionStyleMap = {};
+    if (shouldRemove) {
+      // the element is removed, so only 'content' is needed for internal usage
+      const contentStyle = [...regularStyles, ...actionRuleStyles].find(s => s.property === CONTENT_CSS_PROPERTY);
+      if (contentStyle) {
+        actionStyleMap[CONTENT_CSS_PROPERTY] = contentStyle.value;
+        ruleData.hasInternalContent = true;
+      }
+      actionStyleMap[REMOVE_PSEUDO_MARKER] = PSEUDO_PROPERTY_POSITIVE_VALUE;
+    } else {
+      // keep styles of other rules with the same target selector
+      regularStyles.forEach(style => {
+        actionStyleMap[style.property] = style.value;
+      });
+      // keep 'content' of action rules only for `beforeStyleApplied` (e.g. CssHitsCounter);
+      // regular 'content' has priority and should be applied to the element
+      if (!(CONTENT_CSS_PROPERTY in actionStyleMap)) {
+        const contentStyle = actionRuleStyles.find(s => s.property === CONTENT_CSS_PROPERTY);
+        if (contentStyle) {
+          actionStyleMap[CONTENT_CSS_PROPERTY] = contentStyle.value;
+          ruleData.hasInternalContent = true;
+        }
+      }
     }
+
+    // action pseudo-classes are not stored in `style`:
+    // `actionStyles` is the only source of action arguments
+    if (actionStyles.length > 0) {
+      ruleData.actionStyles = actionStyles;
+    }
+    ruleData.style = actionStyleMap;
   } else {
     // otherwise all styles should be applied.
     // every style property will be unique because of their converting into object
-    if (styles.length > 0) {
-      const stylesAsEntries = styles.map(style => {
-        const {
-          property,
-          value
-        } = style;
+    if (regularStyles.length > 0) {
+      const stylesAsEntries = regularStyles.map(style => {
+        const property = style.property,
+          value = style.value;
         return [property, value];
       });
       const preparedStyleData = getObjectFromEntries(stylesAsEntries);
       ruleData.style = preparedStyleData;
     }
   }
-
   return ruleData;
 };
+
 /**
  * Combines previously parsed css rules data objects
  * into rules which are ready to apply.
@@ -8611,19 +7217,16 @@ const prepareRuleData = rawRuleData => {
  *
  * @returns Parsed ExtendedCss rule data.
  */
-
 const combineRulesData = rawResults => {
   const results = [];
   rawResults.forEach((value, key) => {
     const selector = key;
-    const {
-      ast,
-      styles: rawStyles
-    } = value;
+    const ast = value.ast,
+      styleGroups = value.styleGroups;
     results.push(prepareRuleData({
       selector,
       ast,
-      rawStyles
+      styleGroups
     }));
   });
   return results;
@@ -8637,7 +7240,6 @@ const combineRulesData = rawResults => {
  *
  * @returns Array of tokens supported for style declaration block.
  */
-
 const tokenizeStyleBlock = rawStyle => {
   const styleDeclaration = rawStyle.trim();
   return tokenize(styleDeclaration, SUPPORTED_STYLE_DECLARATION_MARKS);
@@ -8649,11 +7251,14 @@ const tokenizeStyleBlock = rawStyle => {
  * IMPORTANT: it is used as 'const' instead of 'enum' to avoid side effects
  * during ExtendedCss import into other libraries.
  */
-
 const DECLARATION_PART = {
   PROPERTY: 'property',
   VALUE: 'value'
 };
+
+/**
+ * Interface for style declaration parser context.
+ */
 
 /**
  * Checks whether the quotes has been opened for style value.
@@ -8665,23 +7270,23 @@ const DECLARATION_PART = {
 const isValueQuotesOpen = context => {
   return context.bufferValue !== '' && context.valueQuoteMark !== null;
 };
+
 /**
  * Saves parsed property and value to collection of parsed styles.
  * Prunes context buffers for property and value.
  *
  * @param context Style block parser context.
  */
-
-
 const collectStyle = context => {
   context.styles.push({
     property: context.bufferProperty.trim(),
     value: context.bufferValue.trim()
-  }); // reset buffers
-
+  });
+  // reset buffers
   context.bufferProperty = '';
   context.bufferValue = '';
 };
+
 /**
  * Handles token which is supposed to be a part of style **property**.
  *
@@ -8691,47 +7296,39 @@ const collectStyle = context => {
  *
  * @throws An error on invalid token.
  */
-
-
 const processPropertyToken = (context, styleBlock, token) => {
-  const {
-    value: tokenValue
-  } = token;
-
+  const tokenValue = token.value;
   switch (token.type) {
     case TOKEN_TYPE.WORD:
       if (context.bufferProperty.length > 0) {
         // e.g. 'padding top: 0;' - current tokenValue is 'top' which is not valid
         throw new Error(`Invalid style property in style block: '${styleBlock}'`);
       }
-
       context.bufferProperty += tokenValue;
       break;
-
     case TOKEN_TYPE.MARK:
       // only colon and whitespaces are allowed while style property parsing
       if (tokenValue === COLON) {
         if (context.bufferProperty.trim().length === 0) {
           // e.g. such style block: '{ : none; }'
           throw new Error(`Missing style property before ':' in style block: '${styleBlock}'`);
-        } // the property successfully collected
-
-
-        context.bufferProperty = context.bufferProperty.trim(); // prepare for value collecting
-
-        context.processing = DECLARATION_PART.VALUE; // the property buffer shall be reset after the value is successfully collected
+        }
+        // the property successfully collected
+        context.bufferProperty = context.bufferProperty.trim();
+        // prepare for value collecting
+        context.processing = DECLARATION_PART.VALUE;
+        // the property buffer shall be reset after the value is successfully collected
       } else if (WHITE_SPACE_CHARACTERS.includes(tokenValue)) ; else {
         // if after the property there is anything other than ':' except whitespace, this is a parse error
         // https://www.w3.org/TR/css-syntax-3/#consume-declaration
         throw new Error(`Invalid style declaration in style block: '${styleBlock}'`);
       }
-
       break;
-
     default:
       throw new Error(`Unsupported style property character: '${tokenValue}' in style block: '${styleBlock}'`);
   }
 };
+
 /**
  * Handles token which is supposed to be a part of style **value**.
  *
@@ -8741,13 +7338,8 @@ const processPropertyToken = (context, styleBlock, token) => {
  *
  * @throws An error on invalid token.
  */
-
-
 const processValueToken = (context, styleBlock, token) => {
-  const {
-    value: tokenValue
-  } = token;
-
+  const tokenValue = token.value;
   if (token.type === TOKEN_TYPE.WORD) {
     // simply collect to buffer
     context.bufferValue += tokenValue;
@@ -8762,14 +7354,12 @@ const processValueToken = (context, styleBlock, token) => {
         if (!isValueQuotesOpen(context)) {
           // eslint-disable-next-line max-len
           throw new Error(`Invalid style value for property '${context.bufferProperty}' in style block: '${styleBlock}'`);
-        } // collect the colon inside quotes
+        }
+        // collect the colon inside quotes
         // e.g. 'content: "test:123"'
         // parser is here      ↑
-
-
         context.bufferValue += tokenValue;
         break;
-
       case SEMICOLON:
         if (isValueQuotesOpen(context)) {
           // ';' inside quotes is part of style value
@@ -8778,44 +7368,39 @@ const processValueToken = (context, styleBlock, token) => {
         } else {
           // otherwise the value is successfully collected
           // save parsed style
-          collectStyle(context); // prepare for value collecting
-
+          collectStyle(context);
+          // prepare for value collecting
           context.processing = DECLARATION_PART.PROPERTY;
         }
-
         break;
-
       case SINGLE_QUOTE:
       case DOUBLE_QUOTE:
         // if quotes are not open
         if (context.valueQuoteMark === null) {
           // save the opening quote mark for later comparison
           context.valueQuoteMark = tokenValue;
-        } else if (!context.bufferValue.endsWith(BACKSLASH) // otherwise a quote appeared in the value earlier,
+        } else if (!context.bufferValue.endsWith(BACKSLASH)
+        // otherwise a quote appeared in the value earlier,
         // and non-escaped quote should be checked whether it is a closing quote
         && context.valueQuoteMark === tokenValue) {
           context.valueQuoteMark = null;
-        } // always save the quote to the buffer
+        }
+        // always save the quote to the buffer
         // but after the context.bufferValue is checked for BACKSLASH above
         // e.g. 'content: "test:123"'
         //      'content: "\""'
-
-
         context.bufferValue += tokenValue;
         break;
-
       case BACKSLASH:
         if (!isValueQuotesOpen(context)) {
           // eslint-disable-next-line max-len
           throw new Error(`Invalid style value for property '${context.bufferProperty}' in style block: '${styleBlock}'`);
-        } // collect the backslash inside quotes
+        }
+        // collect the backslash inside quotes
         // e.g. ' content: "\"" '
         // parser is here   ↑
-
-
         context.bufferValue += tokenValue;
         break;
-
       case SPACE:
       case TAB:
       case CARRIAGE_RETURN:
@@ -8827,18 +7412,17 @@ const processValueToken = (context, styleBlock, token) => {
         // parser is here   ↑
         if (context.bufferValue.length > 0) {
           context.bufferValue += tokenValue;
-        } // otherwise it can be omitted
+        }
+        // otherwise it can be omitted
         // e.g. 'width:  100% !important'
         // here        ↑
-
-
         break;
-
       default:
         throw new Error(`Unknown style declaration token: '${tokenValue}'`);
     }
   }
 };
+
 /**
  * Parses css rule style block.
  *
@@ -8847,8 +7431,6 @@ const processValueToken = (context, styleBlock, token) => {
  * @returns Array of style declarations.
  * @throws An error on invalid style block.
  */
-
-
 const parseStyleBlock = rawStyleBlock => {
   const styleBlock = rawStyleBlock.trim();
   const tokens = tokenizeStyleBlock(styleBlock);
@@ -8861,14 +7443,11 @@ const parseStyleBlock = rawStyleBlock => {
     valueQuoteMark: null
   };
   let i = 0;
-
   while (i < tokens.length) {
     const token = tokens[i];
-
     if (!token) {
       break;
     }
-
     if (context.processing === DECLARATION_PART.PROPERTY) {
       processPropertyToken(context, styleBlock, token);
     } else if (context.processing === DECLARATION_PART.VALUE) {
@@ -8876,19 +7455,18 @@ const parseStyleBlock = rawStyleBlock => {
     } else {
       throw new Error('Style declaration parsing failed');
     }
-
     i += 1;
-  } // unbalanced value quotes
+  }
+
+  // unbalanced value quotes
   // e.g. 'content: "test} '
-
-
   if (isValueQuotesOpen(context)) {
     throw new Error(`Unbalanced style declaration quotes in style block: '${styleBlock}'`);
-  } // collected property and value have not been saved to styles;
+  }
+
+  // collected property and value have not been saved to styles;
   // it is possible for style block with no semicolon at the end
   // e.g. such style block: '{ display: none }'
-
-
   if (context.bufferProperty.length > 0) {
     if (context.bufferValue.length === 0) {
       // e.g. such style blocks:
@@ -8897,39 +7475,18 @@ const parseStyleBlock = rawStyleBlock => {
       // eslint-disable-next-line max-len
       throw new Error(`Missing style value for property '${context.bufferProperty}' in style block '${styleBlock}'`);
     }
-
     collectStyle(context);
-  } // rule with empty style block
+  }
+
+  // rule with empty style block
   // e.g. 'div { }'
-
-
   if (context.styles.length === 0) {
     throw new Error(STYLE_ERROR_PREFIX.NO_STYLE);
   }
-
   return context.styles;
 };
 
-/**
- * Returns array of positions of `{` in `cssRule`.
- *
- * @param cssRule CSS rule.
- *
- * @returns Array of left curly bracket indexes.
- */
-
-const getLeftCurlyBracketIndexes = cssRule => {
-  const indexes = [];
-
-  for (let i = 0; i < cssRule.length; i += 1) {
-    if (cssRule[i] === BRACKET.CURLY.LEFT) {
-      indexes.push(i);
-    }
-  }
-
-  return indexes;
-}; // TODO: use `extCssDoc` for caching of style block parser results
-
+// TODO: use `extCssDoc` for caching of style block parser results
 /**
  * Parses CSS rule into rules data object:
  * 1. Find the last `{` mark in the rule
@@ -8950,55 +7507,52 @@ const getLeftCurlyBracketIndexes = cssRule => {
  *   - unsupported CSS features – comments and at-rules
  *   - invalid selector or style block.
  */
-
-
 const parseRule = (rawCssRule, extCssDoc) => {
   var _rawRuleData$selector;
-
   const cssRule = rawCssRule.trim();
-
   if (cssRule.includes(`${SLASH}${ASTERISK}`) && cssRule.includes(`${ASTERISK}${SLASH}`)) {
     throw new Error(STYLE_ERROR_PREFIX.NO_COMMENT);
   }
 
-  const leftCurlyBracketIndexes = getLeftCurlyBracketIndexes(cssRule); // rule with style block but no selector
-  // e.g. '{ display: none; }'
+  // braces inside quoted strings, regexp literals and action arguments are skipped
+  const leftCurlyBracketIndexes = findStyleBlockStarts(cssRule);
 
+  // rule with style block but no selector
+  // e.g. '{ display: none; }'
   if (getFirst(leftCurlyBracketIndexes) === 0) {
     throw new Error(NO_SELECTOR_ERROR_PREFIX);
   }
+  let selectorData;
 
-  let selectorData; // if rule has `{` but there is no `}`
-
+  // if rule has `{` but there is no `}`
   if (leftCurlyBracketIndexes.length > 0 && !cssRule.includes(BRACKET.CURLY.RIGHT)) {
     throw new Error(`${STYLE_ERROR_PREFIX.NO_STYLE} OR ${STYLE_ERROR_PREFIX.UNCLOSED_STYLE}`);
   }
-
-  if ( // if rule has no `{`
-  leftCurlyBracketIndexes.length === 0 // or `}`
+  if (
+  // if rule has no `{`
+  leftCurlyBracketIndexes.length === 0
+  // or `}`
   || !cssRule.includes(BRACKET.CURLY.RIGHT)) {
     try {
       // the whole css rule considered as "selector part"
-      // which may contain :remove() pseudo-class
+      // which may contain an action pseudo-class
       selectorData = parseSelectorRulePart(cssRule, extCssDoc);
-
       if (selectorData.success) {
         var _selectorData$stylesO;
-
-        // rule with no style block has valid :remove() pseudo-class
+        // rule with no style block has a valid action pseudo-class
         // which is parsed into "styles"
         // e.g. 'div:remove()'
         // but also it can be just selector with no styles
         // e.g. 'div'
         // which should not be considered as valid css rule
         if (((_selectorData$stylesO = selectorData.stylesOfSelector) === null || _selectorData$stylesO === void 0 ? void 0 : _selectorData$stylesO.length) === 0) {
-          throw new Error(STYLE_ERROR_PREFIX.NO_STYLE_OR_REMOVE);
+          throw new Error(STYLE_ERROR_PREFIX.NO_STYLE_OR_ACTION);
         }
-
         return {
           selector: selectorData.selector.trim(),
           ast: selectorData.ast,
-          rawStyles: selectorData.stylesOfSelector
+          rawStyles: selectorData.stylesOfSelector,
+          hasActionPseudoClass: true
         };
       } else {
         // not valid selector
@@ -9008,38 +7562,41 @@ const parseRule = (rawCssRule, extCssDoc) => {
       throw new Error(extended_css_esm_getErrorMessage(e));
     }
   }
-
   let selectorBuffer;
   let styleBlockBuffer;
   const rawRuleData = {
     selector: ''
-  }; // css rule should be parsed from its end
+  };
 
+  // css rule should be parsed from its end
   for (let i = leftCurlyBracketIndexes.length - 1; i > -1; i -= 1) {
     const index = leftCurlyBracketIndexes[i];
-
     if (!index) {
       throw new Error(`Impossible to continue, no '{' to process for rule: '${cssRule}'`);
-    } // selector is before `{`, style block is after it
-
-
-    selectorBuffer = cssRule.slice(0, index); // skip curly brackets
-
+    }
+    // selector is before `{`, style block is after it
+    selectorBuffer = cssRule.slice(0, index);
+    // skip curly brackets
     styleBlockBuffer = cssRule.slice(index + 1, cssRule.length - 1);
     selectorData = parseSelectorRulePart(selectorBuffer, extCssDoc);
-
     if (selectorData.success) {
       var _rawRuleData$rawStyle;
-
       // selector successfully parsed
       rawRuleData.selector = selectorData.selector.trim();
       rawRuleData.ast = selectorData.ast;
-      rawRuleData.rawStyles = selectorData.stylesOfSelector; // style block should be parsed
+      rawRuleData.rawStyles = selectorData.stylesOfSelector;
+      // style block should be parsed
       // TODO: add cache for style block parsing
-
       const parsedStyles = parseStyleBlock(styleBlockBuffer);
-      (_rawRuleData$rawStyle = rawRuleData.rawStyles) === null || _rawRuleData$rawStyle === void 0 ? void 0 : _rawRuleData$rawStyle.push(...parsedStyles); // stop rule parsing
-
+      const hasActionStyles = hasActionPseudoStyles(rawRuleData.rawStyles ?? []);
+      rawRuleData.hasActionPseudoClass = hasActionStyles;
+      const stylesToPush = filterStyleBlockDeclarations(parsedStyles, hasActionStyles);
+      if (stylesToPush.length === 0 && !hasActionStyles) {
+        // rule with only ignored action declarations has nothing to apply
+        throw new Error(`${STYLE_ERROR_PREFIX.NO_STYLE}: '${cssRule}'`);
+      }
+      (_rawRuleData$rawStyle = rawRuleData.rawStyles) === null || _rawRuleData$rawStyle === void 0 || _rawRuleData$rawStyle.push(...stylesToPush);
+      // stop rule parsing
       break;
     } else {
       // if selector was not parsed successfully
@@ -9047,14 +7604,13 @@ const parseRule = (rawCssRule, extCssDoc) => {
       continue;
     }
   }
-
   if (((_rawRuleData$selector = rawRuleData.selector) === null || _rawRuleData$selector === void 0 ? void 0 : _rawRuleData$selector.length) === 0) {
     // skip the rule as selector
     throw new Error('Selector in not valid');
   }
-
   return rawRuleData;
 };
+
 /**
  * Parses array of CSS rules into array of rules data objects.
  * Invalid rules are skipped and not applied,
@@ -9065,11 +7621,10 @@ const parseRule = (rawCssRule, extCssDoc) => {
  *
  * @returns Array of parsed valid rules data.
  */
-
 const parseRules = (rawCssRules, extCssDoc) => {
   const rawResults = createRawResultsMap();
-  const warnings = []; // trim all rules and find unique ones
-
+  const warnings = [];
+  // trim all rules and find unique ones
   const uniqueRules = [...new Set(rawCssRules.map(r => r.trim()))];
   uniqueRules.forEach(rule => {
     try {
@@ -9079,18 +7634,19 @@ const parseRules = (rawCssRules, extCssDoc) => {
       const errorMessage = extended_css_esm_getErrorMessage(e);
       warnings.push(`'${rule}' - error: '${errorMessage}'`);
     }
-  }); // log info about skipped invalid rules
+  });
 
+  // log info about skipped invalid rules
   if (warnings.length > 0) {
     extended_css_esm_logger.info(`Invalid rules:\n  ${warnings.join('\n  ')}`);
   }
-
   return combineRulesData(rawResults);
 };
 
 const REGEXP_DECLARATION_END = /[;}]/g;
 const REGEXP_DECLARATION_DIVIDER = /[;:}]/g;
 const REGEXP_NON_WHITESPACE = /\S/g;
+
 /**
  * Interface for stylesheet parser context.
  */
@@ -9105,6 +7661,7 @@ const restoreRuleAcc = context => {
     selector: ''
   };
 };
+
 /**
  * Parses cropped selector part found before `{` previously.
  *
@@ -9114,55 +7671,44 @@ const restoreRuleAcc = context => {
  * @returns Parsed validation data for cropped part of stylesheet which may be a selector.
  * @throws An error on unsupported CSS features, e.g. at-rules.
  */
-
-
 const parseSelectorPart = (context, extCssDoc) => {
   let selector = context.selectorBuffer.trim();
-
   if (selector.startsWith(AT_RULE_MARKER)) {
     throw new Error(`${NO_AT_RULE_ERROR_PREFIX}: '${selector}'.`);
   }
-
-  let removeSelectorData;
-
+  let actionSelectorData;
   try {
-    removeSelectorData = parseRemoveSelector(selector);
+    actionSelectorData = parseActionSelector(selector);
   } catch (e) {
     extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
-    throw new Error(`${REMOVE_ERROR_PREFIX.INVALID_REMOVE}: '${selector}'`);
+    throw e;
   }
-
   if (context.nextIndex === -1) {
-    if (selector === removeSelectorData.selector) {
-      // rule should have style or pseudo-class :remove()
-      throw new Error(`${STYLE_ERROR_PREFIX.NO_STYLE_OR_REMOVE}: '${context.cssToParse}'`);
-    } // stop parsing as there is no style declaration and selector parsed fine
-
-
+    if (selector === actionSelectorData.selector) {
+      // rule should have style or action pseudo-class
+      throw new Error(`${STYLE_ERROR_PREFIX.NO_STYLE_OR_ACTION}: '${context.cssToParse}'`);
+    }
+    // stop parsing as there is no style declaration and selector parsed fine
     context.cssToParse = '';
   }
-
   let stylesOfSelector = [];
   let success = false;
   let ast;
-
   try {
-    selector = removeSelectorData.selector;
-    stylesOfSelector = removeSelectorData.stylesOfSelector; // validate found selector by parsing it to ast
+    selector = actionSelectorData.selector;
+    stylesOfSelector = actionSelectorData.stylesOfSelector;
+    // validate found selector by parsing it to ast
     // so if it is invalid error will be thrown
-
     ast = extCssDoc.getSelectorAst(selector);
     success = true;
   } catch (e) {
     success = false;
   }
-
   if (context.nextIndex > 0) {
     // slice found valid selector part off
     // and parse rest of stylesheet later
     context.cssToParse = context.cssToParse.slice(context.nextIndex);
   }
-
   return {
     success,
     selector,
@@ -9170,6 +7716,7 @@ const parseSelectorPart = (context, extCssDoc) => {
     stylesOfSelector
   };
 };
+
 /**
  * Recursively parses style declaration string into `Style`s.
  *
@@ -9179,83 +7726,69 @@ const parseSelectorPart = (context, extCssDoc) => {
  * @throws An error on invalid style declaration.
  * @returns A number index of the next `}` in `this.cssToParse`.
  */
-
-
 const parseUntilClosingBracket = (context, styles) => {
   // Expects ":", ";", and "}".
   REGEXP_DECLARATION_DIVIDER.lastIndex = context.nextIndex;
   let match = REGEXP_DECLARATION_DIVIDER.exec(context.cssToParse);
-
   if (match === null) {
     throw new Error(`${STYLE_ERROR_PREFIX.INVALID_STYLE}: '${context.cssToParse}'`);
   }
-
   let matchPos = match.index;
   let matched = match[0];
-
   if (matched === BRACKET.CURLY.RIGHT) {
     const declarationChunk = context.cssToParse.slice(context.nextIndex, matchPos);
-
     if (declarationChunk.trim().length === 0) {
       // empty style declaration
       // e.g. 'div { }'
       if (styles.length === 0) {
         throw new Error(`${STYLE_ERROR_PREFIX.NO_STYLE}: '${context.cssToParse}'`);
-      } // else valid style parsed before it
+      }
+      // else valid style parsed before it
       // e.g. '{ display: none; }' -- position is after ';'
-
     } else {
       // closing curly bracket '}' is matched before colon ':'
       // trimmed declarationChunk is not a space, between ';' and '}',
       // e.g. 'visible }' in style '{ display: none; visible }' after part before ';' is parsed
       throw new Error(`${STYLE_ERROR_PREFIX.INVALID_STYLE}: '${context.cssToParse}'`);
     }
-
     return matchPos;
   }
-
   if (matched === COLON) {
-    const colonIndex = matchPos; // Expects ";" and "}".
-
+    const colonIndex = matchPos;
+    // Expects ";" and "}".
     REGEXP_DECLARATION_END.lastIndex = colonIndex;
     match = REGEXP_DECLARATION_END.exec(context.cssToParse);
-
     if (match === null) {
       throw new Error(`${STYLE_ERROR_PREFIX.UNCLOSED_STYLE}: '${context.cssToParse}'`);
     }
-
     matchPos = match.index;
-    matched = match[0]; // Populates the `styleMap` key-value map.
-
+    matched = match[0];
+    // Populates the `styleMap` key-value map.
     const property = context.cssToParse.slice(context.nextIndex, colonIndex).trim();
-
     if (property.length === 0) {
       throw new Error(`${STYLE_ERROR_PREFIX.NO_PROPERTY}: '${context.cssToParse}'`);
     }
-
     const value = context.cssToParse.slice(colonIndex + 1, matchPos).trim();
-
     if (value.length === 0) {
       throw new Error(`${STYLE_ERROR_PREFIX.NO_VALUE}: '${context.cssToParse}'`);
     }
-
     styles.push({
       property,
       value
-    }); // finish style parsing if '}' is found
+    });
+    // finish style parsing if '}' is found
     // e.g. '{ display: none }' -- no ';' at the end of declaration
-
     if (matched === BRACKET.CURLY.RIGHT) {
       return matchPos;
     }
-  } // matchPos is the position of the next ';'
+  }
+  // matchPos is the position of the next ';'
   // crop 'cssToParse' and re-run the loop
-
-
   context.cssToParse = context.cssToParse.slice(matchPos + 1);
   context.nextIndex = 0;
   return parseUntilClosingBracket(context, styles); // Should be a subject of tail-call optimization.
 };
+
 /**
  * Parses next style declaration part in stylesheet.
  *
@@ -9263,25 +7796,24 @@ const parseUntilClosingBracket = (context, styles) => {
  *
  * @returns Array of style data objects.
  */
-
-
 const parseNextStyle = context => {
   const styles = [];
-  const styleEndPos = parseUntilClosingBracket(context, styles); // find next rule after the style declaration
+  const styleEndPos = parseUntilClosingBracket(context, styles);
 
+  // find next rule after the style declaration
   REGEXP_NON_WHITESPACE.lastIndex = styleEndPos + 1;
   const match = REGEXP_NON_WHITESPACE.exec(context.cssToParse);
-
   if (match === null) {
     context.cssToParse = '';
     return styles;
   }
+  const matchPos = match.index;
 
-  const matchPos = match.index; // cut out matched style declaration for previous selector
-
+  // cut out matched style declaration for previous selector
   context.cssToParse = context.cssToParse.slice(matchPos);
   return styles;
 };
+
 /**
  * Parses stylesheet of rules into rules data objects (non-recursively):
  * 1. Iterates through stylesheet string.
@@ -9299,15 +7831,11 @@ const parseNextStyle = context => {
  * - ast to query elements by;
  * - map of styles to apply.
  */
-
-
 const parseStylesheet = (rawStylesheet, extCssDoc) => {
   const stylesheet = rawStylesheet.trim();
-
   if (stylesheet.includes(`${SLASH}${ASTERISK}`) && stylesheet.includes(`${ASTERISK}${SLASH}`)) {
     throw new Error(`${STYLE_ERROR_PREFIX.NO_COMMENT} in stylesheet: '${stylesheet}'`);
   }
-
   const context = {
     // any stylesheet should start with selector
     isSelector: true,
@@ -9323,41 +7851,41 @@ const parseStylesheet = (rawStylesheet, extCssDoc) => {
     }
   };
   const rawResults = createRawResultsMap();
-  let selectorData; // context.cssToParse is going to be cropped while its parsing
+  let selectorData;
 
+  // context.cssToParse is going to be cropped while its parsing
   while (context.cssToParse) {
     if (context.isSelector) {
       // find index of first opening curly bracket
-      // which may mean start of style part and end of selector one
-      context.nextIndex = context.cssToParse.indexOf(BRACKET.CURLY.LEFT); // rule should not start with style, selector is required
+      // which may mean start of style part and end of selector one;
+      // the scan stops at the first bracket to keep parsing linear
+      context.nextIndex = findStyleBlockStart(context.cssToParse);
+      // rule should not start with style, selector is required
       // e.g. '{ display: none; }'
-
       if (context.selectorBuffer.length === 0 && context.nextIndex === 0) {
         throw new Error(`${STYLE_ERROR_PREFIX.NO_SELECTOR}: '${context.cssToParse}'`);
       }
-
       if (context.nextIndex === -1) {
         // no style declaration in rule
-        // but rule still may contain :remove() pseudo-class
+        // but rule still may contain action pseudo-class
         context.selectorBuffer = context.cssToParse;
       } else {
         // collect string parts before opening curly bracket
         // until valid selector collected
         context.selectorBuffer += context.cssToParse.slice(0, context.nextIndex);
       }
-
       selectorData = parseSelectorPart(context, extCssDoc);
-
       if (selectorData.success) {
         // selector successfully parsed
         context.rawRuleData.selector = selectorData.selector.trim();
         context.rawRuleData.ast = selectorData.ast;
         context.rawRuleData.rawStyles = selectorData.stylesOfSelector;
-        context.isSelector = false; // save rule data if there is no style declaration
-
+        context.rawRuleData.hasActionPseudoClass = hasActionPseudoStyles(selectorData.stylesOfSelector ?? []);
+        context.isSelector = false;
+        // save rule data if there is no style declaration
         if (context.nextIndex === -1) {
-          saveToRawResults(rawResults, context.rawRuleData); // clean up ruleContext
-
+          saveToRawResults(rawResults, context.rawRuleData);
+          // clean up ruleContext
           restoreRuleAcc(context);
         } else {
           // skip the opening curly bracket at the start of style declaration part
@@ -9367,28 +7895,35 @@ const parseStylesheet = (rawStylesheet, extCssDoc) => {
       } else {
         // if selector was not successfully parsed parseSelectorPart(), continue stylesheet parsing:
         // save the found bracket to buffer and proceed to next loop iteration
-        context.selectorBuffer += BRACKET.CURLY.LEFT; // delete `{` from cssToParse
-
+        context.selectorBuffer += BRACKET.CURLY.LEFT;
+        // delete `{` from cssToParse
         context.cssToParse = context.cssToParse.slice(1);
       }
     } else {
-      var _context$rawRuleData$;
-
       // style declaration should be parsed
-      const parsedStyles = parseNextStyle(context); // styles can be parsed from selector part if it has :remove() pseudo-class
+      const parsedStyles = parseNextStyle(context);
+
+      // styles can be parsed from selector part if it has an action pseudo-class
       // e.g. '.banner:remove() { debug: true; }'
+      const hasActionStyles = !!context.rawRuleData.hasActionPseudoClass;
+      const stylesToPush = filterStyleBlockDeclarations(parsedStyles, hasActionStyles);
 
-      (_context$rawRuleData$ = context.rawRuleData.rawStyles) === null || _context$rawRuleData$ === void 0 ? void 0 : _context$rawRuleData$.push(...parsedStyles); // save rule data to results
+      // rule with only ignored action declarations has nothing to apply
+      if (stylesToPush.length > 0 || hasActionStyles) {
+        var _context$rawRuleData$;
+        (_context$rawRuleData$ = context.rawRuleData.rawStyles) === null || _context$rawRuleData$ === void 0 || _context$rawRuleData$.push(...stylesToPush);
+        // save rule data to results
+        saveToRawResults(rawResults, context.rawRuleData);
+      }
+      context.nextIndex = 0;
 
-      saveToRawResults(rawResults, context.rawRuleData);
-      context.nextIndex = 0; // clean up ruleContext
+      // clean up ruleContext
+      restoreRuleAcc(context);
 
-      restoreRuleAcc(context); // parse next rule selector after style successfully parsed
-
+      // parse next rule selector after style successfully parsed
       context.isSelector = true;
     }
   }
-
   return combineRulesData(rawResults);
 };
 
@@ -9410,7 +7945,6 @@ const isNumber = arg => {
  * We do not want to apply rules on every mutation so we use this helper to make sure
  * that there is only one call in the given amount of time.
  */
-
 class ThrottleWrapper {
   /**
    * Creates new ThrottleWrapper.
@@ -9422,21 +7956,19 @@ class ThrottleWrapper {
     this.callback = callback;
     this.executeCallback = this.executeCallback.bind(this);
   }
+
   /**
-   * Calls the {@link callback} function and update bounded throttle wrapper properties.
+   * Calls the `this.callback` function and update bounded throttle wrapper properties.
    */
-
-
   executeCallback() {
     this.lastRunTime = performance.now();
-
     if (isNumber(this.timerId)) {
       clearTimeout(this.timerId);
       delete this.timerId;
     }
-
     this.callback();
   }
+
   /**
    * Schedules the {@link executeCallback} function execution via setTimeout.
    * It may triggered by MutationObserver job which may occur too ofter, so we limit the function execution:
@@ -9445,87 +7977,78 @@ class ThrottleWrapper {
    *
    * 2. If {@link lastRunTime} is set, we need to check the time elapsed time since the last call. If it is
    * less than {@link ThrottleWrapper.THROTTLE_DELAY_MS}, we schedule the function execution after the remaining time.
-   * 
-   * Otherwise, we execute the function asynchronously to ensure that it is executed 
-   * in the correct order with respect to DOM events, by deferring its execution until after 
+   *
+   * Otherwise, we execute the function asynchronously to ensure that it is executed
+   * in the correct order with respect to DOM events, by deferring its execution until after
    * those tasks have completed.
    */
-
-
   run() {
     if (isNumber(this.timerId)) {
       // there is a pending execution scheduled
       return;
     }
-
     if (isNumber(this.lastRunTime)) {
       const elapsedTime = performance.now() - this.lastRunTime;
-
       if (elapsedTime < ThrottleWrapper.THROTTLE_DELAY_MS) {
         this.timerId = window.setTimeout(this.executeCallback, ThrottleWrapper.THROTTLE_DELAY_MS - elapsedTime);
         return;
       }
     }
+
     /**
      * We use `setTimeout` instead `requestAnimationFrame`
      * here because requestAnimationFrame can be delayed for a long time
      * when the browser saves battery or the engine is heavily loaded.
      */
-
-
     this.timerId = window.setTimeout(this.executeCallback);
   }
-
 }
-
 _defineProperty(ThrottleWrapper, "THROTTLE_DELAY_MS", 150);
 
 const LAST_EVENT_TIMEOUT_MS = 10;
 const IGNORED_EVENTS = ['mouseover', 'mouseleave', 'mouseenter', 'mouseout'];
-const SUPPORTED_EVENTS = [// keyboard events
-'keydown', 'keypress', 'keyup', // mouse events
-'auxclick', 'click', 'contextmenu', 'dblclick', 'mousedown', 'mouseenter', 'mouseleave', 'mousemove', 'mouseover', 'mouseout', 'mouseup', 'pointerlockchange', 'pointerlockerror', 'select', 'wheel']; // 'wheel' event makes scrolling in Safari twitchy
-// https://github.com/AdguardTeam/ExtendedCss/issues/120
+const SUPPORTED_EVENTS = [
+// keyboard events
+'keydown', 'keypress', 'keyup',
+// mouse events
+'auxclick', 'click', 'contextmenu', 'dblclick', 'mousedown', 'mouseenter', 'mouseleave', 'mousemove', 'mouseover', 'mouseout', 'mouseup', 'pointerlockchange', 'pointerlockerror', 'select', 'wheel'];
 
+// 'wheel' event makes scrolling in Safari twitchy
+// https://github.com/AdguardTeam/ExtendedCss/issues/120
 const SAFARI_PROBLEMATIC_EVENTS = ['wheel'];
+
 /**
  * We use EventTracker to track the event that is likely to cause the mutation.
  * The problem is that we cannot use `window.event` directly from the mutation observer call
  * as we're not in the event handler context anymore.
  */
-
 class EventTracker {
   /**
    * Creates new EventTracker.
    */
   constructor() {
     _defineProperty(this, "getLastEventType", () => this.lastEventType);
-
     _defineProperty(this, "getTimeSinceLastEvent", () => {
       if (!this.lastEventTime) {
         return null;
       }
-
       return Date.now() - this.lastEventTime;
     });
-
     this.trackedEvents = isSafariBrowser ? SUPPORTED_EVENTS.filter(event => !SAFARI_PROBLEMATIC_EVENTS.includes(event)) : SUPPORTED_EVENTS;
     this.trackedEvents.forEach(eventName => {
       document.documentElement.addEventListener(eventName, this.trackEvent, true);
     });
   }
+
   /**
    * Callback for event listener for events tracking.
    *
    * @param event Any event.
    */
-
-
   trackEvent(event) {
     this.lastEventType = event.type;
     this.lastEventTime = Date.now();
   }
-
   /**
    * Checks whether the last caught event should be ignored.
    *
@@ -9536,18 +8059,311 @@ class EventTracker {
     const sinceLastEventTime = this.getTimeSinceLastEvent();
     return !!lastEventType && IGNORED_EVENTS.includes(lastEventType) && !!sinceLastEventTime && sinceLastEventTime < LAST_EVENT_TIMEOUT_MS;
   }
+
   /**
    * Stops event tracking by removing event listener.
    */
-
-
   stopTracking() {
     this.trackedEvents.forEach(eventName => {
       document.documentElement.removeEventListener(eventName, this.trackEvent, true);
     });
   }
-
 }
+
+/**
+ * Matches a CSS attribute selector and captures the attribute name.
+ */
+const ATTRIBUTE_SELECTOR_REGEXP = /\[\s*([a-zA-Z_][\w-]*)/g;
+
+/**
+ * Matches an attribute reference inside an `:xpath()` argument, e.g. `@data-on`.
+ */
+const XPATH_ATTRIBUTE_REGEXP = /@([\w-]+)/g;
+
+/**
+ * Matches a `:matches-attr()` pseudo-class and captures its argument:
+ * a regexp literal (which can contain parentheses) or a plain name pattern.
+ */
+const MATCHES_ATTR_REGEXP = new RegExp(`:${MATCHES_ATTR_PSEUDO_CLASS_MARKER}\\(\\s*(\\/(?:\\\\.|[^/\\\\])*\\/[a-z]*|[^)]+)\\)`, 'gi');
+
+/**
+ * Data needed to observe DOM mutations which can affect applied rules.
+ */
+
+/**
+ * Collects captured values of a regexp into the names array.
+ *
+ * @param input Scanned string.
+ * @param regexp Regexp with a capturing group.
+ * @param names Array to push captured values to.
+ */
+const collectMatches = (input, regexp, names) => {
+  regexp.lastIndex = 0;
+  let match = regexp.exec(input);
+  while (match !== null) {
+    if (match[1]) {
+      names.push(match[1]);
+    }
+    match = regexp.exec(input);
+  }
+};
+
+/**
+ * Removes surrounding quotes from a value if they are present.
+ *
+ * @param value Value to process.
+ *
+ * @returns Value without surrounding quotes.
+ */
+const stripQuotes = value => {
+  if (value.length > 1 && (value.startsWith(DOUBLE_QUOTE) && value.endsWith(DOUBLE_QUOTE) || value.startsWith(SINGLE_QUOTE) && value.endsWith(SINGLE_QUOTE))) {
+    return value.slice(1, -1);
+  }
+  return value;
+};
+
+/**
+ * Collects attribute names used in a selector, e.g. 'data-x' from '[data-x="1"]'.
+ *
+ * The extraction is textual and covers plain attribute names:
+ * namespaced (e.g. `[xml|lang]`) or escaped names may be missed,
+ * and attribute-like text inside quoted values may be collected as a name.
+ * False positives only widen the observation, so they are harmless.
+ *
+ * Both the original and the lower-cased spelling are returned:
+ * HTML attribute names are lower-cased in mutation records,
+ * while SVG ones preserve their case.
+ *
+ * @param selector Selector text.
+ *
+ * @returns Attribute names found in the selector.
+ */
+const getSelectorAttributeNames = selector => {
+  const names = [];
+  // CSS attribute selectors
+  collectMatches(selector, ATTRIBUTE_SELECTOR_REGEXP, names);
+  // attribute references inside :xpath() arguments, e.g. '@data-on'
+  collectMatches(selector, XPATH_ATTRIBUTE_REGEXP, names);
+  const result = [];
+  names.forEach(name => {
+    result.push(name);
+    const lowerCasedName = name.toLowerCase();
+    if (lowerCasedName !== name) {
+      result.push(lowerCasedName);
+    }
+  });
+  return result;
+};
+
+/**
+ * Collects `:matches-attr()` name arguments from a selector.
+ *
+ * @param selector Selector text.
+ *
+ * @returns Name arguments of `:matches-attr()` pseudo-classes.
+ */
+const getMatchesAttrNames = selector => {
+  const args = [];
+  collectMatches(selector, MATCHES_ATTR_REGEXP, args);
+  return args.map(arg => stripQuotes((arg.split(EQUAL_SIGN)[0] ?? '').trim()));
+};
+
+/**
+ * Adds a `:remove-attr()` argument to the observation data.
+ *
+ * Plain arguments are observed natively by name, while a regexp argument
+ * can match any attribute, so the observer watches all attributes
+ * and checks them with a matcher.
+ *
+ * Both the original and the lower-cased spelling of a plain argument
+ * are observed: HTML attribute names are lower-cased in mutation records,
+ * while SVG ones preserve their case.
+ *
+ * @param data Mutation observation data.
+ * @param arg `:remove-attr()` argument.
+ */
+const addActionArg = (data, arg) => {
+  if (!arg || data.mergedArgs.has(arg)) {
+    return;
+  }
+  data.mergedArgs.add(arg);
+  if (REGEXP_ACTION_ARG.test(arg)) {
+    // any attribute can match a regexp argument
+    data.observeAllAttributes = true;
+    data.attributeMatchers.push(createActionArgMatcher(arg));
+    return;
+  }
+  data.attributeNames.add(arg);
+  data.selectorAttributeNames.add(arg);
+  const lowerCasedArg = arg.toLowerCase();
+  if (lowerCasedArg !== arg) {
+    data.attributeNames.add(lowerCasedArg);
+    data.selectorAttributeNames.add(lowerCasedArg);
+  }
+};
+
+/**
+ * Adds a `:matches-attr()` name argument to the observation data.
+ *
+ * The argument is converted with the same helper as in the selector engine,
+ * so the mutation relevance check matches the runtime behavior:
+ * plain names are observed natively by name, while regexp and wildcard
+ * patterns make the observer watch all attributes.
+ *
+ * @param data Mutation observation data.
+ * @param arg `:matches-attr()` name argument.
+ */
+const addSelectorNameArg = (data, arg) => {
+  if (!arg || data.mergedArgs.has(arg)) {
+    return;
+  }
+  data.mergedArgs.add(arg);
+  let nameMatch;
+  try {
+    nameMatch = getValidMatcherArg(arg);
+  } catch (e) {
+    // invalid arguments are rejected by the selector engine at query time
+    return;
+  }
+  if (typeof nameMatch === 'string') {
+    // both spellings are observed: HTML attribute names are lower-cased
+    // in mutation records, while SVG ones preserve their case
+    data.attributeNames.add(nameMatch);
+    data.selectorAttributeNames.add(nameMatch);
+    const lowerCasedName = nameMatch.toLowerCase();
+    if (lowerCasedName !== nameMatch) {
+      data.attributeNames.add(lowerCasedName);
+      data.selectorAttributeNames.add(lowerCasedName);
+    }
+    return;
+  }
+
+  // a regexp or wildcard name can match any attribute
+  data.observeAllAttributes = true;
+  data.attributeMatchers.push(name => nameMatch.test(name));
+};
+
+/**
+ * Collects data needed to observe mutations which can affect applied rules.
+ *
+ * `id` and `class` attributes are always observed as they are used by selectors.
+ * Attributes used by action rule selectors and plain `:remove-attr()` arguments
+ * are observed natively; a regexp `:remove-attr()` argument or a regexp or
+ * wildcard `:matches-attr()` name makes the observer watch all attributes.
+ *
+ * @param context ExtendedCss context.
+ *
+ * @returns Data for mutation observation.
+ */
+const createMutationObservationData = context => {
+  const data = {
+    attributeNames: new Set([ID_ATTRIBUTE, CLASS_ATTRIBUTE]),
+    attributeMatchers: [],
+    mergedArgs: new Set(),
+    selectorAttributeNames: new Set(),
+    observeAllAttributes: false
+  };
+  context.parsedRules.forEach(rule => {
+    var _rule$actionStyles;
+    // only action rules need to react to changes of attributes
+    // used by their selectors: actions are re-applied on mutations,
+    // while regular rules react only to `id`/`class` changes as before
+    if (!((_rule$actionStyles = rule.actionStyles) !== null && _rule$actionStyles !== void 0 && _rule$actionStyles.length)) {
+      return;
+    }
+    getSelectorAttributeNames(rule.selector).forEach(name => {
+      data.selectorAttributeNames.add(name);
+      data.attributeNames.add(name);
+    });
+    getMatchesAttrNames(rule.selector).forEach(name => {
+      addSelectorNameArg(data, name);
+    });
+    rule.actionStyles.forEach(actionStyle => {
+      if (actionStyle.property !== REMOVE_ATTR_PSEUDO_MARKER) {
+        return;
+      }
+      addActionArg(data, actionStyle.value);
+    });
+  });
+  return data;
+};
+
+/**
+ * Cache of mutation observation data per context:
+ * parsed rules are set only in the constructor, so the data is built once.
+ */
+const mutationObservationDataCache = new WeakMap();
+
+/**
+ * Returns data needed to observe mutations which can affect applied rules,
+ * building it once per context.
+ *
+ * @param context ExtendedCss context.
+ *
+ * @returns Data for mutation observation.
+ */
+const getMutationObservationData = context => {
+  let data = mutationObservationDataCache.get(context);
+  if (!data) {
+    data = createMutationObservationData(context);
+    mutationObservationDataCache.set(context, data);
+  }
+  return data;
+};
+
+/**
+ * Adds attributes used by action styles of the given rules
+ * to the mutation observation data.
+ *
+ * Needed because the data is built from parsed rules, while the
+ * `beforeStyleApplied` callback can edit or add action arguments:
+ * without the merge, mutations of attributes from edited arguments
+ * would not be observed and actions would not be re-applied.
+ *
+ * @param context ExtendedCss context.
+ * @param rules Rules data to merge.
+ */
+const addRulesToMutationObservation = (context, rules) => {
+  const data = getMutationObservationData(context);
+  rules.forEach(rule => {
+    var _rule$actionStyles2;
+    (_rule$actionStyles2 = rule.actionStyles) === null || _rule$actionStyles2 === void 0 || _rule$actionStyles2.forEach(actionStyle => {
+      if (actionStyle.property !== REMOVE_ATTR_PSEUDO_MARKER) {
+        return;
+      }
+      addActionArg(data, actionStyle.value);
+    });
+  });
+};
+
+/**
+ * Creates a checker which decides whether a DOM mutation can affect the applied rules.
+ *
+ * `id` and `class` attributes are always checked as they are used by selectors,
+ * attributes used by action rule selectors are checked,
+ * and `remove-attr()` arguments and regexp or wildcard `:matches-attr()` names
+ * are checked with the corresponding matchers.
+ *
+ * @param data Mutation observation data.
+ *
+ * @returns Mutation relevance checker.
+ */
+const createMutationRelevanceChecker = data => mutation => {
+  if (mutation.type !== 'attributes') {
+    return true;
+  }
+  const attributeName = mutation.attributeName;
+  if (!attributeName) {
+    return true;
+  }
+  if (attributeName === ID_ATTRIBUTE || attributeName === CLASS_ATTRIBUTE) {
+    return true;
+  }
+  if (data.selectorAttributeNames.has(attributeName)) {
+    return true;
+  }
+  return data.attributeMatchers.some(isMatch => isMatch(attributeName));
+};
 
 /**
  * We are trying to limit the number of callback calls by not calling it on all kind of "hover" events.
@@ -9557,38 +8373,39 @@ class EventTracker {
  * @param mutations DOM elements mutation records.
  * @returns True if all mutations are about attributes changes, otherwise false.
  */
-
 function shouldIgnoreMutations(mutations) {
   // ignore if all mutations are about attributes changes
   return !mutations.some(m => m.type !== 'attributes');
 }
+
 /**
- * Adds new {@link context.domMutationObserver} instance and connect it to document.
+ * Adds new `context.domMutationObserver` instance and connect it to document.
  * 
  * @param context ExtendedCss context.
  */
-
-
 function observeDocument(context) {
   if (context.isDomObserved) {
     return;
-  } // enable dynamically added elements handling
+  }
 
-
+  // enable dynamically added elements handling
   context.isDomObserved = true;
+  const observationData = getMutationObservationData(context);
+  const isRelevantMutation = createMutationRelevanceChecker(observationData);
   context.domMutationObserver = new natives.MutationObserver(mutations => {
     if (!mutations || mutations.length === 0) {
       return;
     }
-
+    // ignore mutations which cannot affect the applied rules
+    if (!mutations.some(isRelevantMutation)) {
+      return;
+    }
     const eventTracker = new EventTracker();
-
     if (eventTracker.isIgnoredEventType() && shouldIgnoreMutations(mutations)) {
       return;
-    } // save instance of EventTracker to context
+    }
+    // save instance of EventTracker to context
     // for removing its event listeners on disconnectDocument() while mainDisconnect()
-
-
     context.eventTracker = eventTracker;
     context.scheduler.run();
   });
@@ -9596,95 +8413,189 @@ function observeDocument(context) {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ['id', 'class']
+    // if a regexp or wildcard argument can match any attribute,
+    // all attributes should be observed
+    ...(observationData.observeAllAttributes ? {} : {
+      attributeFilter: [...observationData.attributeNames]
+    })
   });
 }
+
 /**
- * Disconnect from {@link context.domMutationObserver}.
+ * Disconnect from `context.domMutationObserver`.
  * 
  * @param context ExtendedCss context.
  */
-
 function disconnectDocument(context) {
   if (!context.isDomObserved) {
     return;
-  } // disable dynamically added elements handling
+  }
 
-
+  // disable dynamically added elements handling
   context.isDomObserved = false;
-
   if (context.domMutationObserver) {
     context.domMutationObserver.disconnect();
-  } // clean up event listeners
+  }
 
-
+  // clean up event listeners
   if (context.eventTracker) {
     context.eventTracker.stopTracking();
   }
 }
 
+// added by tsurlfilter's CssHitsCounter
 const CONTENT_ATTR_PREFIX_REGEXP = /^("|')adguard.+?/;
+
 /**
- * Removes affectedElement.node from DOM.
+ * Checks whether the rule contains regular styles to apply:
+ * action pseudo-classes and the internal 'content' of action rules
+ * are needed for internal usage and should not be counted as regular styles.
+ *
+ * @param rule Rule data.
+ *
+ * @returns True if the rule contains regular styles.
+ */
+const hasRegularStyles = rule => {
+  const style = rule.style;
+  if (!style) {
+    return false;
+  }
+  return Object.keys(style).some(prop => {
+    // `remove` is an action marker and is not a CSS property
+    if (isActionPseudoMarker(prop)) {
+      return false;
+    }
+    // 'content' of action rules is kept only for `beforeStyleApplied`
+    if (prop === CONTENT_CSS_PROPERTY && rule.hasInternalContent) {
+      return false;
+    }
+    return true;
+  });
+};
+
+/**
+ * Removes attributes matching the `:remove-attr()` argument from the node.
+ *
+ * @param node DOM node.
+ * @param arg Normalized `:remove-attr()` argument.
+ * @param skipStyleAttribute True if the `style` attribute should not be removed.
+ *
+ * @returns Number of removed attributes.
+ */
+const removeAttributes = function (node, arg) {
+  let skipStyleAttribute = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  if (!(node instanceof Element)) {
+    return 0;
+  }
+  let removedCount = 0;
+  const isMatch = createActionArgMatcher(arg);
+  node.getAttributeNames().forEach(name => {
+    if (skipStyleAttribute && name === STYLE_ATTRIBUTE) {
+      return;
+    }
+    if (isMatch(name)) {
+      node.removeAttribute(name);
+      removedCount += 1;
+    }
+  });
+  return removedCount;
+};
+
+/**
+ * Removes classes matching the `:remove-class()` argument from the node.
+ *
+ * @param node DOM node.
+ * @param arg Normalized `:remove-class()` argument.
+ *
+ * @returns Number of removed classes.
+ */
+const removeClasses = (node, arg) => {
+  if (!(node instanceof Element)) {
+    return 0;
+  }
+  let removedCount = 0;
+  const isMatch = createActionArgMatcher(arg);
+  // snapshot classes as the live collection is mutated while removing
+  [...node.classList].forEach(name => {
+    if (isMatch(name)) {
+      node.classList.remove(name);
+      removedCount += 1;
+    }
+  });
+  return removedCount;
+};
+
+/**
+ * Removes the specified DOM node.
  *
  * @param context ExtendedCss context.
  * @param affectedElement Affected element.
+ * @param node Node to remove: the matched node or the one selected by the callback.
+ *
+ * @returns True if the node was removed from DOM.
  */
-
-const removeElement = (context, affectedElement) => {
-  const {
-    node
-  } = affectedElement;
+const removeElement = (context, affectedElement, node) => {
   affectedElement.removed = true;
-  const elementSelector = getElementSelectorPath(node); // check if the element has been already removed earlier
+  const elementSelector = getElementSelectorPath(node);
 
-  const elementRemovalsCounter = context.removalsStatistic[elementSelector] || 0; // if removals attempts happened more than specified we do not try to remove node again
+  // check if the element has been already removed earlier
+  const elementRemovalsCounter = context.removalsStatistic[elementSelector] || 0;
 
+  // if removals attempts happened more than specified we do not try to remove node again
   if (elementRemovalsCounter > MAX_STYLE_PROTECTION_COUNT) {
     extended_css_esm_logger.error(`ExtendedCss: infinite loop protection for selector: '${elementSelector}'`);
-    return;
+    return false;
   }
-
   if (node.parentElement) {
     node.parentElement.removeChild(node);
     context.removalsStatistic[elementSelector] = elementRemovalsCounter + 1;
+    return true;
   }
+  return false;
 };
+
 /**
  * Sets style to the specified DOM node.
  *
  * @param node DOM element.
  * @param style Style to set.
+ * @param skipContent True if the `content` property should not be applied:
+ * such `content` is kept only for `beforeStyleApplied` (e.g. CssHitsCounter).
  */
-
-
-const setStyleToElement = (node, style) => {
+const setStyleToElement = function (node, style) {
+  let skipContent = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
   if (!(node instanceof HTMLElement)) {
     return;
   }
-
   Object.keys(style).forEach(prop => {
+    // action pseudo-classes are handled by applyStyle() and are not CSS properties
+    if (isActionStyleMarker(prop)) {
+      return;
+    }
+    // do not apply internal 'content' of action rules
+    // (e.g. via the style protection observer)
+    if (skipContent && prop === CONTENT_CSS_PROPERTY) {
+      return;
+    }
     // Apply this style only to existing properties
     // We cannot use hasOwnProperty here (does not work in FF)
     if (typeof node.style.getPropertyValue(prop.toString()) !== 'undefined') {
       let value = style[prop];
-
       if (!value) {
         return;
-      } // do not apply 'content' style given by tsurlfilter
+      }
+      // do not apply 'content' style given by tsurlfilter
       // which is needed only for BeforeStyleAppliedCallback
-
-
       if (prop === CONTENT_CSS_PROPERTY && value.match(CONTENT_ATTR_PREFIX_REGEXP)) {
         return;
-      } // First we should remove !important attribute (or it won't be applied')
-
-
+      }
+      // First we should remove !important attribute (or it won't be applied')
       value = removeSuffix(value.trim(), '!important').trim();
       node.style.setProperty(prop, value, 'important');
     }
   });
 };
+
 /**
  * Checks the required properties of `affectedElement`
  * **before** `beforeStyleApplied()` execution.
@@ -9694,10 +8605,10 @@ const setStyleToElement = (node, style) => {
  * @returns False if there is no `node` or `rules`
  * or `rules` is not an array.
  */
-
 const isIAffectedElement = affectedElement => {
   return 'node' in affectedElement && 'rules' in affectedElement && affectedElement.rules instanceof Array;
 };
+
 /**
  * Checks the required properties of `affectedElement`
  * **after** `beforeStyleApplied()` execution.
@@ -9708,83 +8619,215 @@ const isIAffectedElement = affectedElement => {
  * @returns False if there is no `node` or `rules`
  * or `rules` is not an array.
  */
-
-
 const isAffectedElement = affectedElement => {
   return 'node' in affectedElement && 'originalStyle' in affectedElement && 'rules' in affectedElement && affectedElement.rules instanceof Array;
 };
+
 /**
- * Applies style to the specified DOM node.
+ * Applies action pseudo-class styles of the rule to the specified DOM node.
  *
  * @param context ExtendedCss context.
- * @param rawAffectedElement Object containing DOM node and rule to be applied.
+ * @param node DOM node.
+ * @param rule Rule data.
+ * @param skipStyleAttribute True if the `style` attribute should not be removed.
  *
+ * @returns True if an attribute or a class was removed from DOM.
+ */
+const applyRuleAction = (context, node, rule, skipStyleAttribute) => {
+  var _rule$actionStyles;
+  let hasRemovals = false;
+  (_rule$actionStyles = rule.actionStyles) === null || _rule$actionStyles === void 0 || _rule$actionStyles.forEach(actionStyle => {
+    const statisticKey = `${actionStyle.property}:${actionStyle.value}`;
+    // the statistic is stored in the context keyed by the node,
+    // so it survives affected element re-creation
+    // for self-unmatching rules like '.ad:remove-class(ad)'
+    let removalsStatistic = context.actionRemovalsStatistic.get(node);
+    if (!removalsStatistic) {
+      removalsStatistic = {};
+      context.actionRemovalsStatistic.set(node, removalsStatistic);
+    }
+    const removalsCount = removalsStatistic[statisticKey] ?? 0;
+    // limit removals to avoid an endless loop
+    // if the page keeps re-adding the attribute or class
+    if (removalsCount >= MAX_ACTION_REMOVALS_COUNT) {
+      return;
+    }
+    let removedCount = 0;
+    if (actionStyle.property === REMOVE_ATTR_PSEUDO_MARKER) {
+      removedCount = removeAttributes(node, actionStyle.value, skipStyleAttribute);
+    } else if (actionStyle.property === REMOVE_CLASS_PSEUDO_MARKER) {
+      removedCount = removeClasses(node, actionStyle.value);
+    }
+    if (removedCount > 0) {
+      hasRemovals = true;
+      removalsStatistic[statisticKey] = removalsCount + 1;
+      if (removalsCount + 1 === MAX_ACTION_REMOVALS_COUNT) {
+        extended_css_esm_logger.error(`ExtendedCss: infinite loop protection for action '${statisticKey}' of rule '${rule.selector}'`);
+      }
+    }
+  });
+  return hasRemovals;
+};
+
+/**
+ * Applies regular styles of the affected element's rules.
+ *
+ * Called for each matched rule while rules are being collected,
+ * so selectors which depend on styles applied by other rules
+ * can match during the same pass.
+ *
+ * @param context ExtendedCss context.
+ * @param affectedElement Affected element.
  * @throws An error if affectedElement has no style to apply.
  */
-
-
-const applyStyle = (context, rawAffectedElement) => {
-  if (rawAffectedElement.protectionObserver) {
-    // style is already applied and protected by the observer
+const applyRuleStyles = (context, affectedElement) => {
+  const appliedRules = affectedElement.appliedRules ?? new WeakSet();
+  affectedElement.appliedRules = appliedRules;
+  const hasUnappliedStyles = affectedElement.rules.some(rule => {
+    return hasRegularStyles(rule) && !appliedRules.has(rule);
+  });
+  // actions are re-applied on DOM mutations,
+  // so the callback is called again to let it edit or cancel them
+  const hasActions = !!affectedElement.hasActionStyles || affectedElement.rules.some(rule => {
+    var _rule$actionStyles2;
+    return !!((_rule$actionStyles2 = rule.actionStyles) !== null && _rule$actionStyles2 !== void 0 && _rule$actionStyles2.length);
+  });
+  // `:remove()` rules should also reach the callback,
+  // so it can filter or cancel the removal
+  const hasRemovals = affectedElement.rules.some(rule => {
+    var _rule$style;
+    return ((_rule$style = rule.style) === null || _rule$style === void 0 ? void 0 : _rule$style[REMOVE_PSEUDO_MARKER]) === PSEUDO_PROPERTY_POSITIVE_VALUE;
+  });
+  // nothing to do for elements with applied regular styles,
+  // without actions, removals and new regular styles
+  if (affectedElement.isStyleApplied && !hasActions && !hasRemovals && !hasUnappliedStyles) {
     return;
   }
-
-  let affectedElement;
-
-  if (context.beforeStyleApplied) {
-    if (!isIAffectedElement(rawAffectedElement)) {
+  const beforeStyleApplied = context.beforeStyleApplied;
+  let element = affectedElement;
+  if (beforeStyleApplied) {
+    if (!isIAffectedElement(affectedElement)) {
       throw new Error("Returned IAffectedElement should have 'node' and 'rules' properties");
     }
-
-    affectedElement = context.beforeStyleApplied(rawAffectedElement);
-
-    if (!affectedElement) {
+    const callbackResult = beforeStyleApplied(affectedElement);
+    if (!callbackResult) {
       throw new Error("Callback 'beforeStyleApplied' should return IAffectedElement");
     }
-  } else {
-    affectedElement = rawAffectedElement;
+    element = callbackResult;
   }
-
-  if (!isAffectedElement(affectedElement)) {
+  if (!isAffectedElement(element)) {
     throw new Error("Returned IAffectedElement should have 'node' and 'rules' properties");
   }
-
-  const {
-    node,
-    rules
-  } = affectedElement;
-
-  for (let i = 0; i < rules.length; i += 1) {
-    const rule = rules[i];
-    const selector = rule === null || rule === void 0 ? void 0 : rule.selector;
-    const style = rule === null || rule === void 0 ? void 0 : rule.style;
-    const debug = rule === null || rule === void 0 ? void 0 : rule.debug; // rule may not have style to apply
+  if (beforeStyleApplied) {
+    // keep the mutation observer in sync with action arguments
+    // which can be edited by the callback
+    addRulesToMutationObservation(context, element.rules);
+  }
+  if (element !== affectedElement) {
+    // use rules returned by the callback for the current pass:
+    // they are needed for applying actions and for style protection
+    affectedElement.rules = element.rules;
+  }
+  // keep the node selected by the callback:
+  // actions and removals are applied to it instead of the matched node
+  affectedElement.callbackNode = element.node;
+  const _element = element,
+    node = _element.node,
+    rules = _element.rules;
+  for (const rule of rules) {
+    const selector = rule.selector,
+      style = rule.style,
+      debug = rule.debug;
+    // rule may not have style to apply
     // e.g. 'div:has(> a) { debug: true }' -> means no style to apply, and enable debug mode
-
-    if (style) {
-      if (style[REMOVE_PSEUDO_MARKER] === PSEUDO_PROPERTY_POSITIVE_VALUE) {
-        removeElement(context, affectedElement);
-        return;
+    if (!style) {
+      if (!debug) {
+        // but rule should not have both style and debug properties
+        throw new Error(`No style declaration in rule for selector: '${selector}'`);
       }
-
-      setStyleToElement(node, style);
-    } else if (!debug) {
-      // but rule should not have both style and debug properties
-      throw new Error(`No style declaration in rule for selector: '${selector}'`);
+      continue;
+    }
+    // `:remove()` and action pseudo-classes are applied
+    // after all rules are queried (see `applyStyle`)
+    if (style[REMOVE_PSEUDO_MARKER] === PSEUDO_PROPERTY_POSITIVE_VALUE) {
+      continue;
+    }
+    if (hasRegularStyles(rule) && !appliedRules.has(rule)) {
+      // action markers and internal 'content' are skipped by setStyleToElement,
+      // so regular styles of other rules with the same selector are applied
+      setStyleToElement(node, style, !!rule.hasInternalContent);
+      appliedRules.add(rule);
     }
   }
+
+  // flags are set from the rules which are actually applied,
+  // including rules returned by the callback:
+  // regular styles should be protected and reverted,
+  // and actions require the callback to be called before re-application
+  const hasAppliedRegularStyles = rules.some(rule => hasRegularStyles(rule));
+  affectedElement.hasRegularStyles = !!affectedElement.hasRegularStyles || hasAppliedRegularStyles;
+  affectedElement.hasActionStyles = !!affectedElement.hasActionStyles || rules.some(rule => {
+    var _rule$actionStyles3;
+    return !!((_rule$actionStyles3 = rule.actionStyles) !== null && _rule$actionStyles3 !== void 0 && _rule$actionStyles3.length);
+  });
+  affectedElement.isStyleApplied = !!affectedElement.isStyleApplied || hasAppliedRegularStyles;
 };
+
+/**
+ * Applies `:remove()` pseudo-class and actions of the affected element's rules.
+ *
+ * Regular styles are applied earlier, while rules are being collected
+ * (see `applyRuleStyles`), so selectors which depend on applied styles
+ * can match during the same pass.
+ *
+ * @param context ExtendedCss context.
+ * @param rawAffectedElement Object containing DOM node and rules to be applied.
+ *
+ * @returns True if the DOM was changed by a removal.
+ */
+const applyStyle = (context, rawAffectedElement) => {
+  const rules = rawAffectedElement.rules;
+  // actions and removals are applied to the node selected by the callback
+  // (it is the matched node if the callback did not replace it)
+  const node = rawAffectedElement.callbackNode ?? rawAffectedElement.node;
+  // only actions and `:remove()` rules require processing
+  // after regular styles are applied
+  const hasActions = rules.some(rule => {
+    var _rule$actionStyles4, _rule$style2;
+    return !!((_rule$actionStyles4 = rule.actionStyles) !== null && _rule$actionStyles4 !== void 0 && _rule$actionStyles4.length) || ((_rule$style2 = rule.style) === null || _rule$style2 === void 0 ? void 0 : _rule$style2[REMOVE_PSEUDO_MARKER]) === PSEUDO_PROPERTY_POSITIVE_VALUE;
+  });
+  if (!hasActions) {
+    return false;
+  }
+
+  // the `style` attribute should not be removed from elements
+  // with protected regular styles, including the first pass;
+  // the flag is set by `applyRuleStyles()` for every affected element
+  // before actions are applied, and there is at most one affected element per node
+  const skipStyleAttribute = !!rawAffectedElement.hasRegularStyles;
+  let hasRemovals = false;
+  for (const rule of rules) {
+    const style = rule.style;
+    if (!style) {
+      continue;
+    }
+    if (style[REMOVE_PSEUDO_MARKER] === PSEUDO_PROPERTY_POSITIVE_VALUE) {
+      return removeElement(context, rawAffectedElement, node);
+    }
+    hasRemovals = applyRuleAction(context, node, rule, skipStyleAttribute) || hasRemovals;
+  }
+  return hasRemovals;
+};
+
 /**
  * Reverts style for the affected object.
  *
  * @param affectedElement Affected element.
  */
-
 const revertStyle = affectedElement => {
   if (affectedElement.protectionObserver) {
     affectedElement.protectionObserver.disconnect();
   }
-
   affectedElement.node.style.cssText = affectedElement.originalStyle;
 };
 
@@ -9799,7 +8842,6 @@ const revertStyle = affectedElement => {
  * So we keep track of the number of calls and observe() makes a decision
  * whether to continue recovering the styles or not.
  */
-
 class ExtMutationObserver {
   /**
    * Extra property for keeping 'style fix counts'.
@@ -9816,11 +8858,11 @@ class ExtMutationObserver {
       if (!mutations.length) {
         return;
       }
-
       this.styleProtectionCount += 1;
       protectionCallback(mutations, this);
     });
   }
+
   /**
    * Starts to observe target element,
    * prevents infinite loop of observing due to the limited number of times of callback runs.
@@ -9828,8 +8870,6 @@ class ExtMutationObserver {
    * @param target Target to observe.
    * @param options Mutation observer options.
    */
-
-
   observe(target, options) {
     if (this.styleProtectionCount < MAX_STYLE_PROTECTION_COUNT) {
       this.observer.observe(target, options);
@@ -9837,49 +8877,50 @@ class ExtMutationObserver {
       extended_css_esm_logger.error('ExtendedCss: infinite loop protection for style');
     }
   }
+
   /**
    * Stops ExtMutationObserver from observing any mutations.
    * Until the `observe()` is used again, `protectionCallback` will not be invoked.
    */
-
-
   disconnect() {
     this.observer.disconnect();
   }
-
 }
 
 const PROTECTION_OBSERVER_OPTIONS = {
   attributes: true,
   attributeOldValue: true,
-  attributeFilter: ['style']
+  attributeFilter: [STYLE_ATTRIBUTE]
 };
+
+/**
+ * Style map with a flag indicating whether its `content` should be applied.
+ */
+
 /**
  * Creates MutationObserver protection callback.
  *
- * @param styles Styles data object.
+ * @param styles Styles data objects.
  *
  * @returns Callback for styles protection.
  */
-
 const createProtectionCallback = styles => {
   const protectionCallback = (mutations, extObserver) => {
     if (!mutations[0]) {
       return;
     }
-
-    const {
-      target
-    } = mutations[0];
+    const target = mutations[0].target;
     extObserver.disconnect();
-    styles.forEach(style => {
-      setStyleToElement(target, style);
+    styles.forEach(_ref => {
+      let style = _ref.style,
+        skipContent = _ref.skipContent;
+      setStyleToElement(target, style, skipContent);
     });
     extObserver.observe(target, PROTECTION_OBSERVER_OPTIONS);
   };
-
   return protectionCallback;
 };
+
 /**
  * Sets up a MutationObserver which protects style attributes from changes.
  *
@@ -9887,23 +8928,21 @@ const createProtectionCallback = styles => {
  * @param rules Rule data objects.
  * @returns Mutation observer used to protect attribute or null if there's nothing to protect.
  */
-
-
 const protectStyleAttribute = (node, rules) => {
   if (!natives.MutationObserver) {
     return null;
   }
-
   const styles = [];
   rules.forEach(ruleData => {
-    const {
-      style
-    } = ruleData; // some rules might have only debug property in style declaration
+    const style = ruleData.style;
+    // some rules might have only debug property in style declaration
     // e.g. 'div:has(> a) { debug: true }' -> parsed to boolean `ruleData.debug`
     // so no style is fine, and here we should collect only valid styles to protect
-
     if (style) {
-      styles.push(style);
+      styles.push({
+        style,
+        skipContent: !!ruleData.hasInternalContent
+      });
     }
   });
   const protectionObserver = new ExtMutationObserver(createProtectionCallback(styles));
@@ -9912,7 +8951,6 @@ const protectStyleAttribute = (node, rules) => {
 };
 
 const STATS_DECIMAL_DIGITS_COUNT = 4;
-
 /**
  * A helper class for applied rule stats.
  */
@@ -9928,13 +8966,12 @@ class TimingStats {
     this.squaredSum = 0;
     this.standardDeviation = 0;
   }
+
   /**
    * Observe target element and mark observer as active.
    *
    * @param elapsedTimeMs Time in ms.
    */
-
-
   push(elapsedTimeMs) {
     this.appliesTimings.push(elapsedTimeMs);
     this.appliesCount += 1;
@@ -9943,9 +8980,7 @@ class TimingStats {
     this.squaredSum += elapsedTimeMs * elapsedTimeMs;
     this.standardDeviation = Math.sqrt(this.squaredSum / this.appliesCount - Math.pow(this.meanTiming, 2));
   }
-
 }
-
 /**
  * Makes the timestamps more readable.
  *
@@ -9956,6 +8991,7 @@ class TimingStats {
 const beautifyTimingNumber = timestamp => {
   return Number(timestamp.toFixed(STATS_DECIMAL_DIGITS_COUNT));
 };
+
 /**
  * Improves timing stats readability.
  *
@@ -9963,8 +8999,6 @@ const beautifyTimingNumber = timestamp => {
  *
  * @returns Fine-looking timing stats.
  */
-
-
 const beautifyTimings = rawTimings => {
   return {
     appliesTimings: rawTimings.appliesTimings.map(t => beautifyTimingNumber(t)),
@@ -9974,56 +9008,49 @@ const beautifyTimings = rawTimings => {
     standardDeviation: beautifyTimingNumber(rawTimings.standardDeviation)
   };
 };
+
 /**
  * Prints timing information if debugging mode is enabled.
  *
  * @param context ExtendedCss context.
  */
-
-
 const printTimingInfo = context => {
   if (context.areTimingsPrinted) {
     return;
   }
-
   context.areTimingsPrinted = true;
   const timingsLogData = {};
   context.parsedRules.forEach(ruleData => {
     if (ruleData.timingStats) {
-      const {
-        selector,
-        style,
-        debug,
-        matchedElements
-      } = ruleData; // style declaration for some rules is parsed to debug property and no style to apply
+      const selector = ruleData.selector,
+        style = ruleData.style,
+        debug = ruleData.debug,
+        matchedElements = ruleData.matchedElements;
+      // style declaration for some rules is parsed to debug property and no style to apply
       // e.g. 'div:has(> a) { debug: true }'
-
       if (!style && !debug) {
         throw new Error(`Rule should have style declaration for selector: '${selector}'`);
       }
-
       const selectorData = {
         selectorParsed: selector,
         timings: beautifyTimings(ruleData.timingStats)
-      }; // `ruleData.style` may contain `remove` pseudo-property
+      };
+      // `ruleData.style` may contain `remove` pseudo-property
       // and make logs look better
-
       if (style && style[REMOVE_PSEUDO_MARKER] === PSEUDO_PROPERTY_POSITIVE_VALUE) {
-        selectorData.removed = true; // no matchedElements for such case as they are removed after ExtendedCss applied
+        selectorData.removed = true;
+        // no matchedElements for such case as they are removed after ExtendedCss applied
       } else {
         selectorData.styleApplied = style || null;
         selectorData.matchedElements = matchedElements;
       }
-
       timingsLogData[selector] = selectorData;
     }
   });
-
   if (Object.keys(timingsLogData).length === 0) {
     return;
-  } // add location.href to the message to distinguish frames
-
-
+  }
+  // add location.href to the message to distinguish frames
   extended_css_esm_logger.info('[ExtendedCss] Timings in milliseconds for %o:\n%o', window.location.href, timingsLogData);
 };
 
@@ -10034,10 +9061,10 @@ const printTimingInfo = context => {
  * @param domNode DOM node.
  * @returns Found affectedElement or undefined.
  */
-
 const findAffectedElement = (affElements, domNode) => {
   return affElements.find(affEl => affEl.node === domNode);
 };
+
 /**
  * Applies specified rule and returns list of elements affected.
  *
@@ -10045,8 +9072,6 @@ const findAffectedElement = (affElements, domNode) => {
  * @param ruleData Rule to apply.
  * @returns List of elements affected by the rule.
  */
-
-
 const applyRule = (context, ruleData) => {
   // debugging mode can be enabled in two ways:
   // 1. for separate rules - by `{ debug: true; }`
@@ -10055,18 +9080,14 @@ const applyRule = (context, ruleData) => {
   //   - positive `debug` property in ExtCssConfiguration
   const isDebuggingMode = !!ruleData.debug || context.debug;
   let startTime;
-
   if (isDebuggingMode) {
     startTime = performance.now();
   }
-
-  const {
-    ast
-  } = ruleData;
-  const nodes = []; // selector can be successfully parser into ast with no error
+  const ast = ruleData.ast;
+  const nodes = [];
+  // selector can be successfully parser into ast with no error
   // but its applying by native Document.querySelectorAll() still may throw an error
   // e.g. 'div[..banner]'
-
   try {
     nodes.push(...selectElementsByAst(ast));
   } catch (e) {
@@ -10075,97 +9096,147 @@ const applyRule = (context, ruleData) => {
       extended_css_esm_logger.error(extended_css_esm_getErrorMessage(e));
     }
   }
-
   nodes.forEach(node => {
     let affectedElement = findAffectedElement(context.affectedElements, node);
-
     if (affectedElement) {
       affectedElement.rules.push(ruleData);
-      applyStyle(context, affectedElement);
     } else {
-      // Applying style first time
-      const originalStyle = node.style.cssText;
+      // element is affected first time
       affectedElement = {
         node,
         // affected DOM node
         rules: [ruleData],
         // rule to be applied
-        originalStyle,
+        originalStyle: node.style.cssText,
         // original node style
-        protectionObserver: null // style attribute observer
-
+        protectionObserver: null,
+        // style attribute observer
+        appliedRules: new WeakSet()
       };
-      applyStyle(context, affectedElement);
       context.affectedElements.push(affectedElement);
     }
-  });
 
+    // apply regular styles of the rule right away,
+    // so selectors which depend on applied styles can match in the same pass;
+    // actions are applied after all rules are queried
+    applyRuleStyles(context, affectedElement);
+  });
   if (isDebuggingMode && startTime) {
     const elapsedTimeMs = performance.now() - startTime;
-
     if (!ruleData.timingStats) {
       ruleData.timingStats = new TimingStats();
     }
-
     ruleData.timingStats.push(elapsedTimeMs);
   }
-
   return nodes;
 };
+
 /**
- * Applies filtering rules.
+ * Applies filtering rules once.
  *
  * @param context ExtendedCss context.
+ *
+ * @returns True if the pass changed the DOM with removals.
  */
-
-
-const applyRules = context => {
-  const newSelectedElements = []; // some rules could make call - selector.querySelectorAll() temporarily to change node id attribute
+const applyRulesPass = context => {
+  let hasDomMutations = false;
+  const newSelectedElements = new Set();
+  // reset rules collected during the previous pass:
+  // only rules matching elements in the current pass should be applied,
+  // otherwise actions could be replayed for elements which no longer match;
+  // the callback-selected node is also reset and set again
+  // if the callback is called during this pass
+  context.affectedElements.forEach(affectedElement => {
+    affectedElement.rules = [];
+    affectedElement.callbackNode = undefined;
+  });
+  // some rules could make call - selector.querySelectorAll() temporarily to change node id attribute
   // this caused MutationObserver to call recursively
   // https://github.com/AdguardTeam/ExtendedCss/issues/81
-
   disconnectDocument(context);
   context.parsedRules.forEach(ruleData => {
     const nodes = applyRule(context, ruleData);
-    Array.prototype.push.apply(newSelectedElements, nodes); // save matched elements to ruleData as linked to applied rule
+    nodes.forEach(node => newSelectedElements.add(node));
+    // save matched elements to ruleData as linked to applied rule
     // only for debugging purposes
-
     if (ruleData.debug) {
       ruleData.matchedElements = nodes;
     }
-  }); // Now revert styles for elements which are no more affected
+  });
+  // apply collected actions to each affected element once per pass:
+  // regular styles and the sticky regular-styles flag
+  // are handled by `applyRuleStyles()` while rules are collected
+  context.affectedElements.forEach(affectedElement => {
+    if (!newSelectedElements.has(affectedElement.node)) {
+      return;
+    }
+    hasDomMutations = applyStyle(context, affectedElement) || hasDomMutations;
+    // add style protection observer only for elements with regular styles
+    if (!affectedElement.removed && affectedElement.hasRegularStyles && !affectedElement.protectionObserver) {
+      affectedElement.protectionObserver = protectStyleAttribute(affectedElement.node, affectedElement.rules);
+    }
+  });
 
-  let affLength = context.affectedElements.length; // do nothing if there is no elements to process
-
+  // Now revert styles for elements which are no more affected
+  let affLength = context.affectedElements.length;
+  // do nothing if there is no elements to process
   while (affLength) {
     const affectedElement = context.affectedElements[affLength - 1];
-
     if (!affectedElement) {
       break;
     }
-
-    if (!newSelectedElements.includes(affectedElement.node)) {
-      // Time to revert style
-      revertStyle(affectedElement);
-      context.affectedElements.splice(affLength - 1, 1);
-    } else if (!affectedElement.removed) {
-      // Add style protection observer
-      // Protect "style" attribute from changes
-      if (!affectedElement.protectionObserver) {
-        affectedElement.protectionObserver = protectStyleAttribute(affectedElement.node, affectedElement.rules);
+    if (!newSelectedElements.has(affectedElement.node)) {
+      // revert styles only if the element had regular styles applied
+      if (affectedElement.hasRegularStyles) {
+        revertStyle(affectedElement);
       }
+      context.affectedElements.splice(affLength - 1, 1);
     }
-
     affLength -= 1;
-  } // After styles are applied we can start observe again
+  }
+  return hasDomMutations;
+};
 
-
+/**
+ * Applies filtering rules.
+ *
+ * A pass can change the DOM: removed elements or attributes can make
+ * other elements match, e.g. `#child:remove()` makes its parent match `:empty`.
+ * The document observer is disconnected during the pass,
+ * so such changes should be handled by re-running the pass.
+ *
+ * @param context ExtendedCss context.
+ */
+const applyRules = context => {
+  while (applyRulesPass(context)) {
+    // repeat while the pass changes the DOM
+  }
+  // After styles are applied we can start observe again
   observeDocument(context);
   printTimingInfo(context);
 };
 
 /**
  * Result of selector validation.
+ */
+
+/**
+ * Interface for ExtendedCss constructor argument. Needed to create the instance of ExtendedCss.
+ *
+ * ExtendedCss configuration may contain:
+ * - `styleSheet` — CSS stylesheet of rules to apply;
+ * - `cssRules` — list of separated CSS rules instead of or additionally to the CSS stylesheet;
+ * - `beforeStyleApplied` — the callback for matched elements;
+ * - `debug` — flag for global logging which is useful for selectors debugging.
+ *
+ * > Both `styleSheet` and `cssRules` are optional but at least one of them should be set.
+ *
+ * > If both `styleSheet` and `cssRules` are set, both of them are to be applied.
+ *
+ * CSS stylesheet and list of CSS rules can contain not just extended selectors
+ * but standard ones, and all of them will be applied by the lib.
+ *
+ * CSS comments and at-rules are not supported.
  */
 
 /**
@@ -10192,7 +9263,6 @@ class ExtendedCss {
     if (!configuration) {
       throw new Error('ExtendedCss configuration should be provided.');
     }
-
     this.applyRulesCallbackListener = this.applyRulesCallbackListener.bind(this);
     this.context = {
       beforeStyleApplied: configuration.beforeStyleApplied,
@@ -10200,23 +9270,25 @@ class ExtendedCss {
       affectedElements: [],
       isDomObserved: false,
       removalsStatistic: {},
+      actionRemovalsStatistic: new WeakMap(),
       parsedRules: [],
       scheduler: new ThrottleWrapper(this.applyRulesCallbackListener)
-    }; // TODO: throw an error instead of logging and handle it in related products.
+    };
 
+    // TODO: throw an error instead of logging and handle it in related products.
     if (!isBrowserSupported()) {
       extended_css_esm_logger.error('Browser is not supported by ExtendedCss');
       return;
-    } // at least 'styleSheet' or 'cssRules' should be provided
+    }
 
-
+    // at least 'styleSheet' or 'cssRules' should be provided
     if (!configuration.styleSheet && !configuration.cssRules) {
       throw new Error("ExtendedCss configuration should have 'styleSheet' or 'cssRules' defined.");
-    } // 'styleSheet' and 'cssRules' are optional
+    }
+
+    // 'styleSheet' and 'cssRules' are optional
     // and both can be provided at the same time
     // so both should be parsed and applied in such case
-
-
     if (configuration.styleSheet) {
       // stylesheet parsing can fail on some invalid selectors
       try {
@@ -10226,41 +9298,37 @@ class ExtendedCss {
         throw new Error(`Pass the rules as configuration.cssRules since configuration.styleSheet cannot be parsed because of: '${extended_css_esm_getErrorMessage(e)}'`);
       }
     }
-
     if (configuration.cssRules) {
       this.context.parsedRules.push(...parseRules(configuration.cssRules, extCssDocument));
-    } // true if set in configuration
+    }
+
+    // true if set in configuration
     // or any rule in styleSheet has `debug: global`
-
-
     this.context.debug = configuration.debug || this.context.parsedRules.some(ruleData => {
       return ruleData.debug === DEBUG_PSEUDO_PROPERTY_GLOBAL_VALUE;
     });
-
     if (this.context.beforeStyleApplied && typeof this.context.beforeStyleApplied !== 'function') {
       // eslint-disable-next-line max-len
       throw new Error(`Invalid configuration. Type of 'beforeStyleApplied' should be a function, received: '${typeof this.context.beforeStyleApplied}'`);
     }
   }
+
   /**
    * Invokes {@link applyRules} function with current app context.
    * 
    * This method is bound to the class instance in the constructor because it is called
    * in {@link ThrottleWrapper} and on the DOMContentLoaded event.
    */
-
-
   applyRulesCallbackListener() {
     applyRules(this.context);
   }
+
   /**
    * Initializes ExtendedCss.
    *
    * Should be executed on page ASAP,
    * otherwise the :contains() pseudo-class may work incorrectly.
    */
-
-
   init() {
     /**
      * Native Node textContent getter must be intercepted as soon as possible,
@@ -10271,71 +9339,69 @@ class ExtendedCss {
      */
     nativeTextContent.setGetter();
   }
+
   /**
    * Applies stylesheet rules on page.
    */
-
-
   apply() {
     applyRules(this.context);
-
     if (document.readyState !== 'complete') {
       document.addEventListener('DOMContentLoaded', this.applyRulesCallbackListener, false);
     }
   }
+
   /**
    * Disposes ExtendedCss and removes our styles from matched elements.
    */
-
-
   dispose() {
     disconnectDocument(this.context);
     this.context.affectedElements.forEach(el => {
-      revertStyle(el);
+      // action-only elements were not modified by us, so they should not be reverted
+      if (el.hasRegularStyles) {
+        revertStyle(el);
+      }
     });
+    // reset action removals statistic, so actions can be applied
+    // by `apply()` again after the instance was disposed
+    this.context.actionRemovalsStatistic = new WeakMap();
     document.removeEventListener('DOMContentLoaded', this.applyRulesCallbackListener, false);
   }
+
   /**
    * Exposed for testing purposes only.
    *
    * @returns Array of AffectedElement data objects.
    */
-
-
   getAffectedElements() {
     return this.context.affectedElements;
   }
+
   /**
    * Returns a list of the document's elements that match the specified selector.
    * Uses ExtCssDocument.querySelectorAll().
    *
    * @param selector Selector text.
-   * @param [noTiming=true] If true — do not print the timings to the console.
+   * @param noTiming If true, do not print the timings to the console (defaults to true).
    *
    * @throws An error if selector is not valid.
    * @returns A list of elements that match the selector.
    */
-
-
   static query(selector) {
     let noTiming = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
-
     if (typeof selector !== 'string') {
       throw new Error('Selector should be defined as a string.');
     }
-
     const start = performance.now();
-
     try {
       return extCssDocument.querySelectorAll(selector);
     } finally {
       const end = performance.now();
-
       if (!noTiming) {
         extended_css_esm_logger.info(`[ExtendedCss] Elapsed: ${Math.round((end - start) * 1000)} μs.`);
       }
     }
   }
+
   /**
    * Validates selector.
    *
@@ -10343,16 +9409,13 @@ class ExtendedCss {
    *
    * @returns Result of selector validation.
    */
-
-
   static validate(inputSelector) {
     try {
-      // ExtendedCss in general supports :remove() in selector
-      // but ExtendedCss.query() does not support it as it should be parsed by stylesheet parser.
-      // so for validation we have to handle selectors with `:remove()` in it
-      const {
-        selector
-      } = parseRemoveSelector(inputSelector);
+      // ExtendedCss in general supports action pseudo-classes in a selector
+      // but ExtendedCss.query() does not support them as they should be parsed by stylesheet parser.
+      // so for validation we have to handle selectors with action pseudo-classes in them
+      const _parseActionSelector = parseActionSelector(inputSelector),
+        selector = _parseActionSelector.selector;
       ExtendedCss.query(selector);
       return {
         ok: true,
@@ -10367,12 +9430,11 @@ class ExtendedCss {
       };
     }
   }
-
 }
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/common/constants.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/common/constants.js
 /**
  * Filter ID which is used for User rules.
  */
@@ -10419,27 +9481,22 @@ const NO_PARENT_FRAME_ID = (/* unused pure expression or super */ null && (-1));
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/css-hits-counter.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/common/css-hits-counter.js
 
 
-// TODO remove the comment turning off the rule
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * This storage is used to keep track of counted rules received from node elements.
  */
 class HitsStorage {
     /**
-     * Start count number.
-     */
-    counter = 0;
-    /**
-     * Storage random identificator.
-     */
-    randomKey = HitsStorage.generateRandomKey();
-    /**
      * Map storage.
+     *
+     * A `WeakMap` is used so that counted elements are not retained for the
+     * page lifetime. This matters for the short-lived probes collected during
+     * loading: their detached subtrees are not referenced anywhere else once
+     * they are dropped, and the storage must not keep them alive.
      */
-    map = new Map();
+    map = new WeakMap();
     /**
      * Checks if element is counted.
      *
@@ -10449,14 +9506,7 @@ class HitsStorage {
      * @returns True if element is counted.
      */
     isCounted(element, rule) {
-        const hitAddress = element[this.randomKey];
-        if (hitAddress) {
-            const countedHit = this.map.get(hitAddress);
-            if (countedHit) {
-                return countedHit.element === element && countedHit.rule === rule;
-            }
-        }
-        return false;
+        return this.map.get(element) === rule;
     }
     /**
      * Stores rule-element info in storage.
@@ -10465,34 +9515,444 @@ class HitsStorage {
      * @param rule Rule text.
      */
     setCounted(element, rule) {
-        const counter = this.getCounter();
-        // eslint-disable-next-line no-param-reassign
-        element[this.randomKey] = counter;
-        this.map.set(counter, { element, rule });
+        this.map.set(element, rule);
     }
-    /**
-     * Returns current counter value and increments it.
-     *
-     * @returns Count number.
-     */
-    getCounter() {
-        this.counter += 1;
-        return this.counter;
+}
+
+/**
+ * Tags that must never be temporarily re-inserted into the page.
+ *
+ * Baits are hidden content elements, usually `div`/`span`, while re-inserting
+ * resource-bearing or structural tags can re-run page side effects: re-issue
+ * network requests, reload a frame, re-apply styles or fire custom element
+ * callbacks. The counter re-inserts collected elements to read their computed
+ * style, so such tags must not be collected.
+ */
+const IGNORED_TAGS = [
+    'script', 'html', 'body', 'head', 'style', 'link', 'meta', 'title', 'base',
+    'img', 'picture', 'source', 'iframe', 'frame', 'object', 'embed', 'video',
+    'audio', 'track', 'svg',
+];
+/**
+ * Tags inside a probe's subtree that make the whole subtree non-restorable.
+ *
+ * Re-inserting these re-runs page side effects: reloads a frame, re-issues a
+ * network request or restarts media. The list is narrower than
+ * {@link IGNORED_TAGS}: it must not include tags whose re-insertion is safe,
+ * otherwise baits that contain them (e.g. an anti-adblock bait with a
+ * `<script>` child, which is common) are never restored and their hits are
+ * lost. In particular, an already executed `<script>` does not run again when
+ * it is re-inserted, so scripts are allowed in subtrees.
+ */
+const RESTRICTED_SUBTREE_TAGS = [
+    'link', 'img', 'picture', 'source', 'iframe', 'frame', 'object', 'embed',
+    'video', 'audio', 'track',
+    // SVG image elements load their `href`, so they are resource-bearing
+    // even though the `svg` root itself is safe for inline graphics.
+    'image',
+];
+/**
+ * Checks whether an element with the given tag must not be re-inserted as
+ * part of a probe's subtree.
+ *
+ * @param tagName Tag name to check.
+ *
+ * @returns True if the tag makes the subtree non-restorable.
+ */
+const isRestrictedSubtreeTag = (tagName) => {
+    const normalizedTagName = tagName.toLowerCase();
+    return RESTRICTED_SUBTREE_TAGS.includes(normalizedTagName)
+        // Custom elements run their callbacks on re-insertion.
+        || normalizedTagName.includes('-');
+};
+/**
+ * Checks whether an element with the given tag must never be temporarily
+ * re-inserted into the page.
+ *
+ * Custom elements are rejected as well: re-inserting them runs page-side
+ * callbacks (`connectedCallback`/`disconnectedCallback`), which is exactly
+ * the kind of page code the counter must not trigger.
+ *
+ * @param tagName Tag name to check.
+ *
+ * @returns True if the tag is ignored.
+ */
+const isIgnoredProbeTag = (tagName) => {
+    const normalizedTagName = tagName.toLowerCase();
+    return IGNORED_TAGS.includes(normalizedTagName)
+        // Custom element names must contain a hyphen.
+        || normalizedTagName.includes('-');
+};
+/**
+ * Checks whether a detached element can be safely re-inserted into the page
+ * to read its computed style.
+ *
+ * The check covers the element itself and its whole subtree: re-inserting a
+ * `div` that contains an `iframe` reloads the frame, and a custom element
+ * inside runs its callbacks, even though the root tag looks safe. Subtrees
+ * are checked against {@link RESTRICTED_SUBTREE_TAGS}, which is narrower than
+ * {@link IGNORED_TAGS} to keep baits with safe children, e.g. scripts,
+ * restorable.
+ *
+ * @param element Detached element to check.
+ * @param descendants Descendants of the element, if already collected by the
+ * caller. When omitted, the subtree is queried.
+ *
+ * @returns True if the element can be re-inserted.
+ */
+const isProbeRestorable = (element, descendants) => {
+    if (isIgnoredProbeTag(element.tagName)) {
+        return false;
     }
-    // TODO replace with nanoid
-    /**
-     * Random id generator.
-     *
-     * @returns Random key with 10 characters length.
-     */
-    static generateRandomKey() {
-        const keyLength = 10;
-        const possibleValues = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-        let result = '';
-        for (let i = 0; i < keyLength; i += 1) {
-            result += possibleValues.charAt(Math.floor(Math.random() * possibleValues.length));
+    if (descendants) {
+        for (let i = 0; i < descendants.length; i += 1) {
+            if (isRestrictedSubtreeTag(descendants[i].tagName)) {
+                return false;
+            }
         }
-        return result;
+        return true;
+    }
+    const children = element.querySelectorAll('*');
+    for (let i = 0; i < children.length; i += 1) {
+        if (isRestrictedSubtreeTag(children[i].tagName)) {
+            return false;
+        }
+    }
+    return true;
+};
+/**
+ * Maximum number of probes kept in a pending queue.
+ *
+ * The collector uses it to bound its buffer, and the counter uses it to bound
+ * the queue it accumulates while the collector keeps observing. When the
+ * queue is full, new elements are dropped: baits are usually created by a
+ * script in `<head>`, so the earliest probes are the valuable ones, while
+ * later churn is more likely to be unrelated. Dropped elements are not marked
+ * as seen, so if the page adds and removes one again after the queue is
+ * drained, it can still be collected.
+ */
+const MAX_PENDING_PROBES = 500;
+/**
+ * Collects short-lived elements that are added and removed during the
+ * document loading.
+ *
+ * The counter is created asynchronously, after the cosmetic data is received
+ * from the background. Until then, the page can already create and remove
+ * anti-adblock probe elements, for example from a script in `<head>`. This
+ * collector observes the DOM from the very beginning of the document loading
+ * and keeps references to such elements, so that the counter can check them
+ * once it is initialized.
+ *
+ * The collector stays alive after the counter is initialized and keeps
+ * feeding newly collected probes to it: a bait can be added during the
+ * loading and removed later, after the counter already exists. It stops
+ * observing when it is stopped explicitly or after
+ * {@link MAX_OBSERVATION_TIME_MS}.
+ */
+class PendingProbesCollector {
+    /**
+     * Maximum observation time in milliseconds.
+     *
+     * If the counter is not initialized by then (e.g. the background is not
+     * responding), the observer is disconnected and the collected elements
+     * are dropped to avoid a permanent overhead and DOM retention on the
+     * page.
+     */
+    static MAX_OBSERVATION_TIME_MS = 30000;
+    /**
+     * Mutation observer.
+     */
+    observer = null;
+    /**
+     * Collected elements.
+     */
+    pendingProbes = [];
+    /**
+     * Roots of subtrees appended during the observation window.
+     *
+     * Used to detect elements that were added and then removed later: the
+     * removal callback checks the removed element and the node it was removed
+     * from against this set, walking up the still-linked ancestor chain. Only
+     * roots are stored, because a mutation record reports only the root of an
+     * appended subtree.
+     */
+    addedElements = new WeakSet();
+    /**
+     * Deduplication set for collected elements.
+     */
+    collectedElements = new WeakSet();
+    /**
+     * Timer disconnecting the observer after {@link MAX_OBSERVATION_TIME_MS}.
+     */
+    observationTimeoutId = null;
+    /**
+     * Callback receiving newly collected probes.
+     */
+    onProbesCollected = null;
+    /**
+     * Callback invoked when observation ends without an explicit stop, e.g.
+     * after {@link MAX_OBSERVATION_TIME_MS}.
+     */
+    onObservationEnded = null;
+    /**
+     * Whether the collector is currently observing the DOM.
+     *
+     * @returns True if the collector is observing.
+     */
+    get isObserving() {
+        return this.observer !== null;
+    }
+    /**
+     * Starts DOM observation.
+     */
+    start() {
+        if (this.observer) {
+            return;
+        }
+        const { MutationObserver } = window;
+        if (!MutationObserver) {
+            return;
+        }
+        this.observer = new MutationObserver((mutationRecords) => {
+            this.collectProbes(mutationRecords, true);
+        });
+        // `document.documentElement` may not exist yet at `document_start`,
+        // so observe the document itself.
+        this.observer.observe(document, {
+            childList: true,
+            subtree: true,
+        });
+        this.observationTimeoutId = window.setTimeout(() => {
+            this.observationTimeoutId = null;
+            this.disconnect();
+        }, PendingProbesCollector.MAX_OBSERVATION_TIME_MS);
+    }
+    /**
+     * Sets a callback receiving newly collected probes.
+     *
+     * Probes collected before the callback is set are passed to it
+     * immediately.
+     *
+     * @param callback Callback receiving collected probes, or `null` to
+     * unsubscribe.
+     */
+    setOnProbesCollected(callback) {
+        this.onProbesCollected = callback;
+        if (callback) {
+            // Flush undelivered records and the buffer, so probes collected
+            // before the subscription are not lost.
+            const probes = this.takePendingProbes();
+            if (probes.length > 0) {
+                callback(probes);
+            }
+        }
+    }
+    /**
+     * Sets a callback invoked when observation ends without an explicit stop.
+     *
+     * The counter uses it to start its own observer if the collector times
+     * out while the document is still loading.
+     *
+     * @param callback Callback invoked when observation ends, or `null` to
+     * unsubscribe.
+     */
+    setOnObservationEnded(callback) {
+        this.onObservationEnded = callback;
+    }
+    /**
+     * Returns collected probes and keeps observing.
+     *
+     * Mutation records that have not been delivered yet are processed before
+     * returning, so no collected element is lost at the handover to the
+     * counter.
+     *
+     * @returns Probes collected since the previous take.
+     */
+    takePendingProbes() {
+        this.flushQueuedRecords();
+        const probes = this.pendingProbes;
+        this.pendingProbes = [];
+        return probes;
+    }
+    /**
+     * Stops observation and drops collected elements.
+     */
+    stop() {
+        this.onProbesCollected = null;
+        // An explicit stop must not make the counter start its observer.
+        this.onObservationEnded = null;
+        this.disconnect();
+        this.pendingProbes = [];
+    }
+    /**
+     * Disconnects the observer, cancels the observation timeout and drops
+     * collected elements.
+     */
+    disconnect() {
+        if (this.observer) {
+            this.observer.disconnect();
+            this.observer = null;
+        }
+        if (this.observationTimeoutId !== null) {
+            window.clearTimeout(this.observationTimeoutId);
+            this.observationTimeoutId = null;
+        }
+        // Do not retain detached DOM subtrees once observation ends: the
+        // probes collected so far are stale and would otherwise live for the
+        // page lifetime.
+        this.pendingProbes = [];
+        // Notify the subscriber, e.g. so the counter can start its own
+        // observer if the collector times out while the document is still
+        // loading. An explicit stop() clears the callback first.
+        this.onObservationEnded?.();
+    }
+    /**
+     * Processes mutation records that are queued but not delivered yet.
+     */
+    flushQueuedRecords() {
+        if (this.observer) {
+            this.collectProbes(this.observer.takeRecords(), false);
+        }
+    }
+    /**
+     * Collects detached elements from mutation records.
+     *
+     * @param mutationRecords Mutation records delivered by the observer.
+     * @param notify Flag telling whether the subscriber should be notified
+     * about newly collected probes.
+     */
+    collectProbes(mutationRecords, notify) {
+        let hasNewProbes = false;
+        for (let i = 0; i < mutationRecords.length; i += 1) {
+            const mutationRecord = mutationRecords[i];
+            const { addedNodes } = mutationRecord;
+            for (let j = 0; j < addedNodes.length; j += 1) {
+                const node = addedNodes[j];
+                if (node.nodeType !== node.ELEMENT_NODE) {
+                    continue;
+                }
+                const element = node;
+                // The element was added and already removed before the
+                // observer callback has been invoked.
+                if (!element.parentNode) {
+                    if (PendingProbesCollector.isCollectableNode(element)) {
+                        // Remember the element even if the queue is full, so
+                        // it can be collected when it is removed after the
+                        // queue has been drained.
+                        this.addedElements.add(element);
+                        hasNewProbes = this.collectProbe(element, mutationRecord) || hasNewProbes;
+                    }
+                    continue;
+                }
+                // Remember only the appended root: a mutation record reports
+                // just the root of an appended subtree. Descendants are
+                // resolved lazily on removal by walking up from the removal
+                // target, so no subtree scan is needed here.
+                this.addedElements.add(element);
+            }
+            const { removedNodes } = mutationRecord;
+            for (let j = 0; j < removedNodes.length; j += 1) {
+                const node = removedNodes[j];
+                if (!PendingProbesCollector.isCollectableNode(node)) {
+                    continue;
+                }
+                // The element was added during the observation window and
+                // removed later.
+                if (!node.parentNode
+                    && this.wasAddedDuringObservation(node, mutationRecord.target)) {
+                    hasNewProbes = this.collectProbe(node, mutationRecord) || hasNewProbes;
+                }
+            }
+        }
+        if (!hasNewProbes || !notify || !this.onProbesCollected) {
+            return;
+        }
+        const probes = this.pendingProbes;
+        this.pendingProbes = [];
+        this.onProbesCollected(probes);
+    }
+    /**
+     * Checks whether an element was added during the observation window.
+     *
+     * A mutation record reports only the root of an appended subtree, so a
+     * removed descendant has no addition record of its own. It was still
+     * added during the window if it was reported as added itself, or if the
+     * node it was removed from (or one of its ancestors) was appended during
+     * the window: in that case the element came with that subtree, or was
+     * added later and has its own addition record.
+     *
+     * The ancestor chain is still linked for a detached subtree, so this also
+     * covers an element removed in the same task its container was appended
+     * in, before the observer callback runs.
+     *
+     * @param node Removed element.
+     * @param target Node the element was removed from.
+     *
+     * @returns True if the element was added during the observation.
+     */
+    wasAddedDuringObservation(node, target) {
+        if (this.addedElements.has(node)) {
+            return true;
+        }
+        let current = target;
+        while (current) {
+            if (current instanceof Element && this.addedElements.has(current)) {
+                return true;
+            }
+            current = current.parentNode;
+        }
+        return false;
+    }
+    /**
+     * Stores a detached element.
+     *
+     * The element is not stored if it cannot be safely re-inserted (see
+     * {@link isProbeRestorable}) or if the queue is full.
+     *
+     * @param element Detached element.
+     * @param mutationRecord Mutation record the element was found in.
+     *
+     * @returns True if the element was stored.
+     */
+    collectProbe(element, mutationRecord) {
+        if (this.collectedElements.has(element)) {
+            return false;
+        }
+        if (this.pendingProbes.length >= MAX_PENDING_PROBES) {
+            // Keep the earliest probes. The element is not marked as seen, so
+            // if the page adds and removes it again after the queue is
+            // drained, it can still be collected. Check the cap before
+            // scanning the subtree: when the queue is full, the scan would be
+            // wasted work for an element that is dropped anyway.
+            return false;
+        }
+        if (!isProbeRestorable(element)) {
+            // Mark the element as seen to avoid rescanning its subtree on
+            // every repeated mutation record.
+            this.collectedElements.add(element);
+            return false;
+        }
+        this.collectedElements.add(element);
+        this.pendingProbes.push({
+            element,
+            target: mutationRecord.target,
+            previousSibling: mutationRecord.previousSibling,
+            nextSibling: mutationRecord.nextSibling,
+        });
+        return true;
+    }
+    /**
+     * Checks if the node should be collected.
+     *
+     * @param node Node to check.
+     *
+     * @returns True if the node is an element with a re-insertable tag.
+     */
+    static isCollectableNode(node) {
+        // `node.ELEMENT_NODE` is used instead of the `Element` global, so the
+        // check does not depend on the global scope availability.
+        return node.nodeType === node.ELEMENT_NODE
+            && !isIgnoredProbeTag(node.tagName);
     }
 }
 
@@ -10634,11 +10094,10 @@ class ElementUtils {
 
 const DEFAULT_ELEMENT_TO_STRING = true;
 /**
- * Class represents collecting css style hits process.
- *
- * During applying css styles to element we add special 'content:' attribute
- *  e.g.: ".selector -> .selector { content: 'adguard{filterId};{ruleText} !important;}".
- * After the style is applied we parse this "content" attribute and call provided via constructor callback function.
+ * Collects CSS hits. Markers are injected by the cosmetic emitter as the
+ * `--adguard-hit` custom property (see `CosmeticApiCommon`); the reader
+ * probes each element's computed style and reports matches via the
+ * callback passed to the constructor.
  */
 class CssHitsCounter {
     /**
@@ -10650,15 +10109,29 @@ class CssHitsCounter {
      */
     static CSS_HITS_BATCH_SIZE = 25;
     /**
-     * In order to find elements hidden by AdGuard we look for a `:content` pseudo-class
-     * with values starting with this prefix. Filter information will be
-     * encoded in this value as well.
+     * Marker value prefix; encodes as `adguard<id>%3B<idx>`.
      */
-    static CONTENT_ATTR_PREFIX = 'adguard';
+    static MARKER_PREFIX = 'adguard';
+    /**
+     * Custom property carrying the marker (see `CosmeticApiCommon`).
+     */
+    static MARKER_PROPERTY_NAME = '--adguard-hit';
     /**
      * We delay countAllCssHits function if it was called too frequently from mutationObserver.
      */
     static COUNT_ALL_CSS_HITS_TIMEOUT_MS = 500;
+    /**
+     * Delay between attempts to count pending probes, in milliseconds.
+     *
+     * The marker styles may be injected slightly later than the cosmetic
+     * data is received, so a probe that does not match any rule yet is
+     * reinserted and checked again.
+     */
+    static PENDING_PROBES_RETRY_DELAY_MS = 100;
+    /**
+     * Number of attempts to count pending probes.
+     */
+    static PENDING_PROBES_MAX_ATTEMPTS = 5;
     /**
      * Callback function for counted css hits handling.
      */
@@ -10676,22 +10149,114 @@ class CssHitsCounter {
      */
     countIsWorking = false;
     /**
+     * Probes collected before and after the counter initialization.
+     */
+    pendingProbes = [];
+    /**
+     * Collector feeding the counter with short-lived elements, if any.
+     */
+    pendingProbesCollector = null;
+    /**
+     * Elements that were already temporarily re-inserted by the mutation
+     * observer.
+     */
+    probedElements = new WeakSet();
+    /**
+     * Elements that the mutation observer re-inserted and successfully
+     * counted.
+     *
+     * The collector and the counter's own mutation observer can both report
+     * the same element, so {@link countPendingProbes} must not re-insert it
+     * again. Elements that did not match any rule are not added here: they
+     * are still retried by the pending probes pass, since the marker styles
+     * may be applied later.
+     */
+    countedProbes = new WeakSet();
+    /**
+     * Elements intentionally removed by ExtendedCss.
+     *
+     * ExtendedCss reports hits for them synchronously before removal, so the
+     * counter must not restore these detached elements to the DOM.
+     */
+    extendedCssRemovedElements = new WeakSet();
+    /**
+     * Number of counting attempts already performed for each pending probe.
+     *
+     * Attempts are tracked per probe, so probes delivered later get their own
+     * retry budget instead of sharing the in-flight one.
+     */
+    pendingProbeAttempts = new WeakMap();
+    /**
+     * Whether a native marker hit has already been observed.
+     *
+     * The marker styles are injected as a whole, so once any element produced
+     * a hit, a probe that did not match on its first attempt will not match on
+     * a retry either. Retrying it would only keep detached subtrees alive and
+     * delay the probes that follow in the queue.
+     */
+    markerStylesApplied = false;
+    /**
+     * Timer for the next attempt to count {@link pendingProbes}.
+     */
+    pendingProbesTimeoutId = null;
+    /**
+     * Timer for the debounced full CSS hits scan.
+     */
+    countAllCssHitsTimeoutId = null;
+    /**
+     * Lifecycle cleanup flag. Delayed callbacks check it before doing work.
+     */
+    stopped = false;
+    /**
      * Flag determining if we should convert elements to string, or not.
      *
      * @private
      */
     elementToString = DEFAULT_ELEMENT_TO_STRING;
     /**
-     * This function prepares calculation of css hits.
-     * We are waiting for 'load' event and start calculation.
+     * Bound readystatechange listener, stored so stop() can remove the same
+     * function reference.
+     */
+    boundStartCounter = this.startCounter.bind(this);
+    /**
+     * Attaches the mutation observer while the document is still loading when
+     * no pending probes collector is provided, so elements added and removed
+     * before the document becomes interactive are not missed. With a
+     * collector, the collector already covers that window, so the counter's
+     * own observer starts at `interactive`, together with the full DOM scan.
      *
      * @param callback Which receives {@link ICountedElement} and handles counted css hits.
      * @param options CssHitsCounter options.
      */
     constructor(callback, options) {
         if (options) {
-            const { elementToString } = options;
-            this.elementToString = elementToString;
+            const { elementToString, pendingProbes, pendingProbesCollector } = options;
+            if (elementToString !== undefined) {
+                this.elementToString = elementToString;
+            }
+            if (pendingProbes && pendingProbes.length > 0) {
+                // Copy the array: the counter adds probes to its own queue,
+                // so the caller's array must not change.
+                this.enqueuePendingProbes(pendingProbes);
+            }
+            if (pendingProbesCollector) {
+                this.pendingProbesCollector = pendingProbesCollector;
+                const collectedProbes = pendingProbesCollector.takePendingProbes();
+                if (collectedProbes.length > 0) {
+                    this.enqueuePendingProbes(collectedProbes);
+                }
+                pendingProbesCollector.setOnProbesCollected((probes) => {
+                    this.addPendingProbes(probes);
+                });
+                pendingProbesCollector.setOnObservationEnded(() => {
+                    // The collector stopped before the document became
+                    // interactive: it no longer covers the loading window, so
+                    // the counter must start its own observer.
+                    if (!this.stopped && !this.observer) {
+                        this.countCssHitsForMutations();
+                    }
+                });
+            }
         }
         this.onCssHitsFoundCallback = callback;
         if (document.readyState === 'complete'
@@ -10699,31 +10264,118 @@ class CssHitsCounter {
             this.countCssHits();
         }
         else {
-            document.addEventListener('readystatechange', this.startCounter.bind(this));
+            // Start observing immediately during the document loading when
+            // no active collector covers that window: waiting for
+            // `readystatechange` misses elements that are added and removed
+            // before the document becomes interactive. With an active
+            // collector, the counter's own observer starts at `interactive`
+            // to avoid walking every mutation twice while the page is
+            // parsing.
+            if (!this.pendingProbesCollector?.isObserving) {
+                this.countCssHitsForMutations();
+            }
+            document.addEventListener('readystatechange', this.boundStartCounter);
         }
+        // Probes collected before the counter initialization are counted
+        // after the observer is attached, so no mutation can slip between
+        // the two.
+        this.countPendingProbes();
     }
     /**
      * Stops css hits counting process.
      */
     stop() {
+        this.stopped = true;
         this.onCssHitsFoundCallback = () => { };
         if (this.observer) {
             this.observer.disconnect();
         }
+        if (this.pendingProbesTimeoutId !== null) {
+            window.clearTimeout(this.pendingProbesTimeoutId);
+            this.pendingProbesTimeoutId = null;
+        }
+        if (this.countAllCssHitsTimeoutId !== null) {
+            window.clearTimeout(this.countAllCssHitsTimeoutId);
+            this.countAllCssHitsTimeoutId = null;
+        }
+        if (this.pendingProbesCollector) {
+            this.pendingProbesCollector.stop();
+            this.pendingProbesCollector = null;
+        }
+        this.pendingProbes = [];
+        document.removeEventListener('readystatechange', this.boundStartCounter);
     }
     /**
-     * Callback used to collect statistics of elements affected by extended css rules.
+     * Adds probes to the pending queue, keeping at most
+     * {@link MAX_PENDING_PROBES} probes.
      *
-     * @param affectedEl Affected element.
+     * The earliest probes are kept: baits are usually created by a script in
+     * `<head>`, while later churn is more likely to be unrelated.
      *
-     * @returns Affected element.
+     * @param probes Probes to enqueue.
+     */
+    enqueuePendingProbes(probes) {
+        const available = MAX_PENDING_PROBES - this.pendingProbes.length;
+        if (available <= 0) {
+            return;
+        }
+        if (probes.length > available) {
+            this.pendingProbes.push(...probes.slice(0, available));
+            return;
+        }
+        this.pendingProbes.push(...probes);
+    }
+    /**
+     * Adds probes collected after the counter initialization.
+     *
+     * The probes are counted by the regular probe processing pass. If a pass
+     * or a retry is already scheduled, the new probes are picked up by it and
+     * get their own retry budget.
+     *
+     * @param probes Probes collected by {@link PendingProbesCollector}.
+     */
+    addPendingProbes(probes) {
+        if (this.stopped || probes.length === 0) {
+            return;
+        }
+        this.enqueuePendingProbes(probes);
+        if (this.pendingProbesTimeoutId !== null) {
+            // A pass or a retry is already scheduled and will pick the new
+            // probes up.
+            return;
+        }
+        this.pendingProbesTimeoutId = window.setTimeout(() => {
+            this.pendingProbesTimeoutId = null;
+            this.countPendingProbes();
+        }, 0);
+    }
+    /**
+     * ExtendedCss callback: reads the legacy `content:` marker from the
+     * parsed rule object, reports a hit, and clears the marker so it
+     * never reaches the DOM.
+     *
+     * The ExtendedCss path was *not* affected by AG-265 — its rules are
+     * applied imperatively, never inserted as a stylesheet, so the
+     * `content:` marker cannot leak. Reading from the parsed object is
+     * required because ExtendedCss invokes this callback **before**
+     * `setStyleToElement` writes anything to the node, so computed
+     * style is not yet populated. After parsing, the marker declaration
+     * is blanked to prevent any visible flash on rules that do not also
+     * hide the element.
+     *
+     * @param affectedEl Affected element from ExtendedCss.
+     *
+     * @returns The same affected element, unchanged.
      */
     countAffectedByExtendedCss(affectedEl) {
         if (affectedEl && affectedEl.rules && affectedEl.rules.length > 0) {
             const result = [];
             for (const rule of affectedEl.rules) {
+                if (rule.style?.remove === 'true') {
+                    this.extendedCssRemovedElements.add(affectedEl.node);
+                }
                 if (rule.style && rule.style.content) {
-                    const ruleInfo = ElementUtils.parseExtendedStyleInfo(rule.style.content, CssHitsCounter.CONTENT_ATTR_PREFIX);
+                    const ruleInfo = ElementUtils.parseExtendedStyleInfo(rule.style.content, CssHitsCounter.MARKER_PREFIX);
                     if (ruleInfo === null) {
                         continue;
                     }
@@ -10737,7 +10389,8 @@ class CssHitsCounter {
                             ruleIndex,
                             element,
                         });
-                        // clear style content to avoid duplicate counting
+                        // clear style content to avoid duplicate counting and
+                        // to prevent the marker text from being painted.
                         rule.style.content = '';
                     }
                 }
@@ -10750,23 +10403,45 @@ class CssHitsCounter {
      * Starts counting process.
      */
     startCounter() {
+        if (this.stopped) {
+            return;
+        }
         if (document.readyState === 'interactive'
             || document.readyState === 'complete') {
-            this.countCssHits();
-            document.removeEventListener('readystatechange', this.startCounter);
+            // Without a collector the observer is already attached during
+            // loading. With a collector it starts now, together with the full
+            // scan after the document has been parsed.
+            if (!this.observer) {
+                this.countCssHitsForMutations();
+            }
+            this.countAllCssHits();
+            document.removeEventListener('readystatechange', this.boundStartCounter);
         }
     }
     /**
      * Counts css hits.
      */
     countCssHits() {
-        this.countAllCssHits();
+        // Start observing first. Otherwise an element added between the
+        // initial querySelectorAll snapshot and the observer setup can be
+        // missed forever if it is removed before the next full scan.
         this.countCssHitsForMutations();
+        this.countAllCssHits();
     }
     /**
      * Counts css hits for already affected elements.
      */
     countAllCssHits() {
+        if (this.stopped) {
+            return;
+        }
+        // The full scan is performed only after the document has been parsed:
+        // the debounced mutation callback can fire while the document is
+        // still loading.
+        if (document.readyState !== 'interactive'
+            && document.readyState !== 'complete') {
+            return;
+        }
         // we don't start counting again all css hits till previous count process wasn't finished
         if (this.countIsWorking) {
             return;
@@ -10797,6 +10472,9 @@ class CssHitsCounter {
      */
     // eslint-disable-next-line max-len
     countCssHitsBatch(elements, start, end, step, result, callback) {
+        if (this.stopped) {
+            return;
+        }
         const length = Math.min(end, elements.length);
         result = result.concat(this.countCssHitsForElements(elements, start, length));
         if (length === elements.length) {
@@ -10816,10 +10494,11 @@ class CssHitsCounter {
      * @param elements Array of elements.
      * @param start Start of batch.
      * @param length Length of batch.
+     * @param countedElements Optional set receiving elements that produced a hit.
      *
      * @returns Data with information about rule and element.
      */
-    countCssHitsForElements(elements, start, length) {
+    countCssHitsForElements(elements, start, length, countedElements) {
         start = start || 0;
         length = length || elements.length;
         const result = [];
@@ -10829,12 +10508,17 @@ class CssHitsCounter {
             if (!cssHitData) {
                 continue;
             }
+            // A marker proves that the injected styles are already applied,
+            // regardless of whether this element was counted before.
+            this.markerStylesApplied = true;
             const { filterId, ruleIndex } = cssHitData;
             const ruleAndFilterString = filterId + constants_SEMICOLON + ruleIndex;
             if (this.hitsStorage.isCounted(element, ruleAndFilterString)) {
+                countedElements?.add(element);
                 continue;
             }
             this.hitsStorage.setCounted(element, ruleAndFilterString);
+            countedElements?.add(element);
             result.push({
                 filterId,
                 ruleIndex,
@@ -10855,12 +10539,12 @@ class CssHitsCounter {
         if (this.observer) {
             this.observer.disconnect();
         }
-        /**
-         * To avoid cases where two css hits counters try to append and remove the
-         * same elements one after the other, we do not append already met nodes.
-         */
-        const probesWeakSet = new WeakSet();
-        let timeoutId = null;
+        // A new observer replaces the previous one, so a debounce armed by
+        // the previous observer must not run a full scan anymore.
+        if (this.countAllCssHitsTimeoutId !== null) {
+            window.clearTimeout(this.countAllCssHitsTimeoutId);
+            this.countAllCssHitsTimeoutId = null;
+        }
         this.observer = new MutationObserver(((mutationRecords) => {
             // Collect probe elements, count them, then remove from their targets
             const probeElements = [];
@@ -10872,15 +10556,35 @@ class CssHitsCounter {
                 }
                 for (let i = 0; i < mutationRecord.addedNodes.length; i += 1) {
                     const node = mutationRecord.addedNodes[i];
-                    if (!(node instanceof Element) || CssHitsCounter.isIgnoredNodeTag(node.tagName)) {
+                    if (!(node instanceof Element)) {
                         continue;
                     }
                     const { target } = mutationRecord;
                     if (!node.parentNode && target) {
                         // If this node has been appended to the DOM and counted once, do not add
                         // it again.
-                        if (probesWeakSet.has(node)) {
-                            return;
+                        if (this.probedElements.has(node)) {
+                            continue;
+                        }
+                        // Elements removed by ExtendedCss are reported by it,
+                        // so they must not be put back into the page.
+                        if (this.extendedCssRemovedElements.has(node)) {
+                            continue;
+                        }
+                        // CSS rules could be applied to the nodes inside probe element
+                        // that's why we get all child elements of added node
+                        const childrenOfProbe = [];
+                        ElementUtils.appendChildren(node, childrenOfProbe);
+                        // Never re-insert resource-bearing or custom element
+                        // subtrees: it re-runs page side effects.
+                        if (!isProbeRestorable(node, childrenOfProbe)) {
+                            continue;
+                        }
+                        const restoreTarget = CssHitsCounter.getProbeRestoreTarget(target);
+                        // Without a connected ancestor the probe cannot be
+                        // measured in its original cascade context.
+                        if (!restoreTarget) {
+                            continue;
                         }
                         // Most likely this is a "probe" element that was added and then
                         // immediately removed from DOM.
@@ -10888,14 +10592,12 @@ class CssHitsCounter {
                         probeElements.push(node);
                         // To ensure that this "probe" node has only been added once to the DOM,
                         // we add it to the weak set.
-                        probesWeakSet.add(node);
-                        // CSS rules could be applied to the nodes inside probe element
-                        // that's why we get all child elements of added node
-                        ElementUtils.appendChildren(node, childrenOfProbeElements);
+                        this.probedElements.add(node);
+                        childrenOfProbeElements.push(...childrenOfProbe);
                         if (this.observer) {
                             this.observer.disconnect();
                         }
-                        mutationRecord.target.appendChild(node);
+                        CssHitsCounter.insertProbe(node, restoreTarget, mutationRecord.previousSibling, mutationRecord.nextSibling);
                     }
                     else if (node.parentNode && target) {
                         // Sometimes probe elements are appended to the DOM
@@ -10917,10 +10619,25 @@ class CssHitsCounter {
             ElementUtils.addUnique(allProbeElements, childrenOfProbeElements);
             ElementUtils.addUnique(allProbeElements, probeElements);
             if (allProbeElements.length > 0) {
-                const result = this.countCssHitsForElements(allProbeElements, 0, null);
+                const countedElements = new Set();
+                const result = this.countCssHitsForElements(allProbeElements, 0, null, countedElements);
                 if (result.length > 0) {
                     this.onCssHitsFoundCallback(result);
                 }
+                // Remember which probes matched, so the collector does not
+                // re-insert them again. A hit on a descendant also proves
+                // that the probe was checked, so walk up from every counted
+                // element and mark all probe roots that contain it.
+                const probeRoots = new Set(probeElements);
+                countedElements.forEach((element) => {
+                    let node = element;
+                    while (node) {
+                        if (node instanceof Element && probeRoots.has(node)) {
+                            this.countedProbes.add(node);
+                        }
+                        node = node.parentNode;
+                    }
+                });
                 /**
                  * Don't remove child elements of probe elements
                  * https://github.com/AdguardTeam/AdguardBrowserExtension/issues/1096.
@@ -10929,24 +10646,458 @@ class CssHitsCounter {
                 this.startObserver();
             }
             // debounce counting all css hits when mutation record fires
-            if (timeoutId) {
-                window.clearTimeout(timeoutId);
+            if (this.countAllCssHitsTimeoutId !== null) {
+                window.clearTimeout(this.countAllCssHitsTimeoutId);
             }
-            timeoutId = window.setTimeout(() => {
+            this.countAllCssHitsTimeoutId = window.setTimeout(() => {
+                this.countAllCssHitsTimeoutId = null;
                 this.countAllCssHits();
-                window.clearTimeout(timeoutId);
             }, CssHitsCounter.COUNT_ALL_CSS_HITS_TIMEOUT_MS);
         }));
         this.startObserver();
     }
     /**
+     * Orders pending probes for processing.
+     *
+     * A probe whose target is another probe's element (or is inside it) must
+     * be processed after that probe: the ancestor has to be restored to the
+     * document before the descendant can be measured in its original parent.
+     * Dependent probes are grouped and kept in the same chunk, because
+     * restored probes are removed at the end of a chunk.
+     *
+     * @param probes Pending probes in removal order.
+     *
+     * @returns Chunks of probes in processing order.
+     */
+    static orderPendingProbes(probes) {
+        const probeByElement = new Map();
+        probes.forEach((probe) => {
+            probeByElement.set(probe.element, probe);
+        });
+        const dependencyByProbe = new Map();
+        const getDependency = (probe) => {
+            if (dependencyByProbe.has(probe)) {
+                return dependencyByProbe.get(probe) ?? null;
+            }
+            let dependency = null;
+            let current = probe.target;
+            while (current) {
+                if (current instanceof Element) {
+                    const candidate = probeByElement.get(current);
+                    if (candidate && candidate !== probe) {
+                        dependency = candidate;
+                        break;
+                    }
+                }
+                current = current.parentNode;
+            }
+            dependencyByProbe.set(probe, dependency);
+            return dependency;
+        };
+        const rootByProbe = new Map();
+        const getRoot = (probe, visiting) => {
+            const cached = rootByProbe.get(probe);
+            if (cached) {
+                return cached;
+            }
+            if (visiting.has(probe)) {
+                return probe;
+            }
+            visiting.add(probe);
+            const dependency = getDependency(probe);
+            const root = dependency ? getRoot(dependency, visiting) : probe;
+            visiting.delete(probe);
+            rootByProbe.set(probe, root);
+            return root;
+        };
+        const depthByProbe = new Map();
+        const getDepth = (probe, visiting) => {
+            const cached = depthByProbe.get(probe);
+            if (cached !== undefined) {
+                return cached;
+            }
+            if (visiting.has(probe)) {
+                return 0;
+            }
+            visiting.add(probe);
+            const dependency = getDependency(probe);
+            const depth = dependency ? getDepth(dependency, visiting) + 1 : 0;
+            visiting.delete(probe);
+            depthByProbe.set(probe, depth);
+            return depth;
+        };
+        const indexByProbe = new Map();
+        probes.forEach((probe, index) => {
+            indexByProbe.set(probe, index);
+            getDepth(probe, new Set());
+        });
+        const groups = new Map();
+        const groupOrder = [];
+        probes.forEach((probe) => {
+            const root = getRoot(probe, new Set());
+            let group = groups.get(root);
+            if (!group) {
+                group = [];
+                groups.set(root, group);
+                groupOrder.push(root);
+            }
+            group.push(probe);
+        });
+        // Process dependent groups first, so a large batch of independent
+        // probes cannot delay a container/bait pair indefinitely.
+        const orderedGroups = [
+            ...groupOrder.filter((root) => (groups.get(root)?.length ?? 0) > 1),
+            ...groupOrder.filter((root) => (groups.get(root)?.length ?? 0) <= 1),
+        ];
+        const getAncestors = (probe) => {
+            const ancestors = [];
+            const seen = new Set();
+            let dependency = getDependency(probe);
+            while (dependency && !seen.has(dependency)) {
+                ancestors.unshift(dependency);
+                seen.add(dependency);
+                dependency = getDependency(dependency);
+            }
+            return ancestors;
+        };
+        /**
+         * Splits a dependent group into chunks that fit the batch size when
+         * the group has independent branches.
+         *
+         * The group is sorted by depth, so each chunk keeps the ancestors of
+         * its probes. Ancestors processed in a previous chunk are added again
+         * to the next chunk, because restored probes are removed at the end
+         * of a chunk. A dependency chain deeper than the batch size is kept
+         * as one chunk, because it cannot be measured in smaller independent
+         * pieces.
+         *
+         * @param group Dependent probes sorted by depth.
+         *
+         * @returns Chunks of probes.
+         */
+        const splitDependentGroup = (group) => {
+            const groupChunks = [];
+            let groupChunk = [];
+            let groupChunkSet = new Set();
+            group.forEach((probe) => {
+                const ancestors = getAncestors(probe);
+                let missingAncestors = ancestors.filter((ancestor) => !groupChunkSet.has(ancestor));
+                if (groupChunk.length > 0
+                    && groupChunk.length + missingAncestors.length + 1
+                        > CssHitsCounter.CSS_HITS_BATCH_SIZE) {
+                    groupChunks.push(groupChunk);
+                    groupChunk = [];
+                    groupChunkSet = new Set();
+                    missingAncestors = ancestors;
+                }
+                missingAncestors.forEach((ancestor) => {
+                    groupChunk.push(ancestor);
+                    groupChunkSet.add(ancestor);
+                });
+                groupChunk.push(probe);
+                groupChunkSet.add(probe);
+            });
+            if (groupChunk.length > 0) {
+                groupChunks.push(groupChunk);
+            }
+            // A chunk that only repeats probes from later chunks cannot make
+            // progress: after it is processed, every probe is still in the
+            // queue as an ancestor. Drop such chunks. A deep dependency chain
+            // then collapses into its last chunk, which is processed as one
+            // task, because the chain cannot be measured in smaller
+            // independent pieces.
+            const seenProbes = new Set();
+            for (let i = groupChunks.length - 1; i >= 0; i -= 1) {
+                const chunkToCheck = groupChunks[i];
+                const hasUniqueProbe = chunkToCheck
+                    .some((probe) => !seenProbes.has(probe));
+                if (hasUniqueProbe) {
+                    chunkToCheck.forEach((probe) => seenProbes.add(probe));
+                }
+                else {
+                    groupChunks.splice(i, 1);
+                }
+            }
+            return groupChunks;
+        };
+        const chunks = [];
+        let chunk = [];
+        orderedGroups.forEach((root) => {
+            const group = groups.get(root);
+            group.sort((a, b) => (depthByProbe.get(a) - depthByProbe.get(b))
+                || ((indexByProbe.get(a) ?? 0) - (indexByProbe.get(b) ?? 0)));
+            // A dependent group larger than the batch size is split into
+            // chunks that keep the ancestors of every probe in the chunk.
+            if (group.length > CssHitsCounter.CSS_HITS_BATCH_SIZE) {
+                if (chunk.length > 0) {
+                    chunks.push(chunk);
+                    chunk = [];
+                }
+                chunks.push(...splitDependentGroup(group));
+                return;
+            }
+            if (chunk.length > 0
+                && chunk.length + group.length > CssHitsCounter.CSS_HITS_BATCH_SIZE) {
+                chunks.push(chunk);
+                chunk = [];
+            }
+            chunk.push(...group);
+            if (chunk.length >= CssHitsCounter.CSS_HITS_BATCH_SIZE) {
+                chunks.push(chunk);
+                chunk = [];
+            }
+        });
+        if (chunk.length > 0) {
+            chunks.push(chunk);
+        }
+        return chunks;
+    }
+    /**
+     * Counts probes collected before and after the counter initialization.
+     *
+     * Each probe is temporarily reinserted into the document, so that the
+     * injected marker can be read from its computed style, and removed
+     * synchronously after the counting, so it is never painted. The probes
+     * are processed in small chunks when possible, so a large queue does not
+     * block the page in one task; a dependency chain deeper than the chunk
+     * size is processed as one chunk. Nothing stays in the document between
+     * chunks.
+     *
+     * Probes are ordered by dependency: a probe removed from another probe's
+     * element is processed after that element is restored, and dependent
+     * probes are kept in the same chunk. Without this, a bait removed before
+     * its container would be measured with a detached target, and a container
+     * removed before its bait would be removed again before the bait is
+     * processed.
+     *
+     * Probes that did not match any rule are retried a few times, since the
+     * marker styles may be injected slightly after the cosmetic data is
+     * received. Once any hit is observed, the styles are known to be applied,
+     * so unmatched probes are not retried; a probe is also not retried when
+     * its own subtree already produced a hit. An ancestor probe stays queued
+     * while a probe that still needs a retry depends on it, even if the
+     * ancestor's own retry budget is exhausted.
+     *
+     * Only native stylesheet markers are detected this way: ExtendedCss
+     * rules are reported when ExtendedCss itself applies them to an element.
+     */
+    countPendingProbes() {
+        if (this.stopped || this.pendingProbes.length === 0) {
+            return;
+        }
+        const allProbes = this.pendingProbes;
+        this.pendingProbes = [];
+        const chunks = CssHitsCounter.orderPendingProbes(allProbes);
+        const probes = chunks[0] ?? [];
+        // Probes that did not fit into this chunk, if any.
+        const remainingProbes = chunks.slice(1).flat();
+        // An ancestor probe is repeated in each dependent chunk; it will be
+        // processed again in a later chunk, so it must not spend its retry
+        // budget here.
+        const remainingProbeSet = new Set(remainingProbes);
+        // Elements that another probe in this chunk was removed from. A
+        // counted probe that is such an ancestor must be restored again,
+        // otherwise the dependent probe cannot be measured in its original
+        // parent.
+        const ancestorElements = new Set();
+        probes.forEach(({ target }) => {
+            let node = target;
+            while (node) {
+                if (node instanceof Element) {
+                    ancestorElements.add(node);
+                }
+                node = node.parentNode;
+            }
+        });
+        const elementsToCount = [];
+        const restoredProbeElements = [];
+        const countedElements = new Set();
+        // Probes that do not need another pass: counted or intentionally
+        // skipped (e.g. their subtree must not be re-inserted).
+        const settledProbes = new Set();
+        // Maps every counted element to the probe it belongs to, so a probe
+        // is not retried once any element of its subtree has matched.
+        const probeByElement = new Map();
+        let result = [];
+        if (this.observer) {
+            this.observer.disconnect();
+        }
+        try {
+            for (let i = 0; i < probes.length; i += 1) {
+                const probe = probes[i];
+                const { element } = probe;
+                // The mutation observer already re-inserted and counted the
+                // element, or, once the marker styles are known to be
+                // applied, already re-inserted it without a hit. It must not
+                // be put back again unless another probe in this chunk
+                // depends on it.
+                if ((this.countedProbes.has(element)
+                    || (this.markerStylesApplied && this.probedElements.has(element)))
+                    && !ancestorElements.has(element)) {
+                    settledProbes.add(probe);
+                    continue;
+                }
+                // ExtendedCss already reported the hit and removed the
+                // element itself, so it must not be put back.
+                if (this.extendedCssRemovedElements.has(element)) {
+                    settledProbes.add(probe);
+                    continue;
+                }
+                // The page may re-attach the element (or move it into a
+                // detached container) while the probe is queued. Never move
+                // such an element: re-inserting it would tear it out of its
+                // container. A connected element can still be counted in
+                // place; a detached one cannot match any rule.
+                if (element.parentNode) {
+                    if (!element.isConnected) {
+                        settledProbes.add(probe);
+                        continue;
+                    }
+                    const attachedDescendants = [];
+                    ElementUtils.appendChildren(element, attachedDescendants);
+                    elementsToCount.push(element);
+                    probeByElement.set(element, probe);
+                    for (let j = 0; j < attachedDescendants.length; j += 1) {
+                        elementsToCount.push(attachedDescendants[j]);
+                        probeByElement.set(attachedDescendants[j], probe);
+                    }
+                    continue;
+                }
+                const descendants = [];
+                ElementUtils.appendChildren(element, descendants);
+                // Do not re-insert resource-bearing or custom element
+                // subtrees: it re-runs page side effects.
+                if (!isProbeRestorable(element, descendants)) {
+                    settledProbes.add(probe);
+                    continue;
+                }
+                const restoreTarget = CssHitsCounter.getProbeRestoreTarget(probe.target);
+                // Without a connected ancestor the probe cannot be measured
+                // in its original cascade context, so do not restore it in an
+                // unrelated position and do not burn its retry budget.
+                if (!restoreTarget) {
+                    settledProbes.add(probe);
+                    continue;
+                }
+                CssHitsCounter.insertProbe(element, restoreTarget, probe.previousSibling, probe.nextSibling);
+                restoredProbeElements.push(element);
+                elementsToCount.push(element);
+                probeByElement.set(element, probe);
+                for (let j = 0; j < descendants.length; j += 1) {
+                    elementsToCount.push(descendants[j]);
+                    probeByElement.set(descendants[j], probe);
+                }
+            }
+            result = this.countCssHitsForElements(elementsToCount, 0, null, countedElements);
+        }
+        finally {
+            /**
+             * Don't remove child elements of probe elements
+             * https://github.com/AdguardTeam/AdguardBrowserExtension/issues/1096.
+             */
+            ElementUtils.removeElements(restoredProbeElements);
+            this.startObserver();
+        }
+        if (result.length > 0) {
+            this.onCssHitsFoundCallback(result);
+        }
+        // A matched element (the probe itself or one of its descendants)
+        // means the marker styles are applied, so the probe must not be
+        // retried. Each remaining probe has its own retry budget, so probes
+        // delivered while a retry is armed are not dropped with the batch
+        // they joined.
+        const probesWithHit = new Set();
+        countedElements.forEach((element) => {
+            const probe = probeByElement.get(element);
+            if (probe) {
+                probesWithHit.add(probe);
+            }
+        });
+        const retryProbes = [];
+        for (let i = 0; i < probes.length; i += 1) {
+            const probe = probes[i];
+            if (settledProbes.has(probe) || probesWithHit.has(probe)) {
+                continue;
+            }
+            // The marker styles are already known to be applied: this probe
+            // did not match, and a retry would not change that.
+            if (this.markerStylesApplied) {
+                continue;
+            }
+            // The next chunk processes this probe again as an ancestor, so
+            // do not spend its retry budget on chunking.
+            if (remainingProbeSet.has(probe)) {
+                continue;
+            }
+            const attempts = (this.pendingProbeAttempts.get(probe) ?? 0) + 1;
+            this.pendingProbeAttempts.set(probe, attempts);
+            if (attempts < CssHitsCounter.PENDING_PROBES_MAX_ATTEMPTS) {
+                retryProbes.push(probe);
+            }
+        }
+        // A retrying probe still needs its ancestor to restore the original
+        // parent. Keep that ancestor queued even when its own retry budget is
+        // exhausted; otherwise the retrying probe would be measured with a
+        // detached target.
+        if (!this.markerStylesApplied
+            && (retryProbes.length > 0 || remainingProbes.length > 0)) {
+            const neededAncestorElements = new Set();
+            const collectAncestors = (probe) => {
+                let node = probe.target;
+                while (node) {
+                    if (node instanceof Element) {
+                        neededAncestorElements.add(node);
+                    }
+                    node = node.parentNode;
+                }
+            };
+            retryProbes.forEach(collectAncestors);
+            remainingProbes.forEach(collectAncestors);
+            const retryProbeSet = new Set(retryProbes);
+            for (let i = 0; i < probes.length; i += 1) {
+                const probe = probes[i];
+                if (settledProbes.has(probe)
+                    || probesWithHit.has(probe)
+                    || retryProbeSet.has(probe)
+                    || remainingProbeSet.has(probe)) {
+                    continue;
+                }
+                if (neededAncestorElements.has(probe.element)) {
+                    retryProbes.push(probe);
+                    retryProbeSet.add(probe);
+                }
+            }
+        }
+        // Retried probes are processed before the next chunk, so their retry
+        // delay is not stretched by a large queue.
+        const queuedProbes = remainingProbes.length > 0
+            ? [...retryProbes, ...remainingProbes]
+            : retryProbes;
+        // A probe can appear in several dependent chunks as an ancestor; the
+        // next pass re-splits the group, so keep a single queue entry.
+        const uniqueQueuedProbes = [...new Set(queuedProbes)];
+        if (uniqueQueuedProbes.length === 0 || this.stopped) {
+            return;
+        }
+        this.pendingProbes = uniqueQueuedProbes;
+        // Only the retried probes need to wait for the marker styles; the
+        // next chunk of fresh probes can be processed right away.
+        const delay = retryProbes.length > 0 || remainingProbes.length === 0
+            ? CssHitsCounter.PENDING_PROBES_RETRY_DELAY_MS
+            : CssHitsCounter.COUNT_CSS_HITS_BATCH_DELAY;
+        this.pendingProbesTimeoutId = window.setTimeout(() => {
+            this.pendingProbesTimeoutId = null;
+            this.countPendingProbes();
+        }, delay);
+    }
+    /**
      * Starts mutation observer.
      */
     startObserver() {
-        if (this.observer) {
+        if (this.observer && !this.stopped) {
             // TODO: Check, maybe we should observer for 'characterData' and
             // 'characterDataOldValue' like it was in the old extension code
-            this.observer.observe(document.documentElement, {
+            this.observer.observe(document.documentElement || document, {
                 childList: true,
                 subtree: true,
                 attributes: true,
@@ -10954,99 +11105,70 @@ class CssHitsCounter {
         }
     }
     /**
-     * Function retrieves css hits data from element style content attribute contains data injected with AdGuard.
+     * Returns the node where a detached probe can be temporarily restored
+     * before `getComputedStyle` is called.
      *
-     * @param element Element to check.
+     * The probe must be measured in its original cascade context: restoring it
+     * in a different tree position could report a hit for a rule that does not
+     * actually match the element, or miss a context-dependent rule. Therefore
+     * the original mutation target is used only if it is still a connected
+     * element. `isConnected` is inherited, so a detached target has no
+     * connected ancestor either.
      *
-     * @returns Basic rule info (filterId and ruleIndex only) or null.
+     * @param target Original mutation target.
+     *
+     * @returns The target if it is a connected element, otherwise `null`.
      */
-    static getCssHitData(element) {
-        const style = getComputedStyle(element);
-        return ElementUtils.parseInfo(style.content, CssHitsCounter.CONTENT_ATTR_PREFIX);
+    static getProbeRestoreTarget(target) {
+        return target instanceof Element && target.isConnected ? target : null;
     }
     /**
-     * Checks if tag is ignored.
+     * Temporarily restores a detached probe to the document at its original
+     * position, when possible.
      *
-     * @param nodeTag Tag name to check.
-     *
-     * @returns True if tag is ignored.
+     * @param element Detached probe element.
+     * @param target Node to append the probe to.
+     * @param previousSibling Sibling preceding the probe at the moment of the mutation.
+     * @param nextSibling Sibling following the probe at the moment of the mutation.
      */
-    static isIgnoredNodeTag(nodeTag) {
-        const ignoredTags = ['script'];
-        return ignoredTags.includes(nodeTag.toLowerCase());
+    static insertProbe(element, target, previousSibling, nextSibling) {
+        if (nextSibling && nextSibling.parentNode === target) {
+            target.insertBefore(element, nextSibling);
+            return;
+        }
+        if (previousSibling && previousSibling.parentNode === target) {
+            target.insertBefore(element, previousSibling.nextSibling);
+            return;
+        }
+        target.appendChild(element);
+    }
+    /**
+     * Reads the `--adguard-hit` marker from an element's computed style (AG-265).
+     *
+     * @param element Element to probe.
+     *
+     * @returns Rule info or `null` if no marker is present.
+     */
+    static getCssHitData(element) {
+        try {
+            const value = getComputedStyle(element)
+                .getPropertyValue(CssHitsCounter.MARKER_PROPERTY_NAME);
+            if (!value) {
+                return null;
+            }
+            return ElementUtils.parseInfo(value, CssHitsCounter.MARKER_PREFIX);
+        }
+        catch {
+            // Malformed marker values (e.g. broken percent-encoding) or
+            // elements that cannot be measured should not break counting.
+            return null;
+        }
     }
 }
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tsurlfilter@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tsurlfilter/dist/es/request-type.js
-/**
- * RequestType is the request types enumeration.
- * Important: the enumeration is marked as const to avoid side effects when
- * importing it into an extension.
- */
-const RequestType = {
-    /**
-     * No value is set. Syntax sugar to simplify code.
-     */
-    NotSet: 0,
-    /**
-     * Main frame.
-     */
-    Document: 1,
-    /**
-     * (iframe) $subdocument.
-     */
-    SubDocument: 2, // 1 << 1
-    /**
-     * (javascript, etc) $script.
-     */
-    Script: 4, // 1 << 2
-    /**
-     * (css) $stylesheet.
-     */
-    Stylesheet: 8, // 1 << 3
-    /**
-     * (flash, etc) $object.
-     */
-    Object: 16, // 1 << 4
-    /**
-     * (any image) $image.
-     */
-    Image: 32, // 1 << 5
-    /**
-     * (ajax/fetch) $xmlhttprequest.
-     */
-    XmlHttpRequest: 64, // 1 << 6
-    /**
-     * (video/music) $media.
-     */
-    Media: 128, // 1 << 7
-    /**
-     * (any custom font) $font.
-     */
-    Font: 256, // 1 << 8
-    /**
-     * (a websocket connection) $websocket.
-     */
-    WebSocket: 512, // 1 << 9
-    /**
-     * (navigator.sendBeacon()) $ping.
-     */
-    Ping: 1024, // 1 << 10
-    /**
-     * Csp_report.
-     */
-    CspReport: 2048, // 1 << 11
-    /**
-     * Any other request type.
-     */
-    Other: 4096, // 1 << 12
-};
-
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/common/hidden-style.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/common/hidden-style.js
 /**
  * Css, injected to broken element for hiding.
  */
@@ -11069,9 +11191,7 @@ function createHidingCssRule(tag, src, matching = "=" /* AttributeMatching.Stric
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@4.0.0_@adguard+re2-wasm@1.2.0/node_modules/@adguard/tswebextension/dist/content-script.js
-
-
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+tswebextension@7.0.1_@adguard+re2-wasm@1.2.0_typescript@5.6.3/node_modules/@adguard/tswebextension/dist/content-script.mv3.js
 
 
 
@@ -11084,158 +11204,99 @@ function createHidingCssRule(tag, src, matching = "=" /* AttributeMatching.Stric
 
 
 /**
- * Hides broken items after blocking a network request.
+ * This class applies cookie rules in page context.
+ *
+ * Steps:
+ * - content script requests matching cookie rules for the frame
+ *   (in which this script is executed)
+ * - service returns matching set of rules data to content script
+ * - the rules are applied with {@link CookieController}
+ * - filtering log receives callback with applied rules data.
+ *
+ * The important point is: there is no way to run cookie controller script via
+ * browser.tabs.executeScript cause one only could be executed for all frames or
+ * main frame only. But it's not correct cause there should be different rules
+ * for each frame.
  */
-class ElementCollapser {
-    styleNode;
+class content_script_mv3_CookieController {
     /**
-     * Creates new element collapser.
+     * Retry timeout for {@link MessageType.GetCookieRules} request to background in milliseconds.
+     */
+    static GET_COOKIE_RULES_RETRY_TIMEOUT_MS = 100;
+    /**
+     * Max {@link MessageType.GetCookieRules} request limit.
+     */
+    static MAX_GET_COOKIE_RULES_TRIES = 200;
+    /**
+     * Number of {@link MessageType.GetCookieRules} requests.
+     */
+    tries = 0;
+    /**
+     * Creates new {@link CookieController} instance.
      */
     constructor() {
-        this.shouldCollapseElement = this.shouldCollapseElement.bind(this);
+        this.process = this.process.bind(this);
     }
     /**
-     * Starts listening for error events.
+     * Init cookie rules processing.
      */
-    start() {
-        document.addEventListener('error', this.shouldCollapseElement, true);
-        // We need to listen for load events to hide blocked iframes (they don't raise error event)
-        document.addEventListener('load', this.shouldCollapseElement, true);
+    init() {
+        this.process();
     }
     /**
-     * Stops listening for error events.
+     * Sends {@link MessageType.GetCosmeticData} message to background and process response.
      */
-    stop() {
-        document.removeEventListener('error', this.shouldCollapseElement, true);
-        // We need to listen for load events to hide blocked iframes (they don't raise error event)
-        document.removeEventListener('load', this.shouldCollapseElement, true);
-    }
-    /**
-     * Appends Css rule to {@link #styleNode} sheet.
-     *
-     * @param rule - Css rule text.
-     */
-    appendCssRule(rule) {
-        if (!this.styleNode) {
-            this.styleNode = document.createElement('style');
-            this.styleNode.setAttribute('type', 'text/css');
-            (document.head || document.documentElement).appendChild(this.styleNode);
-        }
-        if (this.styleNode.sheet) {
-            this.styleNode.sheet.insertRule(rule, this.styleNode.sheet.cssRules.length);
-        }
-    }
-    /**
-     * Checks if element should be collapsed by requirements.
-     *
-     * @param event Error or load event.
-     */
-    async shouldCollapseElement(event) {
-        const eventType = event.type;
-        const element = event.target;
-        const tagName = element.tagName.toLowerCase();
-        const expectedEventType = (tagName === 'iframe'
-            || tagName === 'frame'
-            || tagName === 'embed') ? 'load' : 'error';
-        if (eventType !== expectedEventType) {
-            return;
-        }
-        const requestType = ElementCollapser.getRequestTypeByInitiatorTagName(element.localName);
-        if (!requestType) {
-            return;
-        }
-        const elementUrl = ElementCollapser.getElementUrl(element);
-        if (!elementUrl) {
-            return;
-        }
-        if (ElementCollapser.isElementCollapsed(element)) {
-            return;
-        }
-        const payload = {
-            elementUrl,
-            documentUrl: document.URL,
-            requestType,
-        };
-        const shouldCollapse = await sendAppMessage({
-            type: message_constants_MessageType.ProcessShouldCollapse,
-            payload,
+    async process() {
+        const response = await sendAppMessage({
+            type: message_constants_MessageType.GetCookieRules,
+            payload: {
+                documentUrl: document.location.href,
+            },
         });
-        if (!shouldCollapse) {
+        if (response) {
+            this.applyCookieRules(response);
+        }
+    }
+    /**
+     * Process {@link MessageType.ContentScriptCookieRulesData} response from background.
+     *
+     * If {@link response.isAppStarted} is false, retry
+     * request after {@link GET_COOKIE_RULES_RETRY_TIMEOUT_MS} milliseconds.
+     * Else apply cookie rules from {@link response.cookieRules}.
+     *
+     * @param response Response cookie rules data from background.
+     */
+    applyCookieRules = async (response) => {
+        const { isAppStarted, cookieRules } = response;
+        if (!isAppStarted && this.tries <= content_script_mv3_CookieController.MAX_GET_COOKIE_RULES_TRIES) {
+            this.tries += 1;
+            setTimeout(this.process, content_script_mv3_CookieController.GET_COOKIE_RULES_RETRY_TIMEOUT_MS);
             return;
         }
-        const srcAttribute = element.getAttribute('src');
-        if (srcAttribute) {
-            const rule = createHidingCssRule(tagName, CSS.escape(srcAttribute));
-            this.appendCssRule(rule);
+        if (!response || cookieRules === undefined || cookieRules.length === 0) {
+            return;
         }
-        else {
-            element.setAttribute('style', HIDING_STYLE);
+        try {
+            const onRuleApplied = (data) => {
+                sendAppMessage({
+                    type: message_constants_MessageType.SaveCookieLogEvent,
+                    payload: data,
+                });
+            };
+            const cookieController = new CookieController$1(onRuleApplied);
+            cookieController.apply(cookieRules);
         }
-    }
-    /**
-     * Returns request type by tag name.
-     *
-     * @param tagName Tag name.
-     *
-     * @returns Request type or null.
-     */
-    static getRequestTypeByInitiatorTagName(tagName) {
-        switch (tagName) {
-            case 'img':
-            case 'input': {
-                return RequestType.Image;
-            }
-            case 'audio':
-            case 'video': {
-                return RequestType.Media;
-            }
-            case 'object':
-            case 'embed': {
-                return RequestType.Object;
-            }
-            case 'frame':
-            case 'iframe':
-                return RequestType.SubDocument;
-            default:
-                return null;
+        catch (e) {
+            // eslint-disable-next-line no-console
+            console.error(e);
+            /**
+             * Content script injected on in every frame, but document cookie API in
+             * iframes can be blocked by website CSP policy. We ignore this cases.
+             * Content script matching defined in browser extension.
+             * TODO: move error handling to it.
+             */
         }
-    }
-    /**
-     * Extracts element URL from the dom node.
-     *
-     * @param element Dom node.
-     *
-     * @returns Element URL or null.
-     */
-    static getElementUrl(element) {
-        let elementUrl = element.src || element.data;
-        if (!elementUrl
-            || elementUrl.indexOf('http') !== 0
-            // Some sources could not be set yet, lazy loaded images or smth.
-            // In some cases like on gog.com, collapsing these elements could break
-            // the page script loading their sources
-            || elementUrl === element.baseURI) {
-            return null;
-        }
-        // truncate too long urls
-        // https://github.com/AdguardTeam/AdguardBrowserExtension/issues/1493
-        const MAX_URL_LENGTH = 16 * 1024;
-        if (elementUrl.length > MAX_URL_LENGTH) {
-            elementUrl = elementUrl.slice(0, MAX_URL_LENGTH);
-        }
-        return elementUrl;
-    }
-    /**
-     * Checks if element is already collapsed.
-     *
-     * @param element DOM element.
-     *
-     * @returns True if element is collapsed.
-     */
-    static isElementCollapsed(element) {
-        const computedStyle = window.getComputedStyle(element);
-        return (computedStyle && computedStyle.display === 'none');
-    }
+    };
 }
 
 /**
@@ -11259,6 +11320,10 @@ class CosmeticController {
      */
     cssHitsCounter;
     /**
+     * Collects short-lived elements created before the counter initialization.
+     */
+    pendingProbesCollector = new PendingProbesCollector();
+    /**
      * Creates new {@link CosmeticController} instance.
      */
     constructor() {
@@ -11269,23 +11334,35 @@ class CosmeticController {
      * Init cosmetic processing.
      */
     init() {
-        const elementCollapser = new ElementCollapser();
-        elementCollapser.start();
+        // Start observing the DOM before the asynchronous cosmetic data
+        // request, so that elements created and removed during the document
+        // loading are not missed by the CSS hits counter.
+        this.pendingProbesCollector.start();
         this.process();
     }
     /**
      * Sends {@link MessageType.GetCosmeticData} message to background and process response.
      */
     async process() {
-        const res = await sendAppMessage({
-            type: message_constants_MessageType.GetCosmeticData,
-            payload: {
-                documentUrl: window.location.href,
-            },
-        });
-        if (res) {
-            this.applyCosmetic(res);
+        try {
+            const res = await sendAppMessage({
+                type: message_constants_MessageType.GetCosmeticData,
+                payload: {
+                    documentUrl: window.location.href,
+                },
+            });
+            if (res) {
+                this.applyExtendedCss(res);
+                return;
+            }
         }
+        catch (e) {
+            this.pendingProbesCollector.stop();
+            throw e;
+        }
+        // Without a response the counter is never created, so the collected
+        // probes will never be counted: stop observing the DOM.
+        this.pendingProbesCollector.stop();
     }
     /**
      * Process {@link MessageType.GetCosmeticData} response from background.
@@ -11297,8 +11374,8 @@ class CosmeticController {
      *
      * @param cosmeticData Response cosmetic data from background.
      */
-    applyCosmetic(cosmeticData) {
-        const { isAppStarted, extCssRules, areHitsStatsCollected, } = cosmeticData;
+    applyExtendedCss(cosmeticData) {
+        const { isAppStarted, extCssRules, areHitsStatsCollected, nativeCssSelectors, } = cosmeticData;
         if (!isAppStarted
             && this.tries <= CosmeticController.MAX_GET_COSMETIC_DATA_TRIES) {
             this.tries += 1;
@@ -11306,8 +11383,12 @@ class CosmeticController {
             return;
         }
         if (areHitsStatsCollected) {
-            this.cssHitsCounter = CosmeticController.createCssHitsCounter();
+            this.cssHitsCounter = CosmeticController.createCssHitsCounter(this.pendingProbesCollector);
         }
+        else {
+            this.pendingProbesCollector.stop();
+        }
+        CosmeticController.repairNativeCss(nativeCssSelectors);
         if (!extCssRules || extCssRules.length === 0) {
             return;
         }
@@ -11319,6 +11400,36 @@ class CosmeticController {
         }
         const extendedCss = new ExtendedCss(extendedCssConfig);
         extendedCss.apply();
+    }
+    /**
+     * Validates native CSS element-hiding selectors and injects a corrective
+     * `<style>` element containing only the valid ones if any invalid selectors
+     * are found.
+     *
+     * The background already injected grouped native CSS via the browser API.
+     * When any selector in a group is invalid, the browser drops the entire
+     * group. This method validates all selectors and, if any are invalid,
+     * re-injects only the valid selectors individually to restore correct filtering.
+     *
+     * @param selectors Individual native CSS element-hiding selectors.
+     */
+    static repairNativeCss(selectors) {
+        if (!selectors || selectors.length === 0) {
+            return;
+        }
+        const { valid, invalid } = validateSelectors(selectors);
+        if (invalid.length === 0) {
+            return;
+        }
+        if (valid.length === 0) {
+            return;
+        }
+        const style = document.createElement('style');
+        style.setAttribute('type', 'text/css');
+        style.textContent = valid
+            .map((sel) => `${sel} ${HIDING_STYLE}`)
+            .join('\n');
+        (document.head || document.documentElement).appendChild(style);
     }
     /**
      * Preprocess {@link IAffectedElement} for {@link ExtendedCss} instance.
@@ -11336,74 +11447,28 @@ class CosmeticController {
     /**
      * Create new {@link CssHitsCounter} instance.
      *
+     * @param pendingProbesCollector Collector of short-lived elements.
+     *
      * @returns CssHitsCounter instance.
      */
-    static createCssHitsCounter() {
+    static createCssHitsCounter(pendingProbesCollector) {
         return new CssHitsCounter((stats) => {
             sendAppMessage({
                 type: message_constants_MessageType.SaveCssHitsStats,
                 payload: stats,
             });
-        });
+        }, { pendingProbesCollector });
     }
 }
 
-// Import directly from files to avoid side effects of tree shaking.
-// If import from '../../common', entire tsurlfilter will be in the package.
 const cosmeticController = new CosmeticController();
 cosmeticController.init();
-createAssistantMessageListener();
-/**
- * TODO: wait for engine starts (like in {@link CosmeticController}).
- *
- * Runs CookieController.
- *
- * Steps:
- * - content script requests matching cookie rules for the frame(in which this script is executed)
- * - service returns matching set of rules data to content script
- * - the rules are applied with TSUrlFilterContentScript.CookieController
- * - filtering log receives callback with applied rules data.
- *
- * The important point is:
- * - there is no way to run cookie controller script via chrome.tabs.executeScript cause one only could be executed
- * for all frames or main frame only. But it's not correct cause there should be different rules
- * for each frame.
- */
-(async () => {
-    const response = await sendAppMessage({
-        type: message_constants_MessageType.GetCookieRules,
-        payload: {
-            documentUrl: window.location.href,
-        },
-    });
-    // In some cases response can be undefined due to broken message channel.
-    if (!response || response.length === 0) {
-        return;
-    }
-    try {
-        const cookieController = new CookieController$1((data) => {
-            sendAppMessage({
-                type: message_constants_MessageType.SaveCookieLogEvent,
-                payload: data,
-            });
-        });
-        cookieController.apply(response);
-    }
-    catch (e) {
-        /**
-         * Content script injected on in every frame, but document cookie API in
-         * iframes can be blocked by website CSP policy. We ignore this cases.
-         * Content script matching defined in browser extension.
-         * TODO: move error handling to it.
-         */
-    }
-})();
-
-
+const content_script_mv3_cookieController = new content_script_mv3_CookieController();
+content_script_mv3_cookieController.init();
 
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/constants.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -11438,6 +11503,7 @@ createAssistantMessageListener();
     MessageType["ApplySettingsJson"] = "applySettingsJson";
     MessageType["OpenFilteringLog"] = "openFilteringLog";
     MessageType["OpenFullscreenUserRules"] = "openFullscreenUserRules";
+    MessageType["CloseFullscreenUserRules"] = "closeFullscreenUserRules";
     MessageType["UpdateFullscreenUserRulesTheme"] = "updateFullscreenUserRulesTheme";
     MessageType["ResetBlockedAdsCount"] = "resetBlockedAdsCount";
     MessageType["ResetSettings"] = "resetSettings";
@@ -11446,10 +11512,12 @@ createAssistantMessageListener();
     MessageType["GetAllowlistDomains"] = "getAllowlistDomains";
     MessageType["SaveAllowlistDomains"] = "saveAllowlistDomains";
     MessageType["CheckFiltersUpdate"] = "checkFiltersUpdate";
+    MessageType["GetCategoriesFilters"] = "getCategoriesFilters";
     MessageType["CheckExtensionUpdateMv3"] = "checkExtensionUpdateMv3";
     MessageType["UpdateExtensionMv3"] = "updateExtensionMv3";
     MessageType["DisableFiltersGroup"] = "disableFiltersGroup";
     MessageType["DisableFilter"] = "disableFilter";
+    MessageType["ClearUnusedFiltersStatus"] = "clearUnusedFiltersStatus";
     MessageType["LoadCustomFilterInfo"] = "loadCustomFilterInfo";
     MessageType["SubscribeToCustomFilter"] = "subscribeToCustomFilter";
     MessageType["RemoveAntiBannerFilter"] = "removeAntiBannerFilter";
@@ -11461,8 +11529,7 @@ createAssistantMessageListener();
     MessageType["OpenAssistant"] = "openAssistant";
     MessageType["OpenAbuseTab"] = "openAbuseTab";
     MessageType["OpenSiteReportTab"] = "openSiteReportTab";
-    MessageType["OpenComparePage"] = "openComparePage";
-    MessageType["OpenChromeExtensionsSettingsPage"] = "openChromeExtensionsSettingsPage";
+    MessageType["OpenExtensionsSettingsPage"] = "openExtensionsSettingsPage";
     MessageType["OpenExtensionDetailsPage"] = "openExtensionDetailsPage";
     MessageType["ResetUserRulesForPage"] = "resetUserRulesForPage";
     MessageType["RemoveAllowlistDomain"] = "removeAllowlistDomain";
@@ -11483,6 +11550,8 @@ createAssistantMessageListener();
     MessageType["NotifyListeners"] = "notifyListeners";
     MessageType["AddLongLivedConnection"] = "addLongLivedConnection";
     MessageType["GetOptionsData"] = "getOptionsData";
+    MessageType["GetAutoDisableNotifications"] = "getAutoDisableNotifications";
+    MessageType["AcknowledgeAutoDisableNotifications"] = "acknowledgeAutoDisableNotifications";
     MessageType["ChangeUserSettings"] = "changeUserSetting";
     MessageType["CheckRequestFilterReady"] = "checkRequestFilterReady";
     MessageType["OpenThankYouPage"] = "openThankYouPage";
@@ -11509,6 +11578,7 @@ createAssistantMessageListener();
     MessageType["ShowRuleLimitsAlert"] = "showRuleLimitsAlert";
     MessageType["ShowAlertPopup"] = "showAlertPopup";
     MessageType["ShowVersionUpdatedPopup"] = "showVersionUpdatedPopup";
+    MessageType["ShowEdgeMv3MigrationPopup"] = "showEdgeMv3MigrationPopup";
     MessageType["UpdateListeners"] = "updateListeners";
     MessageType["SetConsentedFilters"] = "setConsentedFilters";
     MessageType["GetIsConsentedFilter"] = "getIsConsentedFilter";
@@ -11516,21 +11586,31 @@ createAssistantMessageListener();
     MessageType["SendTelemetryPageViewEvent"] = "sendTelemetryPageViewEvent";
     MessageType["AddTelemetryOpenedPage"] = "addTelemetryOpenedPage";
     MessageType["RemoveTelemetryOpenedPage"] = "removeTelemetryOpenedPage";
+    MessageType["DismissSearchPageAccessNotification"] = "dismissSearchPageAccessNotification";
     MessageType["GetRulesLimitsCountersMv3"] = "getRulesLimitsCountersMv3";
     MessageType["CanEnableStaticFilterMv3"] = "canEnableStaticFilterMv3";
     MessageType["CanEnableStaticGroupMv3"] = "canEnableStaticGroupMv3";
     MessageType["ClearRulesLimitsWarningMv3"] = "clearRulesLimitsWarningMv3";
-    MessageType["RestoreFiltersMv3"] = "restoreFiltersMv3";
     MessageType["CurrentLimitsMv3"] = "currentLimitsMv3";
     MessageType["GetExtensionStatusForPopupMV3"] = "getExtensionStatusForPopupMV3";
+    MessageType["ImportConfiguration"] = "importConfiguration";
+    MessageType["IsPendingForImport"] = "isPendingForImport";
+    MessageType["GetPendingImportBlockWebrtc"] = "getPendingImportBlockWebrtc";
+    MessageType["ApplyImportConfiguration"] = "applyImportConfiguration";
+    MessageType["CancelImportConfiguration"] = "cancelImportConfiguration";
+    MessageType["GenerateShareUrl"] = "generateShareUrl";
+    MessageType["ReapplyCanvasProtection"] = "reapplyCanvasProtection";
     return MessageType;
 }({});
+const FULLSCREEN_STATE = 'fullscreen';
+/**
+ * Id of the link to the extension settings in the Edge MV3 migration popup.
+ * The background renders the link into `userScriptsText`, the content script handles its clicks.
+ */ const EDGE_MV3_MIGRATION_SETTINGS_LINK_ID = 'adguard-edge-mv3-migration-settings-link';
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.error.cause.js
-var es_error_cause = __webpack_require__(38796);
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/message-handler.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -11547,21 +11627,7 @@ var es_error_cause = __webpack_require__(38796);
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 /**
  * Type guard for messages that have a 'type' field with possible {@link MessageType}.
@@ -11588,6 +11654,10 @@ var es_error_cause = __webpack_require__(38796);
 /**
  * API for handling Messages via {@link browser.runtime.onMessage}
  */ class MessageHandler {
+    listeners = new Map();
+    constructor(){
+        this.handleMessage = this.handleMessage.bind(this);
+    }
     init() {
         browser_polyfill_default().runtime.onMessage.addListener(this.handleMessage);
     }
@@ -11631,19 +11701,322 @@ var es_error_cause = __webpack_require__(38796);
      */ static isValidMessageType(message) {
         return message.handlerName === constants_APP_MESSAGE_HANDLER_NAME && 'type' in message;
     }
-    constructor(){
-        _define_property(this, "listeners", new Map());
-        this.handleMessage = this.handleMessage.bind(this);
+}
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/@adguard+logger@2.0.0/node_modules/@adguard/logger/dist/es/index.mjs
+/**
+ * Checks if error has message.
+ *
+ * @param error Error object.
+ *
+ * @returns True if error has message.
+ */
+function es_isErrorWithMessage(error) {
+    return (typeof error === 'object'
+        && error !== null
+        && 'message' in error
+        && typeof error.message === 'string');
+}
+/**
+ * Converts error to the error with a message.
+ *
+ * @param maybeError Possible error.
+ *
+ * @returns Error with a message.
+ */
+function es_toErrorWithMessage(maybeError) {
+    if (es_isErrorWithMessage(maybeError)) {
+        return maybeError;
+    }
+    try {
+        return new Error(JSON.stringify(maybeError));
+    }
+    catch {
+        // fallback in case there's an error stringifying the maybeError
+        // like with circular references, for example.
+        return new Error(String(maybeError));
+    }
+}
+/**
+ * Converts an error object to an error with a message. This method might be helpful to handle thrown errors.
+ *
+ * @param error Error object.
+ *
+ * @returns Message of the error.
+ */
+function es_getErrorMessage(error) {
+    return es_toErrorWithMessage(error).message;
+}
+
+/**
+ * Pads a number with leading zeros.
+ *
+ * @param num The number to pad.
+ * @param size The number of digits to pad to.
+ *
+ * @returns The padded number.
+ */
+const es_pad = (num, size = 2) => {
+    return num.toString().padStart(size, '0');
+};
+/**
+ * Formats a date into an ISO 8601-like string with milliseconds.
+ *
+ * @param {Date|number} date The date object or timestamp to format.
+ *
+ * @returns {string} The formatted date string.
+ */
+const es_formatTime = (date) => {
+    const d = (date instanceof Date) ? date : new Date(date);
+    const year = d.getFullYear();
+    const month = es_pad(d.getMonth() + 1); // Months are 0-based
+    const day = es_pad(d.getDate());
+    const hour = es_pad(d.getHours());
+    const minute = es_pad(d.getMinutes());
+    const second = es_pad(d.getSeconds());
+    const millisecond = es_pad(d.getMilliseconds(), 3); // Milliseconds are 3 digits
+    return `${year}-${month}-${day}T${hour}:${minute}:${second}:${millisecond}`;
+};
+
+/**
+ * String presentation of log levels, for convenient users usage.
+ * Ordered in the same way as LogLevelNumeric.
+ *
+ * First three levels will be shown to users, and the last two are for developers.
+ */
+var dist_es_LogLevel;
+(function (LogLevel) {
+    /**
+     * For errors.
+     */
+    LogLevel["Error"] = "error";
+    /**
+     * For not critical errors.
+     */
+    LogLevel["Warn"] = "warn";
+    /**
+     * For important information.
+     * Use for general operational messages.
+     */
+    LogLevel["Info"] = "info";
+    /**
+     * For debugging purposes, e.g. Inside conditions, loops or some edge cases.
+     */
+    LogLevel["Debug"] = "debug";
+    /**
+     * For ultra-detailed, step-by-step traces (like stack traces or flow tracking).
+     */
+    LogLevel["Verbose"] = "verbose";
+})(dist_es_LogLevel || (dist_es_LogLevel = {}));
+/**
+ * Log levels map, which maps number level to string level.
+ * Ordered in the same way as LogLevelNumeric.
+ */
+const es_levelMapNumToString = {
+    [1 /* LogLevelNumeric.Error */]: dist_es_LogLevel.Error,
+    [2 /* LogLevelNumeric.Warn */]: dist_es_LogLevel.Warn,
+    [3 /* LogLevelNumeric.Info */]: dist_es_LogLevel.Info,
+    [4 /* LogLevelNumeric.Debug */]: dist_es_LogLevel.Debug,
+    [5 /* LogLevelNumeric.Verbose */]: dist_es_LogLevel.Verbose,
+};
+/**
+ * Log levels map, which maps string level to number level.
+ */
+const es_levelMapStringToNum = Object.entries(es_levelMapNumToString)
+    .reduce((acc, [key, value]) => {
+    // Here, key is originally a string since Object.entries() returns [string, string][].
+    // We need to cast the key to LogLevelNumeric correctly without causing type mismatches.
+    const numericKey = Number(key);
+    if (!Number.isNaN(numericKey)) {
+        acc[value] = numericKey;
+    }
+    return acc;
+}, {});
+/**
+ * Methods supported by console. Used to manage levels.
+ * Ordered in the same way as LogLevelNumeric.
+ */
+var dist_es_LogMethod;
+(function (LogMethod) {
+    LogMethod["Error"] = "error";
+    LogMethod["Warn"] = "warn";
+    LogMethod["Info"] = "info";
+    LogMethod["Debug"] = "debug";
+    LogMethod["Trace"] = "trace";
+})(dist_es_LogMethod || (dist_es_LogMethod = {}));
+/**
+ * Simple logger with log levels.
+ */
+class es_Logger {
+    currentLevelValue = 3 /* LogLevelNumeric.Info */;
+    writer;
+    /**
+     * Constructor.
+     *
+     * @param writer Writer object.
+     */
+    constructor(writer = console) {
+        this.writer = writer;
+        // bind the logging methods to avoid losing context
+        this.error = this.error.bind(this);
+        this.warn = this.warn.bind(this);
+        this.info = this.info.bind(this);
+        this.debug = this.debug.bind(this);
+        this.trace = this.trace.bind(this);
+    }
+    /**
+     * Print error messages.
+     * Use when something went wrong.
+     *
+     * @param args Printed arguments.
+     */
+    error(...args) {
+        this.print(1 /* LogLevelNumeric.Error */, dist_es_LogMethod.Error, args);
+    }
+    /**
+     * Print warn messages.
+     * Use when Something might go wrong.
+     *
+     * @param args Printed arguments.
+     */
+    warn(...args) {
+        this.print(2 /* LogLevelNumeric.Warn */, dist_es_LogMethod.Warn, args);
+    }
+    /**
+     * Print messages you want to disclose to users.
+     * Use for general operational messages.
+     *
+     * @param args Printed arguments.
+     */
+    info(...args) {
+        this.print(3 /* LogLevelNumeric.Info */, dist_es_LogMethod.Info, args);
+    }
+    /**
+     * Print debug messages. Usually used for technical information.
+     *
+     * @param args Printed arguments.
+     */
+    debug(...args) {
+        this.print(4 /* LogLevelNumeric.Debug */, dist_es_LogMethod.Debug, args);
+    }
+    /**
+     * Print trace messages.
+     * Ultra-detailed, step-by-step traces (like stack traces or flow tracking).
+     *
+     * @param args Printed arguments.
+     */
+    trace(...args) {
+        this.print(5 /* LogLevelNumeric.Verbose */, dist_es_LogMethod.Trace, args);
+    }
+    /**
+     * Getter for log level.
+     *
+     * @returns Logger level.
+     */
+    get currentLevel() {
+        return es_levelMapNumToString[this.currentLevelValue];
+    }
+    /**
+     * Setter for log level. With this method log level can be updated dynamically.
+     *
+     * @param logLevel Logger level.
+     *
+     * @throws Error if log level is not supported.
+     */
+    set currentLevel(logLevel) {
+        const level = es_levelMapStringToNum[logLevel];
+        if (level === undefined) {
+            throw new Error(`Logger supports only the following levels: ${[Object.values(dist_es_LogLevel).join(', ')]}`);
+        }
+        this.currentLevelValue = level;
+    }
+    /**
+     * Converts error to string, and adds stack trace.
+     *
+     * @param error Error to print.
+     *
+     * @returns Error message.
+     */
+    static errorToString(error) {
+        const message = es_getErrorMessage(error);
+        return `${message}\nStack trace:\n${error.stack}`;
+    }
+    /**
+     * Prints error message with stack trace.
+     * It prints the message with the stack trace in a collapsed group.
+     * This is useful for debugging purposes, as it allows to see the stack trace
+     * without cluttering the console with too many messages.
+     *
+     * @param formattedTime Formatted time.
+     * @param formattedArgs Formatted arguments.
+     */
+    printWithStackTrace(formattedTime, formattedArgs) {
+        // If grouping is not supported, print just expanded trace, but this
+        // leads to a lot of dirty logs in the console, since the stack trace
+        // will be printed for every message.
+        if (!this.writer.groupCollapsed || !this.writer.groupEnd) {
+            // Print expanded trace
+            this.writer.trace(formattedTime, ...formattedArgs);
+            return;
+        }
+        // Print collapsed trace to make logs more readable and access to stack
+        // trace by clicking on the group.
+        this.writer.groupCollapsed(formattedTime, ...formattedArgs);
+        this.writer.trace();
+        this.writer.groupEnd();
+    }
+    /**
+     * Wrapper over log methods.
+     *
+     * @param level Logger level.
+     * @param method Logger method.
+     * @param args Printed arguments.
+     */
+    print(level, method, args) {
+        // Skip writing if the basic conditions are not met.
+        if (this.currentLevelValue < level) {
+            return;
+        }
+        // Do not print if no arguments are passed.
+        if (!args || args.length === 0 || !args[0]) {
+            return;
+        }
+        const formattedArgs = args.map((value) => {
+            if (value instanceof Error) {
+                return es_Logger.errorToString(value);
+            }
+            if (value && typeof value.message === 'string') {
+                return value.message;
+            }
+            if (typeof value === 'object' && value !== null) {
+                return JSON.stringify(value);
+            }
+            return String(value);
+        });
+        const formattedTime = `${es_formatTime(new Date())}:`;
+        /**
+         * If current log level is Debug or Verbose, print all channels with stack
+         * trace via using writer.trace method to help identify the location of the
+         * log.
+         *
+         * Exception is Error method, because it is already contains build-in
+         * stack trace.
+         */
+        if (this.currentLevelValue >= es_levelMapStringToNum[dist_es_LogLevel.Debug]
+            && method !== dist_es_LogMethod.Error) {
+            this.printWithStackTrace(formattedTime, formattedArgs);
+            return;
+        }
+        // Otherwise just print with requested method of writer.
+        this.writer[method](formattedTime, ...formattedArgs);
     }
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.includes.js
-var es_array_includes = __webpack_require__(45403);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/web.self.js
-var web_self = __webpack_require__(73175);
+
+
 ;// CONCATENATED MODULE: ./Extension/src/background/storages/browser-storage.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -11660,24 +12033,19 @@ var web_self = __webpack_require__(73175);
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function browser_storage_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-/**
+ */ /**
  * Wrapper for StorageArea with dev-friendly interface.
  *
  * @template Data The type of the value stored in the storage.
  */ class BrowserStorage {
+    storage;
+    /**
+     * Constructs an instance of the BrowserStorage class.
+     *
+     * @param storage The storage area to use.
+     */ constructor(storage){
+        this.storage = storage;
+    }
     /**
      * Sets data to storage.
      *
@@ -11767,18 +12135,8 @@ var web_self = __webpack_require__(73175);
      */ async clear() {
         await this.storage.clear();
     }
-    /**
-     * Constructs an instance of the BrowserStorage class.
-     *
-     * @param storage The storage area to use.
-     */ constructor(storage){
-        browser_storage_define_property(this, "storage", void 0);
-        this.storage = storage;
-    }
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.reduce.js
-var es_array_reduce = __webpack_require__(80852);
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js
 
 let random = bytes => crypto.getRandomValues(new Uint8Array(bytes))
@@ -13118,9 +13476,9 @@ replaceTraps((oldTraps) => ({
 
 
 
-;// CONCATENATED MODULE: ./Extension/src/background/storages/idb-storage.ts
+;// CONCATENATED MODULE: ./Extension/src/background/storages/constants.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13137,19 +13495,45 @@ replaceTraps((oldTraps) => ({
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function idb_storage_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
+ */ /**
+ * Name of the IndexedDB database used by the extension.
+ */ const IDB_STORAGE_NAME = 'adguardIDB';
+/**
+ * Version of the IndexedDB database used by the extension.
+ */ const IDB_STORAGE_VERSION = 1;
+/**
+ * Name of the object store inside the IndexedDB database.
+ */ const IDB_STORE_NAME = 'defaultStore';
+/**
+ * Separator between a storage key prefix and a filter identifier.
+ */ const FILTER_STORAGE_KEY_COMBINER = '_';
+/**
+ * Prefix of the storage key that contains preprocessed filter content.
+ */ const FILTER_CONTENT_STORAGE_KEY = 'filterContent';
+/**
+ * Prefix of the storage key that contains filter conversion data.
+ */ const FILTER_CONVERSION_DATA_STORAGE_KEY = 'conversionData';
+
+;// CONCATENATED MODULE: ./Extension/src/background/storages/idb-storage.ts
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
 
 
 /**
@@ -13158,6 +13542,41 @@ replaceTraps((oldTraps) => ({
  *
  * @template Data The type of the value stored in the storage.
  */ class IDBStorage {
+    /**
+     * The default name of the store within the database.
+     */ static DEFAULT_STORE_NAME = IDB_STORE_NAME;
+    /**
+     * The default version of the database.
+     */ static DEFAULT_IDB_VERSION = IDB_STORAGE_VERSION;
+    /**
+     * The default name of the database.
+     */ static DEFAULT_IDB_NAME = IDB_STORAGE_NAME;
+    /**
+     * Holds the instance of the IndexedDB database.
+     */ db = null;
+    /**
+     * Promise to get IndexedDB database.
+     */ dbGetterPromise = null;
+    /**
+     * The name of the database.
+     */ name;
+    /**
+     * The version of the database. Used for upgrades.
+     */ version;
+    /**
+     * The name of the store within the database.
+     */ store;
+    /**
+     * Constructs an instance of the IDBStorage class.
+     *
+     * @param [name=IDBStorage.DEFAULT_IDB_NAME] The name of the database.
+     * @param [version=1] The version of the database.
+     * @param [store=IDBStorage.DEFAULT_STORE_NAME] The name of the store within the database.
+     */ constructor(name = IDBStorage.DEFAULT_IDB_NAME, version = IDBStorage.DEFAULT_IDB_VERSION, store = IDBStorage.DEFAULT_STORE_NAME){
+        this.name = name;
+        this.version = version;
+        this.store = store;
+    }
     /**
      * Ensures the database is opened before any operations. If the database
      * is not already opened, it opens the database.
@@ -13301,46 +13720,11 @@ replaceTraps((oldTraps) => ({
         const db = await this.getOpenedDb();
         await db.clear(this.store);
     }
-    /**
-     * Constructs an instance of the IDBStorage class.
-     *
-     * @param [name=IDBStorage.DEFAULT_IDB_NAME] The name of the database.
-     * @param [version=1] The version of the database.
-     * @param [store=IDBStorage.DEFAULT_STORE_NAME] The name of the store within the database.
-     */ constructor(name = IDBStorage.DEFAULT_IDB_NAME, version = IDBStorage.DEFAULT_IDB_VERSION, store = IDBStorage.DEFAULT_STORE_NAME){
-        /**
-     * Holds the instance of the IndexedDB database.
-     */ idb_storage_define_property(this, "db", null);
-        /**
-     * Promise to get IndexedDB database.
-     */ idb_storage_define_property(this, "dbGetterPromise", null);
-        /**
-     * The name of the database.
-     */ idb_storage_define_property(this, "name", void 0);
-        /**
-     * The version of the database. Used for upgrades.
-     */ idb_storage_define_property(this, "version", void 0);
-        /**
-     * The name of the store within the database.
-     */ idb_storage_define_property(this, "store", void 0);
-        this.name = name;
-        this.version = version;
-        this.store = store;
-    }
 }
-/**
-     * The default name of the store within the database.
-     */ idb_storage_define_property(IDBStorage, "DEFAULT_STORE_NAME", 'defaultStore');
-/**
-     * The default version of the database.
-     */ idb_storage_define_property(IDBStorage, "DEFAULT_IDB_VERSION", 1);
-/**
-     * The default name of the database.
-     */ idb_storage_define_property(IDBStorage, "DEFAULT_IDB_NAME", 'adguardIDB');
 
 ;// CONCATENATED MODULE: ./Extension/src/background/storages/hybrid-storage.ts
 /* eslint-disable @typescript-eslint/no-explicit-any */ /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13361,21 +13745,7 @@ replaceTraps((oldTraps) => ({
  * This file implements a hybrid storage solution that abstracts over different storage mechanisms,
  * providing a unified API for storage operations. It automatically chooses between IndexedDB storage and
  * a fallback storage mechanism based on the environment's capabilities.
- */ function hybrid_storage_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 
 
@@ -13387,6 +13757,43 @@ replaceTraps((oldTraps) => ({
  *
  * @template Data The type of the value stored in the storage.
  */ class HybridStorage {
+    /**
+     * A flag indicating whether IndexedDB support has already been checked.
+     */ static isIDBCapabilityChecked = false;
+    /**
+     * A promise that resolves to whether IndexedDB is supported in the environment.
+     * This promise is used to cache the result of the support check to prevent multiple checks.
+     */ static idbCapabilityCheckerPromise = null;
+    /**
+     * A flag that stores the result of the IndexedDB support check.
+     * If true, IndexedDB is supported in the environment.
+     */ static idbSupported = false;
+    /**
+     * Prefix for the test IndexedDB database name.
+     * This test database is used to check if IndexedDB is supported in the current environment.
+     */ static TEST_IDB_NAME_PREFIX = 'test_';
+    /**
+     * Version number for the test IndexedDB database.
+     */ static TEST_IDB_VERSION = 1;
+    /**
+     * The key used to store metadata in SuperJSON-serialized data.
+     */ static SUPERJSON_META_KEY = 'meta';
+    /**
+     * Holds the instance of the selected storage mechanism.
+     *
+     * @note We use SuperJSON to serialize and deserialize the data when using the fallback storage mechanism,
+     * because it only supports storing JSON-serializable data.
+     */ storage = null;
+    /**
+     * The storage area to use when IndexedDB is not supported.
+     */ fallbackStorage;
+    /**
+     * Constructs an instance of the HybridStorage class.
+     *
+     * @param fallbackStorage The storage area to use when IndexedDB is not supported.
+     */ constructor(fallbackStorage){
+        this.fallbackStorage = fallbackStorage;
+    }
     /**
      * Checks if the given storage is an instance of IDBStorage.
      *
@@ -13413,6 +13820,20 @@ replaceTraps((oldTraps) => ({
         }
         return this.storage;
     }
+    /**
+     * Serializes the given data using SuperJSON.
+     *
+     * @param data The data to serialize.
+     *
+     * @returns The serialized data.
+     */ static serialize = (data)=>SuperJSON.serialize(data);
+    /**
+     * Deserializes the given data using SuperJSON.
+     *
+     * @param data The data to deserialize.
+     *
+     * @returns The deserialized data.
+     */ static deserialize = (data)=>SuperJSON.deserialize(data);
     /**
      * Checks if the given value is a SuperJSONResult.
      *
@@ -13531,8 +13952,7 @@ replaceTraps((oldTraps) => ({
      */ async setMultiple(data) {
         const storage = await this.getStorage();
         if (HybridStorage.isIdbStorage(storage)) {
-            var _ref;
-            return (_ref = await storage.setMultiple(data)) !== null && _ref !== void 0 ? _ref : false;
+            return await storage.setMultiple(data) ?? false;
         }
         const cloneData = Object.entries(data).reduce((acc, [key, value])=>{
             const serialized = SuperJSON.serialize(value);
@@ -13551,8 +13971,7 @@ replaceTraps((oldTraps) => ({
             acc[key] = value;
             return acc;
         }, {});
-        var _ref1;
-        return (_ref1 = await storage.setMultiple(cloneData)) !== null && _ref1 !== void 0 ? _ref1 : false;
+        return await storage.setMultiple(cloneData) ?? false;
     }
     /**
      * Removes multiple key-value pairs from the storage.
@@ -13562,8 +13981,7 @@ replaceTraps((oldTraps) => ({
      * @returns True if all operations were successful, false otherwise.
      */ async removeMultiple(keys) {
         const storage = await this.getStorage();
-        var _ref;
-        return (_ref = await storage.removeMultiple(keys)) !== null && _ref !== void 0 ? _ref : false;
+        return await storage.removeMultiple(keys) ?? false;
     }
     /**
      * Get the entire contents of the storage.
@@ -13604,62 +14022,11 @@ replaceTraps((oldTraps) => ({
         const storage = await this.getStorage();
         await storage.clear();
     }
-    /**
-     * Constructs an instance of the HybridStorage class.
-     *
-     * @param fallbackStorage The storage area to use when IndexedDB is not supported.
-     */ constructor(fallbackStorage){
-        /**
-     * Holds the instance of the selected storage mechanism.
-     *
-     * @note We use SuperJSON to serialize and deserialize the data when using the fallback storage mechanism,
-     * because it only supports storing JSON-serializable data.
-     */ hybrid_storage_define_property(this, "storage", null);
-        /**
-     * The storage area to use when IndexedDB is not supported.
-     */ hybrid_storage_define_property(this, "fallbackStorage", void 0);
-        this.fallbackStorage = fallbackStorage;
-    }
 }
-/**
-     * A flag indicating whether IndexedDB support has already been checked.
-     */ hybrid_storage_define_property(HybridStorage, "isIDBCapabilityChecked", false);
-/**
-     * A promise that resolves to whether IndexedDB is supported in the environment.
-     * This promise is used to cache the result of the support check to prevent multiple checks.
-     */ hybrid_storage_define_property(HybridStorage, "idbCapabilityCheckerPromise", null);
-/**
-     * A flag that stores the result of the IndexedDB support check.
-     * If true, IndexedDB is supported in the environment.
-     */ hybrid_storage_define_property(HybridStorage, "idbSupported", false);
-/**
-     * Prefix for the test IndexedDB database name.
-     * This test database is used to check if IndexedDB is supported in the current environment.
-     */ hybrid_storage_define_property(HybridStorage, "TEST_IDB_NAME_PREFIX", 'test_');
-/**
-     * Version number for the test IndexedDB database.
-     */ hybrid_storage_define_property(HybridStorage, "TEST_IDB_VERSION", 1);
-/**
-     * The key used to store metadata in SuperJSON-serialized data.
-     */ hybrid_storage_define_property(HybridStorage, "SUPERJSON_META_KEY", 'meta');
-/**
-     * Serializes the given data using SuperJSON.
-     *
-     * @param data The data to serialize.
-     *
-     * @returns The serialized data.
-     */ hybrid_storage_define_property(HybridStorage, "serialize", (data)=>SuperJSON.serialize(data));
-/**
-     * Deserializes the given data using SuperJSON.
-     *
-     * @param data The data to deserialize.
-     *
-     * @returns The deserialized data.
-     */ hybrid_storage_define_property(HybridStorage, "deserialize", (data)=>SuperJSON.deserialize(data));
 
 ;// CONCATENATED MODULE: ./Extension/src/background/storages/shared-instances.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13680,7 +14047,6 @@ replaceTraps((oldTraps) => ({
 
 
 
-
 /**
  * Storage instance for accessing `browser.storage.local`.
  */ const browserStorage = new BrowserStorage((browser_polyfill_default()).storage.local);
@@ -13694,7 +14060,7 @@ if (false) {}
 
 ;// CONCATENATED MODULE: ./Extension/src/common/logger.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13711,28 +14077,19 @@ if (false) {}
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function logger_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
-
+ */ 
 
 /**
  * Extended logger with persistent log level setting.
  * Extends the base Logger class with browser storage integration
  * for saving and retrieving log level preferences.
- */ class ExtendedLogger extends Logger {
+ */ class ExtendedLogger extends es_Logger {
+    /**
+     * Key for storing the current log level in browser storage.
+     */ static LOG_LEVEL_LOCAL_STORAGE_KEY = 'log-level';
+    /**
+     * Default log level based on the build configuration.
+     */ static DEFAULT_LOG_LEVEL =  true ? dist_es_LogLevel.Info : 0;
     /**
      * Checks if the current log level is verbose (Debug or Verbose).
      *
@@ -13742,7 +14099,7 @@ if (false) {}
      *
      * @returns True if current log level is Debug or Verbose, false otherwise.
      */ isVerbose() {
-        return this.currentLevel === es_LogLevel.Debug || this.currentLevel === es_LogLevel.Verbose;
+        return this.currentLevel === dist_es_LogLevel.Debug || this.currentLevel === dist_es_LogLevel.Verbose;
     }
     /**
      * Sets log with persistent value, which will be saved, if
@@ -13763,7 +14120,7 @@ if (false) {}
      *
      * @returns {boolean} True if the value is a valid LogLevel, false otherwise.
      */ static isValidLogLevel(value) {
-        return typeof value === 'string' && Object.values(es_LogLevel).includes(value);
+        return typeof value === 'string' && Object.values(dist_es_LogLevel).includes(value);
     }
     /**
      * Initializes the logger by loading the saved log level from browser storage.
@@ -13801,12 +14158,6 @@ if (false) {}
         this.currentLevel = ExtendedLogger.DEFAULT_LOG_LEVEL;
     }
 }
-/**
-     * Key for storing the current log level in browser storage.
-     */ logger_define_property(ExtendedLogger, "LOG_LEVEL_LOCAL_STORAGE_KEY", 'log-level');
-/**
-     * Default log level based on the build configuration.
-     */ logger_define_property(ExtendedLogger, "DEFAULT_LOG_LEVEL",  true ? es_LogLevel.Info : 0);
 const logger_logger = new ExtendedLogger();
 // Expose logger to the window object,
 // to have possibility to switch log level from the console.
@@ -13822,7 +14173,7 @@ Object.assign(self, {
 
 ;// CONCATENATED MODULE: ./Extension/src/content-script/content-utils/message-handler.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13839,23 +14190,17 @@ Object.assign(self, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function message_handler_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
+ */ 
 
 
 class ContentScriptMessageHandler extends MessageHandler {
+    /**
+     * For these messages we have separate handlers in the content script,
+     * provided from tswebextension.
+     */ static ExcludedAssistantMessages = new Set([
+        message_constants_MessageType.InitAssistant,
+        message_constants_MessageType.CloseAssistant
+    ]);
     /**
      * Checks if the message is internal assistant message. If it is, we should
      * not handle it in the content script.
@@ -13882,18 +14227,11 @@ class ContentScriptMessageHandler extends MessageHandler {
         }
     }
 }
-/**
-     * For these messages we have separate handlers in the content script,
-     * provided from tswebextension.
-     */ message_handler_define_property(ContentScriptMessageHandler, "ExcludedAssistantMessages", new Set([
-    message_constants_MessageType.InitAssistant,
-    message_constants_MessageType.CloseAssistant
-]));
 const messageHandler = new ContentScriptMessageHandler();
 
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/send-message.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13950,7 +14288,7 @@ const messageHandler = new ContentScriptMessageHandler();
 
 ;// CONCATENATED MODULE: ./Extension/src/common/messages/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -13976,7 +14314,7 @@ const messageHandler = new ContentScriptMessageHandler();
 
 ;// CONCATENATED MODULE: ./Extension/src/background/schema/settings/enum.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -14025,6 +14363,7 @@ const messageHandler = new ContentScriptMessageHandler();
     SettingOption["HideSearchQueries"] = "stealth-hide-search-queries";
     SettingOption["SendDoNotTrack"] = "stealth-send-do-not-track";
     SettingOption["RemoveXClientData"] = "stealth-remove-x-client";
+    SettingOption["BlockFingerprinting"] = "stealth-block-fingerprinting";
     SettingOption["BlockWebRTC"] = "stealth-block-webrtc";
     SettingOption["SelfDestructThirdPartyCookies"] = "stealth-block-third-party-cookies";
     SettingOption["SelfDestructThirdPartyCookiesTime"] = "stealth-block-third-party-cookies-time";
@@ -14046,7 +14385,7 @@ const messageHandler = new ContentScriptMessageHandler();
 
 ;// CONCATENATED MODULE: ./Extension/src/content-script/content-utils/elements.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -14118,7 +14457,7 @@ const messageHandler = new ContentScriptMessageHandler();
 
 ;// CONCATENATED MODULE: ./Extension/src/content-script/content-utils/alerts.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -14186,15 +14525,22 @@ const messageHandler = new ContentScriptMessageHandler();
                         </div>`;
         }
         return `<div class="adguard-popup-alert">
-                    ${titleBlock}
-                    ${descBlock}
+                    <div class="adguard-popup-alert__content">
+                        ${titleBlock}
+                        ${descBlock}
+                    </div>
+                    <button
+                        type="button"
+                        class="adguard-popup-alert__close"
+                        aria-label="close"
+                    ></button>
                 </div>`;
     }
 }
 
 ;// CONCATENATED MODULE: ./Extension/src/content-script/content-utils/popups.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -14211,19 +14557,7 @@ const messageHandler = new ContentScriptMessageHandler();
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function popups_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
+ */ 
 
 
 
@@ -14231,6 +14565,31 @@ const messageHandler = new ContentScriptMessageHandler();
 /**
  * Helper class for creating and injecting info popups
  */ class Popups {
+    static triesCount = 10;
+    static ALERT_CLOSE_ANIMATION_MS = 300;
+    static alertDismissTimeoutId = null;
+    /**
+     * Time to live for alert popup.
+     */ static HIDE_TIMEOUT_MS = 1000 * 4;
+    static retryTimeoutMs = 500;
+    // Remove iframe after click event fire on link
+    // NOTICE: if here is used value equal to 0,
+    // then iframe is closed early than link is clicked
+    static removeFrameTimeoutMs = 10;
+    /**
+     * Class of elements that close only the offer block of a popup instead of the whole iframe.
+     */ static CLOSE_OFFER_CLASS = 'close-offer';
+    /**
+     * Space the popup iframe keeps around the popup for its box-shadow, in pixels.
+     */ static POPUP_SHADOW_SPACE_PX = 16;
+    /**
+     * Space kept between the popup iframe and the viewport edges: the iframe
+     * offsets at the top and at the bottom, see `update-container.css`.
+     */ static IFRAME_VIEWPORT_SPACE_PX = 20;
+    /**
+     * Font of the popup design. The popup iframe belongs to the web page,
+     * so the font is loaded from the extension as a web accessible resource.
+     */ static ROBOTO_FLEX_FONT_PATH = '/assets/fonts/Roboto-Flex-Regular.woff2';
     /**
      * Shows alert popup.
      * Popup content is added right to the page content.
@@ -14301,12 +14660,12 @@ const messageHandler = new ContentScriptMessageHandler();
                     class="adguard-update-popup__offer${showPromoNotification ? ' adguard-update-popup__offer--show' : ''}"
                     style="${offerStyle}"
                 >
-                    <div class="adguard-update-popup__offer-close close-iframe set-notification-viewed"></div>
+                    <div class="adguard-update-popup__offer-close close-iframe ${Popups.CLOSE_OFFER_CLASS}"></div>
                     <div class="adguard-update-popup__offer-content">
                         <div class="adguard-update-popup__offer-title">
                             ${offer}
                         </div>
-                        <a href="${offerButtonHref}" class="adguard-update-popup__btn close-iframe set-notification-viewed${showPromoNotification ? ' adguard-update-popup__btn--promo' : ''}" target="_blank">
+                        <a href="${offerButtonHref}" class="adguard-update-popup__btn close-iframe ${Popups.CLOSE_OFFER_CLASS}${showPromoNotification ? ' adguard-update-popup__btn--promo' : ''}" target="_blank">
                             ${offerButtonText}
                         </a>
                     </div>
@@ -14320,6 +14679,56 @@ const messageHandler = new ContentScriptMessageHandler();
             alertStyles,
             isAdguardTab,
             showPromoNotification
+        });
+        return true;
+    }
+    /**
+     * Shows the popup about the migration of the Edge extension from MV2 to MV3.
+     * Popup content is added right to the page content.
+     *
+     * @param message {@link ShowEdgeMv3MigrationPopupMessage}
+     * @param message.data {@link ShowEdgeMv3MigrationPopupMessage} payload
+     *
+     * @returns execution flag
+     */ static showEdgeMv3MigrationPopup({ data }) {
+        const { isAdguardTab, title, description, userScriptsText, alertStyles, iframeStyles } = data;
+        // `dir="auto"` takes the text direction from the translation, so right-to-left
+        // languages keep the Latin words and the punctuation in their places.
+        /* eslint-disable max-len */ const iframeHtml = `
+            <div id="adguard-edge-mv3-migration-popup" class="adguard-update-popup adguard-update-popup--edge-mv3-migration">
+                <div class="adguard-update-popup__close close-iframe"></div>
+                <div class="adguard-update-popup__logo"></div>
+                <div class="adguard-update-popup__title" dir="auto">
+                    ${title}
+                </div>
+                <div class="adguard-update-popup__migration-desc">
+                    <p dir="auto">${description}</p>
+                    <p dir="auto">${userScriptsText}</p>
+                </div>
+            </div>
+        `;
+        /* eslint-enable max-len */ Popups.appendPopup(0, {
+            iframeHtml,
+            iframeStyles,
+            iframeClassName: 'adguard-edge-mv3-migration-iframe',
+            alertStyles: `${Popups.getRobotoFlexFontFace()}${alertStyles}`,
+            isAdguardTab,
+            showPromoNotification: false,
+            onIframeInjected: (iframe)=>{
+                const isListening = Popups.handleOpenExtensionDetails(iframe);
+                if (!isListening) {
+                    iframe.addEventListener('load', ()=>{
+                        Popups.handleOpenExtensionDetails(iframe);
+                    });
+                }
+                // The popup height depends on the length of the translation.
+                const isFitted = Popups.fitIframeToPopup(iframe);
+                if (!isFitted) {
+                    iframe.addEventListener('load', ()=>{
+                        Popups.fitIframeToPopup(iframe);
+                    });
+                }
+            }
         });
         return true;
     }
@@ -14362,8 +14771,7 @@ const messageHandler = new ContentScriptMessageHandler();
                 }
                 // iframe should be hidden after some time
                 const removeTimeout = setTimeout(()=>{
-                    var _iframe_parentNode;
-                    (_iframe_parentNode = iframe.parentNode) === null || _iframe_parentNode === void 0 ? void 0 : _iframe_parentNode.removeChild(iframe);
+                    iframe.parentNode?.removeChild(iframe);
                 }, Popups.HIDE_TIMEOUT_MS);
                 /**
                  * Mouseover event listener:
@@ -14388,6 +14796,14 @@ const messageHandler = new ContentScriptMessageHandler();
             return;
         }
         if (document.body) {
+            const existingAlert = document.body.querySelector('.adguard-alert-iframe');
+            if (existingAlert instanceof HTMLIFrameElement) {
+                const isAppended = Popups.appendAlertToExistingIframe(existingAlert, props.html);
+                if (isAppended) {
+                    Popups.scheduleAlertDismiss(existingAlert);
+                    return;
+                }
+            }
             const alertElement = Alerts.appendAlertElement({
                 ...props,
                 target: document.body
@@ -14395,17 +14811,97 @@ const messageHandler = new ContentScriptMessageHandler();
             alertElement.classList.add('adguard-alert-iframe');
             alertElement.onload = ()=>{
                 alertElement.style.visibility = 'visible';
-            };
-            setTimeout(()=>{
-                if (alertElement && alertElement.parentNode) {
-                    alertElement.parentNode.removeChild(alertElement);
+                if (alertElement instanceof HTMLIFrameElement) {
+                    Popups.registerAlertCloseHandlers(alertElement);
                 }
-            }, Popups.HIDE_TIMEOUT_MS);
+            };
+            if (alertElement instanceof HTMLIFrameElement) {
+                Popups.scheduleAlertDismiss(alertElement);
+            }
         } else {
             setTimeout(()=>{
                 Popups.appendAlertPopup(count + 1, props);
             }, Popups.retryTimeoutMs);
         }
+    }
+    /**
+     * Appends a new alert into an already mounted alert iframe.
+     *
+     * @param iframe Existing alert iframe.
+     * @param html New alert HTML.
+     *
+     * @returns True if alert was appended, false otherwise.
+     */ static appendAlertToExistingIframe(iframe, html) {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!iframeDocument?.body) {
+            return false;
+        }
+        const template = iframeDocument.createElement('template');
+        template.innerHTML = html.trim();
+        const nextAlert = template.content.firstElementChild;
+        if (!nextAlert) {
+            return false;
+        }
+        iframeDocument.body.append(nextAlert);
+        iframe.style.visibility = 'visible';
+        Popups.registerAlertCloseHandlers(iframe);
+        return true;
+    }
+    /**
+     * Clears currently scheduled alert dismiss timeout.
+     */ static clearAlertDismissTimeout() {
+        if (Popups.alertDismissTimeoutId !== null) {
+            window.clearTimeout(Popups.alertDismissTimeoutId);
+            Popups.alertDismissTimeoutId = null;
+        }
+    }
+    /**
+     * Schedules iframe auto-dismiss and resets previous timer when stacking alerts.
+     *
+     * @param iframe Alert iframe element.
+     */ static scheduleAlertDismiss(iframe) {
+        Popups.clearAlertDismissTimeout();
+        Popups.alertDismissTimeoutId = window.setTimeout(()=>{
+            if (iframe.parentNode) {
+                iframe.parentNode.removeChild(iframe);
+            }
+            Popups.alertDismissTimeoutId = null;
+        }, Popups.HIDE_TIMEOUT_MS);
+    }
+    /**
+     * Registers close handlers for alert cards inside the alert iframe.
+     *
+     * @param iframe Alert iframe element.
+     */ static registerAlertCloseHandlers(iframe) {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!iframeDocument) {
+            return;
+        }
+        const closeButtons = iframeDocument.querySelectorAll('.adguard-popup-alert__close');
+        closeButtons.forEach((button)=>{
+            if (button.dataset.bound === 'true') {
+                return;
+            }
+            button.dataset.bound = 'true';
+            button.addEventListener('click', ()=>{
+                const alertCard = button.closest('.adguard-popup-alert');
+                if (!alertCard) {
+                    return;
+                }
+                if (alertCard.classList.contains('adguard-popup-alert--closing')) {
+                    return;
+                }
+                alertCard.classList.add('adguard-popup-alert--closing');
+                window.setTimeout(()=>{
+                    alertCard.remove();
+                    const hasRemainingAlerts = iframeDocument.querySelector('.adguard-popup-alert');
+                    if (!hasRemainingAlerts) {
+                        Popups.clearAlertDismissTimeout();
+                        iframe.remove();
+                    }
+                }, Popups.ALERT_CLOSE_ANIMATION_MS);
+            });
+        });
     }
     /**
      * Appends version update popup to page.
@@ -14449,8 +14945,7 @@ const messageHandler = new ContentScriptMessageHandler();
      *
      * @returns True if registered click listener, false otherwise.
      */ static handleCloseIframe(iframe, showPromoNotification) {
-        var _iframe_contentWindow;
-        const iframeDocument = iframe.contentDocument || ((_iframe_contentWindow = iframe.contentWindow) === null || _iframe_contentWindow === void 0 ? void 0 : _iframe_contentWindow.document);
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
         if (!iframeDocument) {
             return false;
         }
@@ -14479,27 +14974,95 @@ const messageHandler = new ContentScriptMessageHandler();
                         }
                     });
                 }
-                if (showPromoNotification && element.classList.contains('set-notification-viewed')) {
-                    var _promoNotification_parentNode;
-                    // close only promo notification, not whole iframe
-                    const promoNotification = iframeDocument.querySelector('.adguard-update-popup__offer');
-                    if (!promoNotification) {
-                        return;
-                    }
-                    (_promoNotification_parentNode = promoNotification.parentNode) === null || _promoNotification_parentNode === void 0 ? void 0 : _promoNotification_parentNode.removeChild(promoNotification);
-                    // eslint-disable-next-line max-len
-                    const versionPopup = iframeDocument.getElementById('adguard-new-version-popup');
-                    if (versionPopup) {
-                        // fix height of the frame
-                        versionPopup.style.minHeight = '300px';
-                    }
+                if (element.classList.contains(Popups.CLOSE_OFFER_CLASS)) {
+                    // close only the offer block, not whole iframe
+                    Popups.removeOffer(iframe, iframeDocument);
                     // Prevent closing the whole iframe
                     return;
                 }
                 setTimeout(()=>{
-                    var _iframe_parentNode;
-                    (_iframe_parentNode = iframe.parentNode) === null || _iframe_parentNode === void 0 ? void 0 : _iframe_parentNode.removeChild(iframe);
+                    iframe.parentNode?.removeChild(iframe);
                 }, Popups.removeFrameTimeoutMs);
+            });
+        });
+        return true;
+    }
+    /**
+     * Removes the offer block from a popup and shrinks the popup and its iframe to the content,
+     * so the iframe does not keep empty space over the page.
+     *
+     * @param iframe Popup iframe.
+     * @param iframeDocument Document of the popup iframe.
+     */ static removeOffer(iframe, iframeDocument) {
+        const offer = iframeDocument.querySelector('.adguard-update-popup__offer');
+        if (!offer) {
+            return;
+        }
+        offer.parentNode?.removeChild(offer);
+        const popup = iframeDocument.querySelector('.adguard-update-popup');
+        if (!popup) {
+            return;
+        }
+        // fix height of the frame
+        popup.style.minHeight = '300px';
+        Popups.fitIframeToPopup(iframe);
+    }
+    /**
+     * Returns the `@font-face` rule for the popup font, pointing to the extension resource.
+     *
+     * @returns CSS with the font face rule.
+     */ static getRobotoFlexFontFace() {
+        const url = browser_polyfill_default().runtime.getURL(Popups.ROBOTO_FLEX_FONT_PATH);
+        return `@font-face {
+            font-family: 'Roboto Flex';
+            src: url('${url}') format('woff2');
+            font-weight: 100 1000;
+            font-stretch: 25% 151%;
+        }\n`;
+    }
+    /**
+     * Sets the iframe height to the height of the popup inside it, but not taller
+     * than the viewport: the iframe is fixed, so a popup below the viewport edge
+     * could not be reached, and it scrolls inside the iframe instead.
+     *
+     * @param iframe Popup iframe.
+     *
+     * @returns True if the popup is rendered and the iframe is fitted, false otherwise.
+     */ static fitIframeToPopup(iframe) {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
+        const popup = iframeDocument?.querySelector('.adguard-update-popup');
+        if (!popup) {
+            return false;
+        }
+        const height = popup.offsetHeight + Popups.POPUP_SHADOW_SPACE_PX;
+        iframe.style.minHeight = `min(${height}px, calc(100vh - ${Popups.IFRAME_VIEWPORT_SPACE_PX}px))`;
+        return true;
+    }
+    /**
+     * Handles the link to the extension details page in the migration popup.
+     * The link opens the page and keeps the popup.
+     *
+     * @param iframe Iframe element.
+     *
+     * @returns True if registered click listener, false otherwise.
+     */ static handleOpenExtensionDetails(iframe) {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!iframeDocument) {
+            return false;
+        }
+        const link = iframeDocument.getElementById(EDGE_MV3_MIGRATION_SETTINGS_LINK_ID);
+        if (!link) {
+            return false;
+        }
+        link.addEventListener('click', (e)=>{
+            e.preventDefault();
+            // The iframe is same-origin with the page, so page scripts can click the link:
+            // open the extensions page only for clicks made by the user.
+            if (!e.isTrusted) {
+                return;
+            }
+            sendMessage({
+                type: constants_MessageType.OpenExtensionDetailsPage
             });
         });
         return true;
@@ -14511,8 +15074,7 @@ const messageHandler = new ContentScriptMessageHandler();
      *
      * @returns True if registered click listener, false otherwise.
      */ static handleOpenRulesLimitsPage(iframe) {
-        var _iframe_contentWindow;
-        const iframeDocument = iframe.contentDocument || ((_iframe_contentWindow = iframe.contentWindow) === null || _iframe_contentWindow === void 0 ? void 0 : _iframe_contentWindow.document);
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
         if (!iframeDocument) {
             return false;
         }
@@ -14527,8 +15089,7 @@ const messageHandler = new ContentScriptMessageHandler();
             });
             // After redirect to settings page, close iframe.
             const removeTimeout = setTimeout(()=>{
-                var _iframe_parentNode;
-                (_iframe_parentNode = iframe.parentNode) === null || _iframe_parentNode === void 0 ? void 0 : _iframe_parentNode.removeChild(iframe);
+                iframe.parentNode?.removeChild(iframe);
                 clearTimeout(removeTimeout);
             }, Popups.removeFrameTimeoutMs);
             link.removeEventListener('click', clickHandler);
@@ -14537,19 +15098,10 @@ const messageHandler = new ContentScriptMessageHandler();
         return true;
     }
 }
-popups_define_property(Popups, "triesCount", 10);
-/**
-     * Time to live for alert popup.
-     */ popups_define_property(Popups, "HIDE_TIMEOUT_MS", 1000 * 4);
-popups_define_property(Popups, "retryTimeoutMs", 500);
-// Remove iframe after click event fire on link
-// NOTICE: if here is used value equal to 0,
-// then iframe is closed early than link is clicked
-popups_define_property(Popups, "removeFrameTimeoutMs", 10);
 
 ;// CONCATENATED MODULE: ./Extension/src/content-script/content-utils/main.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -14585,13 +15137,14 @@ class ContentUtils {
         messageHandler.init();
         messageHandler.addListener(constants_MessageType.ShowAlertPopup, Popups.showAlertPopup);
         messageHandler.addListener(constants_MessageType.ShowVersionUpdatedPopup, Popups.showVersionUpdatedPopup);
+        messageHandler.addListener(constants_MessageType.ShowEdgeMv3MigrationPopup, Popups.showEdgeMv3MigrationPopup);
         messageHandler.addListener(constants_MessageType.ShowRuleLimitsAlert, Popups.showRuleLimitsAlert);
     }
 }
 
 ;// CONCATENATED MODULE: ./Extension/src/content-script/subscribe-to-scriptlets.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -14608,24 +15161,14 @@ class ContentUtils {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function subscribe_to_scriptlets_define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
+ */ 
 /**
  * Script used to subscribe to scriptlets dispatched events
  * Loaded on content script start to ensure the fastest load
  */ class SubscribeToScriptlets {
+    static removeListenerTimeoutMs = 1000;
+    static closeWindowEventName = 'adguard:scriptlet-close-window';
+    static subscribedToCloseWindowEventName = 'adguard:subscribed-to-close-window';
     /**
      * Initializing content script.
      *
@@ -14655,13 +15198,10 @@ class ContentUtils {
         });
     }
 }
-subscribe_to_scriptlets_define_property(SubscribeToScriptlets, "removeListenerTimeoutMs", 1000);
-subscribe_to_scriptlets_define_property(SubscribeToScriptlets, "closeWindowEventName", 'adguard:scriptlet-close-window');
-subscribe_to_scriptlets_define_property(SubscribeToScriptlets, "subscribedToCloseWindowEventName", 'adguard:subscribed-to-close-window');
 
-;// CONCATENATED MODULE: ./Extension/pages/content-script-start/mv2.ts
+;// CONCATENATED MODULE: ./Extension/pages/content-script-start/mv3.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -14681,10 +15221,7 @@ subscribe_to_scriptlets_define_property(SubscribeToScriptlets, "subscribedToClos
  */ 
 
 
-/**
- * Following methods are async BUT called without await **intentionally*
- * because if they are called as sync, they can slow down frames loading in Firefox.
- */ ContentUtils.init();
+ContentUtils.init();
 SubscribeToScriptlets.init();
 
 })();

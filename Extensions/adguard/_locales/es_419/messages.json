@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Cómo mejorar la protección"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Protege todo el sistema",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Buscar actualizaciones de los filtros"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Tags de filtro"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Desactivado por no usarse",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Regresar"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Por favor, inténtalo de nuevo o contacta con el soporte"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "La URL devolvió una página web en lugar de una lista de filtros. Por favor, proporcione un enlace directo al archivo de filtro."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Añadir"
     },
@@ -147,13 +158,13 @@
         "message": "Página de inicio:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Suscribirse"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
         "message": "Inigualable extensión para bloqueo de anuncios y ventanas emergentes. Bloquea anuncios en Facebook, YouTube y los demás sitios web.",
@@ -190,10 +201,16 @@
         "message": "Bloquea anuncios y rastreadores solo en sitios web permitidos"
     },
     "options_allowlist_alert_invert": {
-        "message": "La lista de permitido está invertida. Los anuncios se bloquean solo en los sitios web que se le añaden. <a>Deshabilitar</a>"
+        "message": "La lista de permitidos está invertida. Los anuncios solo se bloquean en los sitios web añadidos a ella."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Dejar de invertir</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Se perderán tus cambios en la lista de permitido"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Para guardar, conserva solo los dominios o URL. Estos necesitan corrección: %entries%"
     },
     "options_userfilter": {
         "message": "Reglas del usuario"
@@ -247,7 +264,13 @@
         "message": "Filtros"
     },
     "options_antibanner_rules_count": {
-        "message": "Número de reglas de filtros: %rules_count%"
+        "message": "Reglas: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Actualizado: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Última comprobación: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Personalizado"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Guardado"
+    },
+    "options_editor_save_error": {
+        "message": "Fallo al guardar los cambios. Inténtalo de nuevo o contacta con soporte"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Para importar este archivo de configuración, permite que AdGuard cambie tu configuración relacionada con la privacidad."
@@ -439,7 +465,7 @@
         "message": "Error al actualizar los filtros"
     },
     "options_popup_update_not_found": {
-        "message": "No se han encontrado actualizaciones"
+        "message": "Tus filtros están actualizados"
     },
     "options_popup_update_error": {
         "message": "Error al obtener actualizaciones. Por favor, inténtelo de nuevo más tarde."
@@ -550,7 +576,7 @@
         "message": "Registro de filtrado"
     },
     "filtering_log_search_string": {
-        "message": "Filtrar registro"
+        "message": "Buscar"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Buscar en pestañas"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Actualizar"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Actualizar página"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Personalizar"
+    },
     "filtering_clear_log_events": {
         "message": "Borrar registro"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Filtrar acciones de registro"
     },
     "filtering_type_all": {
         "message": "Todo"
@@ -595,7 +630,7 @@
         "message": "Abrir detalles"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "No se encontró nada. <reset>Deshabilita filtros</reset> o <refresh>recarga la página</refresh> para ver los registros."
+        "message": "No se encontró nada. <reset>Deshabilita filtros</reset> o <refresh>recarga la página</refresh> para ver los registros"
     },
     "filtering_modal_info_title": {
         "message": "Detalles de la petición"
@@ -604,10 +639,10 @@
         "message": "Vista previa"
     },
     "filtering_modal_type": {
-        "message": "Tipo:"
+        "message": "Tipo"
     },
     "filtering_modal_source": {
-        "message": "Fuente:"
+        "message": "Fuente"
     },
     "filtering_modal_rule": {
         "message": "Regla:"
@@ -616,10 +651,10 @@
         "message": "Reglas:"
     },
     "filtering_modal_privacy": {
-        "message": "Protección contra rastreo:"
+        "message": "Protección contra rastreo"
     },
     "filtering_modal_filter": {
-        "message": "Filtro:"
+        "message": "Filtro"
     },
     "filtering_modal_block": {
         "message": "Bloquear"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Eliminar de la lista de permitido"
     },
-    "filtering_modal_add_title": {
-        "message": "Añadiendo regla"
+    "filtering_modal_block_title": {
+        "message": "Agregar regla de bloqueo"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Agregar regla de permiso"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Estado:"
+        "message": "Estado"
     },
     "filtering_modal_status_text_error": {
         "message": "No se pudo cargar la vista previa. Inténtalo nuevamente"
@@ -652,19 +690,22 @@
         "message": "Cargando..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Estado de filtrado:"
+        "message": "Estado de filtrado"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Texto de la regla:"
+        "message": "Regla"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Patrones:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Qué se debe bloquear"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Qué se debe permitir"
     },
     "filtering_modal_options_desc": {
-        "message": "Opciones:"
+        "message": "Opciones"
     },
     "filtering_modal_apply_domains": {
-        "message": "Aplicar regla a todos los sitios web"
+        "message": "Aplicar a todos los sitios web"
     },
     "filtering_modal_third_party": {
         "message": "Solo aplicar a peticiones de terceros"
@@ -673,13 +714,13 @@
         "message": "Eliminar parámetros de consulta"
     },
     "filtering_modal_add_rule": {
-        "message": "Añadir regla"
+        "message": "Añadir"
     },
     "filtering_modal_exception_title": {
         "message": "Añadir excepción"
     },
     "filtering_modal_open_in_new_tab": {
-        "message": "Abrir en una pestaña nueva"
+        "message": "Abrir en una nueva pestaña"
     },
     "filtering_modal_show_full_url": {
         "message": "Mostrar URL completa"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Detecta el idioma del sitio web y activa los filtros adecuados"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% Se desactivó por no usarse. Esto libera espacio para los filtrados que usas con más frecuencia",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| Se ha desactivado %count% filtrado de idioma por no usarse. Esto libera espacio para los filtrados que usas con más frecuencia | Se han desactivado %count% filtrados de idioma por no usarse. Esto libera espacio para los filtrados que usas con más frecuencia",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Revisar",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Tema"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Exportar configuración"
+    },
+    "options_share_settings": {
+        "message": "Compartir configuraciones"
     },
     "options_import_settings": {
         "message": "Importar configuración"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Importar"
     },
+    "options_user_rules_delete_all": {
+        "message": "Eliminar todo"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Eliminar todo?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Todas las reglas de usuario se eliminarán de forma permanente"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Todas las reglas de usuario eliminadas"
+    },
+    "options_user_rules_import_success": {
+        "message": "Reglas de usuario importadas con éxito"
+    },
+    "options_user_rules_import_error": {
+        "message": "No se pudieron importar las reglas de usuario. Inténtalo de nuevo"
+    },
+    "options_user_rules_load_error": {
+        "message": "No se pudieron cargar las reglas de usuario. Inténtelo de nuevo"
+    },
+    "options_user_rules_menu": {
+        "message": "Acciones de reglas de usuario"
+    },
+    "options_allowlist_menu": {
+        "message": "Acciones de la lista de permitidos"
+    },
     "options_userfilter_description_key": {
         "message": "Puedes añadir tus propias reglas aquí. Esta opción se recomienda para usuarios avanzados familiarizados con HTML/CSS. Lee el <a>tutorial de reglas de filtro</a> para aprender a escribir tus propias reglas de filtro."
     },
     "options_userfilter_subtitle_key": {
         "message": "Permite crear tus propias reglas de filtrado"
+    },
+    "options_user_rules_description_key": {
+        "message": "Tus reglas para bloquear y desbloquear anuncios o sitios web completos"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Todavía no hay reglas"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Buscar"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Borrar búsqueda"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Crear regla"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Editar regla"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Eliminar regla"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Guardar regla"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Cancelar la edición de reglas"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Cancelar la creación de reglas"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Regla de usuario eliminada:"
+    },
+    "options_user_rules_undo": {
+        "message": "Deshacer"
+    },
+    "options_user_rules_no_match": {
+        "message": "No se ha encontrado nada"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Cambiar a la vista del editor"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Cambiar a vista de lista"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Resaltando reglas…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Salto de línea"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "¿Te gusta AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Denos un me gusta"
+    "options_rate_us_cta": {
+        "message": "Califícanos"
     },
     "options_miscellaneous_settings": {
         "message": "Configuración adicional"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% de %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "El navegador ha modificado la lista de filtros activos"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Límite alcanzado — algunos filtros fueron desactivados"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "¿Qué sucedió?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Esto es lo que puedes hacer"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Se ha superado el límite de reglas integradas activas después de una actualización o al añadir una nueva extensión. Según Manifest V3, tu navegador Chrome reaccionó deshabilitando todos los filtros integrados de la extensión, excepto los predeterminados."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Elimina otros bloqueadores de anuncios"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Filtros habilitados antes de la actualización"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Las extensiones del navegador comparten el mismo límite de reglas. Eliminar otros bloqueadores de anuncios puede liberar más reglas para la extensión de navegador AdGuard"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filtros habilitados ahora"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Administrar extensiones"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Tus posibles acciones"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Revisar los filtros disponibles"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Opción 1. Elimine las extensiones para bloqueo de anuncios innecesarias de tu navegador. Para rehabilitar los filtros mencionados en la sección \"Filtros habilitados antes de la actualización\", haz clic en <a>rehabilitar filtros</a>."
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Activa los filtros que necesites. Los filtros específicos de idioma y de privacidad pueden usar muchas reglas"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Opción 2. Instala la aplicación bloqueador de anuncios AdGuard: no tiene restricciones en las reglas de filtrado. <a>Obtener la aplicación AdGuard</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Ir a los filtros"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Option 3. Si estás satisfecho con el filtro predeterminado habilitado actualmente, <a>cierra esta advertencia</a>."
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Instalar la aplicación de escritorio"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Option 3. Si estás satisfecho con los filtros predeterminados habilitados actualmente, <a>cierra esta advertencia</a>."
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Elimina los límites de reglas y obtén protección ampliada que funciona en todos los navegadores"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Has alcanzado el límite de reglas incorporadas activas. Tu navegador ha modificado la lista de filtros incorporados activos. El número de filtros activados ha cambiado de %expected% a %current%."
@@ -978,7 +1110,7 @@
         "description": "Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."
     },
     "options_allow_user_scripts_required": {
-        "message": "Tu navegador restringe <external-link>algunos tipos de reglas</external-link>. Para aplicar todas las reglas, habilita <b>permitir userscripts</b> en la <settings-link>configuración de extensiones</settings-link> de tu navegador",
+        "message": "Tu navegador restringe <external-link>algunos tipos de reglas</external-link>. Para aplicar todas las reglas, habilita <b>Permitir scripts de usuario</b> en la <settings-link>configuración de extensiones</settings-link> de tu navegador",
         "description": "Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."
     },
     "options_custom_group_developer_mode_required": {
@@ -986,11 +1118,14 @@
         "description": "Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."
     },
     "options_custom_group_allow_user_scripts_required": {
-        "message": "Para usar filtros personalizados, habilita <b>permitir userscripts</b> en la <settings-link>configuración de extensiones</settings-link> de tu navegador",
+        "message": "Para usar filtros personalizados, habilita <b>Permitir scripts de usuario</b> en la <settings-link>configuración de extensiones</settings-link> de tu navegador",
         "description": "Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."
     },
     "options_show_adguard_full_version_title": {
         "message": "Mostrar información sobre la versión completa de AdGuard"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Todas las estadísticas sobre el uso de datos se eliminarán permanentemente"
     },
     "options_show_app_updated_notification": {
         "message": "Notificar sobre las actualizaciones de la extensión"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Bloquea WebRTC que puede filtrar tu dirección IP real incluso si usas un proxy o VPN. Algunos mensajeros, plataformas de transmisión o juegos pueden dejar de funcionar correctamente"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Evita fugas de direcciones IP a través de WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Hace que WebRTC utilice una política de direcciones IP más estricta para ayudar a mantener oculta tu dirección IP real cuando usas un proxy o una VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Eliminar parámetros de seguimiento de las URL"
     },
     "options_strip_tracking_params_description": {
         "message": "Elimina los parámetros de seguimiento de las URL de las páginas mediante el filtro de seguimiento de URL de AdGuard"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Bloquear fingerprinting"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Evita que los sitios web identifiquen tu navegador y tu dispositivo modificando ligeramente las imágenes ocultas"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Para bloquear la identificación mediante huellas digitales, necesitas un permiso del navegador. Habilita <b>el modo desarrollador</b> en <settings-link>la configuración de extensiones</settings-link> de tu navegador",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Para bloquear la identificación mediante huellas digitales, necesitas un permiso del navegador. Habilita la opción <b>\"Permitir scripts de usuario\"</b> en <settings-link>la configuración de extensiones</settings-link> de tu navegador",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Bloquear rastreadores"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "Acerca de"
     },
+    "options_adguard_products": {
+        "message": "Productos de AdGuard"
+    },
     "options_privacy_policy": {
         "message": "Política de privacidad"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Versión"
+    },
+    "options_about_update_available": {
+        "message": "La versión %version% está disponible. Se descargará e instalará automáticamente."
     },
     "options_about_libs": {
         "message": "Bibliotecas utilizadas"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Comparar"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "La extensión protege únicamente el navegador"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Aplicaciones como Spotify, Discord o Zoom aún pueden mostrar anuncios y rastrear tu actividad"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Nuestra aplicación de escritorio puede protegerte de ellos"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Obtener AdGuard para Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Obtener AdGuard para Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Obtener AdGuard para Linux"
     },
     "options_filters_search": {
         "message": "Buscar"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "¿Restablecer configuración?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Toda la configuración se reiniciará a sus valores predeterminados"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Restablecer"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "¿Invertir la lista de permitidos?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Los anuncios y rastreadores solo se bloquearán en sitios web de la lista de permitidos"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Invertir"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Cancelar"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Importar configuración"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Las configuraciones importadas reemplazarán las actuales. Otras configuraciones no se verán afectadas"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Importar"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Importando..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Sustituindo la configuración actual por la importada. El filtrado se desactiva durante la importación"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Todo listo"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "La configuración se ha importado correctamente"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Cerrar"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Error al importar la configuración"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Por favor, revisa el enlace de importación y vuelve a intentarlo. Si no ayuda, comunícate con el soporte"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Cerrar"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Embellecer"
@@ -1290,7 +1514,7 @@
         "message": "Volver a intentar"
     },
     "filtering_log_tag_request_source": {
-        "message": "Fuente de la petición"
+        "message": "Origen de la petición"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Peticiones del dominio"
@@ -1299,7 +1523,7 @@
         "message": "Peticiones de terceros"
     },
     "filtering_log_tag_request_status": {
-        "message": "Estado de la solicitud"
+        "message": "Estado de filtrado"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Peticiones procesadas sin filtrar"
@@ -1452,7 +1676,7 @@
         "message": "Volver a intentar"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Regla aplicada: | Reglas aplicadas:",
+        "message": "| Regla aplicada | Reglas aplicadas",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "Regla DNR:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Para bloquear anuncios de búsqueda, permite el acceso a los resultados de la página de búsqueda en la configuración del navegador"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Ir a Configuración"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "No volver a mostrar"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "La extensión de AdGuard ha migrado a Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Tus ajustes, filtros y reglas se conservan. Ahora los navegadores limitan lo que pueden hacer los bloqueadores de anuncios. Los anuncios y rastreadores se siguen bloqueando, pero se pueden aplicar menos reglas"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "¿Usas filtros personalizados y reglas de usuario? Para que sigan funcionando, activa <b>Permitir scripts de usuario</b> en la <a>configuración de extensiones</a> del navegador"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Elimina las limitaciones: descarga la aplicación de escritorio"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Obtén un 30%% de descuento"
     }
 }

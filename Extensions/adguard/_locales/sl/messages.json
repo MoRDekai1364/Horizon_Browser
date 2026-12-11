@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Kako izboljšati zaščito"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Zaščita celotnega sistema",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Preveri obstoj posodobitev filtra"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Oznake filtra"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Izklopljen kot neuporabljen",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Pojdi nazaj"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Poskusite znova ali se obrnite na podporo"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL naslov je vrnil spletno stran namesto seznama filtrov. Prosimo, navedite neposredno povezavo do datoteke filtra."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Dodaj"
     },
@@ -147,20 +158,20 @@
         "message": "Domača stran:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL naslov"
     },
     "options_popup_subscribe_button": {
         "message": "Naroči se"
     },
     "name": {
-        "message": "AdGuard Zaviralec oglasov MV2"
+        "message": "AdGuard Zaviralec oglasov"
     },
     "description": {
         "message": "Neujemajoča se razširitev za zaviranje oglasov. Zavira oglase na Facebooku, YouTubeu in vseh drugih spletnih straneh.",
         "description": "TEXT MAX LENGTH: 132"
     },
     "popup_tooltip_protection_enabled": {
-        "message": "Varovanje je omogočeno"
+        "message": "Zaščita je omogočena"
     },
     "popup_tooltip_protection_disabled": {
         "message": "Zaščita je onemogočena"
@@ -181,7 +192,7 @@
         "message": "Seznam dovoljenih"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard ne blokira oglasov in sledilcev na spletnih straneh s seznama"
+        "message": "AdGuard ne blokira oglasov in sledilcev na spletnih straneh s seznama"
     },
     "options_allowlist_invert": {
         "message": "Obrni seznam dovoljenih"
@@ -190,10 +201,16 @@
         "message": "Blokira oglase in sledilce samo na spletnih straneh s seznama dovoljenih"
     },
     "options_allowlist_alert_invert": {
-        "message": "Seznam dovoljenih je obrnjen. Oglasi so blokirani samo na spletnih straneh na katerih so dodani. <a>Onemogoči</a>"
+        "message": "Seznam dovoljenih je obrnjen. Oglasi so blokirani samo na spletnih straneh, ki so dodane nanj."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Ustavi obračanje</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Vaše spremembe na seznamu dovoljenih bodo izgubljene"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Za shranjevanje obdržite samo domene ali URL naslove. Te je treba popraviti: %entries%"
     },
     "options_userfilter": {
         "message": "Uporabniška pravila"
@@ -247,7 +264,13 @@
         "message": "Filtri"
     },
     "options_antibanner_rules_count": {
-        "message": "Število pravil filtriranja: %rules_count%"
+        "message": "Pravila: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Posodobljeno: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Zadnje preverjanje: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Po meri"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Shranjeno"
+    },
+    "options_editor_save_error": {
+        "message": "Neuspešno shranjevanje sprememb. Poskusite znova ali se obrnite na podporo"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Če želite uvoziti to datoteko z nastavitvami, dovolite AdGuardu, da spremeni vaše nastavitve, povezane z zasebnostjo."
@@ -439,7 +465,7 @@
         "message": "Napaka pri posodabljanju filtrov"
     },
     "options_popup_update_not_found": {
-        "message": "Ni najdenih posodobitev"
+        "message": "Vaši filtri so posodobljeni"
     },
     "options_popup_update_error": {
         "message": "Posodobitev ni uspela. Prosimo poskusite kasneje."
@@ -550,7 +576,7 @@
         "message": "Dnevnik filtriranja"
     },
     "filtering_log_search_string": {
-        "message": "Filtriraj zapise dnevnika"
+        "message": "Poišči"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Poišči v zavihkih"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Osveži"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Osveži stran"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Prilagodi"
+    },
     "filtering_clear_log_events": {
         "message": "Počisti dnevnik"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Dejanja dnevnika filtriranja"
     },
     "filtering_type_all": {
         "message": "Vse"
@@ -595,7 +630,7 @@
         "message": "Odpri podrobnosti"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Nič ni bilo najdeno. <reset>Onemogoči filtre</reset> ali <refresh>osveži stran</refresh> za ogled zapisov dnevnika."
+        "message": "Nič ni bilo najdeno. <reset>Onemogoči filtre</reset> ali <refresh>znova naloži stran</refresh>, da si ogledate zapise dnevnika"
     },
     "filtering_modal_info_title": {
         "message": "Podrobnosti o zahtevi"
@@ -604,10 +639,10 @@
         "message": "Predogled"
     },
     "filtering_modal_type": {
-        "message": "Vrsta:"
+        "message": "Vrsta"
     },
     "filtering_modal_source": {
-        "message": "Vir:"
+        "message": "Vir"
     },
     "filtering_modal_rule": {
         "message": "Pravilo:"
@@ -616,10 +651,10 @@
         "message": "Pravila:"
     },
     "filtering_modal_privacy": {
-        "message": "Zaščita proti sledenju:"
+        "message": "Zaščita pred sledenjem"
     },
     "filtering_modal_filter": {
-        "message": "Filter:"
+        "message": "Filter"
     },
     "filtering_modal_block": {
         "message": "Onemogoči"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Odstrani s seznama dovoljenih"
     },
-    "filtering_modal_add_title": {
-        "message": "Dodajanje pravila"
+    "filtering_modal_block_title": {
+        "message": "Dodaj pravilo za zaviranje"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Dodaj dovoljeno pravilo"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Stanje:"
+        "message": "Stanje"
     },
     "filtering_modal_status_text_error": {
         "message": "Nalaganje predogleda ni uspelo. Prosimo, poskusite znova"
@@ -652,19 +690,22 @@
         "message": "Nalaganje..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Stanje filtriranja:"
+        "message": "Stanje filtriranja"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Besedilo pravila:"
+        "message": "Pravilo"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Vzorci:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Kaj je treba blokirati"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Kaj bi moralo biti dovoljeno"
     },
     "filtering_modal_options_desc": {
-        "message": "Možnosti:"
+        "message": "Možnosti"
     },
     "filtering_modal_apply_domains": {
-        "message": "Uporabi pravilo za vse strani"
+        "message": "Uporabi za vse spletne strani"
     },
     "filtering_modal_third_party": {
         "message": "Uporabi samo za zahteve tretjih strani"
@@ -673,7 +714,7 @@
         "message": "Odstrani parametre poizvedbe"
     },
     "filtering_modal_add_rule": {
-        "message": "Dodaj pravilo"
+        "message": "Dodaj"
     },
     "filtering_modal_exception_title": {
         "message": "Dodaj izjemo"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Zazna jezik spletnega mesta in aktivira ustrezne filtre"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% je bil izklopljen kot neuporabljen. To sprosti prostor za filtre, ki jih pogosteje uporabljate",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% jezikovni filter je bil izklopljen kot neuporabljen. To sprosti prostor za filtre, ki jih pogosteje uporabljate | %count% jezikovna filtra sta bila izklopljena kot neuporabljena. To sprosti prostor za filtre, ki jih pogosteje uporabljate | %count% jezikovni filtri so bili izklopljeni kot neuporabljeni. To sprosti prostor za filtre, ki jih pogosteje uporabljate | %count% jezikovnih filtrov je bilo izklopljenih kot neuporabljenih. To sprosti prostor za filtre, ki jih pogosteje uporabljate",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Preglej",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Tema"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Izvozi nastavitve"
+    },
+    "options_share_settings": {
+        "message": "Deliti nastavitve"
     },
     "options_import_settings": {
         "message": "Uvozi nastavitve"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Uvozi"
     },
+    "options_user_rules_delete_all": {
+        "message": "Izbriši vse"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Želite vse izbrisati?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Vsa uporabniška pravila bodo trajno izbrisana"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Vsa uporabniška pravila so izbrisana"
+    },
+    "options_user_rules_import_success": {
+        "message": "Pravila uporabnikov so bila uspešno uvožena"
+    },
+    "options_user_rules_import_error": {
+        "message": "Uvoz uporabniških pravil ni uspel. Poskusite znova"
+    },
+    "options_user_rules_load_error": {
+        "message": "Nalaganje uporabniških pravil ni uspelo. Poskusite znova"
+    },
+    "options_user_rules_menu": {
+        "message": "Dejanja uporabniških pravil"
+    },
+    "options_allowlist_menu": {
+        "message": "Dejanja seznama dovoljenih"
+    },
     "options_userfilter_description_key": {
         "message": "Tu lahko dodate svoja pravila. Ta možnost je priporočljiva za napredne uporabnike, ki poznajo HTML/CSS. Preberite <a>vadnico pravil o filtriranju</a>, če želite izvedeti, kako napisati lastna pravila filtriranja."
     },
     "options_userfilter_subtitle_key": {
         "message": "Omogoča dodajanje lastnih pravil za filtriranje"
+    },
+    "options_user_rules_description_key": {
+        "message": "Vaša pravila za blokiranje in odblokiranje oglasov ali celotnih spletnih strani"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Filtrir še ni"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Poišči"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Počisti iskanje"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Ustvari pravilo"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Uredi pravilo"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Izbriši pravilo"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Shrani pravilo"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Prekliči urejanje pravila"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Prekliči ustvarjanje pravila"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Uporabniško pravilo izbrisano:"
+    },
+    "options_user_rules_undo": {
+        "message": "Razveljavi"
+    },
+    "options_user_rules_no_match": {
+        "message": "Nič ni bilo najdeno"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Preklopi na pogled urejevalnika"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Preklopi na pogled seznama"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Označevanje pravil…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Prelom vrstice"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Ali vam je všeč AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Ocenite ga!"
+    "options_rate_us_cta": {
+        "message": "Ocenite ga"
     },
     "options_miscellaneous_settings": {
         "message": "Razno"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% od %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Brskalnik je spremenil seznam aktivnih filtrov"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Dosežena omejitev — nekateri filtri so bili onemogočeni"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Kaj se je zgodilo?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Tukaj je tisto, kar lahko storite"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Omejitev aktivnih vgrajenih pravil je bila presežena po posodobitvi ali dodajanju nove razširitve. Glede na Manifest V3 se je vaš brskalnik Chrome odzval tako, da je onemogočil vse vgrajene filtre razširitve, razen privzetih."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Odstrani druge zaviralce oglasov"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Filtri omogočeni pred posodobitvijo"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Razširitve brskalnika delijo isto omejitev pravil. Odstranitev drugih zaviralcev oglasov lahko sprosti več pravil za AdGuard Browser Extension"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filtri so zdaj omogočeni"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Upravljaj razširitve"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Vaša možna dejanja"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Preglej razpoložljive filtre"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Možnost 1. Iz brskalnika izbrišite nepotrebne razširitve zaviralcev oglasov. Za ponovno aktiviranje filtrov, omenjene v razdelku 'Filtri, omogočeni pred posodobitvijo', kliknite <a>znova aktiviraj filtre.</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Omogoči filtre, ki jih potrebuješ. Jezikovno specifični in filtri zasebnosti lahko uporabljajo veliko pravil"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Možnost 2. Namestite aplikacijo AdGuard Zaviralec oglasov: ta nima omejitev glede pravil filtriranja. <a>Prenesi AdGuard Zaviralec oglasov</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Pojdi na filtre"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Možnost 3. Če ste zadovoljni s trenutno omogočenimi privzetimi filtri, <a>zaprite to opozorilo.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Namestite aplikacijo za namizje"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Možnost 3. Če ste zadovoljni s trenutno omogočenimi privzetimi filtri, <a>zaprite to opozorilo.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Odstranite omejitve pravil in pridobite razširjeno zaščito, ki deluje v vseh brskalnikih"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Dosegli ste omejitev aktivnih vgrajenih filtrov. Brskalnik je spremenil seznam aktivnih vgrajenih filtrov. Število omogočenih filtrov se je spremenilo iz %expected% na %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Prikaži podatke o polni različici AdGuarda"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Vsi statistični podatki o uporabi podatkov bodo trajno izbrisani"
     },
     "options_show_app_updated_notification": {
         "message": "Obvesti o posodobitvah razširitve"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Blokira WebRTC, ki lahko razkrije vaš pravi naslov IP, tudi če uporabljate namestniški trežnik ali VPN. Nekateri sporočilniki, pretočne platforme ali igre morda ne bodo delovali pravilno"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Prepreči uhajanje naslova IP prek WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Omogoči, da WebRTC uporablja strožjo politiko Naslov IP, da pomaga ohraniti vaš pravi Naslov IP skrit, ko uporabljate namestniški trežnik ali VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Odstrani parametre sledenja iz URL-jev"
     },
     "options_strip_tracking_params_description": {
         "message": "Odstrani parametre sledenja iz URL-jev strani z uporabo filtra za sledenje URL-jem AdGuard"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Blokiraj zajemanje prstnih odtisov"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Preprečuje, da bi spletna mesta prepoznala vaš brskalnik in napravo z rahlim spreminjanjem skritih slik"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Blokiranje zajemanja prstnih odtisov zahteva dovoljenje brskalnika. Omogočite <b>Način za razvijalce</b> v nastavitvah razširitve <settings-link>vašega brskalnika</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Blokiranje zajemanja prstnih odtisov zahteva dovoljenje brskalnika. Omogočite <b>Dovoli uporabniške skripte</b> v nastavitvah razširitve <settings-link>vašega brskalnika</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Onemogoči sledilce"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "Vizitka"
     },
+    "options_adguard_products": {
+        "message": "AdGuardovi izdelki"
+    },
     "options_privacy_policy": {
         "message": "Politika zasebnosti"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Različica"
+    },
+    "options_about_update_available": {
+        "message": "Različica %version% je na voljo. Samodejno bo prenesena in nameščena."
     },
     "options_about_libs": {
         "message": "Uporabljene knjižnice"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Primerjaj"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Razširitev ščiti samo brskalnik"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Aplikacije, kot so Spotify, Discord ali Zoom, lahko še vedno prikazujejo oglase in sledijo vaši dejavnosti"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Naša namizna aplikacija vas lahko zaščiti pred njimi"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Pridobite AdGuard za Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Pridobite AdGuard za Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Pridobite AdGuard za Linux"
     },
     "options_filters_search": {
         "message": "Poišči"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Ponastavim nastavitve?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Vse nastavitve bodo ponastavljene na privzete vrednosti"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Ponastavi"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Obrni seznam dovoljenih?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Oglasi in sledilci bodo blokirani samo na spletnih straneh s seznama dovoljenih"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Obrni"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Prekliči"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Uvozi nastavitve"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Uvožene nastavitve bodo nadomestile trenutne. Na druge nastavitve to ne bo vplivalo"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Uvozi"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Uvoz"
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Zamenjava trenutnih nastavitev z uvoženimi. Filtriranje je med uvozom onemogočeno"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Vse je končano"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Nastavitve so bile uspešno uvožene"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Zapri"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Izvoz nastavitev ni uspel"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Preverite uvozno povezavo in poskusite znova. Če ne pomaga, se obrnite na podporo"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Zapri"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Polepšaj"
@@ -1290,7 +1514,7 @@
         "message": "Poskusi znova"
     },
     "filtering_log_tag_request_source": {
-        "message": "Vir zahteve"
+        "message": "Zahtevaj izvor"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Zahteve prve stranke"
@@ -1299,7 +1523,7 @@
         "message": "Zahteve druge stranke"
     },
     "filtering_log_tag_request_status": {
-        "message": "Stanje zahteve"
+        "message": "Stanje filtriranja"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Samo zahteve, obdelane brez filtriranja"
@@ -1452,7 +1676,7 @@
         "message": "Poskusi znova"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Uporabljeno pravilo: | Uporabljena pravila: | Uporabljena pravila: | Uporabljena pravila:",
+        "message": "| Uporabljeno pravilo | Uporabljeni pravili | Uporabljena pravila | Uporabljenih pravil",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "Pravilo DNR:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Za blokiranje iskalnih oglasov dovolite dostop do rezultatov iskanja v nastavitvah brskalnika"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Pojdi v Nastavitve"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Ne prikazuj več"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "Razširitev AdGuard je prešla na Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Vaše nastavitve, filtri in pravila so ohranjeni. Brskalniki zdaj omejujejo, kaj lahko počnejo zaviralci oglasov. Oglasi in sledilci so še vedno onemogočeni, vendar je mogoče uporabiti manj pravil"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Uporabljate filtre po meri in uporabniška pravila? Če želite, da še naprej delujejo, vklopite <b>Dovoli uporabniške skripte</b> v <a>nastavitvah razširitve</a> brskalnika"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Odstranite omejitve — pridobite namizno aplikacijo"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Pridobite 30%% popusta"
     }
 }

@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "How to enhance protection"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Get system-wide protection",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Check for filter updates"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Filter tags"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Turned off as unused",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Go back"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Please try again or contact support"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "The URL returned a web page instead of a filter list. Please provide a direct link to the filter file."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Add"
     },
@@ -147,16 +158,16 @@
         "message": "Homepage:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Subscribe"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
-        "message": "Unmatched adblock extension against advertising and pop-ups. Blocks ads on Facebook, YouTube and all other websites.",
+        "message": "Free lightweight Adblock & privacy extension for Chrome. Blocks ads on YouTube, Facebook & other social media. Removes pop-ups.",
         "description": "TEXT MAX LENGTH: 132"
     },
     "popup_tooltip_protection_enabled": {
@@ -181,7 +192,7 @@
         "message": "Allowlist"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard doesn’t block ads and trackers on websites from the list"
+        "message": "AdGuard doesn’t block ads and trackers on websites from the list"
     },
     "options_allowlist_invert": {
         "message": "Invert allowlist"
@@ -190,10 +201,16 @@
         "message": "Blocks ads and trackers on allowlisted websites only"
     },
     "options_allowlist_alert_invert": {
-        "message": "Allowlist is inverted. Ads are blocked only on websites added to it. <a>Disable</a>"
+        "message": "The allowlist is inverted. Ads are only blocked on websites added to it."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Stop inverting</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Your changes to Allowlist will be lost"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "To save, keep only domains or URLs. These need fixing: %entries%"
     },
     "options_userfilter": {
         "message": "User rules"
@@ -247,7 +264,13 @@
         "message": "Filters"
     },
     "options_antibanner_rules_count": {
-        "message": "Filter rules count: %rules_count%"
+        "message": "Rules: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Updated: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Last checked: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Custom"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Saved"
+    },
+    "options_editor_save_error": {
+        "message": "Failed to save the changes. Try again or contact support"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "To import this settings file, allow AdGuard to change your privacy-related settings."
@@ -439,7 +465,7 @@
         "message": "Error updating filters"
     },
     "options_popup_update_not_found": {
-        "message": "No updates found"
+        "message": "Your filters are up to date"
     },
     "options_popup_update_error": {
         "message": "Failed to get updates. Please try again later."
@@ -550,7 +576,7 @@
         "message": "Filtering log"
     },
     "filtering_log_search_string": {
-        "message": "Filter log records"
+        "message": "Search"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Search in tabs"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Refresh"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Refresh page"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Customize"
+    },
     "filtering_clear_log_events": {
         "message": "Clear log"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Filtering log actions"
     },
     "filtering_type_all": {
         "message": "All"
@@ -595,7 +630,7 @@
         "message": "Open details"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Nothing found. <reset>Disable filters</reset> or <refresh>reload the page</refresh> to view log records."
+        "message": "Nothing found. <reset>Disable filters</reset> or <refresh>reload the page</refresh> to view log records"
     },
     "filtering_modal_info_title": {
         "message": "Request details"
@@ -604,10 +639,10 @@
         "message": "Preview"
     },
     "filtering_modal_type": {
-        "message": "Type:"
+        "message": "Type"
     },
     "filtering_modal_source": {
-        "message": "Source:"
+        "message": "Source"
     },
     "filtering_modal_rule": {
         "message": "Rule:"
@@ -616,10 +651,10 @@
         "message": "Rules:"
     },
     "filtering_modal_privacy": {
-        "message": "Tracking protection:"
+        "message": "Tracking protection"
     },
     "filtering_modal_filter": {
-        "message": "Filter:"
+        "message": "Filter"
     },
     "filtering_modal_block": {
         "message": "Block"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Remove from the Allowlist"
     },
-    "filtering_modal_add_title": {
-        "message": "Adding a rule"
+    "filtering_modal_block_title": {
+        "message": "Add blocking rule"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Add allowing rule"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Status:"
+        "message": "Status"
     },
     "filtering_modal_status_text_error": {
         "message": "Failed to load preview. Please try again"
@@ -652,19 +690,22 @@
         "message": "Loading..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Filtering status:"
+        "message": "Filtering status"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Rule text:"
+        "message": "Rule"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Patterns:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "What should be blocked"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "What should be allowed"
     },
     "filtering_modal_options_desc": {
-        "message": "Options:"
+        "message": "Options"
     },
     "filtering_modal_apply_domains": {
-        "message": "Apply the rule to all websites"
+        "message": "Apply to all websites"
     },
     "filtering_modal_third_party": {
         "message": "Apply to third-party requests only"
@@ -673,13 +714,13 @@
         "message": "Remove query parameters"
     },
     "filtering_modal_add_rule": {
-        "message": "Add a rule"
+        "message": "Add"
     },
     "filtering_modal_exception_title": {
         "message": "Add an exception"
     },
     "filtering_modal_open_in_new_tab": {
-        "message": "Open in a new tab"
+        "message": "Open in new tab"
     },
     "filtering_modal_show_full_url": {
         "message": "Show full URL"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Detects the language of the website and activates appropriate filters"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% was turned off as unused. This frees up room for filters you use more often",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% language filter was turned off as unused. This frees up room for filters you use more often | %count% language filters were turned off as unused. This frees up room for filters you use more often",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Review",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Theme"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Export settings"
+    },
+    "options_share_settings": {
+        "message": "Share settings"
     },
     "options_import_settings": {
         "message": "Import settings"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Import"
     },
+    "options_user_rules_delete_all": {
+        "message": "Delete all"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Delete all?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "All user rules will be permanently deleted"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "All user rules deleted"
+    },
+    "options_user_rules_import_success": {
+        "message": "User rules successfully imported"
+    },
+    "options_user_rules_import_error": {
+        "message": "Failed to import user rules. Please try again"
+    },
+    "options_user_rules_load_error": {
+        "message": "Failed to load user rules. Please try again"
+    },
+    "options_user_rules_menu": {
+        "message": "User rules actions"
+    },
+    "options_allowlist_menu": {
+        "message": "Allowlist actions"
+    },
     "options_userfilter_description_key": {
         "message": "You can add your own rules here. This option is recommended for advanced users familiar with HTML/CSS. Read the <a>filter rules tutorial</a> to learn how to write your own filter rules."
     },
     "options_userfilter_subtitle_key": {
         "message": "Allows you to add your own filtering rules"
+    },
+    "options_user_rules_description_key": {
+        "message": "Your rules for blocking and unblocking ads or entire websites"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "No rules yet"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Search"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Clear search"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Create rule"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Edit rule"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Delete rule"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Save rule"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Cancel rule editing"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Cancel rule creation"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "User rule deleted:"
+    },
+    "options_user_rules_undo": {
+        "message": "Undo"
+    },
+    "options_user_rules_no_match": {
+        "message": "Nothing found"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Switch to editor view"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Switch to list view"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Highlighting rules…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Line break"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Do you like AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Rate it!"
+    "options_rate_us_cta": {
+        "message": "Rate it"
     },
     "options_miscellaneous_settings": {
         "message": "Additional settings"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% of %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "The browser has modified the list of active filters"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Limit reached — some filters were disabled"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "What happened?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Here’s what you can do"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "The limit of active built-in rules was exceeded after an update or adding a new extension. As per Manifest V3, your Chrome browser reacted by disabling all the extension's built-in filters except the default ones."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Remove other ad blockers"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Filters enabled before the update"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Browser extensions share the same rule limit. Removing other ad blockers may free up more rules for AdGuard Browser Extension"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filters enabled now"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Manage extensions"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Your possible actions"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Review available filters"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Option 1. Delete unnecessary ad-blocking extensions from your browser. To reactivate the filters mentioned in the \"Filters enabled before the update\" section, click <a>reactivate filters.</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Enable the filters you need. Language-specific and privacy filters can use many rules"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Option 2. Install the AdGuard Ad Blocker app: it has no restrictions on filtering rules. <a>Get the AdGuard app</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Go to filters"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Option 3. If you're satisfied with the currently enabled default filter, <a>close this warning.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Install the desktop app"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Option 3. If you're satisfied with the currently enabled default filters, <a>close this warning.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Remove the rule limits and get extended protection that works across all browsers"
     },
     "options_all_limits_exceeded_warning": {
         "message": "You've reached the limit of active built-in rules. Your browser has modified the list of active built-in filters. The number of filters enabled has changed from %expected% to %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Show information on the AdGuard full version"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "All stats on data usage will be permanently deleted"
     },
     "options_show_app_updated_notification": {
         "message": "Notify about extension updates"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Blocks WebRTC that can leak your real IP address even if you use a proxy or VPN. Some messengers, streaming platforms, or games may stop working properly"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Prevent IP address leaks through WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Makes WebRTC use a stricter IP address policy to help keep your real IP address hidden when you use a proxy or VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Remove tracking parameters from URLs"
     },
     "options_strip_tracking_params_description": {
         "message": "Removes tracking parameters from page URLs using AdGuard URL Tracking filter"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Block fingerprinting"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Prevents websites from identifying your browser and device by slightly changing hidden images"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Enable <b>Developer mode</b> in your browser’s <settings-link>extension settings</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Enable <b>Allow user scripts</b> in your browser’s <settings-link>extension settings</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Block trackers"
@@ -1184,8 +1339,11 @@
     "options_about": {
         "message": "About"
     },
+    "options_adguard_products": {
+        "message": "AdGuard products"
+    },
     "options_privacy_policy": {
-        "message": "Privacy Policy"
+        "message": "Privacy policy"
     },
     "options_acknowledgment": {
         "message": "Acknowledgments"
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Version"
+    },
+    "options_about_update_available": {
+        "message": "Version %version% is available. It will be downloaded and installed automatically."
     },
     "options_about_libs": {
         "message": "Used libraries"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Compare"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Extension protects the browser only"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Apps like Spotify, Discord, or Zoom can still show ads and track your activity"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Our desktop app can protect you from them"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Get AdGuard for Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Get AdGuard for Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Get AdGuard for Linux"
     },
     "options_filters_search": {
         "message": "Search"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Reset settings?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "All settings will be reset to their default values"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Reset"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Invert allowlist?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Ads and trackers will only be blocked on websites from the allowlist"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Invert"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Cancel"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Import settings"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "The imported settings will replace your current ones. Other settings won’t be affected"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Import"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Importing..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Replacing your current settings with the imported ones. Filtering is disabled during the import"
+    },
+    "options_import_configuration_success_title": {
+        "message": "All done"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Settings were successfully imported"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Close"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Failed to import settings"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Please check the import link and try again. If it doesn’t help, contact support"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Close"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Beautify"
@@ -1290,7 +1514,7 @@
         "message": "Try again"
     },
     "filtering_log_tag_request_source": {
-        "message": "Request source"
+        "message": "Request origin"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "First-party requests"
@@ -1299,7 +1523,7 @@
         "message": "Third-party requests"
     },
     "filtering_log_tag_request_status": {
-        "message": "Request status"
+        "message": "Filtering status"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Requests processed without filtering"
@@ -1452,7 +1676,7 @@
         "message": "Try again"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Applied rule: | Applied rules:",
+        "message": "| Applied rule | Applied rules",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR rule:"
+    },
+    "opera_search_permission_warning": {
+        "message": "To block search ads, allow access to search page results in browser's settings"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Go to Settings"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Don't show again"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard extension migrated to Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Your settings, filters, and rules are kept. Browsers now limit what ad blockers can do. Ads and trackers are still blocked, but fewer rules can be applied"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Use custom filters and user rules? To keep them working, turn on <b>Allow user scripts</b> in the browser’s <a>extension settings</a>"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Remove limits — get the desktop app"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Get 30%% off"
     }
 }

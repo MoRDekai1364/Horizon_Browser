@@ -1,0 +1,177 @@
+<Window x:Class="Horizon.Stealth.Views.WebAppInstalledDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Web App Installed"
+        Width="440"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Border Margin="10"
+            CornerRadius="14"
+            Background="#E812151E"
+            BorderBrush="#2EFFFFFF"
+            BorderThickness="1"
+            ClipToBounds="True"
+            MouseLeftButtonDown="OuterBorder_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.55" Color="#000000"/>
+        </Border.Effect>
+        <Grid>
+            <Grid x:Name="GlassBackdropHost" IsHitTestVisible="False"/>
+
+            <StackPanel Margin="22,20,22,20">
+                <!-- Header: Icon + Title + Close -->
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Width="64"
+                            Height="64"
+                            CornerRadius="14"
+                            Background="#16FFFFFF"
+                            BorderBrush="#24FFFFFF"
+                            BorderThickness="1"
+                            Margin="0,0,14,0">
+                        <Image x:Name="ImgAppIcon"
+                               Width="56"
+                               Height="56"
+                               Stretch="Uniform"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtStatusTitle"
+                                   Text="Web App Installed"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="#8FB8FF"
+                                   Margin="0,0,0,2"/>
+                        <TextBlock x:Name="TxtAppName"
+                                   Text="Web App"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F5F7FA"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="TxtAppUrl"
+                                   Text=""
+                                   FontSize="12"
+                                   Foreground="#9AA4B2"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2"
+                            Width="28"
+                            Height="28"
+                            VerticalAlignment="Top"
+                            Content="&#x2715;"
+                            FontSize="12"
+                            Foreground="#9AA4B2"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="BtnDone_Click"/>
+                </Grid>
+
+                <!-- Status Checklist -->
+                <Border CornerRadius="10"
+                        Background="#12FFFFFF"
+                        BorderBrush="#1EFFFFFF"
+                        BorderThickness="1"
+                        Padding="14,12"
+                        Margin="0,0,0,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="22"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtDesktopGlyph" Grid.Column="0" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="Desktop shortcut" FontSize="13" Foreground="#DCE3EC" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtDesktopStatus" Grid.Column="2" FontSize="12" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="22"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtStartMenuGlyph" Grid.Column="0" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="Start Menu shortcut" FontSize="13" Foreground="#DCE3EC" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtStartMenuStatus" Grid.Column="2" FontSize="12" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="22"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtShareGlyph" Grid.Column="0" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="Windows 11 Share menu" FontSize="13" Foreground="#DCE3EC" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtShareStatus" Grid.Column="2" FontSize="12" VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Warnings (only visible when Errors.Count > 0) -->
+                <Border x:Name="BorderWarnings"
+                        Visibility="Collapsed"
+                        CornerRadius="10"
+                        Background="#24FFB020"
+                        BorderBrush="#55FFB020"
+                        BorderThickness="1"
+                        Padding="12,10"
+                        Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="&#x26A0; Warnings"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFD166"
+                                   Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtWarnings"
+                                   FontSize="11.5"
+                                   Foreground="#FFE5A3"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Action Buttons -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="BtnOpenFolder"
+                            Grid.Column="1"
+                            Content="Open Folder"
+                            Style="{StaticResource Style_GlassPillButton}"
+                            Margin="0,0,8,0"
+                            Click="BtnOpenFolder_Click"/>
+
+                    <Button x:Name="BtnDone"
+                            Grid.Column="2"
+                            Content="Done"
+                            Style="{StaticResource Style_GlassPillButtonPrimary}"
+                            IsDefault="True"
+                            Click="BtnDone_Click"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

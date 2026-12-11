@@ -19,56 +19,118 @@
     color-scheme: light dark;
 }
 
-.adguard-popup-alert {
-    font-family: 'Roboto Flex', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif;
-    font-weight: normal;
-    top: 0;
-    left: 0;
-    max-width: 632px;
-    padding: 16px 60px;
-    color: #ffffff;
-    background-color: #4d4d4d;
-    border-radius: 8px;
-    box-shadow: 0 1px 10px 0 rgba(0, 0, 0, .2);
-    display: block;
-    align: center;
-    margin: 0 auto;
-    animation: popup-show 4s ease-in;
-    box-sizing: border-box;
+html {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-@keyframes popup-show {
+/* Update popup shares this file; do not inherit snack bottom alignment. */
+html:has(.adguard-update-popup) {
+    align-items: flex-start;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+@keyframes notify-show {
     0% {
+        transform: translateY(-100%);
         opacity: 0;
     }
-    8% {
-        opacity: 1;
-    }
-    92% {
-        opacity: 1;
-    }
+
     100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes notify-hide {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100%);
         opacity: 0;
     }
+}
+
+.adguard-popup-alert {
+    font-family: 'Roboto Flex', system-ui;
+    font-weight: 400;
+    display: flex;
+    align-items: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    color: #ffffff;
+    background-color: #000000;
+    animation: notify-show 0.3s ease-in;
+}
+
+.adguard-popup-alert--closing {
+    animation: notify-hide 0.3s ease-out forwards;
+}
+
+.adguard-popup-alert__content {
+    width: 100%;
+}
+
+.adguard-popup-alert__title,
+.adguard-popup-alert__desc {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: left;
+    word-break: break-word;
 }
 
 .adguard-popup-alert__title {
-    font-size: 16px;
-    line-height: 18px;
-    padding-bottom: 4px;
-    max-width: 400px;
-    letter-spacing: -0.2px;
+    margin: 0 0 4px;
+    font-weight: 700;
 }
 
 .adguard-popup-alert__desc {
-    font-size: 14px;
-    line-height: 24px;
-    font-weight: 400;
-    text-align: left;
+    margin: 0;
+}
+
+.adguard-popup-alert__close {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23a4a4a4' d='M6.42857 6.42857L17.6043 17.6043' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath stroke='%23a4a4a4' d='M6.42871 17.5714L17.6045 6.39563' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .adguard-update-popup {
-    font-family: 'Roboto Flex', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif;
+    font-family: 'Roboto Flex', system-ui;
     font-weight: 600;
     color: #000000;
     display: -webkit-box;
@@ -94,14 +156,14 @@
 }
 
 .adguard-update-popup__close {
-    width: 15px;
-    height: 15px;
+    width: 24px;
+    height: 24px;
     cursor: pointer;
     position: absolute;
     top: 25px;
     right: 25px;
     background-repeat: no-repeat;
-    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxNS42NDIgMTUuNjQyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCAxNS42NDIgMTUuNjQyIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj4gIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTguODgyLDcuODIxbDYuNTQxLTYuNTQxYzAuMjkzLTAuMjkzLDAuMjkzLTAuNzY4LDAtMS4wNjEgIGMtMC4yOTMtMC4yOTMtMC43NjgtMC4yOTMtMS4wNjEsMEw3LjgyMSw2Ljc2TDEuMjgsMC4yMmMtMC4yOTMtMC4yOTMtMC43NjgtMC4yOTMtMS4wNjEsMGMtMC4yOTMsMC4yOTMtMC4yOTMsMC43NjgsMCwxLjA2MSAgbDYuNTQxLDYuNTQxTDAuMjIsMTQuMzYyYy0wLjI5MywwLjI5My0wLjI5MywwLjc2OCwwLDEuMDYxYzAuMTQ3LDAuMTQ2LDAuMzM4LDAuMjIsMC41MywwLjIyczAuMzg0LTAuMDczLDAuNTMtMC4yMmw2LjU0MS02LjU0MSAgbDYuNTQxLDYuNTQxYzAuMTQ3LDAuMTQ2LDAuMzM4LDAuMjIsMC41MywwLjIyYzAuMTkyLDAsMC4zODQtMC4wNzMsMC41My0wLjIyYzAuMjkzLTAuMjkzLDAuMjkzLTAuNzY4LDAtMS4wNjFMOC44ODIsNy44MjF6IiBmaWxsPSIjZDlkOWQ5Ii8+PC9zdmc+);
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23333333' d='M6.42857 6.42857L17.6043 17.6043' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath stroke='%23333333' d='M6.42871 17.5714L17.6045 6.39563' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .adguard-update-popup__logo {
@@ -181,7 +243,7 @@
     top: 4px;
     right: 4px;
     background-repeat: no-repeat;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0ibm9uZSI+PHBhdGggc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41IiBkPSJNNi40MyA2LjQzIDE3LjYgMTcuNk02LjQzIDE3LjU3IDE3LjYgNi40Ii8+PC9zdmc+");
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23fff' d='M6.42857 6.42857L17.6043 17.6043' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath stroke='%23fff' d='M6.42871 17.5714L17.6045 6.39563' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .adguard-update-popup__offer-content {
@@ -223,7 +285,7 @@
     transition: 0.3s;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
 }
-    
+
 .adguard-update-popup__btn:active {
     background-color: #39764C;
 }
@@ -232,4 +294,56 @@
     .adguard-update-popup__btn:hover {
         background-color: #4d995F;
     }
+}
+
+/* In-page popup about the Edge MV2 to MV3 migration, AG-59537 */
+.adguard-update-popup--edge-mv3-migration {
+    box-sizing: border-box;
+    padding: 32px 24px;
+    font-weight: 400;
+    color: #3d3d3d;
+    /* macOS renders text bolder by default than the design does */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.adguard-update-popup--edge-mv3-migration .adguard-update-popup__close {
+    top: 16px;
+    right: 16px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%237f7f7f' d='M6.42857 6.42857L17.6043 17.6043' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath stroke='%237f7f7f' d='M6.42871 17.5714L17.6045 6.39563' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.adguard-update-popup--edge-mv3-migration .adguard-update-popup__logo {
+    margin-bottom: 24px;
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NyIgaGVpZ2h0PSI4NyIgdmlld0JveD0iMCAwIDg3IDg3IiBmaWxsPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSI0Ny44Mjg1IiB5MT0iMCIgeDI9IjQ3LjgyODUiIHkyPSI4NS42NTQzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY3QjI3OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU4OTk2OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMTIuMDAwMSIgeTE9IjIiIHgyPSIxMi4wMDAxIiB5Mj0iMjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNjdCMjc5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTg5OTY4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzguOTcyIDQwLjk2OCkgcm90YXRlKDI5LjcxKSBza2V3WCgtMC41NykgdHJhbnNsYXRlKC00Ny44Mjg1IC00Mi44MjcyKSIgZD0iTTUyLjgyNzkgOS40NzgzNGUtMDZDNzYuNDk1OCAtMC4wMTU1NTY1IDk1LjY3MjggMTkuMTQzNSA5NS42NTcgNDIuNzk3OUM5NS42NDEgNjYuNDUyNSA3Ni40Mzc1IDg1LjYzODUgNTIuNzY5MyA4NS42NTQzQzM5LjM1MjUgODUuNjYzMSAyNy4zNzgzIDc5LjUwNjMgMTkuNTMgNjkuODcyMUMxOC42NTg5IDY4LjgwMjMgMTguODIwNiA2Ny4yMjgzIDE5Ljg5MTQgNjYuMzU1NUMyMC45NjIzIDY1LjQ4MjcgMjIuNTM3NSA2NS42NDIyIDIzLjQwODkgNjYuNzExOUMzMC4zNDg3IDc1LjIzMDcgNDAuOTIyMiA4MC42NjIyIDUyLjc3MzIgODAuNjU0M0M3My42ODM1IDgwLjY0MDMgOTAuNjQyNyA2My42OTExIDkwLjY1NyA0Mi44MDE4QzkwLjY3MTEgMjEuOTEyMiA3My43MzQ0IDQuOTg2MDggNTIuODI0IDUuMDAwMDFDMzMuMzM1OSA1LjAxMzA4IDE3LjI4MiAxOS43MzU1IDE1LjE3NjUgMzguNjQ4NEwyMS4yMDE5IDMyLjM0MDhDMjIuMTU1OSAzMS4zNDE3IDIzLjczOCAzMS4zMDQyIDI0LjczNjEgMzIuMjU2OEMyNS43MzM5IDMzLjIwOTYgMjUuNzcgMzQuNzkxOCAyNC44MTYyIDM1Ljc5MUwxNC45OTEgNDYuMDgyQzEzLjU3ODYgNDcuNTYxMyAxMS4yMDU2IDQ3LjUyMiA5Ljg0NjQzIDQ1Ljk5NzFMMC42MzI1NjUgMzUuNjU4MkMtMC4yODUyODggMzQuNjI4MSAtMC4xOTM0ODYgMzMuMDQ4MiAwLjgzNzY0NCAzMi4xMjg5QzEuODY4OSAzMS4yMDk4IDMuNDQ4OTIgMzEuMzAwMSA0LjM2Njk0IDMyLjMzMDFMMTAuMTM0NSAzOC44MDA4QzEyLjE5MzMgMTcuMDQ2OCAzMC41Mjc5IDAuMDE0ODcyNyA1Mi44Mjc5IDkuNDc4MzRlLTA2WiIgZmlsbD0idXJsKCNhKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4LjUgMjApIHNjYWxlKDIuMDgzMzMpIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEyLjAwMDEgMkM4LjM1MyAyIDQuOTY0OCAzLjA3NzU2IDIuMTUzOTEgNC45MjMwOEMxLjk2MTA5IDguMjgwMTQgMi43MjE5OSAxMS43NTMyIDQuNTQ1NTMgMTQuOTExNkM2LjM2NTMgMTguMDYzNiA4Ljk4NTUxIDIwLjQ1NTcgMTEuOTgxNSAyMS45Njc3TDEyLjAwMDEgMjJMMTIuMDE4NyAyMS45Njc4QzE1LjAxNDYgMjAuNDU1NyAxNy42MzQ4IDE4LjA2MzYgMTkuNDU0NiAxNC45MTE2QzIxLjI3ODEgMTEuNzUzMiAyMi4wMzkgOC4yODAxNSAyMS44NDYyIDQuOTIzMDhDMTkuMDM1MyAzLjA3NzU2IDE1LjY0NzEgMiAxMi4wMDAxIDJaIiBmaWxsPSJ1cmwoI3MpIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNS4xMDc0IDkuMjUzNDlDMTUuNDA5NCA5LjU5MDY4IDE1LjQwODUgMTAuMTM2NCAxNS4xMDU1IDEwLjQ3MjVMMTIuNzkyNiAxMy4wMzc1QzEyLjAwMDIgMTQgMTEuNTAwMiAxNCAxMC42NzYyIDEzLjAzNzVMOS4yMjc4MSAxMS40MzEzQzguOTI0NzkgMTEuMDk1MiA4LjkyMzk2IDEwLjU0OTUgOS4yMjU5NyAxMC4yMTIzQzkuNTI3OTcgOS44NzUxIDEwLjAxODUgOS44NzQxOCAxMC4zMjE1IDEwLjIxMDJMMTEuNzM0NCAxMS43NzcxTDE0LjAxMTkgOS4yNTE0NEMxNC4zMTQ5IDguOTE1MzkgMTQuODA1NCA4LjkxNjMxIDE1LjEwNzQgOS4yNTM0OVoiIGZpbGw9IndoaXRlIi8+PC9nPjwvc3ZnPg==);
+}
+
+.adguard-update-popup--edge-mv3-migration .adguard-update-popup__title {
+    /* the design sets the title in the system font (SF Pro) and the rest in Roboto Flex */
+    font-family: system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.adguard-update-popup__migration-desc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 270px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #5b5b5b;
+}
+
+.adguard-update-popup__migration-desc p {
+    margin: 0;
+}
+
+.adguard-update-popup__migration-desc b {
+    font-weight: 600;
+}
+
+.adguard-update-popup__migration-desc a {
+    color: inherit;
 }

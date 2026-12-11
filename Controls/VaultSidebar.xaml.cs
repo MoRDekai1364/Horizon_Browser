@@ -26,9 +26,152 @@ public partial class VaultSidebar : UserControl
         InitializeComponent();
         RefreshList();
         RefreshMember();
+        UpdateOverlayBlur();
         VaultService.OnUpdated += RefreshList;
         MemberCardService.OnUpdated += RefreshMember;
         PreviewKeyDown += OnSidebarPreviewKeyDown;
+        AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler((_, _) => UpdatePillIndentation(this, ActualHeight * 0.5, ActualHeight > 120)));
+        SizeChanged += (_, _) => UpdatePillIndentation(this, ActualHeight * 0.5, ActualHeight > 120);
+    }
+
+    public void UpdatePillIndentation(UIElement coordHost, double pillMidYInHost, bool active)
+    {
+        if (ActualHeight <= 0) return;
+        bool overlayVisible = OverlayLocked.Visibility == Visibility.Visible || OverlayEdit.Visibility == Visibility.Visible;
+        bool apply = active && !overlayVisible;
+        ApplyDockIndent(ListVault, coordHost, pillMidYInHost, apply);
+        ApplyDockIndent(ListMember, coordHost, pillMidYInHost, apply);
+        ApplyDockIndent(ListCards, coordHost, pillMidYInHost, apply);
+    }
+
+    internal static double ComputeArcIndent(double itemMidY, double pillMidY, double arcRadius, double peakIndent)
+    {
+        double dist = Math.Abs(itemMidY - pillMidY);
+        if (dist >= arcRadius) return 0.0;
+        double norm = dist / arcRadius;
+        return Math.Round(peakIndent * Math.Sqrt(1.0 - norm * norm), 1);
+    }
+
+    internal static double ComputeSpanIndent(double itemTop, double itemBottom, double spanTop, double spanBottom, double featherRadius, double maxIndent)
+    {
+        double dist = Math.Max(0.0, Math.Max(spanTop - itemBottom, itemTop - spanBottom));
+        if (dist >= featherRadius) return 0.0;
+        return Math.Round(maxIndent * 0.5 * (1.0 + Math.Cos(Math.PI * dist / featherRadius)), 1);
+    }
+
+    internal static ScrollViewer? FindDescendantScrollViewer(DependencyObject root)
+    {
+        if (root is ScrollViewer sv) return sv;
+        int count = VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < count; i++)
+        {
+            var found = FindDescendantScrollViewer(VisualTreeHelper.GetChild(root, i));
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    internal static bool TryGetVerticalThumbSpan(DependencyObject root, UIElement coordHost, out double thumbTop, out double thumbBottom)
+    {
+        thumbTop = 0;
+        thumbBottom = 0;
+        var sv = FindDescendantScrollViewer(root);
+        if (sv == null) return false;
+        if (sv.Template?.FindName("PART_VerticalScrollBar", sv) is not System.Windows.Controls.Primitives.ScrollBar sb) return false;
+        if (!sb.IsVisible || sb.ActualHeight <= 0 || sb.Maximum <= sb.Minimum) return false;
+        if (sb.Template?.FindName("PART_Track", sb) is not System.Windows.Controls.Primitives.Track track) return false;
+        var thumb = track.Thumb;
+        if (thumb == null || !thumb.IsVisible || thumb.ActualHeight <= 0) return false;
+        try
+        {
+            thumbTop = thumb.TranslatePoint(new Point(0, 0), coordHost).Y - 4.0;
+            thumbBottom = thumbTop + thumb.ActualHeight + 8.0;
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    internal static void ApplyDynamicChipShape(
+        FrameworkElement container,
+        double itemMidY,
+        double pillMidY,
+        double leftIndent,
+        double maxLeftIndent,
+        bool hasThumb,
+        double thumbMidY,
+        double rightIndent,
+        double maxRightIndent)
+    {
+        Border? bd = (container is Control ctrl ? ctrl.Template?.FindName("Bd", ctrl) as Border : null) ?? container as Border;
+        if (bd == null) return;
+
+        double lf = maxLeftIndent > 0 ? Math.Clamp(leftIndent / maxLeftIndent, 0.0, 1.0) : 0.0;
+        double rf = maxRightIndent > 0 ? Math.Clamp(rightIndent / maxRightIndent, 0.0, 1.0) : 0.0;
+
+        double lBias = Math.Clamp((itemMidY - pillMidY) / 48.0, -1.0, 1.0);
+        double tl = Math.Round(8.0 + lf * (6.0 + 4.0 * Math.Max(0.0, lBias)), 1);
+        double bl = Math.Round(8.0 + lf * (6.0 + 4.0 * Math.Max(0.0, -lBias)), 1);
+
+        double rBias = hasThumb ? Math.Clamp((itemMidY - thumbMidY) / 48.0, -1.0, 1.0) : 0.0;
+        double tr = Math.Round(8.0 + rf * (5.0 + 3.0 * Math.Max(0.0, rBias)), 1);
+        double br = Math.Round(8.0 + rf * (5.0 + 3.0 * Math.Max(0.0, -rBias)), 1);
+
+        var cur = bd.CornerRadius;
+        if (Math.Abs(cur.TopLeft - tl) > 0.25 ||
+            Math.Abs(cur.TopRight - tr) > 0.25 ||
+            Math.Abs(cur.BottomRight - br) > 0.25 ||
+            Math.Abs(cur.BottomLeft - bl) > 0.25)
+        {
+            bd.CornerRadius = new CornerRadius(tl, tr, br, bl);
+        }
+    }
+
+    private static void ApplyDockIndent(ItemsControl? ic, UIElement coordHost, double pillMidYInHost, bool active)
+    {
+        if (ic == null || !ic.IsVisible) return;
+        bool hasThumb = TryGetVerticalThumbSpan(ic, coordHost, out double thumbTop, out double thumbBottom);
+        double thumbMidY = hasThumb ? (thumbTop + thumbBottom) * 0.5 : 0.0;
+        int count = ic.Items.Count;
+        for (int i = 0; i < count; i++)
+        {
+            if (ic.ItemContainerGenerator.ContainerFromIndex(i) is not FrameworkElement container || container.ActualHeight <= 0)
+                continue;
+            try
+            {
+                double itemTop = container.TranslatePoint(new Point(0, 0), coordHost).Y;
+                double itemBottom = itemTop + container.ActualHeight;
+                double itemMidY = itemTop + container.ActualHeight * 0.5;
+                double leftIndent = active ? ComputeArcIndent(itemMidY, pillMidYInHost, 88.0, 30.0) : 0.0;
+                double rightIndent = hasThumb ? ComputeSpanIndent(itemTop, itemBottom, thumbTop, thumbBottom, 38.0, 12.0) : 0.0;
+                if (Math.Abs(container.Margin.Left - leftIndent) > 0.25 || Math.Abs(container.Margin.Right - rightIndent) > 0.25)
+                    container.Margin = new Thickness(leftIndent, 2, rightIndent, 2);
+                ApplyDynamicChipShape(container, itemMidY, pillMidYInHost, leftIndent, 30.0, hasThumb, thumbMidY, rightIndent, 12.0);
+            }
+            catch { }
+        }
+    }
+
+    private void UpdateOverlayBlur()
+    {
+        bool anyOverlayVisible = OverlayLocked.Visibility == Visibility.Visible || OverlayEdit.Visibility == Visibility.Visible;
+        if (anyOverlayVisible)
+        {
+            MainContent.Effect = new System.Windows.Media.Effects.BlurEffect
+            {
+                Radius = 14,
+                KernelType = System.Windows.Media.Effects.KernelType.Gaussian,
+                RenderingBias = System.Windows.Media.Effects.RenderingBias.Performance
+            };
+            MainContent.IsHitTestVisible = false;
+        }
+        else
+        {
+            MainContent.Effect = null;
+            MainContent.IsHitTestVisible = true;
+        }
     }
 
     private void RefreshMember()
@@ -57,6 +200,7 @@ public partial class VaultSidebar : UserControl
             }
 
             OverlayLocked.Visibility = VaultService.IsLocked && !_memberMode ? Visibility.Visible : Visibility.Collapsed;
+            UpdateOverlayBlur();
             ListCards.ItemsSource = null;
             ListCards.ItemsSource = VaultService.Cards;
             _cardsView = CollectionViewSource.GetDefaultView(ListCards.ItemsSource);
@@ -82,12 +226,23 @@ public partial class VaultSidebar : UserControl
         ListVault.Visibility = tab == 0 ? Visibility.Visible : Visibility.Collapsed;
         ListCards.Visibility = tab == 1 ? Visibility.Visible : Visibility.Collapsed;
         ListMember.Visibility = tab == 2 ? Visibility.Visible : Visibility.Collapsed;
-        var active = (System.Windows.Media.Brush)FindResource("Brush.Neon");
-        var idle = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x88, 0x88, 0x88));
-        BtnTabLogins.Foreground = tab == 0 ? active : idle;
-        BtnTabCards.Foreground = tab == 1 ? active : idle;
-        BtnTabMember.Foreground = tab == 2 ? active : idle;
+
+        var activeBg = new SolidColorBrush(Color.FromRgb(0x3B, 0x82, 0xF6));
+        activeBg.Freeze();
+        var activeFg = Brushes.White;
+        var idleBg = Brushes.Transparent;
+        var idleFg = new SolidColorBrush(Color.FromRgb(0x9C, 0xA3, 0xAF));
+        idleFg.Freeze();
+
+        BtnTabLogins.Background = tab == 0 ? activeBg : idleBg;
+        BtnTabLogins.Foreground = tab == 0 ? activeFg : idleFg;
+        BtnTabCards.Background = tab == 1 ? activeBg : idleBg;
+        BtnTabCards.Foreground = tab == 1 ? activeFg : idleFg;
+        BtnTabMember.Background = tab == 2 ? activeBg : idleBg;
+        BtnTabMember.Foreground = tab == 2 ? activeFg : idleFg;
+
         OverlayLocked.Visibility = VaultService.IsLocked && tab != 2 ? Visibility.Visible : Visibility.Collapsed;
+        UpdateOverlayBlur();
         BtnImportMain.Content = tab == 2 ? "IMPORT IMAGE" : "IMPORT";
         BtnExportMain.IsEnabled = tab != 2;
         BtnWipeMain.IsEnabled = tab != 2;
@@ -382,6 +537,7 @@ public partial class VaultSidebar : UserControl
         TxtEditUser.Text  = "";
         TxtEditPass.Text  = "";
         OverlayEdit.Visibility = Visibility.Visible;
+        UpdateOverlayBlur();
     }
 
     private void BtnCopyUser_Click(object sender, RoutedEventArgs e)
@@ -456,12 +612,14 @@ public partial class VaultSidebar : UserControl
             TxtEditUser.Text = item.Username;
             TxtEditPass.Text = item.Password;
             OverlayEdit.Visibility = Visibility.Visible;
+            UpdateOverlayBlur();
         }
     }
 
     private void BtnCancelEdit_Click(object sender, RoutedEventArgs e)
     {
         OverlayEdit.Visibility = Visibility.Collapsed;
+        UpdateOverlayBlur();
         _itemBeingEdited = null;
     }
 
@@ -476,6 +634,7 @@ public partial class VaultSidebar : UserControl
             VaultService.Add(TxtEditUrl.Text, TxtEditUser.Text, TxtEditPass.Text, TxtEditTitle.Text);
         }
         OverlayEdit.Visibility = Visibility.Collapsed;
+        UpdateOverlayBlur();
         _itemBeingEdited = null;
     }
 
@@ -506,11 +665,13 @@ public partial class VaultSidebar : UserControl
     {
         VaultService.Lock();
         MemberCardService.LockAll();
+        UpdateOverlayBlur();
     }
 
     private void BtnUnlock_Click(object sender, RoutedEventArgs e)
     {
         VaultService.Unlock();
+        UpdateOverlayBlur();
     }
 
     private void BtnWipeImport_Click(object sender, RoutedEventArgs e)

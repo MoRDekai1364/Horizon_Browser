@@ -2,9 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="History"
-        WindowStyle="None" WindowState="Maximized" ResizeMode="CanResize"
-        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Background="{DynamicResource Brush_DeepBackground}"
+        WindowStyle="None" WindowState="Normal" ResizeMode="CanResize"
+        WindowStartupLocation="Manual" ShowInTaskbar="False"
+        Background="Transparent"
         Foreground="{DynamicResource Brush_Text}"
         PreviewKeyDown="Window_PreviewKeyDown">
 
@@ -25,10 +25,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#20808080"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#18FFFFFF"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#30808080"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/>
                                 <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
                                 <Setter TargetName="Bd" Property="BorderThickness" Value="3,0,0,0"/>
                                 <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
@@ -65,44 +65,6 @@
             </Setter>
         </Style>
 
-        <Style x:Key="HistPillBtnStyle" TargetType="Button">
-            <Setter Property="Background" Value="#20FFFFFF"/>
-            <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
-            <Setter Property="BorderBrush" Value="#35FFFFFF"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,6"/>
-            <Setter Property="MinHeight" Value="30"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="9" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#36FFFFFF"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#58FFFFFF"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#16FFFFFF"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.4"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <Style x:Key="HistRowStyle" TargetType="ListBoxItem">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -123,10 +85,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#1E808080"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#18FFFFFF"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#2E808080"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/>
                                 <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -137,6 +99,8 @@
     </Window.Resources>
 
     <Grid>
+        <Grid x:Name="GlassBackdropHost" IsHitTestVisible="False"/>
+
         <!-- Far-right corner Close Button (Fitts's Law) -->
         <Button Click="BtnClose_Click" Panel.ZIndex="100"
                 HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -195,7 +159,7 @@
 
             <!-- Search Pill -->
             <Border Grid.Column="2" MaxWidth="460" HorizontalAlignment="Left" MinWidth="280" Width="400" Height="36"
-                    Background="#1E808080" BorderBrush="#38FFFFFF" BorderThickness="1" CornerRadius="18" Padding="14,0">
+                    Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="18" Padding="14,0">
                 <Grid VerticalAlignment="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -203,7 +167,8 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="&#x1F50D;" FontSize="13" Foreground="#999999" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                    <TextBox x:Name="TxtSearch" Grid.Column="1" Background="Transparent" BorderThickness="0"
+                    <TextBox x:Name="TxtSearch" Grid.Column="1" Style="{StaticResource Style_GlassInput}"
+                             Background="Transparent" BorderThickness="0"
                              Foreground="{DynamicResource Brush_Text}" CaretBrush="{DynamicResource Brush_Text}"
                              FontSize="13" VerticalContentAlignment="Center"
                              TextChanged="TxtSearch_TextChanged" ToolTip="Search by title, URL, or domain (Ctrl+F)"/>
@@ -216,10 +181,10 @@
             <!-- Top-right Actions -->
             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="BtnReopenClosed" Content="&#x21A9; Reopen Closed Tab" Margin="0,0,8,0"
-                        Style="{StaticResource HistPillBtnStyle}" Click="BtnReopenClosed_Click"
+                        Style="{StaticResource Style_GlassPillButton}" Click="BtnReopenClosed_Click"
                         ToolTip="Reopen the most recently closed tab (Ctrl+Shift+T)"/>
                 <Button x:Name="BtnClearMenu" Content="&#x1F5D1; Clear Data..." Margin="0,0,0,0"
-                        Style="{StaticResource HistPillBtnStyle}" Click="BtnClearMenu_Click"
+                        Style="{StaticResource Style_GlassPillButtonDanger}" Click="BtnClearMenu_Click"
                         ToolTip="Clear history by time range"/>
             </StackPanel>
         </Grid>
@@ -230,9 +195,9 @@
                 Padding="14,8" Margin="0,0,0,12">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Content="Open Selected" Style="{StaticResource HistPillBtnStyle}" Margin="0,0,8,0" Click="BtnBulkOpen_Click"/>
-                    <Button Content="Bookmark Selected" Style="{StaticResource HistPillBtnStyle}" Margin="0,0,8,0" Click="BtnBulkBookmark_Click"/>
-                    <Button Content="Delete Selected" Style="{StaticResource HistPillBtnStyle}" Background="#55EF4444" BorderBrush="#88F87171" Click="BtnBulkDelete_Click"/>
+                    <Button Content="Open Selected" Style="{StaticResource Style_GlassPillButton}" Margin="0,0,8,0" Click="BtnBulkOpen_Click"/>
+                    <Button Content="Bookmark Selected" Style="{StaticResource Style_GlassPillButton}" Margin="0,0,8,0" Click="BtnBulkBookmark_Click"/>
+                    <Button Content="Delete Selected" Style="{StaticResource Style_GlassPillButtonDanger}" Click="BtnBulkDelete_Click"/>
                 </StackPanel>
                 <TextBlock x:Name="TxtBulkCount" Text="0 items selected" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </DockPanel>
@@ -247,7 +212,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Left Rail: Time Filters & Top Sites -->
-            <Border Grid.Column="0" Background="#14FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1" CornerRadius="12" Padding="12">
+            <Border Grid.Column="0" Background="#2E0E0E0E" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="12">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -289,10 +254,10 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="Bd" Property="Background" Value="#1E808080"/>
+                                                    <Setter TargetName="Bd" Property="Background" Value="#18FFFFFF"/>
                                                 </Trigger>
                                                 <Trigger Property="IsSelected" Value="True">
-                                                    <Setter TargetName="Bd" Property="Background" Value="#30808080"/>
+                                                    <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -304,7 +269,8 @@
                             <DataTemplate>
                                 <DockPanel>
                                     <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" FontSize="11" Foreground="#8894A6" VerticalAlignment="Center" Margin="6,0,0,0"/>
-                                    <Image Source="{Binding Icon}" Width="15" Height="15" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <Image Source="{Binding Icon}" Width="15" Height="15" Margin="0,0,8,0" VerticalAlignment="Center"
+                                           RenderOptions.BitmapScalingMode="LowQuality"/>
                                     <TextBlock Text="{Binding Domain}" FontSize="12" Foreground="{DynamicResource Brush_Text}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                 </DockPanel>
                             </DataTemplate>
@@ -314,12 +280,14 @@
             </Border>
 
             <!-- Main History List -->
-            <Border Grid.Column="2" Background="#10FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="12" Padding="10">
+            <Border Grid.Column="2" Background="#2E0E0E0E" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="10">
                 <Grid>
                     <ListBox x:Name="LstHistory" Background="Transparent" BorderThickness="0"
                              SelectionMode="Extended"
                              VirtualizingPanel.IsVirtualizing="True"
+                             VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                              VirtualizingPanel.VirtualizationMode="Recycling"
+                             ScrollViewer.CanContentScroll="True"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              ItemContainerStyle="{StaticResource HistRowStyle}"
                              SelectionChanged="LstHistory_SelectionChanged"
@@ -351,7 +319,7 @@
                                             <TextBlock Text="&#x1F310;" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding FallbackVisibility}"/>
                                             <Image Source="{Binding Icon}" Width="16" Height="16" Stretch="Uniform"
-                                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                                   RenderOptions.BitmapScalingMode="LowQuality"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Grid>
                                     </Border>
@@ -368,10 +336,10 @@
 
                                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                                         <Button Content="&#x2197;" Tag="{Binding}" Click="BtnRowOpen_Click"
-                                                Style="{StaticResource HistPillBtnStyle}" Padding="8,4" Margin="0,0,5,0"
+                                                Style="{StaticResource Style_GlassPillButton}" Padding="8,4" Margin="0,0,5,0"
                                                 ToolTip="Open in new tab"/>
                                         <Button Content="&#x2715;" Tag="{Binding}" Click="BtnRowDelete_Click"
-                                                Style="{StaticResource HistPillBtnStyle}" Padding="8,4" Background="Transparent" BorderThickness="0"
+                                                Style="{StaticResource Style_GlassPillButton}" Padding="8,4" Background="Transparent" BorderThickness="0"
                                                 ToolTip="Delete from history"/>
                                     </StackPanel>
                                 </Grid>
@@ -389,8 +357,8 @@
         <DockPanel Grid.Row="3" Margin="0,14,0,0">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button x:Name="BtnDeleteDomain" Content="Delete All from Site" Visibility="Collapsed"
-                        Style="{StaticResource HistPillBtnStyle}" Margin="0,0,8,0" Click="BtnDeleteDomain_Click"/>
-                <Button Content="Export History..." Style="{StaticResource HistPillBtnStyle}" Click="BtnExport_Click"/>
+                        Style="{StaticResource Style_GlassPillButtonDanger}" Margin="0,0,8,0" Click="BtnDeleteDomain_Click"/>
+                <Button Content="Export History..." Style="{StaticResource Style_GlassPillButton}" Click="BtnExport_Click"/>
             </StackPanel>
             <TextBlock x:Name="TxtStats" Text="0 entries" FontSize="12" Foreground="#8E9AAE" VerticalAlignment="Center"/>
         </DockPanel>

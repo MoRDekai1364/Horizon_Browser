@@ -76,7 +76,7 @@ public partial class MainWindow : Window
         {
             // ── Step 1: Wait for parent browser and WebView2 to terminate ──
             SetStatus("Waiting for Horizon Browser processes to exit...", 10);
-            await CloseBrowserProcessesAsync(_parentPid);
+            await CloseBrowserProcessesAsync(_parentPid, _targetDir);
             await Task.Delay(500);
 
             // ── Step 2: Safety snapshot of current state ──
@@ -347,7 +347,7 @@ public partial class MainWindow : Window
         {
             // ── Step 1: Wait for parent browser to close ──
             SetStatus("Closing running Horizon Browser instances...", 10);
-            await CloseBrowserProcessesAsync(_parentPid);
+            await CloseBrowserProcessesAsync(_parentPid, _targetDir);
 
             // ── Step 2: Safety snapshot of critical user data ──
             SetStatus("Creating safety snapshot of user data...", 25);
@@ -403,7 +403,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private static async Task CloseBrowserProcessesAsync(int parentPid)
+    private static async Task CloseBrowserProcessesAsync(int parentPid, string targetDir)
     {
         await Task.Run(() =>
         {
@@ -422,32 +422,34 @@ public partial class MainWindow : Window
                 catch { }
             }
 
-            // Clean up any remaining Horizon.Browser processes
+            // Clean up any remaining Horizon.Browser processes running from targetDir
+            // Explicitly skip WebApp host / standby processes running from WebAppRuntime\
+            string normalizedTarget = string.IsNullOrWhiteSpace(targetDir)
+                ? string.Empty
+                : Path.GetFullPath(targetDir).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+
             foreach (var proc in Process.GetProcessesByName("Horizon.Browser"))
             {
                 try
                 {
+                    if (proc.Id == parentPid) continue;
+
+                    string? mainModulePath = null;
+                    try { mainModulePath = proc.MainModule?.FileName; } catch { }
+
+                    if (string.IsNullOrEmpty(mainModulePath)) continue;
+                    if (mainModulePath.Contains(@"\Horizon_Browser\WebAppRuntime\", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (!string.IsNullOrEmpty(normalizedTarget) &&
+                        !mainModulePath.StartsWith(normalizedTarget, StringComparison.OrdinalIgnoreCase))
+                        continue;
+
                     proc.CloseMainWindow();
                     if (!proc.WaitForExit(1500))
                         proc.Kill();
                 }
                 catch { }
             }
-
-            // Ensure no lingering child msedgewebview2 processes hold locks
-            try
-            {
-                foreach (var wvp in Process.GetProcessesByName("msedgewebview2"))
-                {
-                    try
-                    {
-                        // Check if command line mentions HorizonData or parent process
-                        wvp.Kill();
-                    }
-                    catch { }
-                }
-            }
-            catch { }
 
             // Ensure no lingering previous setup processes hold locks on files
             try
@@ -577,8 +579,8 @@ public partial class MainWindow : Window
             if (isInno)
             {
                 engineName = "Inno Setup";
-                // Inno Setup flags for reliable silent update into the target directory
-                args = $"/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /DIR=\"{targetDir}\"";
+                // Inno Setup flags for reliable silent update into the target directory without closing shadow-copied WebApps
+                args = $"/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=\"{targetDir}\"";
             }
             else
             {

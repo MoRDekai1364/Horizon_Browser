@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Koruma nasıl geliştirilir"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Tüm sistemi koruyun",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Filtre güncellemelerini denetle"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Filtre etiketleri"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Kullanılmadığı için kapatıldı",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Geri dön"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Lütfen tekrar deneyin veya destek ekibiyle iletişime geçin"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL, filtre listesi yerine bir web sayfasıyla yanıt verdi. Lütfen filtre dosyasına doğrudan bir bağlantı sağlayın."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Ekle"
     },
@@ -147,13 +158,13 @@
         "message": "Ana sayfa:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Abone ol"
     },
     "name": {
-        "message": "AdGuard Reklam Engelleyici MV2"
+        "message": "AdGuard Reklam Engelleyici"
     },
     "description": {
         "message": "Reklamları ve açılır pencereleri engelleyen eşsiz uzantı. Facebook, YouTube ve diğer tüm sitelerdeki reklamları engeller.",
@@ -181,7 +192,7 @@
         "message": "İzin listesi"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard, listedeki sitelerde reklamları ve izleyicileri engellemez"
+        "message": "AdGuard, listedeki sitelerde reklamları ve izleyicileri engellemez"
     },
     "options_allowlist_invert": {
         "message": "İzin listesini ters çevir"
@@ -190,19 +201,25 @@
         "message": "Sadece izin verilen sitelerdeki reklamları ve izleyicileri engeller"
     },
     "options_allowlist_alert_invert": {
-        "message": "İzin listesi ters çevrildi. Reklamlar yalnızca kendisine eklenen sitelerde engellenir. <a>Devre dışı bırak</a>"
+        "message": "İzin listesi ters çevrildi. Reklamlar yalnızca kendisine eklenen sitelerde engellenir."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Ters çevirmeyi durdur</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "İzin listesindeki değişiklikleriniz kaybolacaktır"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Kaydetmek için yalnızca alan adları veya URL'ler kalsın. Bunların düzeltilmesi gerekiyor: %entries%"
     },
     "options_userfilter": {
         "message": "Kullanıcı kuralları"
     },
     "filtering_log_modified_rules": {
-        "message": "Değiştirilen kurallar: %rules_count%"
+        "message": "Değiştirilen kural: %rules_count%"
     },
     "filtering_log_stealth_rules": {
-        "message": "İzleme koruması kuralları: %rules_count%"
+        "message": "İzleme koruması kuralı: %rules_count%"
     },
     "filtering_log_privacy_applied_rules": {
         "message": "İzleme koruması uygulandı"
@@ -247,7 +264,13 @@
         "message": "Filtreler"
     },
     "options_antibanner_rules_count": {
-        "message": "Filtre kuralların sayısı: %rules_count%"
+        "message": "Kural: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Güncellendi: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Son kontrol edildi: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Özel"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Kaydedildi"
+    },
+    "options_editor_save_error": {
+        "message": "Değişiklikler kaydedilemedi. Tekrar deneyin veya destek ile iletişime geçin"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Bu ayarlar dosyasını içe aktarmak için AdGuard'ın gizlilikle ilgili ayarlarınızı değiştirmesine izin verin."
@@ -439,7 +465,7 @@
         "message": "Filtreler güncellenirken hata oluştu"
     },
     "options_popup_update_not_found": {
-        "message": "Güncelleme bulunamadı"
+        "message": "Filtreleriniz güncel"
     },
     "options_popup_update_error": {
         "message": "Güncellemeler alınamadı. Lütfen daha sonra tekrar deneyin."
@@ -550,7 +576,7 @@
         "message": "Filtreleme günlüğü"
     },
     "filtering_log_search_string": {
-        "message": "Günlük kayıtlarını filtrele"
+        "message": "Ara"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Sekmelerde ara"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Yenile"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Sayfayı yenile"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Özelleştir"
+    },
     "filtering_clear_log_events": {
         "message": "Günlüğü temizle"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Kayıt eylemleri filtreleniyor"
     },
     "filtering_type_all": {
         "message": "Tümü"
@@ -595,7 +630,7 @@
         "message": "Ayrıntıları aç"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Hiçbir şey bulunamadı. Günlük kayıtlarını görüntülemek için <reset>filtreleri devre dışı bırakın</reset> veya <refresh>sayfayı yenileyin</refresh>."
+        "message": "Hiçbir şey bulunamadı. Günlük kayıtlarını görüntülemek için <reset>filtreleri devre dışı bırakın</reset> veya <refresh>sayfayı yenileyin</refresh>"
     },
     "filtering_modal_info_title": {
         "message": "İstek ayrıntıları"
@@ -604,10 +639,10 @@
         "message": "Preview"
     },
     "filtering_modal_type": {
-        "message": "Tür:"
+        "message": "Tür"
     },
     "filtering_modal_source": {
-        "message": "Kaynak:"
+        "message": "Kaynak"
     },
     "filtering_modal_rule": {
         "message": "Kural:"
@@ -616,10 +651,10 @@
         "message": "Kurallar:"
     },
     "filtering_modal_privacy": {
-        "message": "İzleme koruması:"
+        "message": "İzleme koruması"
     },
     "filtering_modal_filter": {
-        "message": "Filtre:"
+        "message": "Filtre"
     },
     "filtering_modal_block": {
         "message": "Engelle"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "İzin listesinden kaldır"
     },
-    "filtering_modal_add_title": {
-        "message": "Kural ekleme"
+    "filtering_modal_block_title": {
+        "message": "Engelleme kuralı ekle"
+    },
+    "filtering_modal_allow_title": {
+        "message": "İzin verme kuralı ekle"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Durum:"
+        "message": "Durum"
     },
     "filtering_modal_status_text_error": {
         "message": "Önizleme yüklenemedi. Lütfen tekrar deneyin"
@@ -652,19 +690,22 @@
         "message": "Yükleniyor..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Filtreleme durumu:"
+        "message": "Filtreleme durumu"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Kural metni:"
+        "message": "Kural"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Düzenler:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Hangisi engellenecek"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Neye izin verilmeli"
     },
     "filtering_modal_options_desc": {
-        "message": "Ayarlar:"
+        "message": "Seçenekler"
     },
     "filtering_modal_apply_domains": {
-        "message": "Kuralı tüm sitelerde uygula"
+        "message": "Tüm sitelere uygula"
     },
     "filtering_modal_third_party": {
         "message": "Sadece üçüncü taraf isteklerine uygula"
@@ -673,7 +714,7 @@
         "message": "Sorgu parametrelerini kaldır"
     },
     "filtering_modal_add_rule": {
-        "message": "Kural ekle"
+        "message": "Ekle"
     },
     "filtering_modal_exception_title": {
         "message": "İstisna ekle"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Sitenin dilini algılar ve uygun filtreleri etkinleştirir"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% kullanılmadığı için kapatıldı. Bu, daha sık kullandığınız filtreler için yer açar",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% dil filtresi kullanılmadığı için kapatıldı. Bu, daha sık kullandığınız filtreler için yer açar",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "İncele",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Tema"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Ayarları dışa aktar"
+    },
+    "options_share_settings": {
+        "message": "Ayarları paylaş"
     },
     "options_import_settings": {
         "message": "Ayarları içe aktar"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "İçe aktar"
     },
+    "options_user_rules_delete_all": {
+        "message": "Tümünü sil"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Tümü silinsin mi?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Tüm kullanıcı kuralları kalıcı olarak silinecektir"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Tüm kullanıcı kuralları silindi"
+    },
+    "options_user_rules_import_success": {
+        "message": "Kullanıcı kuralları başarıyla içe aktarıldı"
+    },
+    "options_user_rules_import_error": {
+        "message": "Kullanıcı kuralları içe aktarımı başarısız. Lütfen tekrar dene"
+    },
+    "options_user_rules_load_error": {
+        "message": "Kullanıcı kuralları yüklenemedi. Lütfen tekrar deneyin"
+    },
+    "options_user_rules_menu": {
+        "message": "Kullanıcı kuralları eylemleri"
+    },
+    "options_allowlist_menu": {
+        "message": "İzin listesi eylemleri"
+    },
     "options_userfilter_description_key": {
         "message": "Buraya kendi kurallarınızı ekleyebilirsiniz. Bu seçenek, HTML ve CSS'e aşina olan ileri düzey kullanıcılar için önerilir. Kendi filtre kurallarınızı nasıl yazacağınızı öğrenmek için <a>filtre kuralları eğitimini</a> okuyun."
     },
     "options_userfilter_subtitle_key": {
         "message": "Kendi filtreleme kurallarınızı eklemenizi sağlar"
+    },
+    "options_user_rules_description_key": {
+        "message": "Reklamları veya tüm siteleri engelleme ve engellemeyi kaldırma kurallarınız"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Henüz kural yok"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Ara"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Aramayı temizle"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Kural oluştur"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Kuralı düzenle"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Kuralı sil"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Kuralı kaydet"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Kural düzenlemeyi iptal et"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Kural oluşturmayı iptal et"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Kullanıcı kuralı silindi:"
+    },
+    "options_user_rules_undo": {
+        "message": "Geri al"
+    },
+    "options_user_rules_no_match": {
+        "message": "Hiçbir şey bulunamadı"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Düzenleyici görünümüne anahtar"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Liste görünümüne anahtar"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Kurallar vurgulanıyor…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Satır sonu"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "AdGuard'ı sevdiniz mi?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Değerlendirin!"
+    "options_rate_us_cta": {
+        "message": "Değerlendirin"
     },
     "options_miscellaneous_settings": {
         "message": "Ek ayarlar"
@@ -868,7 +1000,7 @@
         "message": "Kural limitleri"
     },
     "options_rule_limits_description": {
-        "message": "Chrome uygulanabilecek kural sayısını kısıtlar"
+        "message": "Chrome, uygulanabilecek kural sayısını sınırlar"
     },
     "options_rule_limits_dynamic": {
         "message": "Değişken kurallar"
@@ -877,17 +1009,17 @@
         "message": "<user_rules>Kullanıcı kuralları</user_rules>, <allowlist>izin verilen siteler</allowlist> ve <custom_filters>özel filtreler</custom_filters> gibi kullanıcı tarafından eklenen kurallar"
     },
     "options_rule_limits_dynamic_user_rules_no_custom_filters": {
-        "message": "Kullanıcı tarafından eklenen kurallar, örneğin <user_rules>kullanıcı kuralları</user_rules> ve <allowlist>izin verilen web siteleri</allowlist>"
+        "message": "Kullanıcı tarafından eklenen kurallar, örneğin <user_rules>kullanıcı kuralları</user_rules> ve <allowlist>izin verilen siteler</allowlist>"
     },
     "options_rule_limits_dynamic_unsafe": {
         "description": "Note: First dollar sign is used to escape the second one, so eventually only one dollar sign will be displayed",
-        "message": "Güvenli olmayan dinamik kurallar (bazı gelişmiş değiştiriciler için kullanılır, örneğin $$redirect veya $$cookie) — kullanıcı tarafından eklenen kurallara dâhildir"
+        "message": "Güvenli olmayan değişken kurallar (bazı gelişmiş değiştiriciler için kullanılır, örneğin $$redirect veya $$cookie) — kullanıcı tarafından eklenen kurallar dâhildir"
     },
     "options_rule_limits_dynamic_regex": {
-        "message": "Regex kuralları — kullanıcı tarafından eklenen kurallara dahildir"
+        "message": "Regex kuralları — kullanıcı tarafından eklenen kurallar dâhildir"
     },
     "options_rule_limits_static_rulesets": {
-        "message": "Statik kural kümeleri"
+        "message": "Sabit kural kümeleri"
     },
     "options_rule_limits_static_rulesets_builtin": {
         "message": "Can sıkıcı öğeleri engelleme veya Dile özgü filtreler gibi <a>yerleşik filtreler</a>"
@@ -899,79 +1031,79 @@
         "message": "<a>Yerleşik filtrelerden</a> kurallar"
     },
     "options_rule_limits_static_rules_regex": {
-        "message": "Regex kuralları — yukarıdakilere dâhildir"
+        "message": "Regex kuralları — yukarıdakiler dâhildir"
     },
     "options_rule_limits_numbers": {
-        "message": "%current% / %maximum%"
+        "message": "%maximum% / %current%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Tarayıcı, etkin filtreler listesini değiştirdi"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Sınıra ulaşıldı — bazı filtreler devre dışı bırakıldı"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Ne oldu?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "İşte yapabilecekleriniz"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Bir güncelleme veya yeni bir uzantı eklendikten sonra etkin yerleşik kuralların sınırı aşıldı. Manifest V3'e göre Chrome tarayıcınız, varsayılanlar dışında uzantının tüm yerleşik filtrelerini devre dışı bırakarak yanıt verdi."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Diğer reklam engelleyicileri kaldır"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Güncellemeden önce etkinleştirilen filtreler"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Tarayıcı uzantıları aynı kural sınırını paylaşır. Diğer reklam engelleyicileri kaldırmak, AdGuard Tarayıcı Uzantısı için daha fazla kural sağlayabilir"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filtreler şimdi etkinleştirildi"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Uzantıları yönet"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Olası eylemleriniz"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Mevcut filtreleri gözden geçir"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "1. Seçenek: Gereksiz reklam engelleme uzantılarını tarayıcınızdan silin. \"Güncellemeden önce etkin olan filtreler\" bölümünde belirtilen filtreleri yeniden etkinleştirmek için <a>filtreleri yeniden etkinleştir</a> öğesine tıklayın"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "İhtiyacınız olan filtreleri etkinleştir. Dile özgü ve gizlilik filtreleri çok sayıda kural kullanabilir"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "2. Seçenek: AdGuard Reklam Engelleyici uygulamasını yükleyin: filtreleme kurallarında herhangi bir kısıtlama yoktur. <a>AdGuard uygulamasını edinin</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Filtrelere git"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "3. Seçenek: Şu anda etkin olan varsayılan filtreden memnunsanız, <a>bu uyarıyı kapatın</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Masaüstü uygulamasını Yükle"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "3. Seçenek: Şu anda etkin olan varsayılan filtrelerden memnunsanız, <a>bu uyarıyı kapatın</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Kural sınırlarını kaldır ve tüm tarayıcılarda çalışan Genişletilmiş koruma elde et"
     },
     "options_all_limits_exceeded_warning": {
-        "message": "Etkin yerleşik kuralların sınırına ulaştınız. Tarayıcınız etkin yerleşik filtrelerin listesini değiştirdi. Etkinleştirilen filtre sayısı %expected% adresinden %current%adresine değişti."
+        "message": "Etkin yerleşik kural sınırına ulaştınız. Tarayıcınız etkin yerleşik filtrelerin listesini değiştirdi. Etkinleştirilen filtre sayısı %expected% taneden %current% taneye değişti."
     },
     "options_all_limits_exceeded_warning_browser": {
-        "message": "Tarayıcınızın aktif yerleşik kurallar sınırına ulaştınız. Tarayıcınız etkin yerleşik filtreler listesini %expected% adresinden %current% adresine düşürdü"
+        "message": "Tarayıcınızın etkin yerleşik kural sınırına ulaştınız. Tarayıcınız etkin yerleşik filtre listesini %expected% taneden %current% taneye düşürdü"
     },
     "options_limits_warning_static_filters": {
-        "message": "Etkin yerleşik filtrelerin sınırına ulaştınız. %maximum% of %current% filtreleri etkinleştirildi. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın."
+        "message": "Etkin yerleşik filtre sınırına ulaştınız. %current% filtreden %maximum% filtre etkinleştirildi. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın."
     },
     "options_limits_warning_static_filters_browser": {
-        "message": "Tarayıcınızın aktif yerleşik filtreler sınırına ulaştınız. %current% filtreden %maximum% filtresi etkin. Yeni filtreleri etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın"
+        "message": "Tarayıcınızın etkin yerleşik filtre sınırına ulaştınız. %current% filtreden %maximum% filtre etkinleştirildi. Yeni filtreleri etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın"
     },
     "options_limits_warning_static_rules": {
-        "message": "Etkin yerleşik kuralların sınırına ulaştınız. %maximum% of %current% kuralları etkinleştirildi. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın."
+        "message": "Etkin yerleşik kural sınırına ulaştınız. %current% kuraldan %maximum% kural etkinleştirildi. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın."
     },
     "options_limits_warning_static_rules_browser": {
         "message": "Tarayıcınızın aktif yerleşik kurallar sınırına ulaştınız. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın"
     },
     "options_limits_warning_static_regex_rules": {
-        "message": "Etkin yerleşik regex kurallarının sınırına ulaştınız. %maximum% of %current% regex kuralları etkinleştirildi. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın."
+        "message": "Etkin yerleşik regex kural sınırına ulaştınız. %current% regex kuralından %maximum% tanesi etkinleştirildi. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın."
     },
     "options_limits_warning_static_regex_rules_no_counter": {
-        "message": "Aktif yerleşik regex kuralları sınırına ulaştınız. Yeni kurallar etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın"
+        "message": "Etkin yerleşik regex kural sınırına ulaştınız. Yeni kuralları etkinleştirmek için bazı yerleşik filtreleri devre dışı bırakın"
     },
     "options_limits_warning_dynamic_rules": {
-        "message": "Kullanıcı tarafından eklenen kuralların sınırına ulaştınız. %maximum% of %current% kuralları etkinleştirildi."
+        "message": "Kullanıcı tarafından eklenen kural sınırına ulaştınız. %current% kuraldan %maximum% kural etkinleştirildi."
     },
     "options_limits_warning_dynamic_rules_hint": {
-        "message": "Kullanıcı eklemeli kurallar sınırına ulaştınız. %current% kuralın %maximum%'si etkin. Yeni kural eklemek için bazı mevcut kuralları kaldırın"
+        "message": "Kullanıcı tarafından eklenen kuralların sınırına ulaştınız. %current% kuraldan %maximum% kural etkinleştirildi. Yeni kural eklemek için bazı mevcut kuralları kaldırın"
     },
     "options_limits_warning_dynamic_unsafe_rules": {
-        "message": "Kullanıcı tarafından eklenen güvenli olmayan kuralların sınırına ulaştınız. %maximum% / %current% güvenli olmayan kurallar etkinleştirildi."
+        "message": "Kullanıcı tarafından eklenen güvenli olmayan kural sınırına ulaştınız. %current% güvenli olmayan kuraldan %maximum% tanesi etkinleştirildi."
     },
     "options_limits_warning_dynamic_regex_rules": {
-        "message": "Kullanıcı tarafından eklenen regex kurallarının sınırına ulaştınız. %maximum% of %current% regex kuralları etkinleştirildi."
+        "message": "Kullanıcı tarafından eklenen regex kural sınırına ulaştınız. %current% regex kuralından %maximum% tanesi etkinleştirildi."
     },
     "options_limits_warning_dynamic_regex_rules_hint": {
-        "message": "Kullanıcı eklemeli regex kurallar sınırına ulaştınız. %current% kuralın %maximum%'si etkin. Yeni regex kuralı eklemek için bazı mevcut kuralları kaldırın"
+        "message": "Kullanıcı tarafından eklenen regex kural sınırına ulaştınız. %current% kuralın %maximum% tanesi etkinleştirildi. Yeni regex kuralları eklemek için mevcut olanlardan bazılarını kaldırın"
     },
     "options_developer_mode_required": {
         "message": "Tarayıcınız <external-link>bazı kural türlerini</external-link> kısıtlıyor. Tüm kuralları uygulamak için, tarayıcınızın <settings-link>uzantı ayarlarında</settings-link> <b>Geliştirici modu</b> öğesini açın",
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "AdGuard'ın tam sürümüyle ilgili bilgileri göster"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Veri kullanımına ilişkin tüm istatistikler kalıcı olarak silinecektir"
     },
     "options_show_app_updated_notification": {
         "message": "Uzantı güncellemelerini bana bildir"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Proxy veya VPN kullansanız bile gerçek IP adresinizi sızdırabilecek WebRTC'yi engeller. Bazı mesajlaşma uygulamaları, canlı yayın platformları veya oyunlar düzgün çalışmayabilir"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "WebRTC üzerinden IP adresi sızıntılarını önle"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Proxy veya VPN kullanırken gerçek IP adresinizi gizlemek için WebRTC'nin daha katı bir IP adresi politikası kullanmasını sağlar"
+    },
     "options_strip_tracking_params_title": {
         "message": "İzleme parametrelerini URL'lerden kaldır"
     },
     "options_strip_tracking_params_description": {
         "message": "AdGuard URL İzleme filtresini kullanarak izleme parametrelerini sayfa URL'lerinden kaldırır"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Parmak izi toplamayı engelle"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Gizli görselleri hafifçe değiştirerek web sitelerinin tarayıcınızı ve cihazınızı tanımlamasını önler"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Parmak izi toplamayı engellemek tarayıcı izni gerektirir. <b>Geliştirici modu</b> öğesini açmak için tarayıcınızın <settings-link>uzantı ayarlarına</settings-link> gidin",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Parmak izi toplamayı engellemek tarayıcı izni gerektirir. <b>Kullanıcı komut dosyalarına izin ver</b> öğesini etkinleştirmek için tarayıcınızın <settings-link>uzantı ayarlarına</settings-link> gidin",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "İzleyicileri engelle"
@@ -1184,8 +1339,11 @@
     "options_about": {
         "message": "Hakkında"
     },
+    "options_adguard_products": {
+        "message": "AdGuard ürünleri"
+    },
     "options_privacy_policy": {
-        "message": "Gizlilik Politikası"
+        "message": "Gizlilik politikası"
     },
     "options_acknowledgment": {
         "message": "Katkıda Bulunanlar"
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Sürüm"
+    },
+    "options_about_update_available": {
+        "message": "%version% sürümü mevcut. Otomatik olarak indirilecek ve kurulacaktır."
     },
     "options_about_libs": {
         "message": "Kullanılan kütüphaneler"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Karşılaştır"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Uzantı yalnızca tarayıcıyı korur"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Spotify, Discord veya Zoom gibi uygulamalar hâlâ reklam gösterebilir ve etkinliğinizi izleyebilir"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Masaüstü uygulamamız sizi bunlardan koruyabilir"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Windows için AdGuard'ı edin"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Mac için AdGuard'ı edin"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Linux için AdGuard'ı edin"
     },
     "options_filters_search": {
         "message": "Ara"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Ayarlar sıfırlansın mı?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Tüm ayarlar varsayılan değerlerine sıfırlanacaktır"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Sıfırla"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "İzin listesi tersine çevrilsin mi?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Reklamlar ve izleyiciler yalnızca izin listesindeki sitelerde engellenecektir"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Tersine çevir"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "İptal"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Ayarları içe aktar"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "İçe aktarılan ayarlar şu anki ayarlarınızın yerini alır. Diğer ayarlar etkilenmeyecektir"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "İçe aktar"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "İçe aktarılıyor..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Mevcut ayarlarınız içe aktarılanlarla değiştiriliyor. İçe aktarma sırasında filtreleme devre dışı bırakılır"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Hepsi tamam"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Ayarlar başarıyla içe aktarıldı"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Kapat"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Ayarlar içe aktarılamadı"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Lütfen içe aktarma bağlantısını kontrol edin ve tekrar deneyin. İşe yaramazsa, destek ile iletişime geçin"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Kapat"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "İyileştir"
@@ -1299,7 +1523,7 @@
         "message": "Üçüncü taraf istekleri"
     },
     "filtering_log_tag_request_status": {
-        "message": "İstek durumu"
+        "message": "Filtreleme durumu"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Filtreleme yapılmadan işlenen istekler"
@@ -1452,7 +1676,7 @@
         "message": "Tekrar dene"
     },
     "filtering_modal_applied_rules": {
-        "message": "Uygulanan kural: | Uygulanan kurallar:",
+        "message": "Uygulanan kural | Uygulanan kurallar",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR kuralı:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Arama reklamlarını engellemek için, tarayıcının ayarlarında arama sayfası sonuçlarına erişime izin verin"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Ayarlar öğesine gidin"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Tekrar gösterme"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard uzantısı Manifest V3'e geçirildi"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Ayarlarınız, filtreleriniz ve kurallarınız korunur. Tarayıcılar artık reklam engelleyicilerin yapabileceklerini sınırlandırıyor. Reklamlar ve izleyiciler hâlâ engelleniyor, ancak daha az kural uygulanabilir"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Özel filtreler ve kullanıcı kuralları mı kullanıyorsunuz? Çalışmaya devam etmelerini sağlamak için <b>Kullanıcı komut dosyalarına izin ver</b> seçeneğini tarayıcının <a>uzantı ayarlarında</a> açın"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Sınırları kaldır — masaüstü uygulamasını edin"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "%%30 indirim edin"
     }
 }

@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Hur man förbättrar skyddet"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Få systemomfattande skydd",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Kontrollera om det finns uppdateringar"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Filtrera taggar"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Avstängt eftersom det inte används",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Återgå"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Försök igen eller kontakta support"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL:en returnerade en webbsida istället för en filterlista. Ange en direkt länk till filterfilen."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Lägg till"
     },
@@ -147,13 +158,13 @@
         "message": "Hemsida:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Prenumerera"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
         "message": "Oöverträffat tillägg för blockering av annonser och popups. Blockerar annonser på Facebook, YouTube och på alla andra webbplatser.",
@@ -181,7 +192,7 @@
         "message": "Vitlista"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard blockerar inte annonser och spårare på webbplatser från listan"
+        "message": "AdGuard blockerar inte annonser och spårare på webbplatser från listan"
     },
     "options_allowlist_invert": {
         "message": "Invertera Vitlistan"
@@ -190,10 +201,16 @@
         "message": "Blockerar annonser och spårare endast på webbplatser i tillåtelselistan"
     },
     "options_allowlist_alert_invert": {
-        "message": "Vitlistan är inverterad. Annonser blockeras endast på webbplatser som läggs till. <a>Inaktivera</a>"
+        "message": "Tillåtelselistan är inverterad. Annonser blockeras bara på webbplatser som läggs till i den."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Sluta invertera</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Dina ändringar av vitlistan kommer att gå förlorade"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "För att spara, behåll endast domäner eller URL:er. Dessa behöver åtgärdas: %entries%"
     },
     "options_userfilter": {
         "message": "Användarregler"
@@ -247,7 +264,13 @@
         "message": "Filter"
     },
     "options_antibanner_rules_count": {
-        "message": "Antal filterregler: %rules_count%"
+        "message": "Regler: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Uppdaterad: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Senast kontrollerad: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Egna"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Sparad"
+    },
+    "options_editor_save_error": {
+        "message": "Misslyckades att spara ändringarna. Försök igen eller kontakta support."
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "För att importera denna inställningsfil, tillåt AdGuard att ändra dina sekretessrelaterade inställningar."
@@ -439,7 +465,7 @@
         "message": "Fel vi uppdatering av filter"
     },
     "options_popup_update_not_found": {
-        "message": "Inga uppdateringar funna"
+        "message": "Dina filter är uppdaterade"
     },
     "options_popup_update_error": {
         "message": "Det gick inte att hämta uppdateringar. Vänligen försök igen senare."
@@ -550,7 +576,7 @@
         "message": "Filtreringslogg"
     },
     "filtering_log_search_string": {
-        "message": "Filtrera loggposter"
+        "message": "Sök"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Sök i tabbar"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Uppdatera"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Uppdatera sidan"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Anpassa"
+    },
     "filtering_clear_log_events": {
         "message": "Rensa loggen"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Filtreringsloggåtgärder"
     },
     "filtering_type_all": {
         "message": "Allt"
@@ -595,7 +630,7 @@
         "message": "Öppna detaljer"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Inga resultat. <reset>Inaktivera filter</reset> eller <refresh>ladda om sidan</refresh> för att visa loggposter."
+        "message": "Inget hittades. <reset>Inaktivera filter</reset> eller <refresh>ladda om sidan</refresh> för att visa loggposter"
     },
     "filtering_modal_info_title": {
         "message": "Förfrågningsdetaljer"
@@ -604,10 +639,10 @@
         "message": "Förhandsgranskning"
     },
     "filtering_modal_type": {
-        "message": "Kodtyp"
+        "message": "Typ"
     },
     "filtering_modal_source": {
-        "message": "Webbkälla:"
+        "message": "Webbkälla"
     },
     "filtering_modal_rule": {
         "message": "Filtreringsregel:"
@@ -616,10 +651,10 @@
         "message": "Regler:"
     },
     "filtering_modal_privacy": {
-        "message": "Spårningsskydd:"
+        "message": "Spårningsskydd"
     },
     "filtering_modal_filter": {
-        "message": "Filter:"
+        "message": "Filter"
     },
     "filtering_modal_block": {
         "message": "Blockera"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Ta bort från Vitlista"
     },
-    "filtering_modal_add_title": {
-        "message": "Lägga till en filterregel"
+    "filtering_modal_block_title": {
+        "message": "Lägg till blockeringsregel"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Lägg till tillståndsregel"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Status:"
+        "message": "Status"
     },
     "filtering_modal_status_text_error": {
         "message": "Det gick inte att ladda förhandsgranskning. Försök igen"
@@ -652,19 +690,22 @@
         "message": "Läser in..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Filtreringsstatus:"
+        "message": "Filtreringsstatus"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Regeltext:"
+        "message": "Regel"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Mönster:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Vad bör blockeras"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Vad bör tillåtas"
     },
     "filtering_modal_options_desc": {
-        "message": "Alternativ:"
+        "message": "Alternativ"
     },
     "filtering_modal_apply_domains": {
-        "message": "Tillämpa regeln på alla webbplatser"
+        "message": "Ansök på alla webbplatser"
     },
     "filtering_modal_third_party": {
         "message": "Tillämpa på endast tredjepartsförfrågningar"
@@ -673,7 +714,7 @@
         "message": "Ta bort frågeparametrar"
     },
     "filtering_modal_add_rule": {
-        "message": "Lägg till en regel"
+        "message": "Lägg till"
     },
     "filtering_modal_exception_title": {
         "message": "Lägg till ett undantag"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Upptäcker språket på webbplatsen och aktiverar lämpliga filter"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% stängdes av eftersom det inte används. Det ger mer utrymme för filter som du använder oftare",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% språkfilter stängdes av eftersom det inte används. Det ger mer utrymme för filter som du använder oftare | %count% språkfilter stängdes av eftersom de inte används. Det ger mer utrymme för filter som du använder oftare",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Granska",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Tema"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Exportera inställningar"
+    },
+    "options_share_settings": {
+        "message": "Dela inställningar"
     },
     "options_import_settings": {
         "message": "Importera inställningar"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Importera"
     },
+    "options_user_rules_delete_all": {
+        "message": "Radera alla"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Radera alla?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Alla användarregler kommer att raderas permanent"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Alla användarregler raderade"
+    },
+    "options_user_rules_import_success": {
+        "message": "Användarregler importerades framgångsrikt"
+    },
+    "options_user_rules_import_error": {
+        "message": "Det gick inte att importera användarregler. Försök igen"
+    },
+    "options_user_rules_load_error": {
+        "message": "Det gick inte att läsa in användarregler. Försök igen"
+    },
+    "options_user_rules_menu": {
+        "message": "Åtgärder för användarregler"
+    },
+    "options_allowlist_menu": {
+        "message": "Åtgärder på tillåtelselistan"
+    },
     "options_userfilter_description_key": {
         "message": "Du kan lägga till dina egna regler här. Det här alternativet rekommenderas för avancerade användare som är bekanta med HTML/CSS. Läs självstudien <a>guide för filterregler</a> för att lära dig hur du skriver dina egna filterregler."
     },
     "options_userfilter_subtitle_key": {
         "message": "Tillåter dig att lägga till egna filtreringsregler"
+    },
+    "options_user_rules_description_key": {
+        "message": "Dina regler för att blockera och avblockera annonser eller hela webbplatser"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Inga regler ännu"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Sök"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Rensa sökningen"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Skapa regel"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Redigera regel"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Radera regel"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Spara regel"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Avbryt regelredigering"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Avbryt regelskapande"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Användarregel borttagen:"
+    },
+    "options_user_rules_undo": {
+        "message": "Ångra"
+    },
+    "options_user_rules_no_match": {
+        "message": "Ingenting hittades"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Växla till redigeringsvyn"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Växla till listvy"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Markerar regler…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Radbrytning"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Gillar du AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Betygsätt oss!"
+    "options_rate_us_cta": {
+        "message": "Betygsätt det"
     },
     "options_miscellaneous_settings": {
         "message": "Ytterligare inställningar"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% av %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Webbläsaren har ändrat listan över aktiva filter"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Gränsen nådd — vissa filter har inaktiverats"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Vad hände?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Här är vad du kan göra"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Gränsen för aktiva inbyggda regler överskreds efter en uppdatering eller efter att ett nytt tillägg lagts till. Enligt Manifest V3 reagerade din Chrome-webbläsare genom att inaktivera alla tilläggets inbyggda filter utom de som är standard."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Ta bort andra annonsblockerare"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Filter aktiverade före uppdateringen"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Webbläsartillägg delar samma regelgräns. Att ta bort andra annonsblockerare kan frigöra fler regler för AdGuard-webbläsartillägget"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filter aktiverade nu"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Hantera tillägg"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Dina möjliga åtgärder"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Granska tillgängliga filter"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Alternativ 1. Ta bort onödiga annonsblockerande tillägg från din webbläsare. För att återaktivera filtren som nämns i avsnittet \"Filter aktiverade före uppdateringen\", klicka på <a>återaktivera filter.</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Aktivera de filter du behöver. Språkspecifika filter och integritetsfilter kan använda många regler"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Alternativ 2. Installera AdGuard Ad Blocker-appen: den har inga begränsningar för filtreringsregler. <a>Skaffa AdGuard app</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Gå till filter"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Alternativ 3. Om du är nöjd med det för närvarande aktiverade standardfiltret, <a>stäng denna varning.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Installera skrivbordsappen"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Alternativ 3. Om du är nöjd med de för närvarande aktiverade standardfiltren, <a>stäng denna varning.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Ta bort regelbegränsningarna och få utökat skydd som fungerar i alla webbläsare"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Du har nått gränsen för aktiva inbyggda regler. Din webbläsare har ändrat listan över aktiva inbyggda filter. Antalet aktiverade filter har ändrats från %expected% till %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Visa information om fullversionen av AdGuard"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "All statistik om dataanvändning kommer att raderas permanent"
     },
     "options_show_app_updated_notification": {
         "message": "Avisera om tilläggsuppdateringar"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Blockerar WebRTC som kan läcka din riktiga IP-adress även om du använder en proxy eller VPN. Vissa meddelandeappar, streamingplattformar eller spel kan sluta fungera korrekt"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Förhindra IP-adress läckor via WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Gör att WebRTC använder en striktare IP-adresspolicy för att hålla din riktiga IP-adress dold när du använder en proxy eller VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Ta bort spårningsparametrar från webbadresser"
     },
     "options_strip_tracking_params_description": {
         "message": "Tar bort spårningsparametrar från sidors URL-adresser med AdGuards URL-spårningsfilter"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Blockera fingeravtrycksspårning"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Förhindrar webbplatser från att identifiera din webbläsare och enhet genom att ändra dolda bilder något"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Blockering av fingeravtrycksspårning kräver webbläsarbehörighet. Aktivera <b>Utvecklarläge</b> i webbläsarens <settings-link>tilläggsinställningar</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Blockering av fingeravtrycksspårning kräver webbläsarbehörighet. Aktivera <b>Tillåt användarskript</b> i webbläsarens <settings-link>tilläggsinställningar</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Blockera spårare"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "Om"
     },
+    "options_adguard_products": {
+        "message": "AdGuard-produkter"
+    },
     "options_privacy_policy": {
         "message": "Integritetspolicy"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Version"
+    },
+    "options_about_update_available": {
+        "message": "Version %version% är tillgänglig. Den kommer att laddas ner och installeras automatiskt."
     },
     "options_about_libs": {
         "message": "Använda bibliotek"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Jämför"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Tillägget skyddar endast webbläsaren"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Appar som Spotify, Discord eller Zoom kan fortfarande visa annonser och spåra din aktivitet"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Vår desktop app kan skydda dig från dem"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Hämta AdGuard för Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Hämta AdGuard för Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Hämta AdGuard för Linux"
     },
     "options_filters_search": {
         "message": "Sök"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Återställ inställningar?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Alla inställningar återställs till sina standardvärden"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Återställ"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Invertera Vitlistan?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Annonser och spårare kommer endast att blockeras på webbplatser från Vitlistan"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Invertera"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Avbryt"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Importera inställningar"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "De importerade inställningarna kommer att ersätta dina nuvarande. Andra inställningar påverkas inte"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Importera"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Importerar..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Ersätter dina nuvarande inställningar med de importerade. Filtreringen är inaktiverad under importen"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Allt är klart"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Inställningarna har importerats"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Stäng"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Det gick inte att importera inställningar"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Kontrollera importlänken och försök igen. Om det inte hjälper, kontakta supporten"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Stäng"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Förfina"
@@ -1290,7 +1514,7 @@
         "message": "Försök igen"
     },
     "filtering_log_tag_request_source": {
-        "message": "Förfrågningskälla"
+        "message": "Begär ursprung"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Förfrågningar från första part"
@@ -1299,7 +1523,7 @@
         "message": "Förfrågningar från tredje part"
     },
     "filtering_log_tag_request_status": {
-        "message": "Status för begäran"
+        "message": "Filtreringsstatus"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Förfrågningar som behandlades utan filtrering"
@@ -1452,7 +1676,7 @@
         "message": "Försök igen"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Tillämpad regel: | Tillämpade regler:",
+        "message": "| Tillämpad regel | Tillämpade regler",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR-regel:"
+    },
+    "opera_search_permission_warning": {
+        "message": "För att blockera sökannonser, tillåt åtkomst till sökresultatsidor i webbläsarens inställningar"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Gå till Inställningar"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Visa inte igen"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard-tillägget migrerat till Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Dina inställningar, filter och regler sparas. Webbläsare begränsar nu vad annonsblockerare kan göra. Annonser och spårare är fortfarande blockerade, men färre regler kan tillämpas"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Använder du anpassade filter och användarregler? För att de ska fortsätta fungera, slå på <b>Tillåt användarskript</b> i webbläsarens <a>inställningar för tillägg</a>"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Ta bort begränsningar – skaffa skrivbordsappen"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Få 30%% rabatt"
     }
 }

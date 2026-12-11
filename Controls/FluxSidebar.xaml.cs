@@ -856,7 +856,8 @@ public partial class FluxSidebar : UserControl
         Loaded += (_, _) => {
             SetMiniMode(SettingsService.Current.SidebarMiniMode);
         };
-        SizeChanged += (_, _) => ApplyResponsiveSidebarLayout();
+        SizeChanged += (_, _) => { ApplyResponsiveSidebarLayout(); UpdatePillIndentation(); };
+        AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler((_, _) => UpdatePillIndentation()));
         FluxAccentColorConverter.ColorResolved += OnPinAccentColorResolved;
         ThemeService.ThemeApplied += OnThemeApplied;
         Unloaded += (_, _) =>
@@ -875,6 +876,72 @@ public partial class FluxSidebar : UserControl
         _isMiniMode = isMini;
         ApplyResponsiveSidebarLayout();
         ApplyMiniModeVisuals();
+        UpdatePillIndentation();
+    }
+
+    public void UpdatePillIndentation()
+    {
+        if (ActualHeight <= 0) return;
+        double pillMidY = ActualHeight * 0.5;
+        bool active = !_isMiniMode && ActualHeight > 120;
+
+        ApplyDockIndentToItemsControl(ListPins, pillMidY, active, 2);
+        ApplyDockIndentToItemsControl(ListBookmarks, pillMidY, active, 2);
+        ApplyDockIndentToItemsControl(ListHistory, pillMidY, active, 2);
+        ApplyDockIndentToItemsControl(ListFlux, pillMidY, active, 2);
+        ApplyDockIndentToItemsControl(ListSidebarUtilities, pillMidY, active, 2);
+        ApplyDockIndentToPanel(PanelExtensions, pillMidY, active);
+        VaultSidebarControl?.UpdatePillIndentation(this, pillMidY, active);
+    }
+
+    private void ApplyDockIndentToItemsControl(ItemsControl? ic, double pillMidY, bool active, double vMargin)
+    {
+        if (ic == null || !ic.IsVisible) return;
+        bool hasThumb = VaultSidebar.TryGetVerticalThumbSpan(ic, this, out double thumbTop, out double thumbBottom);
+        double thumbMidY = hasThumb ? (thumbTop + thumbBottom) * 0.5 : 0.0;
+        int count = ic.Items.Count;
+        for (int i = 0; i < count; i++)
+        {
+            if (ic.ItemContainerGenerator.ContainerFromIndex(i) is not FrameworkElement container || container.ActualHeight <= 0)
+                continue;
+            try
+            {
+                double itemTop = container.TranslatePoint(new Point(0, 0), this).Y;
+                double itemBottom = itemTop + container.ActualHeight;
+                double itemMidY = itemTop + container.ActualHeight * 0.5;
+                double leftIndent = active ? VaultSidebar.ComputeArcIndent(itemMidY, pillMidY, 88.0, 30.0) : 0.0;
+                double rightIndent = hasThumb ? VaultSidebar.ComputeSpanIndent(itemTop, itemBottom, thumbTop, thumbBottom, 38.0, 12.0) : 0.0;
+                if (Math.Abs(container.Margin.Left - leftIndent) > 0.25 || Math.Abs(container.Margin.Right - rightIndent) > 0.25)
+                    container.Margin = new Thickness(leftIndent, vMargin, rightIndent, vMargin);
+                VaultSidebar.ApplyDynamicChipShape(container, itemMidY, pillMidY, leftIndent, 30.0, hasThumb, thumbMidY, rightIndent, 12.0);
+            }
+            catch { }
+        }
+    }
+
+    private void ApplyDockIndentToPanel(Panel? panel, double pillMidY, bool active)
+    {
+        if (panel == null || !panel.IsVisible) return;
+        double thumbTop = 0, thumbBottom = 0;
+        bool hasThumb = ScvExtensions != null && VaultSidebar.TryGetVerticalThumbSpan(ScvExtensions, this, out thumbTop, out thumbBottom);
+        double thumbMidY = hasThumb ? (thumbTop + thumbBottom) * 0.5 : 0.0;
+        foreach (UIElement child in panel.Children)
+        {
+            if (child is not FrameworkElement fe || fe.ActualHeight <= 0) continue;
+            try
+            {
+                double itemTop = fe.TranslatePoint(new Point(0, 0), this).Y;
+                double itemBottom = itemTop + fe.ActualHeight;
+                double itemMidY = itemTop + fe.ActualHeight * 0.5;
+                double leftIndent = active ? VaultSidebar.ComputeArcIndent(itemMidY, pillMidY, 88.0, 30.0) : 0.0;
+                double rightIndent = hasThumb ? VaultSidebar.ComputeSpanIndent(itemTop, itemBottom, thumbTop, thumbBottom, 38.0, 12.0) : 0.0;
+                var m = fe.Margin;
+                if (Math.Abs(m.Left - leftIndent) > 0.25 || Math.Abs(m.Right - rightIndent) > 0.25)
+                    fe.Margin = new Thickness(leftIndent, m.Top, rightIndent, m.Bottom);
+                VaultSidebar.ApplyDynamicChipShape(fe, itemMidY, pillMidY, leftIndent, 30.0, hasThumb, thumbMidY, rightIndent, 12.0);
+            }
+            catch { }
+        }
     }
 
     private void BtnToggleSidebarDock_Click(object sender, RoutedEventArgs e)
@@ -2084,7 +2151,7 @@ public partial class FluxSidebar : UserControl
         }
 
         var addBtn = CreateFolderChip("+ Folder", false);
-        addBtn.Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0xD7, 0x00));
+        addBtn.Foreground = Brushes.White;
         addBtn.Click += (_, _) => onNewFolder();
         host.Children.Add(addBtn);
     }
@@ -2099,9 +2166,9 @@ public partial class FluxSidebar : UserControl
             Padding = new Thickness(8, 1, 8, 1),
             FontSize = 11,
             FontWeight = isActive ? FontWeights.Bold : FontWeights.Normal,
-            Background = new SolidColorBrush(isActive ? Color.FromArgb(0x44, 0x00, 0xDC, 0x82) : Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
-            Foreground = new SolidColorBrush(isActive ? Color.FromRgb(0x00, 0xFF, 0x99) : Color.FromRgb(0xCC, 0xCC, 0xCC)),
-            BorderBrush = new SolidColorBrush(isActive ? Color.FromArgb(0x88, 0x00, 0xDC, 0x82) : Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)),
+            Background = new SolidColorBrush(isActive ? Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x78, 0x10, 0x14, 0x1C)),
+            Foreground = new SolidColorBrush(isActive ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0xE5, 0xE7, 0xEB)),
+            BorderBrush = new SolidColorBrush(isActive ? Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x2C, 0xFF, 0xFF, 0xFF)),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand
         };
@@ -3069,6 +3136,7 @@ public partial class FluxSidebar : UserControl
     private void SidebarTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         ActiveTabTooltipChanged?.Invoke(GetWidenTooltip());
+        Dispatcher.BeginInvoke(new Action(UpdatePillIndentation), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     public string GetWidenTooltip() => (SidebarTabControl?.SelectedIndex ?? 0) switch
@@ -3085,8 +3153,48 @@ public partial class FluxSidebar : UserControl
     public void OpenActiveTabFullMenu()
     {
         if (Application.Current?.MainWindow is not MainWindow mw) return;
+        if ((DateTime.UtcNow - Services.FullscreenGlassHelper.LastClosedUtc).TotalMilliseconds < 250) return;
 
-        switch (SidebarTabControl?.SelectedIndex ?? 0)
+        int idx = SidebarTabControl?.SelectedIndex ?? 0;
+        Type? targetType = idx switch
+        {
+            0 => typeof(Horizon.Stealth.Views.FavoritesManagerWindow),
+            1 => typeof(Horizon.Stealth.Views.BookmarksManagerWindow),
+            2 => typeof(Horizon.Stealth.Views.HistoryManagerWindow),
+            3 => typeof(Horizon.Stealth.Views.DownloadsManagerWindow),
+            4 => typeof(Horizon.Stealth.Views.PasswordsManagerWindow),
+            5 => typeof(Horizon.Stealth.Views.ExtensionsManagerWindow),
+            _ => null
+        };
+
+        if (targetType != null)
+        {
+            var openMatch = Application.Current.Windows.OfType<Window>()
+                .FirstOrDefault(w => w.GetType() == targetType && w.IsVisible);
+            if (openMatch != null)
+            {
+                openMatch.Close();
+                return;
+            }
+        }
+
+        // Close any other open sidebar fullscreen menu before opening the requested one
+        Type[] managerTypes =
+        {
+            typeof(Horizon.Stealth.Views.FavoritesManagerWindow),
+            typeof(Horizon.Stealth.Views.BookmarksManagerWindow),
+            typeof(Horizon.Stealth.Views.HistoryManagerWindow),
+            typeof(Horizon.Stealth.Views.DownloadsManagerWindow),
+            typeof(Horizon.Stealth.Views.PasswordsManagerWindow),
+            typeof(Horizon.Stealth.Views.ExtensionsManagerWindow)
+        };
+        foreach (var w in Application.Current.Windows.OfType<Window>().ToList())
+        {
+            if (managerTypes.Contains(w.GetType()) && w.IsVisible)
+                w.Close();
+        }
+
+        switch (idx)
         {
             case 0:
                 Horizon.Stealth.Views.FavoritesManagerWindow.ShowSingleton(mw);
@@ -4295,15 +4403,10 @@ public partial class FluxSidebar : UserControl
     /// <summary>Applies the active/inactive visual to a sort bar button.</summary>
     private static void SetSortBtnActive(Button btn, bool active)
     {
-        Brush accent = (btn.TryFindResource("Brush.Neon") as Brush) ?? Brushes.White;
-        Brush selectedBg = (btn.TryFindResource("Brush_TabStripBgSelected") as Brush) ?? new SolidColorBrush(Color.FromRgb(0x1a, 0x1a, 0x1a));
-        Brush idleBg = (btn.TryFindResource("Brush_TabStripBg") as Brush) ?? new SolidColorBrush(Color.FromRgb(0x11, 0x11, 0x11));
-        Brush idleBorder = (btn.TryFindResource("Brush_TabStripBorder") as Brush) ?? new SolidColorBrush(Color.FromRgb(0x22, 0x22, 0x22));
-
-        btn.SetResourceReference(Control.BackgroundProperty, active ? "Brush_TabStripBgSelected" : "Brush_TabStripBg");
-        btn.SetResourceReference(Control.ForegroundProperty, active ? "Brush.Neon" : "Brush_Text");
-        btn.SetResourceReference(Control.BorderBrushProperty, active ? "Brush.Neon" : "Brush_TabStripBorder");
-        btn.BorderThickness  = active ? new Thickness(0, 0, 0, 2) : new Thickness(0, 0, 1, 1);
+        btn.Background      = new SolidColorBrush(active ? Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x78, 0x10, 0x14, 0x1C));
+        btn.BorderBrush     = new SolidColorBrush(active ? Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x2C, 0xFF, 0xFF, 0xFF));
+        btn.Foreground      = new SolidColorBrush(active ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0xE5, 0xE7, 0xEB));
+        btn.BorderThickness = new Thickness(1);
     }
 
     private static string GetDomain(string? url)
@@ -4461,10 +4564,10 @@ public partial class FluxSidebar : UserControl
         if (SidebarTabControl != null) SidebarTabControl.Visibility = Visibility.Visible;
         if (PnlSidebarUtilities != null) PnlSidebarUtilities.Visibility = Visibility.Collapsed;
 
-        BtnSidebarPanesTab.SetResourceReference(Control.BackgroundProperty, "Brush_TabStripBgSelected");
-        BtnSidebarPanesTab.SetResourceReference(Control.BorderBrushProperty, "Brush.Neon");
-        BtnSidebarUtilitiesTab.SetResourceReference(Control.BackgroundProperty, "Brush_TabStripBg");
-        BtnSidebarUtilitiesTab.SetResourceReference(Control.BorderBrushProperty, "Brush_TabStripBorder");
+        BtnSidebarPanesTab.Background     = new SolidColorBrush(Color.FromArgb(0x28, 0x3B, 0x82, 0xF6));
+        BtnSidebarPanesTab.BorderBrush    = new SolidColorBrush(Color.FromArgb(0x55, 0x3B, 0x82, 0xF6));
+        BtnSidebarUtilitiesTab.Background  = new SolidColorBrush(Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF));
+        BtnSidebarUtilitiesTab.BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF));
     }
 
     private void BtnSidebarUtilitiesTab_Click(object sender, MouseButtonEventArgs e)
@@ -4472,10 +4575,10 @@ public partial class FluxSidebar : UserControl
         if (SidebarTabControl != null) SidebarTabControl.Visibility = Visibility.Collapsed;
         if (PnlSidebarUtilities != null) PnlSidebarUtilities.Visibility = Visibility.Visible;
 
-        BtnSidebarUtilitiesTab.SetResourceReference(Control.BackgroundProperty, "Brush_TabStripBgSelected");
-        BtnSidebarUtilitiesTab.SetResourceReference(Control.BorderBrushProperty, "Brush.Neon");
-        BtnSidebarPanesTab.SetResourceReference(Control.BackgroundProperty, "Brush_TabStripBg");
-        BtnSidebarPanesTab.SetResourceReference(Control.BorderBrushProperty, "Brush_TabStripBorder");
+        BtnSidebarUtilitiesTab.Background  = new SolidColorBrush(Color.FromArgb(0x28, 0x3B, 0x82, 0xF6));
+        BtnSidebarUtilitiesTab.BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0x3B, 0x82, 0xF6));
+        BtnSidebarPanesTab.Background      = new SolidColorBrush(Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF));
+        BtnSidebarPanesTab.BorderBrush     = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF));
 
         LoadSidebarUtilities();
     }
@@ -4538,9 +4641,9 @@ public partial class FluxSidebar : UserControl
                 foreach (var child in parent.Children.OfType<Button>())
                 {
                     bool isSel = child == btn;
-                    child.Background = isSel ? new SolidColorBrush(Color.FromArgb(0xFF, 0x1A, 0x2A, 0x1A)) : (Brush)FindResource("Brush_TabStripBg");
-                    child.Foreground = isSel ? new SolidColorBrush(Color.FromRgb(0x00, 0xCC, 0x00)) : (Brush)FindResource("Brush_TabStripTextInactive");
-                    child.BorderBrush = isSel ? new SolidColorBrush(Color.FromArgb(0xFF, 0x2A, 0x4A, 0x2A)) : (Brush)FindResource("Brush_TabStripBorder");
+                    child.Background  = new SolidColorBrush(isSel ? Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x78, 0x10, 0x14, 0x1C));
+                    child.Foreground  = new SolidColorBrush(isSel ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0xE5, 0xE7, 0xEB));
+                    child.BorderBrush = new SolidColorBrush(isSel ? Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x2C, 0xFF, 0xFF, 0xFF));
                 }
             }
 

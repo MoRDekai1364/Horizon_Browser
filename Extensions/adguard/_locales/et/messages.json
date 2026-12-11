@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Kuidas kaitset täiustada"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Hangi süsteemipõhine kaitse",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Käivita filtrite uuendamine"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Filtreeri sildid"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Kasutuse puudumise tõttu välja lülitatud",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Mine tagasi"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Palun proovige uuesti või võtke ühendust toega"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL tagastas veebilehe filterloendi asemel. Palun esitage otsene link filtri failile."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Lisa"
     },
@@ -147,13 +158,13 @@
         "message": "Koduleht:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Telli"
     },
     "name": {
-        "message": "AdGuardi reklaamiblokeerija MV2"
+        "message": "AdGuardi reklaamiblokeerija"
     },
     "description": {
         "message": "Parim reklaamiblokeerija, mis blokeerib reklaame ja hüpikaknaid kõikjal, sealhulgas Facebookis ja YouTubes.",
@@ -181,7 +192,7 @@
         "message": "Valge list"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard ei blokeeri reklaame ja jälgijaid nimekirjas olevatel veebilehtedel"
+        "message": "AdGuard ei blokeeri reklaame ega jälgijaid loendis olevatel veebisaitidel"
     },
     "options_allowlist_invert": {
         "message": "Pöördjärjesta valge list"
@@ -190,10 +201,16 @@
         "message": "Blokeerib reklaamid ja jälgijad ainult lubatud veebilehtedel"
     },
     "options_allowlist_alert_invert": {
-        "message": "Valge list on ümber pööratud. Reklaami blokeeritakse ainult alljärgnevatel lehekülgedel. <a>Muuda tagasi</a>"
+        "message": "Lubamisloend on ümber pööratud. Reklaamid blokeeritakse ainult veebisaitidel, mis on sellesse lisatud."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Lõpeta ümberpööramine</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Teie muudatused lubatud nimekirjas kaovad"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Salvestamiseks jäta alles ainult domeenid või URL-id. Need vajavad parandamist: %entries%"
     },
     "options_userfilter": {
         "message": "Kasutaja reeglid"
@@ -247,7 +264,13 @@
         "message": "Filtrid"
     },
     "options_antibanner_rules_count": {
-        "message": "Reeglite hulk filtris: %rules_count%"
+        "message": "Reeglid: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Uuendatud: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Viimati kontrollitud: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Kohandatud"
@@ -291,6 +314,9 @@
     "options_editor_indicator_saved": {
         "message": "Salvesta"
     },
+    "options_editor_save_error": {
+        "message": "Muudatuste salvestamine ebaõnnestus. Proovi uuesti või võta ühendust toega"
+    },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Selle seadistuste faili importimiseks luba AdGuardil muuta teie privaatsusega seotud seadeid."
     },
@@ -307,7 +333,7 @@
         "message": "Usaldatud"
     },
     "options_popup_trusted_filter_description": {
-        "message": "Usaldusväärseks märgistatud filtrid saavad kasutada võimsaid filtrireeglite modifikaatoreid, mis võivad valedes kätes pahandust tekitada. Ära märgista seda kasti enne, kui usaldad selle autorit 100%."
+        "message": "Usaldusväärseks märgistatud filtrid saavad kasutada võimsaid filtrireeglite modifikaatoreid, mis võivad valedes kätes pahandust tekitada. Ära märgista seda kasti enne, kui usaldad selle autorit 100%%."
     },
     "popup_site_filtering_state_secure_page": {
         "message": "Turvaline leht"
@@ -439,7 +465,7 @@
         "message": "Filtrite uuendamisel ilmes viga"
     },
     "options_popup_update_not_found": {
-        "message": "Uuendusi ei leitud"
+        "message": "Teie filtrid on ajakohased"
     },
     "options_popup_update_error": {
         "message": "Uuendamine nurjus. Proovi hiljem uuesti."
@@ -550,7 +576,7 @@
         "message": "Filtreerimise logi"
     },
     "filtering_log_search_string": {
-        "message": "Filtreeri logikirjeid"
+        "message": "Otsida"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Otsi vahelehtedelt"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Värskenda"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Värskenda lehte"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Kohanda"
+    },
     "filtering_clear_log_events": {
         "message": "Tühjenda logi"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Filtreerimislogi toimingud"
     },
     "filtering_type_all": {
         "message": "Kõik"
@@ -595,7 +630,7 @@
         "message": "Ava üksikasjad"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Midagi ei leitud. <reset>Keela filtrid</reset> või <refresh>uuenda lehte</refresh>, et logi salvestusi vaadata."
+        "message": "Midagi ei leitud. <reset>Keela filtrid</reset> või <refresh>laadi leht uuesti</refresh>, et vaadata logikirjeid"
     },
     "filtering_modal_info_title": {
         "message": "Päringu detailid"
@@ -604,10 +639,10 @@
         "message": "Eelvaade"
     },
     "filtering_modal_type": {
-        "message": "Tüüp:"
+        "message": "Tüüp"
     },
     "filtering_modal_source": {
-        "message": "Allikas:"
+        "message": "Allikas"
     },
     "filtering_modal_rule": {
         "message": "Reegel:"
@@ -616,10 +651,10 @@
         "message": "Reeglid:"
     },
     "filtering_modal_privacy": {
-        "message": "Jälgimiskaitse:"
+        "message": "Jälgimiskaitse"
     },
     "filtering_modal_filter": {
-        "message": "Filter:"
+        "message": "Filtreeri"
     },
     "filtering_modal_block": {
         "message": "Blokeeri"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Eemalda valgest listist"
     },
-    "filtering_modal_add_title": {
-        "message": "Reegli lisamine"
+    "filtering_modal_block_title": {
+        "message": "Lisa blokeerimisreegel"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Lisa lubamisreegel"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Staatus:"
+        "message": "Staatus"
     },
     "filtering_modal_status_text_error": {
         "message": "Eelvaate laadimine ebaõnnestus. Palun proovi uuesti"
@@ -652,19 +690,22 @@
         "message": "Laadimine..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Filtreerimise olek:"
+        "message": "Filtreerimise staatus"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Reegli sisu:"
+        "message": "Reegel"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Mustrid:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Mida tuleks blokeerida"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Mida tuleks lubada"
     },
     "filtering_modal_options_desc": {
-        "message": "Valikud:"
+        "message": "Valikud"
     },
     "filtering_modal_apply_domains": {
-        "message": "Rakenda seda kõikidel veebilehtedel"
+        "message": "Kasuta kõikidel veebilehtedel"
     },
     "filtering_modal_third_party": {
         "message": "Rakenda ainult kolmanda osapoole päringutel"
@@ -673,13 +714,13 @@
         "message": "Eemalda päringu parameetrid"
     },
     "filtering_modal_add_rule": {
-        "message": "Lisa reegel"
+        "message": "LISA"
     },
     "filtering_modal_exception_title": {
         "message": "Lisa erand"
     },
     "filtering_modal_open_in_new_tab": {
-        "message": "Ava uues vahekaardis"
+        "message": "Ava uuel vahelehel"
     },
     "filtering_modal_show_full_url": {
         "message": "Kuva täispikk URL"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Tuletab veebisaidi keele tuvastab ja aktiveerib sobivad filtrid"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% lülitati kasutuse puudumise tõttu välja. See vabastab ruumi filtritele, mida kasutad sagedamini",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% keelefilter lülitati kasutuse puudumise tõttu välja. See vabastab ruumi filtritele, mida kasutad sagedamini | %count% keelefiltrit lülitati kasutuse puudumise tõttu välja. See vabastab ruumi filtritele, mida kasutad sagedamini",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Vaata üle",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Välimus"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Seadete eksportimine"
+    },
+    "options_share_settings": {
+        "message": "Jaga seadeid"
     },
     "options_import_settings": {
         "message": "Seadete importimine"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Impordi"
     },
+    "options_user_rules_delete_all": {
+        "message": "Kustuta kõik"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Kas kustutada kõik?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Kõik kasutajareeglid kustutatakse jäädavalt"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Kõik kasutajareeglid on kustutatud"
+    },
+    "options_user_rules_import_success": {
+        "message": "Kasutajareeglid imporditi edukalt"
+    },
+    "options_user_rules_import_error": {
+        "message": "Kasutajareeglite importimine ebaõnnestus. Palun proovi uuesti"
+    },
+    "options_user_rules_load_error": {
+        "message": "Kasutajareeglite laadimine ebaõnnestus. Palun proovi uuesti"
+    },
+    "options_user_rules_menu": {
+        "message": "Kasutajareeglite toimingud"
+    },
+    "options_allowlist_menu": {
+        "message": "Lubamisloendi toimingud"
+    },
     "options_userfilter_description_key": {
         "message": "Siia saab lisada enda reegleid. Soovitatav kasutajatele, kes on tuttavad HTML/CSS-iga. Rohkema info saamiseks tutvu <a>filtri loomise abilisega</a>."
     },
     "options_userfilter_subtitle_key": {
         "message": "Võimaldab lisada oma filtreerimisreegleid"
+    },
+    "options_user_rules_description_key": {
+        "message": "Teie reeglid reklaamide või tervete veebisaitide blokeerimiseks ja blokeeringu eemaldamiseks"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Reegleid pole veel"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Otsida"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Tühjenda otsing"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Loo reegel"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Muuda reeglit"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Kustuta reegel"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Salvesta reegel"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Tühista reegli muutmine"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Tühista reegli loomine"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Kasutajareegel kustutati:"
+    },
+    "options_user_rules_undo": {
+        "message": "Võta tagasi"
+    },
+    "options_user_rules_no_match": {
+        "message": "Midagi ei leitud"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Lülitu redaktori vaatesse"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Lülitu loendivaatesse"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Reeglite esiletõstmine…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Rea murdmine"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Sulle meeldib AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Jäta hinnang!"
+    "options_rate_us_cta": {
+        "message": "Jäta hinnang"
     },
     "options_miscellaneous_settings": {
         "message": "Täiendavad seaded"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current%/%maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Brauser on muutnud aktiivsete filtrite nimekirja"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Piirang saavutatud — mõned filtrid on keelatud"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Mis juhtus?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Siin on, mida saad teha"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Aktiivsete sisseehitatud reeglite arv ületati pärast uuendamist või uue laienduse lisamist. Manifest V3 kohaselt reageeris teie Chrome'i brauser, lülitades välja kõik laienduse sisseehitatud filtrid, välja arvatud vaikimisi filtrid."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Eemalda teised reklaamiblokeerijad"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Enne uuendamist aktiveeritud filtrid"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Brauseri laiendused jagavad sama reeglite piirangut. Teiste reklaamiblokeerijate eemaldamine võib vabastada rohkem reegleid AdGuard Browser Extension jaoks"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filtrid on nüüd lubatud"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Halda laiendusi"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Teie võimalikud tegevused"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Vaata üle saadaolevad filtrid"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Võimalus 1. Kustutage oma brauserist mittevajalikud reklaami blokeerivad laiendused. Punktis \"Enne uuendust lubatud filtrid\" nimetatud filtrite taasaktiveerimiseks klõpsake <a>filtrite taasaktiveerimisele.</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Luba vajalikud filtrid. Keelepõhised ja privaatsusfiltrid võivad kasutada palju reegleid"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Võimalus 2. Paigaldage AdGuard Ad Blocker rakendus: sellel ei ole filtreerimisreeglitele piiranguid. <a>Hankige AdGuard Ad Blocker rakendus</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Mine filtrite juurde"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Võimalus 3. Kui olete rahul hetkel aktiveeritud vaikimisi filtriga, <a>sulgege see hoiatus.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Installi töölauarakendus"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Valik 3. Kui olete rahul hetkel aktiveeritud vaikimisi filtritega, <a>sulgege see hoiatus.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Eemalda reeglipiirangud ja hanki laiendatud kaitse, mis töötab kõigis brauserites"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Te olete jõudnud aktiivsete sisseehitatud reeglite piirini. Brauser on muutnud aktiivsete sisseehitatud filtrite nimekirja. Filtrite arv on muutunud %expected% -lt %current%-le."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Näita teavitust AdGuardi täisversiooni kohta"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Kõik andmekasutuse statistika kustutatakse jäädavalt"
     },
     "options_show_app_updated_notification": {
         "message": "Teavita mind AdGuardi brauserilisa uuendustest"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Blokeerib WebRTC, mis võib lekkida teie tegeliku IP-aadressi, isegi kui kasutate proksit või VPN-i. Mõned sõnumsiderakendused, voogedastusplatvormid või mängud võivad lõpetada nõuetekohase töö"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Väldi IP-aadressi lekkeid WebRTC kaudu"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Paneb WebRTC kasutama rangemat IP-aadressi poliitikat, et aidata hoida sinu tegelik IP-aadress peidetuna, kui kasutad puhverserverit või VPN-i"
+    },
     "options_strip_tracking_params_title": {
         "message": "Eemalda jälitamise parameetrid URLidest"
     },
     "options_strip_tracking_params_description": {
         "message": "Eemaldab AdGuardi URL-i jälgimise filtri abil jälgimisparameetrid lehe URLidest"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Blokeeri sõrmejäljestamine"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Takistab veebisaitidel teie brauseri ja seadme tuvastamist, muutes peidetud pilte veidi"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Sõrmejäljestamise blokeerimine vajab brauseri luba. Lülita sisse <b>Arendaja režiim</b> brauseri <settings-link>laienduse seadetes</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Sõrmejäljestamise blokeerimine vajab brauseri luba. Lülita sisse <b>Luba kasutajaskriptid</b> brauseri <settings-link>laienduse seadetes</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Blokeeri tuntud jälitajad"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "Teave"
     },
+    "options_adguard_products": {
+        "message": "AdGuardi tooted"
+    },
     "options_privacy_policy": {
         "message": "Privaatsuspoliitika"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Versioon"
+    },
+    "options_about_update_available": {
+        "message": "Versioon %version% on saadaval. See laaditakse alla ja installitakse automaatselt."
     },
     "options_about_libs": {
         "message": "Kasutatud raamatukogud"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Võrdle"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Laiendus kaitseb ainult brauserit"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Rakendused nagu Spotify, Discord või Zoom võivad endiselt näidata reklaame ja jälgida teie tegevust"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Meie töölauarakendus saab teid nende eest kaitsta"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Hangi AdGuard Windows jaoks"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Hangi AdGuard Mac jaoks"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Hangi AdGuard Linux jaoks"
     },
     "options_filters_search": {
         "message": "Otsing"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Lähtesta seadistused?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Kõik seaded lähtestatakse nende vaikimisi väärtustele"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Lähtesta"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Pööra lubatud nimekiri ümber?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Reklaamid ja jälgijad blokeeritakse ainult lubatud loendi veebisaitidel"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Pööra"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Tühista"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Impordi seaded"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Imporditud seaded asendavad teie praegused seaded. Teised seaded jäävad muutmata"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Impordi"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Importimine..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Asendame sinu praegused seaded imporditutega. Filtreerimine on impordi ajal keelatud"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Tehtud"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Seaded imporditi edukalt"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Sulge"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Seadete importimine nurjus"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Palun kontrolli impordi linki ja proovi uuesti. Kui see ei aita, võta ühendust toe osakonnaga"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Sulge"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Imeline"
@@ -1290,7 +1514,7 @@
         "message": "Proovi uuesti"
     },
     "filtering_log_tag_request_source": {
-        "message": "Päringu allikas"
+        "message": "Päringu päritolu"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Esimese osapoole päringud"
@@ -1299,7 +1523,7 @@
         "message": "Kolmanda-osapoole päringud"
     },
     "filtering_log_tag_request_status": {
-        "message": "Päringu olek"
+        "message": "Filtreerimise staatus"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Ainult ilma filtreerimiseta töödeldud päringud"
@@ -1452,7 +1676,7 @@
         "message": "Proovi uuesti"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Rakendatud reegel: | Rakendatud reeglid:",
+        "message": "| Rakendatud reegel | Rakendatud reeglid",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR reegel:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Otsingureklaamide blokeerimiseks lubage juurdepääs otsingutulemuste lehele brauseri seadetes"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Mine seadetesse"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Ära kuva enam"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuardi laiendus viidi üle Manifest V3-le"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Sinu seaded, filtrid ja reeglid säilitatakse. Brauserid piiravad nüüd seda, mida reklaamiblokeerijad teha saavad. Reklaamid ja jälitajad blokeeritakse endiselt, kuid rakendada saab vähem reegleid"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Kasutad kohandatud filtreid ja kasutajareegleid? Nende töös hoidmiseks lülita sisse <b>Luba kasutajaskriptid</b> brauseri <a>laiendusseadetes</a>"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Eemalda piirangud — hangi töölauarakendus"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Saa 30%% allahindlust"
     }
 }

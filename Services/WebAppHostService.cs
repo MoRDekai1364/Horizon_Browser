@@ -171,7 +171,7 @@ public static class WebAppJournalService
                 return;
             }
 
-            string exe = Environment.ProcessPath ?? "";
+            string exe = WebAppHostService.ResolveWebAppRuntimeExe();
             if (string.IsNullOrEmpty(exe) || !File.Exists(exe)) return;
             if (string.Equals(Path.GetFileNameWithoutExtension(exe), "dotnet", StringComparison.OrdinalIgnoreCase)) return;
 
@@ -372,11 +372,147 @@ public static class WebAppHostService
 
     public static bool IsHostRunning() => TrySendCommandToHost("PING");
 
+    public static string ResolveWebAppRuntimeExe()
+    {
+        string currentExe = Environment.ProcessPath ?? "";
+        if (string.IsNullOrEmpty(currentExe) || !File.Exists(currentExe)) return currentExe;
+        if (string.Equals(Path.GetFileNameWithoutExtension(currentExe), "dotnet", StringComparison.OrdinalIgnoreCase))
+            return currentExe;
+
+        // If already running from a staged WebAppRuntime folder, reuse it directly
+        if (currentExe.Contains(@"\Horizon_Browser\WebAppRuntime\", StringComparison.OrdinalIgnoreCase))
+            return currentExe;
+
+        try
+        {
+            string sourceDir = Path.GetDirectoryName(currentExe) ?? "";
+            if (string.IsNullOrEmpty(sourceDir) || !Directory.Exists(sourceDir))
+                return currentExe;
+
+            var exeInfo = new FileInfo(currentExe);
+            string stamp = $"{exeInfo.LastWriteTimeUtc.Ticks}_{exeInfo.Length}";
+            string runtimeRoot = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Horizon_Browser",
+                "WebAppRuntime");
+            string stampDir = Path.Combine(runtimeRoot, stamp);
+            string targetExe = Path.Combine(stampDir, Path.GetFileName(currentExe));
+            string readyMarker = Path.Combine(stampDir, ".ready");
+
+            if (File.Exists(targetExe) && File.Exists(readyMarker))
+            {
+                PruneOldRuntimeDirs(runtimeRoot, stamp);
+                return targetExe;
+            }
+
+            using var stageMutex = new Mutex(false, @"Local\Horizon.WebAppRuntime.Stage");
+            bool acquired = false;
+            try
+            {
+                try { acquired = stageMutex.WaitOne(10000); }
+                catch (AbandonedMutexException) { acquired = true; }
+
+                if (File.Exists(targetExe) && File.Exists(readyMarker))
+                {
+                    PruneOldRuntimeDirs(runtimeRoot, stamp);
+                    return targetExe;
+                }
+
+                Directory.CreateDirectory(stampDir);
+
+                // Stage Horizon.Browser.exe
+                File.Copy(currentExe, targetExe, overwrite: true);
+
+                // Stage top-level runtime *.dll and *.json files (skipping user data/logs/cache)
+                foreach (string file in Directory.EnumerateFiles(sourceDir, "*.dll", SearchOption.TopDirectoryOnly))
+                {
+                    File.Copy(file, Path.Combine(stampDir, Path.GetFileName(file)), overwrite: true);
+                }
+                foreach (string file in Directory.EnumerateFiles(sourceDir, "*.json", SearchOption.TopDirectoryOnly))
+                {
+                    string fileName = Path.GetFileName(file);
+                    if (fileName.Equals("settings.json", StringComparison.OrdinalIgnoreCase) ||
+                        fileName.Equals("bookmarks.json", StringComparison.OrdinalIgnoreCase) ||
+                        fileName.Equals("cookies.json", StringComparison.OrdinalIgnoreCase) ||
+                        fileName.Equals("config.json", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    File.Copy(file, Path.Combine(stampDir, fileName), overwrite: true);
+                }
+
+                // Stage update.txt and version.txt if present
+                foreach (string metaFile in new[] { "update.txt", "version.txt" })
+                {
+                    string srcMeta = Path.Combine(sourceDir, metaFile);
+                    if (File.Exists(srcMeta))
+                        File.Copy(srcMeta, Path.Combine(stampDir, metaFile), overwrite: true);
+                }
+
+                // Stage runtimes\ directory if present
+                string srcRuntimes = Path.Combine(sourceDir, "runtimes");
+                if (Directory.Exists(srcRuntimes))
+                {
+                    CopyDirectoryRecursive(srcRuntimes, Path.Combine(stampDir, "runtimes"));
+                }
+
+                File.WriteAllText(readyMarker, stamp, Encoding.UTF8);
+                PruneOldRuntimeDirs(runtimeRoot, stamp);
+                return targetExe;
+            }
+            finally
+            {
+                if (acquired)
+                {
+                    try { stageMutex.ReleaseMutex(); } catch { }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            LogService.RecordCrash(ex, "WebAppHostService.ResolveWebAppRuntimeExe");
+            return currentExe;
+        }
+    }
+
+    private static void CopyDirectoryRecursive(string sourceDir, string destDir)
+    {
+        Directory.CreateDirectory(destDir);
+        foreach (string file in Directory.EnumerateFiles(sourceDir, "*", SearchOption.TopDirectoryOnly))
+        {
+            File.Copy(file, Path.Combine(destDir, Path.GetFileName(file)), overwrite: true);
+        }
+        foreach (string subDir in Directory.EnumerateDirectories(sourceDir, "*", SearchOption.TopDirectoryOnly))
+        {
+            CopyDirectoryRecursive(subDir, Path.Combine(destDir, Path.GetFileName(subDir)));
+        }
+    }
+
+    private static void PruneOldRuntimeDirs(string runtimeRoot, string currentStamp)
+    {
+        try
+        {
+            if (!Directory.Exists(runtimeRoot)) return;
+            foreach (string dir in Directory.EnumerateDirectories(runtimeRoot))
+            {
+                string name = Path.GetFileName(dir);
+                if (string.Equals(name, currentStamp, StringComparison.OrdinalIgnoreCase)) continue;
+                try
+                {
+                    Directory.Delete(dir, recursive: true);
+                }
+                catch
+                {
+                    // Best-effort: skip folders still locked by running WebApps
+                }
+            }
+        }
+        catch { }
+    }
+
     private static void SpawnHostProcess(string webAppId)
     {
         try
         {
-            string exe = Environment.ProcessPath ?? "";
+            string exe = ResolveWebAppRuntimeExe();
             if (string.IsNullOrEmpty(exe) || !File.Exists(exe)) return;
             if (string.Equals(Path.GetFileNameWithoutExtension(exe), "dotnet", StringComparison.OrdinalIgnoreCase)) return;
 

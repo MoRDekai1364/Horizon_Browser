@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Ինչպես բարելավել պաշտպանությունը"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Պաշտպանեք համակարգը",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Ստուգել զտիչի թարմացումները"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Ֆիլտրել թեգերը"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Անջատված է որպես չօգտագործվող",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Վերադառնալ"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Խնդրում ենք կրկին փորձել կամ կապվել աջակցման ծառայության հետ"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL-ը վերադարձրեց վեբ էջ ֆիլտրերի ցուցակի փոխարեն։ Խնդրում ենք տրամադրել ֆիլտրի ֆայլի ուղիղ հղում։"
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Ավելացնել"
     },
@@ -147,13 +158,13 @@
         "message": "Գլխավոր էջ"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Բաժանորդագրվել"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
         "message": "Անգերազանցելի ընդլայնում՝ ընդդեմ գովազդի և ելնող պատուհանների: Արգելափակում է գովազդները Facebook-ում, Youtube-ում և այլ կայքերում.",
@@ -181,7 +192,7 @@
         "message": "Թույլատրեք ցուցակը"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard-ը չի արգելափակում մարքեթինգի հայտարարությունները և հետևորդներին ցուցակում ընդգրկված կայքերում"
+        "message": "AdGuard-ը չի արգելափակում մարքեթինգի հայտարարություններն ու հետևորդները ցուցակի վրա կայքերում"
     },
     "options_allowlist_invert": {
         "message": "Շրջել թույլտվությունների ցանկը"
@@ -190,10 +201,16 @@
         "message": "Արգելափակում է մարքեթինգի հայտարարությունները և հետևորդներին միայն ցուցակում գտնվող կայքերում"
     },
     "options_allowlist_alert_invert": {
-        "message": "Թույլատրելի ցուցակը հակառակ է: Գովազդները արգելափակվում են միայն այն կայքերում, որոնք ավելացվել են դրան: <a>Պարունակությունը նվազեցնել</a>"
+        "message": "Թույլատրելի ցուցակը հակառակ է։ Մարքեթինգի հայտարարությունները արգելափակվում են միայն այն կայքերում, որոնք ավելացված են դրան։"
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Դադարեցնել հակադարձումը</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Դուք կորցնելու եք Ձեր փոփոխությունները թույլատրելի ցուցակում"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Պահպանելու համար թողեք միայն տիրույթներ կամ URL-ներ։ Սրանք պետք է ուղղել՝ %entries%"
     },
     "options_userfilter": {
         "message": "Օգտվողի զտիչ"
@@ -247,7 +264,13 @@
         "message": "Զտիչներ"
     },
     "options_antibanner_rules_count": {
-        "message": "Ֆիլտրի կանոնները հաշվել. %rules_count%"
+        "message": "Կանոններ՝ %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Թարմացվել է: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Վերջին ստուգումը՝ %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Ընտրված"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Պահպանված է"
+    },
+    "options_editor_save_error": {
+        "message": "Չհաջողվեց պահպանել փոփոխությունները։ Փորձեք նորից կամ կապվել աջակցությանը"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Այս կարգավիճակի ֆայլը ներբեռնելու համար թույլ տվեք AdGuard-ին փոխել ձեր գաղտնիությանը վերաբերող կարգավորումները։"
@@ -439,7 +465,7 @@
         "message": "Խնդիր թարմացնելու ֆիլտրերը"
     },
     "options_popup_update_not_found": {
-        "message": "Թարմացումներ չկան"
+        "message": "Ձեր ֆիլտրերը արդիական են"
     },
     "options_popup_update_error": {
         "message": "Հնարավոր չեղավ ստանալ թարմացում: Խնդրում ենք կրկին փորձել:"
@@ -550,7 +576,7 @@
         "message": "Զտիչների մատյան"
     },
     "filtering_log_search_string": {
-        "message": "Զտիչի մատյան"
+        "message": "Որոնում"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Որոնել ներդրումների մեջ"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Թարմացնել"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Թարմացնել էջ"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Customize"
+    },
     "filtering_clear_log_events": {
         "message": "Մաքրել մատյանը"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Ֆիլտրման գրանցամատյան գործողություններ"
     },
     "filtering_type_all": {
         "message": "Բոլորը"
@@ -595,7 +630,7 @@
         "message": "Բացել մանրամասները"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Միայն արգելափակված հարցումների ծանուցում: <reset>Արգելափակված հարցումների ծանուցում</reset> կամ <refresh>վերաբեռնել էջը</refresh>՝ գրառումները տեսնելու համար։"
+        "message": "Ոչինչ չի գտնվել։ <reset>Անջատել ֆիլտրերը</reset> կամ <refresh>թարմացնել էջը</refresh>՝ գրանցամատյան գրառումները տեսնելու համար"
     },
     "filtering_modal_info_title": {
         "message": "Հարցման մանրամասներ"
@@ -604,10 +639,10 @@
         "message": "Preview"
     },
     "filtering_modal_type": {
-        "message": "Տեսակ."
+        "message": "Տեսակ"
     },
     "filtering_modal_source": {
-        "message": "Աղբյուր."
+        "message": "Աղբյուր"
     },
     "filtering_modal_rule": {
         "message": "Կանոն."
@@ -616,10 +651,10 @@
         "message": "Կանոններ."
     },
     "filtering_modal_privacy": {
-        "message": "Հետևելու պաշտպանություն."
+        "message": "Հետևելու պաշտպանություն"
     },
     "filtering_modal_filter": {
-        "message": "Զտիչ."
+        "message": "Զտիչ"
     },
     "filtering_modal_block": {
         "message": "Արգելափակել"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Հեռացնել թույլատրվող ցուցակից"
     },
-    "filtering_modal_add_title": {
-        "message": "Կանոնի հավելում"
+    "filtering_modal_block_title": {
+        "message": "Ավելացնել արգելակող կանոն"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Ավելացնել թույլատրող կանոնը"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Վիճակ:"
+        "message": "Կարգավիճակ"
     },
     "filtering_modal_status_text_error": {
         "message": "Նախնական դիտումը համալրել հնարավոր չէ։ Խնդրում ենք կրկին փորձել"
@@ -652,19 +690,22 @@
         "message": "Բեռնում է..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Զտման վիճակ:"
+        "message": "Ֆիլտրացման վիճակ"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Կանոնի տեքստը:"
+        "message": "Կանոն"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Նախշեր:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Ի՞նչ պետք է արգելվի"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Ի՞նչ պետք է թույլատրվի"
     },
     "filtering_modal_options_desc": {
-        "message": "Ընտրանքներ:"
+        "message": "Ընտրանքներ"
     },
     "filtering_modal_apply_domains": {
-        "message": "Կիրառել կանոնը բոլոր կայքերին"
+        "message": "Դիմել բոլոր կայքերին"
     },
     "filtering_modal_third_party": {
         "message": "Կիրառել միայն երրորդ կողմի հարցումներին"
@@ -673,7 +714,7 @@
         "message": "Հեռացնել հարցման պարամետրերը"
     },
     "filtering_modal_add_rule": {
-        "message": "Ավելացնել կանոն"
+        "message": "Ավելացնել"
     },
     "filtering_modal_exception_title": {
         "message": "Բացառության հավելում"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Նախշում է կայքի լեզուն և ակտիվացնում համապատասխան ֆիլտրեր"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name%-ն անջատվել է որպես չօգտագործվող։ Սա տեղ է ազատում ավելի հաճախ օգտագործվող զտիչների համար",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% լեզվական զտիչներ անջատվել են որպես չօգտագործվող։ Սա տեղ է ազատում ավելի հաճախ օգտագործվող զտիչների համար",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Դիտել",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Ֆոն"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Արտահանել կարգավորումները"
+    },
+    "options_share_settings": {
+        "message": "Հանձնարարված կարգավորումներ"
     },
     "options_import_settings": {
         "message": "Ներմուծել կարգավորումները"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Ներմուծել"
     },
+    "options_user_rules_delete_all": {
+        "message": "Ջնջել բոլորին"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Ջնջել բոլորը՞:"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Բոլոր օգտվողի կանոնները մշտապես կջնջվեն"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Բոլոր օգտվողի կանոնները ջնջվել են"
+    },
+    "options_user_rules_import_success": {
+        "message": "Օգտագործողի կանոնները հաջողությամբ ներմուծվել են"
+    },
+    "options_user_rules_import_error": {
+        "message": "Չհաջողվեց ներմուծել օգտատիրոջ կանոնները։ Խնդրում ենք կրկին փորձել"
+    },
+    "options_user_rules_load_error": {
+        "message": "Չհաջողվեց բեռնել օգտատիրոջ կանոնները։ Խնդրում ենք կրկին փորձել"
+    },
+    "options_user_rules_menu": {
+        "message": "Օգտատիրոջ կանոնների գործողություններ"
+    },
+    "options_allowlist_menu": {
+        "message": "Թույլատրելի ցուցակի գործողություններ"
+    },
     "options_userfilter_description_key": {
         "message": "Կարող եք հավելել Ձեր կանոնները այստեղ։ Այս ընտրանքը խորհուրդ է տրվում միայն հմուտ օգտվողներին, որոնք ծանոթ են HTML/CSS-ին։ Կարդացեք <a>զտիչի կանոնների ձեռնարկը՝ իմանալու</a>, թե ինչպես գրել Ձեր սեփական զտիչի կանոնները։"
     },
     "options_userfilter_subtitle_key": {
         "message": "Թույլ է տալիս ավելացնել ձեր սեփական զտման կանոնները"
+    },
+    "options_user_rules_description_key": {
+        "message": "Ձեր կանոնները մարքեթինգի հայտարարությունների կամ ամբողջ կայքերի արգելափակման և ապարգելափակման համար"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Կանոններ դեռ չեն ավելացվել"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Որոնում"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Մաքրել որոնումը"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Ստեղծել կանոնը"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Խմբագրել կանոնը"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Ջնջել կանոնը"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Պահպանել կանոնը"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Չեղարկել կանոնի խմբագրումը"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Չեղարկել կանոնի ստեղծումը"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Օգտվողի կանոնը ջնջվել է:"
+    },
+    "options_user_rules_undo": {
+        "message": "Հետարկել"
+    },
+    "options_user_rules_no_match": {
+        "message": "Ոչինչ չի գտնվել"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Անցնել խմբագրիչի տեսքին"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Անցնել ցուցակի տեսքին"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Կանոնների ընդգծում…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Տողը կոտրել"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Դուք հավանեցի՞ք AdGuard-ը:"
     },
-    "options_footer_like_us_cta": {
-        "message": "Գնահատեք դա։"
+    "options_rate_us_cta": {
+        "message": "Գնահատեք դա"
     },
     "options_miscellaneous_settings": {
         "message": "Լրացուցիչ կարգավորումներ"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% / %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Բրաուզերը փոփոխել է ակտիվ ֆիլտրերի ցուցակը"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Սահմանը հասել է — որոշ ֆիլտրներ անջատվել են"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Ի՞նչ է պատահել։"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Ահա ինչ կարող եք անել"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Ակտիվ կառուցված կանոնների սահմանը գերազանցվել է թարմացումից կամ նոր ընդլայնում ավելացնելուց հետո։ Մասնավորապես Manifest V3-ի համաձայն, ձեր Chrome բրաուզերը արձագանքեց՝ անջատելով ընդլայնողի բոլոր կառուցված ֆիլտրերը, բացառությամբ ինքնաբերաբար ընտրածների:"
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Հեռացնել այլ գովազդի արգելափակիչներ"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Զտիչները միացված են թարմացումից առաջ"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Դիտարկիչի ընդլայնումները կիսում են նույն կանոնների սահմանը։ Այլ գովազդի արգելափակիչների հեռացումը կարող է ազատել ավելի շատ կանոններ AdGuard դիտարկչի ընդլայնման համար"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Ֆիլտրերը գործող են այժմ"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Կառավարել ընդլայնումները"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Ձեր հնարավոր գործողությունները"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Դիտարկել հասանելի ֆիլտրները"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Ընտրություն 1: Խնդրում ենք հեռացնել անփորձ \"գովազդ արգելափակման\" ընդարձակումը ձեր բրաուզերից:  Վերականգնելու համար <a>վերականգնել ֆիլտրերը:</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Միացրեք ձեզ անհրաժեշտ ֆիլտրները։ Լեզվական և գաղտնիության ֆիլտրները կարող են օգտագործել շատ կանոններ"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Ընտրություն 2: Տեղադրեք AdGuard Ad Blocker հավելվածը՝ այն չունի ֆիլտրացման կանոնների սահմանափակումներ։ <a>Ստեղծեք AdGuard հավելվածը</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Գնալ ֆիլտրներ"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Տվյալ 3։ Եթե Դուք գոհ եք ներկայիս ակտիվ ֆիլտրից, <a>փակեք այս զգուշացումը:</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Տեղադրել աշխատասեղանի հավելվածը"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Տվյալ 3։ Եթե Դուք գոհ եք ներկայիս ակտիվ ֆիլտրերից, <a>փակեք այս զգուշացումը:</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Հեռացրեք կանոնի սահմանափակումները և ստացեք Ընդլայնված պաշտպանություն, որը գործում է բոլոր դիտարկիչներում"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Դուք հասել եք ակտիվ տեղադրված օրենքների սահմանին։ Ձեր բրաուզերը փոփոխել է ակտիվ տեղադրված ֆիլտրերի ցուցակը։ Ֆիլտրերի թիվը, որոնք հնարավորինս ապահովել են, փոփոխվել է %expected% -ից %current% -ի:"
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Ցուցադրել տեղեկությունը AdGuard-ի ամբողջական տարբերակում"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Տվյալների օգտագործման բոլոր վիճակագրությունները կջնջվեն մշտապես"
     },
     "options_show_app_updated_notification": {
         "message": "Ծանուցեք ընդլայնումների թարմացումների մասին"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Արգելափակում է WebRTC, որը կարող է արտահոսք անել ձեր իրական IP հասցեն, նույնիսկ եթե օգտագործում եք proxy կամ VPN: Որոշ մեսենջերներ, հոսքային հարթակներ կամ խաղեր կարող են դադարեցնել ճիշտ աշխատանքը"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Կանխել IP հասցեի արտահոսքերը WebRTC-ի միջոցով"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Ստիպում է WebRTC-ին օգտագործել ավելի խիստ IP հասցեի քաղաքականություն՝ օգնելու թաքցնել ձեր իրական IP հասցեն, երբ օգտագործում եք պրոքսի կամ VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Հեռացնել հետևող պարամետրերը URL-ներից"
     },
     "options_strip_tracking_params_description": {
         "message": "Հեռացնում է հետևող պարամետրերը էջերի URL-ներից՝ օգտագործելով AdGuard URL Tracking ֆիլտր"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Արգելափակել մատնահետքավորումը"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Կանխում է կայքերին ճանաչել ձեր դիտարկիչը և սարքը՝ թաքնված պատկերները փոքր-ինչ փոխելով"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Մատնահետքավորման արգելափակումը պահանջում է դիտարկիչի թույլտվություն։ Միացրեք <b>Մշակողի ռեժիմը</b> ձեր դիտարկիչի <settings-link>ընդլայնման կարգավորումներում</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Մատնահետքավորման արգելափակումը պահանջում է դիտարկիչի թույլտվություն։ Միացրեք <b>Թույլատրել օգտատեր սկրիպտներ</b> ձեր դիտարկիչի <settings-link>ընդլայնման կարգավորումներում</settings-link>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Արգելափակել հետագծողները"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "Ծրագրի մասին"
     },
+    "options_adguard_products": {
+        "message": "AdGuard արտադրանքներ"
+    },
     "options_privacy_policy": {
         "message": "Գաղտնիության քաղաքականություն"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Տարբերակ՝"
+    },
+    "options_about_update_available": {
+        "message": "Տարբերակ %version% հասանելի է։ Այն կըներբեռնվի և կտեղադրվի ավտոմատ կերպով։"
     },
     "options_about_libs": {
         "message": "Օգտագործված գրադարաններ"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Համեմատել"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Ընդլայնումը պաշտպանում է միայն դիտարկիչը"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Spotify, Discord կամ Zoom նման հավելվածները դեռ կարող են ցուցադրել մարքեթինգի հայտարարություններ և հետևել ձեր գործունեությանը"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Մեր աշխատասեղանի հավելվածը կարող է պաշտպանել ձեզ դրանցից"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Ստանալ AdGuard Windows-ի համար"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Ստանալ AdGuard Mac-ի համար"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Ստանալ AdGuard Linux-ի համար"
     },
     "options_filters_search": {
         "message": "Որոնում"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Վերակայել կարգավորումները:"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Բոլոր տեղադրվածները կվերագործարկվեն իրենց լռելյայն արժեքներին"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Վերակայել"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Հակադարձել թույլատրելի ցուցակը:"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Մարքեթինգի հայտարարություններն ու հետևորդները կարգելափակվեն միայն թույլատրությունների ցուցակի կայքերում"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Հակադարձել"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Չեղարկել"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Ներմուծել կարգավորումները"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Ներմուծված տեղադրվածները կփոխարինեն ձեր ընթացիկ տեղադրվածները։ Այլ տեղադրվածները չեն ազդի"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Ներմուծել"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Ներմուծվում է..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Փոխարինելով ձեր նոր կարգավորումները ներմուծվածներով։ Ներմուծման ժամանակ ֆիլտրումը դադարեցված է"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Ամեն բան պատրաստ է"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Կարգավորումները հաջողությամբ ներմուծվել են"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Փակել"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Չհաջողվեց ներմուծել կարգավորումները"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Խնդրում ենք ստուգել ներմուծման հղումը և փորձել կրկին։ Եթե դա չի օգնում, կապնվեք աջակցությանը"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Փակել"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Գեղեցիկացնել"
@@ -1290,7 +1514,7 @@
         "message": "Կրկին փորձեք"
     },
     "filtering_log_tag_request_source": {
-        "message": "Հարցման աղբյուր"
+        "message": "Հայցի աղբյուրը"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Առաջին կողմի հարցումներ"
@@ -1299,7 +1523,7 @@
         "message": "Երրորդ կողմի պահանջներ"
     },
     "filtering_log_tag_request_status": {
-        "message": "Հայցի վիճակը"
+        "message": "Ֆիլտրացման վիճակ"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Հարցումներ, որոնք մշակված են առանց ֆիլտրելու"
@@ -1452,7 +1676,7 @@
         "message": "Կրկին փորձեք"
     },
     "filtering_modal_applied_rules": {
-        "message": "Կիրառվող կանոն. | Կիրառվող կանոններ.",
+        "message": "Կիրառված կանոն | Կիրառված կանոններ",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "ԴՆՌ կանոն:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Որոնման մարքեթինգի հայտարարությունները արգելափակելու համար թույլատրել հասանելիություն որոնման էջի արդյունքներին դիտարկչի տեղադրվածներում"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Գնալ տեղադրված"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Չափազանցման կոճակ"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "AdGuard ընդլայնումը տեղափոխվել է Manifest V3-ին"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Ձեր կարգավորումները, ֆիլտրերը եւ կանոնները պահպանվում են։ Բրաուզերներն այժմ սահմանափակում են գովազդների արգելափակիչների գործունեությունը։ Գովազդները եւ tracker-ները դեռեւս արգելափակված են, բայց ավելի քիչ կանոններ կարող են կիրառվել"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Օգտագործո՞ւմ եք հատուկ ֆիլտրեր և օգտատիրոջ կանոններ: Դրանք աշխատեցնելու համար միացրեք <b>Թույլատրել օգտատիրոջ սկրիպտները</b> դիտարկչի <a>ընդլայնման կարգավորումներում</a>"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Հեռացրեք սահմանափակումները — ներբեռնեք հավելվածը"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Ստացեք 30%% զեղչ"
     }
 }

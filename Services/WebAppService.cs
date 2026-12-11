@@ -25,6 +25,8 @@ public sealed class WebAppManifest
     public string DesktopShortcutPath { get; set; } = "";
     public string StartMenuShortcutPath { get; set; } = "";
     public int IconVersion { get; set; } = 0;
+    public bool HasCustomIcon { get; set; } = false;
+    public string IconSha256 { get; set; } = "";
     public bool RegisterInShareMenu { get; set; } = false;
     public string ShareTargetPackageName { get; set; } = "";
 }
@@ -202,6 +204,8 @@ public static class WebAppService
                 DesktopShortcutPath = desktopPath ?? (desktop ? "" : existing?.DesktopShortcutPath ?? ""),
                 StartMenuShortcutPath = menuPath ?? (startMenu ? "" : existing?.StartMenuShortcutPath ?? ""),
                 IconVersion = result.IconOk ? CurrentIconPipelineVersion : 0,
+                HasCustomIcon = existing?.HasCustomIcon ?? false,
+                IconSha256 = result.IconOk ? ComputeFileSha256(iconPath) : "",
                 RegisterInShareMenu = existing?.RegisterInShareMenu ?? false,
                 ShareTargetPackageName = existing?.ShareTargetPackageName ?? ""
             };
@@ -776,7 +780,7 @@ public static class WebAppService
         }
     }
 
-    private const int CurrentIconPipelineVersion = 2;
+    private const int CurrentIconPipelineVersion = 3;
     private const uint SHCNE_ASSOCCHANGED = 0x08000000;
     private const uint SHCNF_IDLIST = 0x0000;
 
@@ -839,7 +843,7 @@ public static class WebAppService
                 prev.ExeWriteUtcTicks != currentTicks ||
                 prev.IconPipelineVersion < CurrentIconPipelineVersion;
 
-            bool anyLegacyIcon = list.Any(m => m.IconVersion < CurrentIconPipelineVersion);
+            bool anyLegacyIcon = list.Any(m => !m.HasCustomIcon && m.IconVersion < CurrentIconPipelineVersion);
 
             if (!isSameOrNewer || (!versionOrBinaryChanged && !anyLegacyIcon))
                 return;
@@ -856,14 +860,24 @@ public static class WebAppService
                     string iconPath = Path.Combine(dir, IconFileName);
                     var errors = new List<string>();
 
-                    // Upgrade icon to high-res if legacy or missing
-                    if (m.IconVersion < CurrentIconPipelineVersion || !File.Exists(iconPath))
+                    bool isUserCustomIcon = m.HasCustomIcon ||
+                        (!string.IsNullOrEmpty(m.IconSha256) &&
+                         File.Exists(iconPath) &&
+                         !string.Equals(ComputeFileSha256(iconPath), m.IconSha256, StringComparison.OrdinalIgnoreCase));
+
+                    if (isUserCustomIcon)
+                    {
+                        if (!m.HasCustomIcon)
+                            m.HasCustomIcon = true;
+                    }
+                    else if (m.IconVersion < CurrentIconPipelineVersion || !File.Exists(iconPath))
                     {
                         bool iconOk = await TryWriteIconAsync(() => FetchHighResIconByUrlAsync(startUri), iconPath, errors);
                         if (iconOk)
                         {
                             m.Icon = IconFileName;
                             m.IconVersion = CurrentIconPipelineVersion;
+                            m.IconSha256 = ComputeFileSha256(iconPath);
                             anyShellChanged = true;
                         }
                     }
@@ -952,8 +966,11 @@ public static class WebAppService
                 };
                 for (const l of document.querySelectorAll('link[rel*=""icon"" i], link[rel=""apple-touch-icon"" i], link[rel=""apple-touch-icon-precomposed"" i]')) {
                     const rel = (l.getAttribute('rel') || '').toLowerCase();
+                    if (rel.includes('mask')) continue;
+                    const isApple = rel.includes('apple-touch-icon');
                     let sz = parseSize(l.getAttribute('sizes'));
-                    if (sz === 0 && rel.includes('apple-touch-icon')) sz = 180;
+                    if (sz === 0 && isApple) sz = 180;
+                    else if (!isApple && sz > 0) sz += 120;
                     add(l.getAttribute('href'), sz);
                 }
                 const mf = document.querySelector('link[rel=""manifest"" i]');
@@ -965,14 +982,19 @@ public static class WebAppService
                             const data = await resp.json();
                             if (Array.isArray(data.icons)) {
                                 for (const ic of data.icons) {
-                                    if (ic && ic.src) add(new URL(ic.src, mfUrl).href, parseSize(ic.sizes) || 192);
+                                    if (!ic || !ic.src) continue;
+                                    const purpose = (ic.purpose || '').toLowerCase();
+                                    if (purpose.includes('monochrome')) continue;
+                                    let sz = parseSize(ic.sizes) || 192;
+                                    if (!purpose || purpose.includes('any')) sz += 120;
+                                    add(new URL(ic.src, mfUrl).href, sz);
                                 }
                             }
                         }
                     } catch {}
                 }
                 out.sort((a, b) => b.size - a.size);
-                return [...new Set(out.map(x => x.url))].slice(0, 8);
+                return [...new Set(out.map(x => x.url))].slice(0, 12);
             })()";
 
             string raw = await core.ExecuteScriptAsync(js);
@@ -1021,6 +1043,7 @@ public static class WebAppService
             {
                 string tag = m.Value;
                 string rel = m.Groups[1].Value.ToLowerInvariant();
+                if (rel.Contains("mask")) continue;
                 var hrefM = System.Text.RegularExpressions.Regex.Match(tag, @"href\s*=\s*[""']([^""']+)[""']", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
                 if (!hrefM.Success) continue;
                 if (!Uri.TryCreate(startUri, hrefM.Groups[1].Value, out var abs)) continue;
@@ -1031,9 +1054,18 @@ public static class WebAppService
                     continue;
                 }
 
-                int score = rel.Contains("apple-touch-icon") ? 180 : 32;
-                var sizeM = System.Text.RegularExpressions.Regex.Match(tag, @"sizes\s*=\s*[""'](\d+)x(\d+)[""']", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-                if (sizeM.Success && int.TryParse(sizeM.Groups[1].Value, out int px)) score = Math.Max(score, px);
+                bool isApple = rel.Contains("apple-touch-icon");
+                int score = isApple ? 180 : 32;
+                var sizeM = System.Text.RegularExpressions.Regex.Match(tag, @"sizes\s*=\s*[""']([^""']+)[""']", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                if (sizeM.Success)
+                {
+                    int px = ParseMaxIconSize(sizeM.Groups[1].Value);
+                    if (px > 0)
+                    {
+                        score = Math.Max(score, px);
+                        if (!isApple) score += 120;
+                    }
+                }
                 scored.Add((abs.AbsoluteUri, score));
             }
 
@@ -1051,12 +1083,12 @@ public static class WebAppService
                             if (!ic.TryGetProperty("src", out var srcEl)) continue;
                             string? src = srcEl.GetString();
                             if (string.IsNullOrWhiteSpace(src) || !Uri.TryCreate(mfBase, src, out var abs)) continue;
-                            int score = 192;
-                            if (ic.TryGetProperty("sizes", out var szEl))
-                            {
-                                var sm = System.Text.RegularExpressions.Regex.Match(szEl.GetString() ?? "", @"(\d+)x(\d+)");
-                                if (sm.Success && int.TryParse(sm.Groups[1].Value, out int px)) score = px;
-                            }
+                            string purpose = ic.TryGetProperty("purpose", out var pEl) ? (pEl.GetString() ?? "").ToLowerInvariant() : "";
+                            if (purpose.Contains("monochrome")) continue;
+                            int px = ic.TryGetProperty("sizes", out var szEl) ? ParseMaxIconSize(szEl.GetString()) : 0;
+                            int score = px > 0 ? px : 192;
+                            if (string.IsNullOrEmpty(purpose) || purpose.Contains("any"))
+                                score += 120;
                             scored.Add((abs.AbsoluteUri, score));
                         }
                     }
@@ -1064,7 +1096,7 @@ public static class WebAppService
                 catch { }
             }
 
-            foreach (var item in scored.OrderByDescending(x => x.Score).Select(x => x.Url).Distinct(StringComparer.OrdinalIgnoreCase).Take(6))
+            foreach (var item in scored.OrderByDescending(x => x.Score).Select(x => x.Url).Distinct(StringComparer.OrdinalIgnoreCase).Take(10))
                 candidates.Add(item);
         }
         catch { }
@@ -1079,10 +1111,26 @@ public static class WebAppService
         return await DownloadBestIconStreamAsync(candidates.Distinct(StringComparer.OrdinalIgnoreCase), startUri);
     }
 
+    private static int ParseMaxIconSize(string? sizesAttr)
+    {
+        if (string.IsNullOrWhiteSpace(sizesAttr)) return 0;
+        int best = 0;
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(
+            sizesAttr, @"(\d+)\s*x\s*(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            if (int.TryParse(m.Groups[1].Value, out int w) && int.TryParse(m.Groups[2].Value, out int h))
+            {
+                int dim = Math.Max(w, h);
+                if (dim > best) best = dim;
+            }
+        }
+        return best;
+    }
+
     private static async Task<Stream?> DownloadBestIconStreamAsync(IEnumerable<string> urls, Uri referer)
     {
         byte[]? bestBytes = null;
-        int bestPixels = 0;
+        long bestScore = -1;
 
         foreach (string url in urls)
         {
@@ -1099,17 +1147,21 @@ public static class WebAppService
                 byte[] data = await resp.Content.ReadAsByteArrayAsync();
                 if (data.Length < 64 || data.Length > 4 * 1024 * 1024) continue;
 
-                int maxDim = ProbeMaxBitmapDimension(data);
+                var (maxDim, isColorful, hasCornerTransparency) = ProbeBitmapMetrics(data);
                 if (maxDim <= 0) continue;
 
-                if (maxDim > bestPixels)
+                long score = (isColorful ? 1_000_000_000L : 0L)
+                           + (maxDim >= 256 ? 10_000_000L : 0L)
+                           + (hasCornerTransparency ? 100_000L : 0L)
+                           + maxDim;
+
+                if (score > bestScore)
                 {
-                    bestPixels = maxDim;
+                    bestScore = score;
                     bestBytes = data;
                 }
 
-                // 192px+ is already crisp for 256px Windows ICO — stop early
-                if (bestPixels >= 192) break;
+                if (maxDim >= 512 && isColorful && hasCornerTransparency) break;
             }
             catch { }
         }
@@ -1117,23 +1169,68 @@ public static class WebAppService
         return bestBytes != null ? new MemoryStream(bestBytes) : null;
     }
 
-    private static int ProbeMaxBitmapDimension(byte[] raw)
+    private static (int MaxDim, bool IsColorful, bool HasCornerTransparency) ProbeBitmapMetrics(byte[] raw)
     {
         try
         {
             using var ms = new MemoryStream(raw);
             var decoder = BitmapDecoder.Create(ms, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-            int max = 0;
-            foreach (var f in decoder.Frames)
+            var bestFrame = decoder.Frames
+                .OrderByDescending(f => Math.Max(f.PixelWidth, f.PixelHeight))
+                .FirstOrDefault();
+            if (bestFrame == null) return (0, false, false);
+
+            int w = bestFrame.PixelWidth;
+            int h = bestFrame.PixelHeight;
+            int maxDim = Math.Max(w, h);
+            if (w <= 0 || h <= 0) return (0, false, false);
+
+            BitmapSource bgra = bestFrame.Format == PixelFormats.Bgra32
+                ? bestFrame
+                : new FormatConvertedBitmap(bestFrame, PixelFormats.Bgra32, null, 0);
+            int stride = w * 4;
+            byte[] px = new byte[stride * h];
+            bgra.CopyPixels(px, stride, 0);
+
+            bool hasCornerTransparency =
+                px[3] < 230 ||
+                px[((w - 1) * 4) + 3] < 230 ||
+                px[((h - 1) * stride) + 3] < 230 ||
+                px[((h - 1) * stride) + ((w - 1) * 4) + 3] < 230;
+
+            bool isColorful = false;
+            for (int i = 0; i < px.Length; i += 4)
             {
-                int dim = Math.Max(f.PixelWidth, f.PixelHeight);
-                if (dim > max) max = dim;
+                if (px[i + 3] < 64) continue;
+                byte b = px[i], g = px[i + 1], r = px[i + 2];
+                int maxC = Math.Max(r, Math.Max(g, b));
+                int minC = Math.Min(r, Math.Min(g, b));
+                if (maxC - minC > 24)
+                {
+                    isColorful = true;
+                    break;
+                }
             }
-            return max;
+
+            return (maxDim, isColorful, hasCornerTransparency);
         }
         catch
         {
-            return 0;
+            return (0, false, false);
+        }
+    }
+
+    private static string ComputeFileSha256(string path)
+    {
+        try
+        {
+            if (!File.Exists(path)) return "";
+            using var fs = File.OpenRead(path);
+            return Convert.ToHexString(SHA256.HashData(fs)).ToLowerInvariant();
+        }
+        catch
+        {
+            return "";
         }
     }
 
@@ -1181,6 +1278,8 @@ public static class WebAppService
                 return false;
             }
 
+            frame = RemoveSolidBackgroundAndCrop(frame);
+
             var images = new List<(int Size, byte[] Png)>();
             foreach (int size in new[] { 256, 128, 64, 48, 32, 16 })
             {
@@ -1204,13 +1303,177 @@ public static class WebAppService
         }
     }
 
+    private static BitmapSource RemoveSolidBackgroundAndCrop(BitmapSource src)
+    {
+        try
+        {
+            int w = src.PixelWidth;
+            int h = src.PixelHeight;
+            if (w < 8 || h < 8) return src;
+
+            var bgra = src.Format == PixelFormats.Bgra32
+                ? src
+                : new FormatConvertedBitmap(src, PixelFormats.Bgra32, null, 0);
+            int stride = w * 4;
+            byte[] px = new byte[stride * h];
+            bgra.CopyPixels(px, stride, 0);
+
+            int[] cornerIndices =
+            {
+                0,
+                (w - 1) * 4,
+                (h - 1) * stride,
+                (h - 1) * stride + (w - 1) * 4
+            };
+
+            var opaqueCorners = new List<(byte R, byte G, byte B)>(4);
+            foreach (int ci in cornerIndices)
+            {
+                if (px[ci + 3] >= 230)
+                    opaqueCorners.Add((px[ci + 2], px[ci + 1], px[ci]));
+            }
+
+            if (opaqueCorners.Count >= 3)
+            {
+                byte minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
+                int sumR = 0, sumG = 0, sumB = 0;
+                foreach (var c in opaqueCorners)
+                {
+                    if (c.R < minR) minR = c.R; if (c.R > maxR) maxR = c.R;
+                    if (c.G < minG) minG = c.G; if (c.G > maxG) maxG = c.G;
+                    if (c.B < minB) minB = c.B; if (c.B > maxB) maxB = c.B;
+                    sumR += c.R; sumG += c.G; sumB += c.B;
+                }
+
+                int cornerSpread = Math.Max(maxR - minR, Math.Max(maxG - minG, maxB - minB));
+                if (cornerSpread <= 28)
+                {
+                    int bgR = sumR / opaqueCorners.Count;
+                    int bgG = sumG / opaqueCorners.Count;
+                    int bgB = sumB / opaqueCorners.Count;
+
+                    int ColorDelta(int idx) => Math.Max(
+                        Math.Abs(px[idx + 2] - bgR),
+                        Math.Max(Math.Abs(px[idx + 1] - bgG), Math.Abs(px[idx] - bgB)));
+
+                    var visited = new bool[w * h];
+                    var queue = new Queue<(int X, int Y)>();
+
+                    void TrySeedEdge(int x, int y)
+                    {
+                        int p = y * w + x;
+                        if (visited[p]) return;
+                        int idx = p * 4;
+                        if (px[idx + 3] < 230) return;
+                        int d = ColorDelta(idx);
+                        if (d <= 34)
+                        {
+                            visited[p] = true;
+                            px[idx + 3] = 0;
+                            queue.Enqueue((x, y));
+                        }
+                        else if (d <= 54)
+                        {
+                            visited[p] = true;
+                            double t = (d - 34.0) / 20.0;
+                            px[idx + 3] = (byte)Math.Clamp((int)Math.Round(px[idx + 3] * t), 0, 255);
+                        }
+                    }
+
+                    for (int x = 0; x < w; x++)
+                    {
+                        TrySeedEdge(x, 0);
+                        TrySeedEdge(x, h - 1);
+                    }
+                    for (int y = 1; y < h - 1; y++)
+                    {
+                        TrySeedEdge(0, y);
+                        TrySeedEdge(w - 1, y);
+                    }
+
+                    int[] dx = { -1, 1, 0, 0 };
+                    int[] dy = { 0, 0, -1, 1 };
+
+                    while (queue.Count > 0)
+                    {
+                        var (cx, cy) = queue.Dequeue();
+                        for (int k = 0; k < 4; k++)
+                        {
+                            int nx = cx + dx[k];
+                            int ny = cy + dy[k];
+                            if ((uint)nx >= (uint)w || (uint)ny >= (uint)h) continue;
+                            int np = ny * w + nx;
+                            if (visited[np]) continue;
+                            int nIdx = np * 4;
+                            if (px[nIdx + 3] == 0)
+                            {
+                                visited[np] = true;
+                                continue;
+                            }
+                            int d = ColorDelta(nIdx);
+                            if (d <= 34)
+                            {
+                                visited[np] = true;
+                                px[nIdx + 3] = 0;
+                                queue.Enqueue((nx, ny));
+                            }
+                            else if (d <= 54)
+                            {
+                                visited[np] = true;
+                                double t = (d - 34.0) / 20.0;
+                                px[nIdx + 3] = (byte)Math.Clamp((int)Math.Round(px[nIdx + 3] * t), 0, 255);
+                            }
+                        }
+                    }
+                }
+            }
+
+            int minX = w, minY = h, maxX = -1, maxY = -1;
+            for (int y = 0; y < h; y++)
+            {
+                int rowOff = y * stride;
+                for (int x = 0; x < w; x++)
+                {
+                    if (px[rowOff + x * 4 + 3] > 12)
+                    {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            if (maxX < minX || maxY < minY)
+                return src;
+
+            var cleaned = BitmapSource.Create(w, h, 96, 96, PixelFormats.Bgra32, null, px, stride);
+            cleaned.Freeze();
+
+            int cropW = maxX - minX + 1;
+            int cropH = maxY - minY + 1;
+            if (minX == 0 && minY == 0 && cropW == w && cropH == h)
+                return cleaned;
+
+            var cropped = new CroppedBitmap(cleaned, new Int32Rect(minX, minY, cropW, cropH));
+            cropped.Freeze();
+            return cropped;
+        }
+        catch
+        {
+            return src;
+        }
+    }
+
     private static byte[] RenderSquarePng(BitmapSource src, int size)
     {
         var visual = new DrawingVisual();
         RenderOptions.SetBitmapScalingMode(visual, BitmapScalingMode.HighQuality);
         using (var dc = visual.RenderOpen())
         {
-            double scale = Math.Min((double)size / src.PixelWidth, (double)size / src.PixelHeight);
+            double margin = size * 0.06;
+            double avail = size - 2 * margin;
+            double scale = Math.Min(avail / src.PixelWidth, avail / src.PixelHeight);
             double w = src.PixelWidth * scale;
             double h = src.PixelHeight * scale;
             dc.DrawImage(src, new Rect((size - w) / 2, (size - h) / 2, w, h));

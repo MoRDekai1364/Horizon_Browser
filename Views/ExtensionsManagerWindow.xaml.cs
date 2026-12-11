@@ -65,6 +65,7 @@ public partial class ExtensionsManagerWindow : Window
     {
         _mainWindow = mainWindow;
         InitializeComponent();
+        FullscreenGlassHelper.Attach(this, GlassBackdropHost);
         ExtensionService.CatalogChanged += OnCatalogChanged;
         Closed += (_, _) => ExtensionService.CatalogChanged -= OnCatalogChanged;
         Loaded += (_, _) =>

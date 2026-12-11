@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Ako zvýšiť ochranu"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Získajte systémovú ochranu",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Skontrolovať aktualizácie filtrov"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Značky filtra"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Vypnuté, pretože sa nepoužíva",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Návrat späť"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Skúste to znova alebo kontaktujte podporu"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL adresa vrátila webovú stránku namiesto zoznamu filtrov. Uveďte priamy odkaz na súbor filtra."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Pridať"
     },
@@ -147,13 +158,13 @@
         "message": "Domovská stránka:"
     },
     "options_popup_filter_url": {
-        "message": "URL adresa:"
+        "message": "URL adresa"
     },
     "options_popup_subscribe_button": {
         "message": "Odoberať"
     },
     "name": {
-        "message": "AdGuard blokovač reklamy MV2"
+        "message": "AdGuard blokovač reklamy"
     },
     "description": {
         "message": "Neprekonané rozšírenie proti reklamám a vyskakovacím oknám. Blokuje reklamy na Facebooku, YouTube a na ostatných webových stránkach.",
@@ -190,10 +201,16 @@
         "message": "Blokuje reklamy a sledovače iba na webových stránkach zo zoznamu povolených"
     },
     "options_allowlist_alert_invert": {
-        "message": "Zoznam povolení je invertovaný. Reklamy sú blokované iba na webových stránkach, ktoré sú pridané. <a>Vypnúť</a>"
+        "message": "Zoznam povolených položiek je invertovaný. Reklamy sú blokované iba na webových stránkach, ktoré boli doň pridané."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Zastaviť invertovanie</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Vaše zmeny v zozname povolených sa stratia"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Pre uloženie ponechajte iba domény alebo URL adresy. Tieto je potrebné opraviť: %entries%"
     },
     "options_userfilter": {
         "message": "Používateľský filter"
@@ -247,7 +264,13 @@
         "message": "Filtre"
     },
     "options_antibanner_rules_count": {
-        "message": "Počet filtračných pravidiel: %rules_count%"
+        "message": "Pravidlá: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Aktualizované: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Naposledy skontrolované: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Vlastný"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Uložené"
+    },
+    "options_editor_save_error": {
+        "message": "Zmeny sa nepodarilo uložiť. Skúste to znova alebo kontaktujte podporu"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Ak chcete importovať tento súbor nastavení, povoľte AdGuardu zmeniť Vaše nastavenia týkajúce sa ochrany osobných údajov."
@@ -439,7 +465,7 @@
         "message": "Chyba pri aktualizácii filtrov"
     },
     "options_popup_update_not_found": {
-        "message": "Neboli nájdené žiadne aktualizácie"
+        "message": "Vaše filtre sú aktuálne"
     },
     "options_popup_update_error": {
         "message": "Zlyhanie pri preberaní aktualizácií. Skúste prosím zopakovať neskôr."
@@ -550,7 +576,7 @@
         "message": "Denník filtrácie"
     },
     "filtering_log_search_string": {
-        "message": "Záznamy filtračného denníka"
+        "message": "Hľadať"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Hľadať v kartách"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Obnoviť"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Obnoviť stránku"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Prispôsobiť..."
+    },
     "filtering_clear_log_events": {
         "message": "Vymazať denník"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Filtrácia akcií denníka"
     },
     "filtering_type_all": {
         "message": "Všetko"
@@ -595,7 +630,7 @@
         "message": "Otvoriť podrobnosti"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Nič sa nenašlo. <reset>Vypnite filtre</reset> alebo <refresh>znovu načítajte stránku</refresh>, aby ste zobrazili záznamy denníka."
+        "message": "Nič sa nenašlo. <reset>Vypnite filtre</reset> alebo <refresh>znova načítajte stránku</refresh> pre zobrazenie záznamov protokolu"
     },
     "filtering_modal_info_title": {
         "message": "Podrobnosti dopytu"
@@ -604,10 +639,10 @@
         "message": "Náhľad"
     },
     "filtering_modal_type": {
-        "message": "Typ:"
+        "message": "Typ"
     },
     "filtering_modal_source": {
-        "message": "Zdroj:"
+        "message": "Zdroj"
     },
     "filtering_modal_rule": {
         "message": "Pravidlo:"
@@ -616,10 +651,10 @@
         "message": "Pravidlá:"
     },
     "filtering_modal_privacy": {
-        "message": "Ochrana pred sledovaním:"
+        "message": "Ochrana pred sledovaním"
     },
     "filtering_modal_filter": {
-        "message": "Filter:"
+        "message": "Filter"
     },
     "filtering_modal_block": {
         "message": "Blokovať"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Odstrániť zo zoznamu povolení"
     },
-    "filtering_modal_add_title": {
-        "message": "Pridávanie pravidla"
+    "filtering_modal_block_title": {
+        "message": "Pridanie pravidla blokovania"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Pridajte povoľovacie pravidlo"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Stav:"
+        "message": "Stav"
     },
     "filtering_modal_status_text_error": {
         "message": "Nepodarilo sa načítať ukážku. Skúste to znova"
@@ -652,19 +690,22 @@
         "message": "Načítavam..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Stav filtrácie:"
+        "message": "Stav filtrácie"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Text pravidla:"
+        "message": "Pravidlo"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Vzory:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Čo by malo byť blokované"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Čo by malo byť povolené"
     },
     "filtering_modal_options_desc": {
-        "message": "Voľby:"
+        "message": "Voľby"
     },
     "filtering_modal_apply_domains": {
-        "message": "Použiť pravidlo na všetky stránky"
+        "message": "Použiť na všetky webové stránky"
     },
     "filtering_modal_third_party": {
         "message": "Použiť len na dopyty tretích strán"
@@ -673,13 +714,13 @@
         "message": "Odstrániť parametre dopytu"
     },
     "filtering_modal_add_rule": {
-        "message": "Pridať pravidlo"
+        "message": "Pridať"
     },
     "filtering_modal_exception_title": {
         "message": "Pridať výnimku"
     },
     "filtering_modal_open_in_new_tab": {
-        "message": "Otvoriť v novom liste"
+        "message": "Otvoriť na novej karte"
     },
     "filtering_modal_show_full_url": {
         "message": "Ukázať úplnú URL adresu"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Zistí jazyk webovej stránky a aktivuje príslušné filtre"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% bol vypnutý ako nepoužívaný. Uvoľní sa tým miesto pre filtre, ktoré používate častejšie",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% jazykový filter bol vypnutý ako nepoužívaný. Tým sa uvoľní miesto pre filtre, ktoré používate častejšie | %count% jazykové filtre boli vypnuté ako nepoužívané. Tým sa uvoľní miesto pre filtre, ktoré používate častejšie | %count% jazykových filtrov bolo vypnutých ako nepoužívaných. Tým sa uvoľní miesto pre filtre, ktoré používate častejšie",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Recenzia",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Téma"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Export nastavení"
+    },
+    "options_share_settings": {
+        "message": "Zdieľať nastavenia"
     },
     "options_import_settings": {
         "message": "Import nastavení"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Import"
     },
+    "options_user_rules_delete_all": {
+        "message": "Vymazať všetko"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Vymazať všetko?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Všetky pravidlá používateľov budú natrvalo odstránené"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Všetky používateľské pravidlá boli odstránené"
+    },
+    "options_user_rules_import_success": {
+        "message": "Používateľské pravidlá boli úspešne importované"
+    },
+    "options_user_rules_import_error": {
+        "message": "Nepodarilo sa importovať pravidlá pre používateľov. Skúste to znova"
+    },
+    "options_user_rules_load_error": {
+        "message": "Nepodarilo sa načítať používateľské pravidlá. Skúste to znova"
+    },
+    "options_user_rules_menu": {
+        "message": "Akcie pravidiel pre používateľov"
+    },
+    "options_allowlist_menu": {
+        "message": "Akcie zoznamu povolených"
+    },
     "options_userfilter_description_key": {
         "message": "Tu môžete pridať svoje vlastné pravidlá. Táto možnosť sa odporúča pre pokročilých používateľov, ktorí poznajú HTML/CSS. Prečítajte si <a>príručku pravidiel filtrácie</a>, kde sa dozviete, ako vytvoriť vlastné filtračné pravidlá."
     },
     "options_userfilter_subtitle_key": {
         "message": "Umožňuje pridať vlastné filtračné pravidlá"
+    },
+    "options_user_rules_description_key": {
+        "message": "Vaše pravidlá pre blokovanie a odblokovanie reklám alebo celých webových stránok"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Zatiaľ žiadne pravidlá"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Hľadať"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Vyčistiť vyhľadávanie"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Vytvoriť pravidlo"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Upraviť pravidlo"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Odstrániť pravidlo"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Uložiť pravidlo"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Zrušiť úpravu pravidla"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Zrušiť vytvorenie pravidla"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Používateľské pravidlo bolo vymazané:"
+    },
+    "options_user_rules_undo": {
+        "message": "Vrátiť"
+    },
+    "options_user_rules_no_match": {
+        "message": "Nič sa nenašlo"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Prejsť do zobrazenia v editore"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Prepnúť na zobrazenie zoznamu"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Zvýraznenie pravidiel…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Zalomenie riadku"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Páči sa Vám AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Ohodnoťte nás!"
+    "options_rate_us_cta": {
+        "message": "Ohodnoťte to"
     },
     "options_miscellaneous_settings": {
         "message": "Ďalšie nastavenia"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% z %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Prehliadač upravil zoznam aktívnych filtrov"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Dosiahol sa limit — niektoré filtre boli deaktivované"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Čo sa stalo?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Tu je, čo môžete urobiť"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Po aktualizácii alebo pridaní nového rozšírenia bol prekročený limit počtu aktívnych vstavaných pravidiel. Podľa Manifestu V3 Váš prehliadač Chrome reagoval vypnutím všetkých vstavaných filtrov rozšírenia okrem predvolených."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Odstráňte iné blokovače reklám"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Filtre zapnuté pred aktualizáciou"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Rozšírenia prehliadača zdieľajú rovnaký limit pravidiel. Odstránenie iných blokovačov reklám môže uvoľniť viac pravidiel pre rozšírenie prehliadača AdGuard"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Filtre zapnuté teraz"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Spravovať rozšírenia"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Vaše možné akcie"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Skontrolujte dostupné filtre"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Možnosť 1. Odstráňte z prehliadača nepotrebné rozšírenia na blokovanie reklamy. Ak chcete opätovne aktivovať filtre uvedené v časti \"Filtre povolené pred aktualizáciou\", kliknite na tlačidlo <a>opätovne aktivovať filtre.</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Aktivujte filtre, ktoré potrebujete. Jazykové a súkromné filtre môžu využívať množstvo pravidiel"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Možnosť 2. Nainštalujte si aplikáciu AdGuard: nemá žiadne obmedzenia pravidiel filtrácie. <a>Získajte aplikáciu AdGuard</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Ísť do sekcie filtrov"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Možnosť 3. Ak ste spokojní s aktuálne povoleným predvoleným filtrom, <a>zatvorte toto upozornenie.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Nainštalujte si aplikáciu pre počítač"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Možnosť 3. Ak ste spokojní s aktuálne povolenými predvolenými filtrami, <a>zatvorte toto upozornenie.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Odstráňte obmedzenia na počet pravidiel a získajte rozšírenú ochranu, ktorá funguje vo všetkých prehliadačoch"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Dosiahli ste limit aktívnych vstavaných pravidiel. Váš prehliadač upravil zoznam aktívnych vstavaných filtrov. Počet povolených filtrov sa zmenil z %expected% na %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Zobraziť informáciu o plnej verzii AdGuard"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Všetky štatistiky o spotrebe dát budú natrvalo odstránené"
     },
     "options_show_app_updated_notification": {
         "message": "Upozorniť na na aktualizácie rozšírenia."
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Blokuje WebRTC, ktorý môže odhaliť vašu skutočnú IP adresu, aj keď používate proxy alebo VPN. Niektoré messengery, streamovacie platformy alebo hry môžu prestať správne fungovať"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Zabránenie úniku IP adresy prostredníctvom WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Pri používaní proxy alebo VPN prinúti WebRTC používať prísnejšiu politiku IP adries, aby sa Vaša skutočná IP adresa skryla"
+    },
     "options_strip_tracking_params_title": {
         "message": "Odstráňte parametre sledovania z adries URL"
     },
     "options_strip_tracking_params_description": {
         "message": "Odstráni parametre sledovania z adries URL stránok pomocou filtra sledovania adries URL AdGuard"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Blokovanie identifikácie na základe odtlačkov prstov"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Zabraňuje webovým stránkam v identifikácii Vášho prehliadača a zariadenia miernou zmenou skrytých obrázkov"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Na blokovanie identifikácie podľa odtlačkov prstov je potrebné povolenie prehliadača. V <settings-link>nastaveniach rozšírenia</settings-link> prehliadača aktivujte <b>režim pre vývojárov</b>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Blokovanie odtlačkov prstov vyžaduje povolenie prehliadača. V <settings-link>nastaveniach rozšírenia</settings-link> prehliadača povoľte možnosť <b>Povoliť používateľské skripty</b>",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Blokuje známe sledovače"
@@ -1184,6 +1339,9 @@
     "options_about": {
         "message": "O"
     },
+    "options_adguard_products": {
+        "message": "Produkty AdGuard"
+    },
     "options_privacy_policy": {
         "message": "Pravidlá ochrany súkromia"
     },
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Verzia"
+    },
+    "options_about_update_available": {
+        "message": "Je k dispozícii verzia %version%. Stiahne sa a nainštaluje automaticky."
     },
     "options_about_libs": {
         "message": "Používané knižnice"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Porovnanie"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Rozšírenie chráni iba prehliadač"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Aplikácie ako Spotify, Discord alebo Zoom môžu stále zobrazovať reklamy a sledovať Vašu aktivitu"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Naša desktopová aplikácia Vás pred nimi môže ochrániť"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Získajte AdGuard pre Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Získajte AdGuard pre Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Získajte AdGuard pre Linux"
     },
     "options_filters_search": {
         "message": "Hľadať"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Obnoviť nastavenia?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Všetky nastavenia sa obnovia na predvolené hodnoty"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Obnoviť"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Invertovať zoznam povolení?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Reklamy a sledovače budú blokované iba na webových stránkach zo zoznamu povolených"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Invertovať"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Zrušiť"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Import nastavení"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Importované nastavenia nahradia Vaše aktuálne nastavenia. Ostatné nastavenia nebudú ovplyvnené"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Import"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Import..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Nahradenie aktuálnych nastavení importovanými nastaveniami. Filtrácia je počas importu zakázaná"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Všetko hotové"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Nastavenia boli úspešne importované"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Zavrieť"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Nepodarilo sa importovať nastavenia"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Skontrolujte odkaz na import a skúste to znova. Ak to nepomôže, kontaktujte podporu"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Zavrieť"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Skrášliť"
@@ -1290,7 +1514,7 @@
         "message": "Skúste znova"
     },
     "filtering_log_tag_request_source": {
-        "message": "Zdroj dopytu"
+        "message": "Pôvod dopytu"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Vlastné dopyty"
@@ -1299,7 +1523,7 @@
         "message": "Dopyty tretích strán"
     },
     "filtering_log_tag_request_status": {
-        "message": "Stav dopytu"
+        "message": "Stav filtrácie"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Dopyty spracované bez filtrácie"
@@ -1452,7 +1676,7 @@
         "message": "Skúste znova"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Aplikované pravidlo: | Aplikované pravidlá: | Aplikované pravidlá:",
+        "message": "| Aplikované pravidlo | Aplikované pravidlá | Aplikované pravidlá",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "DNR pravidlo:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Ak chcete blokovať reklamy vo vyhľadávaní, povoľte prístup k výsledkom vyhľadávania v nastaveniach prehliadača"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Prejdite do nastavení"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Už viac nezobrazovať"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "Rozšírenie AdGuard prešlo na Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Vaše nastavenia, filtre a pravidlá zostávajú zachované. Prehliadače teraz obmedzujú možnosti blokovania reklám. Reklamy a sledovacie nástroje sú stále blokované, ale je možné použiť menej pravidiel"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Používate vlastné filtre a pravidlá pre používateľov? Ak chcete, aby fungovali, zapnite možnosť <b>Povoliť používateľské skripty</b> v nastaveniach rozšírení <a>prehliadača</a>"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Odstráňte obmedzenia – získajte desktopovú aplikáciu"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Získajte 30%% zľavu"
     }
 }

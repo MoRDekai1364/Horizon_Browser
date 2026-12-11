@@ -44,6 +44,10 @@
     "popup_header_cta_link": {
         "message": "Làm thế nào để tăng cường bảo vệ"
     },
+    "popup_get_system_wide_protection": {
+        "message": "Nhận bảo vệ toàn hệ thống",
+        "description": "TEXT MAX LENGTH: 27"
+    },
     "popup_header_update_filters": {
         "message": "Kiểm tra cập nhật bộ lọc"
     },
@@ -70,6 +74,10 @@
     },
     "options_filters_filter_tags": {
         "message": "Thẻ lọc"
+    },
+    "options_filters_filter_disabled_as_unused": {
+        "message": "Đã tắt vì không sử dụng",
+        "description": "Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."
     },
     "options_filters_back_button": {
         "message": "Quay lại"
@@ -116,6 +124,9 @@
     "options_add_custom_filter_modal_error_subtitle": {
         "message": "Vui lòng thử lại hoặc liên hệ với bộ phận hỗ trợ"
     },
+    "options_add_custom_filter_modal_error_html_content": {
+        "message": "URL đã trả về một trang web thay vì một danh sách bộ lọc. Vui lòng cung cấp liên kết trực tiếp đến tệp bộ lọc."
+    },
     "options_add_custom_filter_modal_add_button": {
         "message": "Thêm"
     },
@@ -147,13 +158,13 @@
         "message": "Trang chủ:"
     },
     "options_popup_filter_url": {
-        "message": "URL:"
+        "message": "URL"
     },
     "options_popup_subscribe_button": {
         "message": "Đăng kí"
     },
     "name": {
-        "message": "AdGuard AdBlocker MV2"
+        "message": "AdGuard AdBlocker"
     },
     "description": {
         "message": "Ứng dụng ngăn chặn tuyệt đối quảng cáo và cửa sổ bật lên. Loại bỏ quảng cáo trên Facebook, Youtube và tất cả các trang web khác.",
@@ -181,7 +192,7 @@
         "message": "Danh sách cho phép"
     },
     "options_allowlist_desc": {
-        "message": "AdGuard sẽ không chặn quảng cáo và trình theo dõi trên các trang trong danh sách"
+        "message": "AdGuard không chặn quảng cáo và trình theo dõi trên\ncác trang trong danh sách"
     },
     "options_allowlist_invert": {
         "message": "Đảo ngược danh sách cho phép"
@@ -190,10 +201,16 @@
         "message": "Chỉ chặn quảng cáo và trình theo dõi trên các trang được cho phép"
     },
     "options_allowlist_alert_invert": {
-        "message": "Danh sách cho phép được đảo ngược. Các quảng cáo chỉ bị chặn trên các website được thêm vào. <a>Vô hiệu hoá</a>"
+        "message": "Danh sách cho phép bị đảo ngược. Quảng cáo chỉ bị chặn trên các trang web được thêm vào danh sách đó."
+    },
+    "options_allowlist_alert_invert_stop": {
+        "message": "<a>Dừng đảo ngược</a>"
     },
     "options_allowlist_leave_subtitle": {
         "message": "Những thay đổi của bạn đối với Danh sách cho phép sẽ bị mất"
+    },
+    "options_allowlist_invalid_entries": {
+        "message": "Để cứu, chỉ giữ lại domain hoặc URL. Những mục này cần được sửa: %entries%"
     },
     "options_userfilter": {
         "message": "Bộ lọc của người dùng"
@@ -247,7 +264,13 @@
         "message": "Bộ Lọc"
     },
     "options_antibanner_rules_count": {
-        "message": "Số lượng quy tắc trong bộ lọc: %rules_count%"
+        "message": "Quy tắc: %rules_count%"
+    },
+    "options_antibanner_updated": {
+        "message": "Đã cập nhật: %date%"
+    },
+    "options_filters_last_checked": {
+        "message": "Lần kiểm tra cuối cùng: %date%"
     },
     "options_antibanner_custom_group": {
         "message": "Tuỳ chọn"
@@ -290,6 +313,9 @@
     },
     "options_editor_indicator_saved": {
         "message": "Đã lưu"
+    },
+    "options_editor_save_error": {
+        "message": "Không thể lưu các thay đổi. Hãy thử lại hoặc liên hệ với bộ phận hỗ trợ"
     },
     "options_popup_import_error_required_privacy_permission": {
         "message": "Để nhập tệp cài đặt này, hãy cho phép AdGuard thay đổi cài đặt liên quan đến quyền riêng tư của bạn."
@@ -439,7 +465,7 @@
         "message": "Lỗi khi đang cập nhật bộ lọc"
     },
     "options_popup_update_not_found": {
-        "message": "Không tìm thấy cập nhật"
+        "message": "Các bộ lọc của bạn đã được cập nhật"
     },
     "options_popup_update_error": {
         "message": "Không thể tải cập nhật, Hãy thử lại sau."
@@ -550,7 +576,7 @@
         "message": "Nhật ký lọc"
     },
     "filtering_log_search_string": {
-        "message": "Lọc bản ghi nhật ký"
+        "message": "Tìm kiếm"
     },
     "filtering_log_search_tabs_placeholder": {
         "message": "Tìm kiếm ở đây"
@@ -564,8 +590,17 @@
     "filtering_refresh_tab_short": {
         "message": "Làm mới"
     },
+    "filtering_refresh_tab_short_mobile": {
+        "message": "Tải lại trang"
+    },
+    "filtering_menu_open_filters": {
+        "message": "Tuỳ chỉnh"
+    },
     "filtering_clear_log_events": {
         "message": "Xoá nhật ký"
+    },
+    "filtering_log_actions_menu": {
+        "message": "Lọc các hành động nhật ký"
     },
     "filtering_type_all": {
         "message": "Tất cả"
@@ -595,7 +630,7 @@
         "message": "Mở chi tiết"
     },
     "filtering_table_empty_reload_page_desc": {
-        "message": "Không tìm thấy gì. <reset>Tắt bộ lọc</reset> hoặc <refresh>tải lại trang</refresh> để xem bản ghi nhật ký."
+        "message": "Không tìm thấy gì. <reset>Tắt bộ lọc</reset> hoặc <refresh>tải lại trang</refresh> để xem các bản ghi nhật trình"
     },
     "filtering_modal_info_title": {
         "message": "Chi tiết yêu cầu"
@@ -604,10 +639,10 @@
         "message": "Xem trước"
     },
     "filtering_modal_type": {
-        "message": "Loại:"
+        "message": "Loại"
     },
     "filtering_modal_source": {
-        "message": "Nguồn:"
+        "message": "Nguồn"
     },
     "filtering_modal_rule": {
         "message": "Quy tắc:"
@@ -616,10 +651,10 @@
         "message": "Quy tắc:"
     },
     "filtering_modal_privacy": {
-        "message": "Bảo vệ theo dõi:"
+        "message": "Bảo vệ chống theo dõi"
     },
     "filtering_modal_filter": {
-        "message": "Bộ lọc:"
+        "message": "Bộ lọc"
     },
     "filtering_modal_block": {
         "message": "Chặn"
@@ -639,11 +674,14 @@
     "filtering_modal_remove_allowlist": {
         "message": "Xóa khỏi Danh sách cho phép"
     },
-    "filtering_modal_add_title": {
-        "message": "Thêm quy tắc"
+    "filtering_modal_block_title": {
+        "message": "Thêm quy tắc chặn"
+    },
+    "filtering_modal_allow_title": {
+        "message": "Thêm quy tắc cho phép"
     },
     "filtering_modal_status_text_desc": {
-        "message": "Trạng thái:"
+        "message": "Trạng thái"
     },
     "filtering_modal_status_text_error": {
         "message": "Không thể tải xem trước. Vui lòng thử lại"
@@ -652,19 +690,22 @@
         "message": "Đang tải..."
     },
     "filtering_modal_filtering_status_text_desc": {
-        "message": "Trạng thái bộ lọc:"
+        "message": "Trạng thái đang lọc"
     },
     "filtering_modal_rule_text_desc": {
-        "message": "Nội dung quy tắc:"
+        "message": "Quy tắc"
     },
-    "filtering_modal_patterns_desc": {
-        "message": "Quy luật:"
+    "filtering_modal_patterns_desc_block": {
+        "message": "Những gì nên bị chặn"
+    },
+    "filtering_modal_patterns_desc_allow": {
+        "message": "Những gì nên được phép"
     },
     "filtering_modal_options_desc": {
-        "message": "Tuỳ chọn:"
+        "message": "Tuỳ chọn"
     },
     "filtering_modal_apply_domains": {
-        "message": "Áp dụng quy tắc với mọi website"
+        "message": "Áp dụng cho tất cả các trang web"
     },
     "filtering_modal_third_party": {
         "message": "Chỉ dành cho các yêu cầu của bên thứ ba"
@@ -673,7 +714,7 @@
         "message": "Xóa các chuỗi truy vấn"
     },
     "filtering_modal_add_rule": {
-        "message": "Thêm quy tắc"
+        "message": "Thêm"
     },
     "filtering_modal_exception_title": {
         "message": "Thêm loại trừ"
@@ -762,6 +803,18 @@
     "options_enable_autodetect_filter_desc": {
         "message": "Phát hiện ngôn ngữ của trang web và kích hoạt các bộ lọc thích hợp"
     },
+    "options_auto_disabled_one_filter_notification": {
+        "message": "%filter_name% đã bị tắt vì không sử dụng. Điều này giúp giải phóng chỗ cho các bộ lọc bạn dùng thường xuyên hơn",
+        "description": "Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."
+    },
+    "options_auto_disabled_multiple_filters_notification": {
+        "message": "| %count% bộ lọc ngôn ngữ đã bị tắt vì không sử dụng. Điều này giúp giải phóng chỗ cho các bộ lọc bạn dùng thường xuyên hơn",
+        "description": "Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."
+    },
+    "options_auto_disabled_filters_review": {
+        "message": "Xem lại",
+        "description": "Snackbar action opening the Language-specific filters section."
+    },
     "options_select_theme": {
         "message": "Chủ đề"
     },
@@ -776,6 +829,9 @@
     },
     "options_export_settings": {
         "message": "Xuất cài đặt"
+    },
+    "options_share_settings": {
+        "message": "Chia sẻ cài đặt"
     },
     "options_import_settings": {
         "message": "Nhập cài đặt"
@@ -819,11 +875,87 @@
     "options_userfilter_import": {
         "message": "Nhập"
     },
+    "options_user_rules_delete_all": {
+        "message": "Xóa tất cả"
+    },
+    "options_user_rules_delete_all_confirm_title": {
+        "message": "Xóa tất cả?"
+    },
+    "options_user_rules_delete_all_confirm_subtitle": {
+        "message": "Tất cả các quy tắc người dùng sẽ bị xóa vĩnh viễn"
+    },
+    "options_user_rules_delete_all_success": {
+        "message": "Tất cả quy tắc của người dùng đã bị xóa"
+    },
+    "options_user_rules_import_success": {
+        "message": "Quy tắc của người dùng đã được nhập thành công"
+    },
+    "options_user_rules_import_error": {
+        "message": "Không thể nhập quy tắc người dùng. Vui lòng thử lại."
+    },
+    "options_user_rules_load_error": {
+        "message": "Không thể tải quy tắc người dùng. Vui lòng thử lại"
+    },
+    "options_user_rules_menu": {
+        "message": "Hành động theo quy tắc của người dùng"
+    },
+    "options_allowlist_menu": {
+        "message": "Các hành động trong danh sách cho phép"
+    },
     "options_userfilter_description_key": {
         "message": "Bạn có thể thêm quy tắc tại đây. Tính năng này chỉ được khuyến khích cho người dùng nâng cao có hiểu biết về HTML/CSS. Đọc <a>giới thiệu về bộ lọc</a> để biết cách viết quy tắc lọc quảng cáo."
     },
     "options_userfilter_subtitle_key": {
         "message": "Cho phép bạn thêm các quy tắc lọc của riêng mình"
+    },
+    "options_user_rules_description_key": {
+        "message": "Quy tắc của bạn để chặn và bỏ chặn quảng cáo hoặc toàn bộ trang web"
+    },
+    "options_user_rules_empty_placeholder": {
+        "message": "Chưa có quy tắc nào"
+    },
+    "options_user_rules_search_placeholder": {
+        "message": "Tìm kiếm"
+    },
+    "options_user_rules_clear_search": {
+        "message": "Xóa tìm kiếm"
+    },
+    "options_user_rules_create_rule": {
+        "message": "Tạo quy tắc"
+    },
+    "options_user_rules_edit_rule": {
+        "message": "Chỉnh sửa quy tắc"
+    },
+    "options_user_rules_delete_rule": {
+        "message": "Xóa quy tắc"
+    },
+    "options_user_rules_save_rule": {
+        "message": "Lưu quy tắc"
+    },
+    "options_user_rules_cancel_rule_editing": {
+        "message": "Huỷ chỉnh sửa quy tắc"
+    },
+    "options_user_rules_cancel_rule_creation": {
+        "message": "Huỷ tạo quy tắc"
+    },
+    "options_user_rules_deleted_notification": {
+        "message": "Quy tắc người dùng đã bị xóa:"
+    },
+    "options_user_rules_undo": {
+        "message": "Hoàn tác"
+    },
+    "options_user_rules_no_match": {
+        "message": "Không tìm thấy"
+    },
+    "options_user_rules_switch_to_editor": {
+        "message": "Chuyển sang chế độ trình soạn thảo"
+    },
+    "options_user_rules_switch_to_list": {
+        "message": "Chuyển sang chế độ xem danh sách"
+    },
+    "options_user_rules_highlight_loading": {
+        "message": "Đang tô sáng quy tắc…",
+        "description": "Shown in the user rules list while syntax highlighting initializes."
     },
     "options_userfilter_line_break": {
         "message": "Ngắt dòng"
@@ -855,8 +987,8 @@
     "options_do_you_like_question": {
         "message": "Bạn có thích AdGuard?"
     },
-    "options_footer_like_us_cta": {
-        "message": "Gửi đánh giá!"
+    "options_rate_us_cta": {
+        "message": "Đánh giá ngay"
     },
     "options_miscellaneous_settings": {
         "message": "Cài đặt thêm"
@@ -904,35 +1036,35 @@
     "options_rule_limits_numbers": {
         "message": "%current% trong số %maximum%"
     },
-    "options_rule_limits_warning_title": {
-        "message": "Trình duyệt đã sửa đổi danh sách các bộ lọc đang hoạt động"
+    "options_rule_limits_warning_variant_b_title_limit_reached": {
+        "message": "Đã đạt giới hạn — một số bộ lọc đã bị vô hiệu hóa"
     },
-    "options_rule_limits_warning_explanation_title": {
-        "message": "Điều gì đã xảy ra?"
+    "options_rule_limits_warning_variant_b_subtitle": {
+        "message": "Đây là những gì bạn có thể làm"
     },
-    "options_rule_limits_warning_explanation_description": {
-        "message": "Giới hạn của các quy tắc tích hợp đang hoạt động đã bị vượt quá sau khi cập nhật hoặc thêm tiện ích mở rộng mới. Theo Manifest V3, trình duyệt Chrome của bạn đã phản ứng bằng cách tắt tất cả các bộ lọc tích hợp của tiện ích mở rộng ngoại trừ các bộ lọc mặc định."
+    "options_rule_limits_warning_variant_b_remove_blockers_title": {
+        "message": "Gỡ bỏ các trình chặn quảng cáo khác"
     },
-    "options_rule_limits_warning_list_enabled_before_title": {
-        "message": "Bộ lọc được bật trước khi cập nhật"
+    "options_rule_limits_warning_variant_b_remove_blockers_description": {
+        "message": "Các tiện ích mở rộng trình duyệt dùng chung cùng một giới hạn quy tắc. Việc gỡ bỏ các trình chặn quảng cáo khác có thể giải phóng thêm quy tắc cho Tiện ích mở rộng Trình duyệt AdGuard"
     },
-    "options_rule_limits_warning_list_enabled_now_title": {
-        "message": "Bộ lọc được bật ngay bây giờ"
+    "options_rule_limits_warning_variant_b_manage_extensions": {
+        "message": "Quản lý tiện ích mở rộng"
     },
-    "options_rule_limits_warning_actions_title": {
-        "message": "Các hành động có thể của bạn"
+    "options_rule_limits_warning_variant_b_review_filters_title": {
+        "message": "Xem lại các bộ lọc có sẵn"
     },
-    "options_rule_limits_warning_actions_delete_filters": {
-        "message": "Tùy chọn 1. Xóa các tiện ích mở rộng chặn quảng cáo không cần thiết khỏi trình duyệt của bạn. Để kích hoạt lại các bộ lọc được đề cập trong phần \"Bộ lọc được bật trước khi cập nhật\", hãy nhấp vào <a>kích hoạt lại bộ lọc.</a>"
+    "options_rule_limits_warning_variant_b_review_filters_description": {
+        "message": "Bật các bộ lọc bạn cần. Các bộ lọc theo ngôn ngữ và quyền riêng tư có thể sử dụng nhiều quy tắc"
     },
-    "options_rule_limits_warning_actions_install_app": {
-        "message": "Tùy chọn 2. Cài đặt ứng dụng AdGuard Ad Blocker: ứng dụng này không có giới hạn về quy tắc lọc. <a>Tải ứng dụng AdGuard</a>"
+    "options_rule_limits_warning_variant_b_go_to_filters": {
+        "message": "Chuyển đến bộ lọc"
     },
-    "options_rule_limits_warning_actions_close_warning_one_filter": {
-        "message": "Tùy chọn 3. Nếu bạn hài lòng với bộ lọc mặc định hiện đang được bật, <a>hãy đóng cảnh báo này.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_title": {
+        "message": "Cài đặt ứng dụng máy tính"
     },
-    "options_rule_limits_warning_actions_close_warning_multiple_filters": {
-        "message": "Tùy chọn 3. Nếu bạn hài lòng với các bộ lọc mặc định hiện đang được bật, <a>hãy đóng cảnh báo này.</a>"
+    "options_rule_limits_warning_variant_b_desktop_app_description": {
+        "message": "Loại bỏ các giới hạn quy tắc và nhận bảo vệ mở rộng hoạt động trên tất cả các trình duyệt"
     },
     "options_all_limits_exceeded_warning": {
         "message": "Bạn đã đạt đến giới hạn các quy tắc tích hợp đang hoạt động. Trình duyệt của bạn đã sửa đổi danh sách các bộ lọc tích hợp đang hoạt động. Số lượng bộ lọc được bật đã thay đổi từ %expected% thành %current%."
@@ -991,6 +1123,9 @@
     },
     "options_show_adguard_full_version_title": {
         "message": "Hiện thông tin trên phiên bản AdGuard đầy đủ"
+    },
+    "options_clear_stats_confirm_modal_subtitle": {
+        "message": "Tất cả thống kê về việc sử dụng dữ liệu sẽ bị xóa vĩnh viễn"
     },
     "options_show_app_updated_notification": {
         "message": "Thông báo về các bản cập nhật tiện ích mở rộng"
@@ -1073,11 +1208,31 @@
     "options_disable_webrtc_desc": {
         "message": "Chặn WebRTC có thể làm rò rỉ Địa chỉ IP thật của bạn ngay cả khi bạn sử dụng proxy hoặc VPN. Một số ứng dụng nhắn tin, nền tảng phát trực tuyến hoặc trò chơi có thể ngừng hoạt động đúng cách"
     },
+    "options_prevent_webrtc_leaks_title": {
+        "message": "Ngăn rò rỉ Địa chỉ IP qua WebRTC"
+    },
+    "options_prevent_webrtc_leaks_desc": {
+        "message": "Khiến WebRTC sử dụng chính sách Địa chỉ IP nghiêm ngặt hơn để giúp ẩn Địa chỉ IP thực của bạn khi bạn sử dụng proxy hoặc VPN"
+    },
     "options_strip_tracking_params_title": {
         "message": "Xóa tham số theo dõi khỏi URL"
     },
     "options_strip_tracking_params_description": {
         "message": "Xóa tham số theo dõi khỏi URL trang bằng bộ lọc Theo dõi URL của AdGuard"
+    },
+    "options_block_fingerprinting_title": {
+        "message": "Chặn thu thập dấu vân tay"
+    },
+    "options_block_fingerprinting_desc": {
+        "message": "Ngăn các trang web nhận diện trình duyệt và thiết bị của bạn bằng cách thay đổi nhẹ các hình ảnh ẩn"
+    },
+    "options_block_fingerprinting_developer_mode_required": {
+        "message": "Chặn thu thập dấu vân tay cần quyền của trình duyệt. Bật <b>Chế độ nhà phát triển</b> trong <settings-link>cài đặt tiện ích mở rộng</settings-link> của trình duyệt",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
+    },
+    "options_block_fingerprinting_allow_user_scripts_required": {
+        "message": "Chặn thu thập dấu vân tay cần quyền của trình duyệt. Bật <b>Cho phép tập lệnh người dùng</b> trong <settings-link>cài đặt tiện ích mở rộng</settings-link> của trình duyệt",
+        "description": "Note: <settings-link> is just an <a> tag, so it would be rendered as a link."
     },
     "options_block_known_trackers_title": {
         "message": "Chặn trình theo dõi"
@@ -1184,8 +1339,11 @@
     "options_about": {
         "message": "Giới thiệu"
     },
+    "options_adguard_products": {
+        "message": "Sản phẩm AdGuard"
+    },
     "options_privacy_policy": {
-        "message": "Chính sách riêng tư"
+        "message": "Chính sách bảo mật"
     },
     "options_acknowledgment": {
         "message": "Lời cảm ơn"
@@ -1195,6 +1353,9 @@
     },
     "options_about_version": {
         "message": "Phiên bản"
+    },
+    "options_about_update_available": {
+        "message": "Phiên bản %version% hiện có. Nó sẽ được tải xuống và cài đặt tự động."
     },
     "options_about_libs": {
         "message": "Thư viện đã sử dụng"
@@ -1213,6 +1374,24 @@
     },
     "options_nav_compare": {
         "message": "Phân biệt hai chương trình"
+    },
+    "options_desktop_app_promo_title": {
+        "message": "Phần mở rộng chỉ bảo vệ\ntrình duyệt"
+    },
+    "options_desktop_app_promo_description": {
+        "message": "Các ứng dụng như Spotify, Discord hoặc Zoom vẫn có thể hiển thị quảng cáo và\ntheo dõi\nhoạt động của bạn"
+    },
+    "options_desktop_app_promo_subdescription": {
+        "message": "Ứng dụng desktop của chúng tôi có thể bảo vệ bạn khỏi\nchúng"
+    },
+    "options_desktop_app_promo_button_windows": {
+        "message": "Nhận AdGuard cho Windows"
+    },
+    "options_desktop_app_promo_button_mac": {
+        "message": "Nhận AdGuard cho Mac"
+    },
+    "options_desktop_app_promo_button_linux": {
+        "message": "Nhận AdGuard cho Linux"
     },
     "options_filters_search": {
         "message": "Tìm kiếm"
@@ -1274,11 +1453,56 @@
     "options_reset_settings_confirm_modal_title": {
         "message": "Đặt lại cài đặt?"
     },
+    "options_reset_settings_confirm_modal_subtitle": {
+        "message": "Tất cả cài đặt sẽ được thiết lập lại về giá trị mặc định"
+    },
     "options_reset_settings_confirm_modal_clear_button": {
         "message": "Đặt lại"
     },
+    "options_invert_allowlist_confirm_modal_title": {
+        "message": "Đảo ngược danh sách cho phép?"
+    },
+    "options_invert_allowlist_confirm_modal_subtitle": {
+        "message": "Quảng cáo và trình theo dõi sẽ chỉ bị chặn trên các trang từ danh sách cho phép"
+    },
+    "options_invert_allowlist_confirm_modal_confirm_button": {
+        "message": "Đảo ngược"
+    },
     "options_confirm_modal_cancel_button": {
         "message": "Huỷ"
+    },
+    "options_import_configuration_confirm_title": {
+        "message": "Nhập cài đặt"
+    },
+    "options_import_configuration_confirm_subtitle": {
+        "message": "Cài đặt đã nhập sẽ thay thế cài đặt hiện tại của bạn. Các cài đặt khác sẽ không bị ảnh hưởng"
+    },
+    "options_import_configuration_confirm_button": {
+        "message": "Nhập"
+    },
+    "options_import_configuration_applying_title": {
+        "message": "Đang nhập..."
+    },
+    "options_import_configuration_applying_subtitle": {
+        "message": "Thay thế các thiết lập hiện tại của bạn bằng các thiết lập đã nhập. Lọc bị vô hiệu hóa trong quá trình nhập"
+    },
+    "options_import_configuration_success_title": {
+        "message": "Đã xong"
+    },
+    "options_import_configuration_success_subtitle": {
+        "message": "Cài đặt đã được nhập thành công"
+    },
+    "options_import_configuration_success_button": {
+        "message": "Đóng"
+    },
+    "options_import_configuration_error_title": {
+        "message": "Không thể nhập cài đặt"
+    },
+    "options_import_configuration_error_subtitle": {
+        "message": "Vui lòng kiểm tra liên kết nhập và thử lại. Nếu nó không hữu ích, hãy liên hệ với bộ phận hỗ trợ"
+    },
+    "options_import_configuration_error_button": {
+        "message": "Đóng"
     },
     "filtering_log_details_modal_beautify_button": {
         "message": "Làm gọn"
@@ -1290,7 +1514,7 @@
         "message": "Thử lại"
     },
     "filtering_log_tag_request_source": {
-        "message": "Yêu cầu nguồn"
+        "message": "Yêu cầu nguồn gốc"
     },
     "filtering_log_tag_tooltip_first_party": {
         "message": "Chỉ các yêu cầu từ bên thứ nhất"
@@ -1299,7 +1523,7 @@
         "message": "Yêu cầu từ bên thứ ba"
     },
     "filtering_log_tag_request_status": {
-        "message": "Trạng thái yêu cầu"
+        "message": "Trạng thái đang lọc"
     },
     "filtering_log_tag_tooltip_regular": {
         "message": "Chỉ các yêu cầu đã được xử lý không cần lọc"
@@ -1452,7 +1676,7 @@
         "message": "Hãy thử lại"
     },
     "filtering_modal_applied_rules": {
-        "message": "| Quy tắc áp dụng:",
+        "message": "Quy tắc áp dụng | Quy tắc áp dụng",
         "description": "WARNING: correct number of plural forms is required"
     },
     "filtering_modal_assumed_rules": {
@@ -1465,5 +1689,29 @@
     },
     "filtering_modal_declarative_rule": {
         "message": "Quy tắc DNR:"
+    },
+    "opera_search_permission_warning": {
+        "message": "Để chặn quảng cáo tìm kiếm, hãy cho phép truy cập vào kết quả trang tìm kiếm trong cài đặt của trình duyệt"
+    },
+    "opera_search_permission_go_to_settings": {
+        "message": "Đi tới Cài đặt"
+    },
+    "opera_search_permission_dont_show": {
+        "message": "Không hiển thị lại"
+    },
+    "edge_mv3_migration_popup_title": {
+        "message": "Phần mở rộng AdGuard đã chuyển sang Manifest V3"
+    },
+    "edge_mv3_migration_popup_description": {
+        "message": "Cài đặt, bộ lọc và quy tắc của bạn được giữ lại. Các trình duyệt hiện giới hạn những gì trình chặn quảng cáo có thể làm. Quảng cáo và trình theo dõi vẫn bị chặn, nhưng có thể áp dụng ít quy tắc hơn"
+    },
+    "edge_mv3_migration_popup_user_scripts": {
+        "message": "Bạn sử dụng bộ lọc tùy chỉnh và quy tắc người dùng? Để chúng tiếp tục hoạt động, hãy bật <b>Cho phép tập lệnh người dùng</b> trong <a>cài đặt phần mở rộng</a> của trình duyệt"
+    },
+    "edge_mv3_migration_popup_offer_title": {
+        "message": "Xoá các giới hạn — tải ứng dụng máy tính để bàn"
+    },
+    "edge_mv3_migration_popup_offer_button": {
+        "message": "Giảm giá 30%%"
     }
 }

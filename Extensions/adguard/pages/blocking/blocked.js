@@ -1,5 +1,5 @@
 (self["webpackChunkbrowser_extension"] = self["webpackChunkbrowser_extension"] || []).push([["761"], {
-40484(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/@adguard+translate@2.0.1/node_modules/@adguard/translate/dist/index.esm.js"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Tl: () => (translate)
@@ -373,9 +373,12 @@ var tagStateHandler = function tagStateHandler(context) {
  *      ];
  * ```
  * Empty string is parsed into empty AST (abstract syntax tree): "[]"
- * If founds unbalanced tags, it throws error about it
  *
- * @param {string} str - message in simplified ICU like syntax without plural support
+ * @param str Message in simplified ICU like syntax without plural support.
+ *
+ * @returns AST representation of the input string.
+ *
+ * @throws Error if tags have attributes or string has unbalanced tags or placeholder marker '%' is unclosed.
  */
 
 
@@ -439,7 +442,12 @@ var parser = function parser() {
   var result = context.result,
       text = context.text,
       stack = context.stack,
-      lastTextStateChangeIdx = context.lastTextStateChangeIdx; // Means that tag or placeholder nodes were not closed, so we consider them as text
+      lastTextStateChangeIdx = context.lastTextStateChangeIdx; // Means that placeholder nodes were not closed
+
+  if (currentState === STATE.PLACEHOLDER) {
+    throw new Error("Unclosed placeholder marker '%' in string: ".concat(str));
+  } // Means that tag node were not closed, so we consider them as text
+
 
   if (currentState !== STATE.TEXT) {
     var restText = str.substring(lastTextStateChangeIdx);
@@ -505,6 +513,26 @@ var createDefaultValues = function createDefaultValues() {
   };
 };
 /**
+ * Returns prepared error message text.
+ *
+ * @param nodeType Node type.
+ * @param nodeValue Node value.
+ * @param key String key.
+ *
+ * @returns Error message.
+ */
+
+
+var getErrorMessage = function getErrorMessage(nodeType, nodeValue, key) {
+  var errorMessage = "Value '".concat(nodeValue, "' for '").concat(nodeType, "' was not provided");
+
+  if (key) {
+    errorMessage += " in string '".concat(key, "'");
+  }
+
+  return errorMessage;
+};
+/**
  * This function accepts an AST (abstract syntax tree) which is a result
  * of the parser function call, and converts tree nodes into array of strings replacing node
  * values with provided values.
@@ -538,14 +566,15 @@ var createDefaultValues = function createDefaultValues() {
  *
  * as you can see, <tag> was replaced by <b>, and placeholder was replaced by placeholder text
  *
+ * @param key
  * @param ast - AST (abstract syntax tree)
  * @param values
  */
 
 
-var format = function format() {
-  var ast = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
-  var values = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+var format = function format(key) {
+  var ast = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  var values = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
   var result = [];
 
   var tmplValues = _objectSpread(_objectSpread({}, createDefaultValues()), values);
@@ -558,7 +587,7 @@ var format = function format() {
     if (isTextNode(currentNode)) {
       result.push(currentNode.value);
     } else if (isTagNode(currentNode)) {
-      var children = _toConsumableArray(format(currentNode.children, tmplValues));
+      var children = _toConsumableArray(format(key, currentNode.children, tmplValues));
 
       var value = tmplValues[currentNode.value];
 
@@ -570,7 +599,7 @@ var format = function format() {
           result.push(value);
         }
       } else {
-        throw new Error("Value ".concat(currentNode.value, " wasn't provided"));
+        throw new Error(getErrorMessage(currentNode.type, currentNode.value, key));
       }
     } else if (isVoidTagNode(currentNode)) {
       var _value = tmplValues[currentNode.value]; // TODO consider using strong typing
@@ -578,7 +607,7 @@ var format = function format() {
       if (_value && typeof _value === 'string') {
         result.push(_value);
       } else {
-        throw new Error("Value ".concat(currentNode.value, " wasn't provided"));
+        throw new Error(getErrorMessage(currentNode.type, currentNode.value, key));
       }
     } else if (isPlaceholderNode(currentNode)) {
       var _value2 = tmplValues[currentNode.value]; // TODO consider using strong typing
@@ -586,7 +615,7 @@ var format = function format() {
       if (_value2 && typeof _value2 === 'string') {
         result.push(_value2);
       } else {
-        throw new Error("Value ".concat(currentNode.value, " wasn't provided"));
+        throw new Error(getErrorMessage(currentNode.type, currentNode.value, key));
       }
     }
 
@@ -603,12 +632,14 @@ var format = function format() {
  *          a: (chunks) => `<a href="#">${chunks}</a>`,
  *      });
  *      console.log(message); // ['<a href="#">some text</a>']
+ *
+ * @param key
  * @param message
- * @param [values]
+ * @param values
  */
 
 
-var formatter = function formatter(message, values) {
+var formatter = function formatter(key, message, values) {
   var ast = parser(message);
   var preparedValues = {}; // convert values to strings if not a function
 
@@ -624,7 +655,7 @@ var formatter = function formatter(message, values) {
     });
   }
 
-  return format(ast, preparedValues);
+  return format(key, ast, preparedValues);
 };
 
 var _pluralFormsCount;
@@ -773,7 +804,11 @@ var getForms = function getForms(str) {
 
 var checkForms = function checkForms(str, locale, key) {
   var givenCount = getForms(str).length;
-  var requiredCount = pluralFormsCount[locale];
+  var requiredCount = pluralFormsCount[locale]; // e.g. 'sr-latn' may be passed and it is not supported, 'sr_latn' should be used
+
+  if (typeof requiredCount === 'undefined') {
+    throw new Error("Locale is not supported: '".concat(locale, "'"));
+  }
 
   if (givenCount !== requiredCount) {
     var prefix = typeof key !== 'undefined' ? "Invalid plural string \"".concat(key, "\" for locale '").concat(locale, "'") : "Invalid plural string for locale '".concat(locale, "'");
@@ -864,7 +899,7 @@ var Translator = /*#__PURE__*/function () {
         }
       }
 
-      var formatted = formatter(message, _objectSpread$1(_objectSpread$1({}, this.values), params));
+      var formatted = formatter(key, message, _objectSpread$1(_objectSpread$1({}, this.values), params));
       return this.messageConstructor(formatted);
     }
     /**
@@ -893,7 +928,7 @@ var Translator = /*#__PURE__*/function () {
       }
 
       var form = getForm(message, number, language, key);
-      var formatted = formatter(form, _objectSpread$1(_objectSpread$1(_objectSpread$1({}, this.values), params), {}, {
+      var formatted = formatter(key, form, _objectSpread$1(_objectSpread$1(_objectSpread$1({}, this.values), params), {}, {
         count: number
       }));
       return this.messageConstructor(formatted);
@@ -1231,7 +1266,8 @@ var areAstStructuresSame = function areAstStructuresSame(baseAst, targetAst) {
  *   and then it validates AST plural forms structures for base and translated messages.
  *
  * @throws Error for invalid tags in base or translated messages,
- * or if translated message has invalid plural forms.
+ * if translated message has invalid plural forms,
+ * or if base or translated message has unclosed placeholder markers.
  */
 
 
@@ -1274,7 +1310,7 @@ var validator = (/* unused pure expression or super */ null && ({
 
 
 },
-28467(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js"(module, __unused_webpack_exports, __webpack_require__) {
 /* module decorator */ module = __webpack_require__.nmd(module);
 (function (global, factory) {
   if (typeof define === "function" && define.amd) {
@@ -2497,30 +2533,12 @@ var validator = (/* unused pure expression or super */ null && ({
 
 
 },
-54361(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+"./Extension/pages/blocking/blocked/index.ts"(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 "use strict";
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.includes.js
-var es_array_includes = __webpack_require__(45403);
 // EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js
-var es_array_push = __webpack_require__(75126);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.error.cause.js
-var es_error_cause = __webpack_require__(38796);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/web.url-search-params.delete.js
-var web_url_search_params_delete = __webpack_require__(70279);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/web.url-search-params.has.js
-var web_url_search_params_has = __webpack_require__(16786);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/web.url-search-params.size.js
-var web_url_search_params_size = __webpack_require__(77269);
-// EXTERNAL MODULE: ./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.reduce.js
-var es_array_reduce = __webpack_require__(80852);
+var es_array_push = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js");
 ;// CONCATENATED MODULE: ./Extension/pages/blocking/blocked/imported-script.js
-
-
-
-
-
-
 
 (function polyfill() {
     const relList = document.createElement("link").relList;
@@ -2562,6 +2580,18 @@ var es_array_reduce = __webpack_require__(80852);
 window.APP_NAME = "browser_extension";
 window.PAGE_TYPE = "blocked";
 class ThemeManager {
+    constructor(){
+        this._matchMedia = window.matchMedia("(prefers-color-scheme: dark)");
+        this._matchMedia.addEventListener("change", this.listenForDarkMode.bind(this));
+        this._STORAGE_KEY = "theme-name";
+        this._THEMES = Object.freeze({
+            auto: "auto",
+            light: "light",
+            dark: "dark"
+        });
+        this._changeCallbacks = [];
+        this._theme = void 0;
+    }
     _isThemeSupported(theme) {
         return Object.values(this._THEMES).includes(theme);
     }
@@ -2635,318 +2665,356 @@ class ThemeManager {
     init() {
         this._detectSystemTheme();
     }
-    constructor(){
-        this._matchMedia = window.matchMedia("(prefers-color-scheme: dark)");
-        this._matchMedia.addEventListener("change", this.listenForDarkMode.bind(this));
-        this._STORAGE_KEY = "theme-name";
-        this._THEMES = Object.freeze({
-            auto: "auto",
-            light: "light",
-            dark: "dark"
-        });
-        this._changeCallbacks = [];
-        this._theme = void 0;
-    }
 }
 window.themeManager = new ThemeManager();
 window.themeManager.init();
 window.locales = {
     "ar": {
-        "adgAccessBlockedTitle": "تم حظره بواسطة AdGuard",
-        "extAccessBlockedDesc": "تم حظر الوصول إلى <strong id='adgAccessBlockedHost'></strong> بواسطة قاعدة الفلترة",
+        "adgAccessBlockedTitle": "تم حظر الوصول بواسطة AdGuard",
+        "extAccessBlockedDesc": "تم حظر الوصول إلى <strong id='adgAccessBlockedHost'></strong> بواسطة قاعدة الفلترة أدناه",
         "filter": "فلتر",
         "rule": "قاعدة",
         "proceedAnyway": "المتابعة على أية حال",
         "copy": "نسخ",
         "close": "إغلاق",
+        "copied": "تم النسخ",
+        "failedToCopy": "فشل النسخ",
         "backBtn": "الرجوع للخلف",
         "adgAccessBlockedFaqTitle1": "كيفية إلغاء حظر هذا الموقع؟",
         "adgAccessBlockedFaqDesc1": "يمكنك <button type='button' id='adgAccessAllowToWhiteList'>إضافة هذا الموقع إلى القائمة المسموح بها</button>"
     },
     "cs": {
-        "adgAccessBlockedTitle": "Přístup blokován AdGuardem",
-        "extAccessBlockedDesc": "Přístup k <strong id='adgAccessBlockedHost'></strong> byl zablokován pravidlem filtrování",
+        "adgAccessBlockedTitle": "Přístup je blokován AdGuardem",
+        "extAccessBlockedDesc": "Přístup k <strong id='adgAccessBlockedHost'></strong> je blokován pravidlem filtrování",
         "filter": "Filtr",
         "rule": "Pravidlo",
         "proceedAnyway": "Přesto pokračovat",
         "copy": "Kopírovat",
         "close": "Zavřít",
+        "copied": "Zkopírováno",
+        "failedToCopy": "Kopírování se nezdařilo",
         "backBtn": "Zpět",
         "adgAccessBlockedFaqTitle1": "Jak odblokovat tuto webovou stránku?",
         "adgAccessBlockedFaqDesc1": "Můžete <button type='button' id='adgAccessAllowToWhiteList'>přidat tuto webovou stránku na seznam povolených</button>"
     },
     "da": {
-        "adgAccessBlockedTitle": "Adgang blokeret af AdGuard",
-        "extAccessBlockedDesc": "Adgang til <strong id='adgAccessBlockedHost'></strong> blokeret af en filtreringsregel",
+        "adgAccessBlockedTitle": "Adgang er blokeret af AdGuard",
+        "extAccessBlockedDesc": "Adgang til <strong id='adgAccessBlockedHost'></strong> blokeres af filtreringsreglen nedenfor",
         "filter": "Filter",
         "rule": "Regel",
         "proceedAnyway": "Fortsæt alligevel",
         "copy": "Kopiér",
         "close": "Luk",
+        "copied": "Kopieret",
+        "failedToCopy": "Kopiering mislykkedes",
         "backBtn": "Gå tilbage",
         "adgAccessBlockedFaqTitle1": "Hvordan afblokeres dette websted?",
         "adgAccessBlockedFaqDesc1": "Man kan <button type='button' id='adgAccessAllowToWhiteList'>føje dette websted til hvidlisten</button>"
     },
     "de": {
         "adgAccessBlockedTitle": "Zugriff durch AdGuard blockiert",
-        "extAccessBlockedDesc": "Der Zugriff auf <strong id='adgAccessBlockedHost'></strong> wurde durch eine Filterregel blockiert",
+        "extAccessBlockedDesc": "Der Zugriff auf <strong id='adgAccessBlockedHost'></strong> wird durch die folgende Filterregel blockiert",
         "filter": "Filter",
         "rule": "Regel",
         "proceedAnyway": "Trotzdem fortfahren",
         "copy": "Kopieren",
         "close": "Schließen",
+        "copied": "Kopiert",
+        "failedToCopy": "Kopieren fehlgeschlagen",
         "backBtn": "Zurück",
         "adgAccessBlockedFaqTitle1": "Wie entsperre ich diese Website?",
         "adgAccessBlockedFaqDesc1": "Sie können <button type='button' id='adgAccessAllowToWhiteList'>diese Website zur Liste der zulässigen Websites hinzufügen</button>"
     },
     "en": {
-        "adgAccessBlockedTitle": "Access blocked by AdGuard",
-        "extAccessBlockedDesc": "Access to <strong id='adgAccessBlockedHost'></strong> was blocked by a filtering rule",
+        "adgAccessBlockedTitle": "Access is blocked by AdGuard",
+        "extAccessBlockedDesc": "Access to <strong id='adgAccessBlockedHost'></strong> is blocked by the filtering rule below",
         "filter": "Filter",
         "rule": "Rule",
         "proceedAnyway": "Proceed anyway",
         "copy": "Copy",
         "close": "Close",
+        "copied": "Copied",
+        "failedToCopy": "Failed to copy",
         "backBtn": "Go back",
         "adgAccessBlockedFaqTitle1": "How to unblock this website?",
         "adgAccessBlockedFaqDesc1": "You can <button type='button' id='adgAccessAllowToWhiteList'>add this website to allowlist</button>"
     },
     "es": {
-        "adgAccessBlockedTitle": "Acceso bloqueado por AdGuard",
-        "extAccessBlockedDesc": "El acceso a <strong id='adgAccessBlockedHost'></strong> fue bloqueado por una regla de filtrado",
+        "adgAccessBlockedTitle": "El acceso está bloqueado por AdGuard",
+        "extAccessBlockedDesc": "El acceso a <strong id='adgAccessBlockedHost'></strong> está bloqueado por la siguiente regla de filtrado",
         "filter": "Filtro",
         "rule": "Regla",
-        "proceedAnyway": "Continuar así mismo",
+        "proceedAnyway": "Continuar de todos modos",
         "copy": "Copiar",
         "close": "Cerrar",
-        "backBtn": "Volver",
+        "copied": "Copiado",
+        "failedToCopy": "Error al copiar",
+        "backBtn": "Regresar",
         "adgAccessBlockedFaqTitle1": "¿Cómo desbloquear este sitio web?",
         "adgAccessBlockedFaqDesc1": "Puedes <button type='button' id='adgAccessAllowToWhiteList'>agregar este sitio web a la lista de permitidos</button>"
     },
     "fa": {
-        "adgAccessBlockedTitle": "دسترسی به <strong>مسدود شده</strong> توسط AdGuard",
-        "extAccessBlockedDesc": "دسترسی به <strong id='adgAccessBlockedHost'></strong> توسط یک رویه‌های پالایش مسدود شده است",
+        "adgAccessBlockedTitle": "دسترسی توسط AdGuard مسدود شده است",
+        "extAccessBlockedDesc": "دسترسی به <strong id='adgAccessBlockedHost'></strong> توسط رویه پالایش زیر مسدود شده است",
         "filter": "فیلتر",
         "rule": "رویه",
         "proceedAnyway": "در هر صورت ادامه یابد",
         "copy": "روگرفت",
         "close": "بستن",
+        "copied": "روگرفت شد",
+        "failedToCopy": "روگرفت ناموفق بود",
         "backBtn": "برگرد",
         "adgAccessBlockedFaqTitle1": "چگونه می‌توان این تارنما را رفع انسداد کرد؟",
         "adgAccessBlockedFaqDesc1": "شما می‌توانید <button type='button' id='adgAccessAllowToWhiteList'>این تارنما را به فهرست سفید اضافه کنید</button>"
     },
     "fi": {
         "adgAccessBlockedTitle": "AdGuard esti pääsyn",
-        "extAccessBlockedDesc": "Pääsy <strong id='adgAccessBlockedHost'></strong> estettiin suodatussäännöllä",
+        "extAccessBlockedDesc": "Pääsy <strong id='adgAccessBlockedHost'></strong> estettiin alla olevalla suodatussäännöllä",
         "filter": "Suodatin",
         "rule": "Sääntö",
         "proceedAnyway": "Jatka silti",
         "copy": "Kopioi",
         "close": "Sulje",
+        "copied": "Kopioitu",
+        "failedToCopy": "Kopiointi epäonnistui",
         "backBtn": "Palaa takaisin",
         "adgAccessBlockedFaqTitle1": "Miten sallia tämä verkkosivusto?",
         "adgAccessBlockedFaqDesc1": "Voit <button type='button' id='adgAccessAllowToWhiteList'>lisätä tämän verkkosivuston hyväksyntäluetteloon</button>"
     },
     "fr": {
-        "adgAccessBlockedTitle": "Accès bloqué par AdGuard",
-        "extAccessBlockedDesc": "L'accès à <strong id='adgAccessBlockedHost'></strong> a été bloqué par une règle de filtrage",
+        "adgAccessBlockedTitle": "L'accès est bloqué par AdGuard",
+        "extAccessBlockedDesc": "L'accès à <strong id='adgAccessBlockedHost'></strong> est bloqué par la règle de filtrage ci-dessous",
         "filter": "Filtre",
         "rule": "Règle",
         "proceedAnyway": "Procéder malgré tout",
         "copy": "Copier",
         "close": "Fermer",
+        "copied": "Copiée",
+        "failedToCopy": "La copie a échoué",
         "backBtn": "Retour",
         "adgAccessBlockedFaqTitle1": "Comment débloquer ce site web ?",
         "adgAccessBlockedFaqDesc1": "Vous pouvez <button type='button' id='adgAccessAllowToWhiteList'>ajouter ce site web à la liste d'autorisation</button>"
     },
     "id": {
         "adgAccessBlockedTitle": "Akses terblokir oleh AdGuard",
-        "extAccessBlockedDesc": "Akses ke <strong id='adgAccessBlockedHost'></strong> diblokir oleh aturan pemfilteran",
+        "extAccessBlockedDesc": "Akses ke <strong id='adgAccessBlockedHost'></strong> terblokir oleh aturan pemfilteran di bawah",
         "filter": "Pemfilteran",
         "rule": "Aturan",
         "proceedAnyway": "Bagaimana pun juga lanjutkan",
         "copy": "Salin",
         "close": "Tutup",
+        "copied": "Tersalin",
+        "failedToCopy": "Gagal menyalin",
         "backBtn": "Kembali",
         "adgAccessBlockedFaqTitle1": "Bagaimana cara membuka blokir situs ini?",
         "adgAccessBlockedFaqDesc1": "Anda dapat <button type='button' id='adgAccessAllowToWhiteList'>menambahkan situs web ini ke daftar izinkan</button>"
     },
     "it": {
         "adgAccessBlockedTitle": "Accesso bloccato da AdGuard",
-        "extAccessBlockedDesc": "L'accesso a <strong id='adgAccessBlockedHost'></strong> è stato bloccato da una regola di filtraggio",
+        "extAccessBlockedDesc": "L'accesso a <strong id='adgAccessBlockedHost'></strong> è bloccato dalla regola di filtraggio seguente",
         "filter": "Filtro",
         "rule": "Regola",
         "proceedAnyway": "Procedi comunque",
         "copy": "Copia",
         "close": "Chiudi",
+        "copied": "Copiato",
+        "failedToCopy": "Copia non riuscita",
         "backBtn": "Torna indietro",
         "adgAccessBlockedFaqTitle1": "Come sbloccare questo sito web?",
         "adgAccessBlockedFaqDesc1": "Puoi <button type='button' id='adgAccessAllowToWhiteList'>aggiungere questo sito web alla lista consentita</button>"
     },
     "ja": {
         "adgAccessBlockedTitle": "AdGuard によってアクセスがブロックされています",
-        "extAccessBlockedDesc": "フィルタリングルールによって <strong id='adgAccessBlockedHost'></strong> へのアクセスがブロックされました。",
+        "extAccessBlockedDesc": "「<strong id='adgAccessBlockedHost'></strong>」へのアクセスは以下のフィルタリングルールによってブロックされました。",
         "filter": "フィルタ",
         "rule": "ルール",
         "proceedAnyway": "そのままリンクを開く",
         "copy": "コピー",
         "close": "閉じる",
+        "copied": "コピー済み",
+        "failedToCopy": "コピーできませんでした",
         "backBtn": "戻る",
         "adgAccessBlockedFaqTitle1": "このウェブサイトのブロックを解除する方法は？",
         "adgAccessBlockedFaqDesc1": "<button type='button' id='adgAccessAllowToWhiteList'>このウェブサイトをホワイトリストに追加する</button>ことができます。"
     },
     "ko": {
-        "adgAccessBlockedTitle": "AdGuard에 의해 차단됨",
-        "extAccessBlockedDesc": "<strong id='adgAccessBlockedHost'></strong> 에 대한 액세스가 필터링 규칙에 의해 차단되었습니다.",
+        "adgAccessBlockedTitle": "AdGuard에 의해 차단됨",
+        "extAccessBlockedDesc": "<strong id='adgAccessBlockedHost'></strong>에 대한 접속이 아래 필터링 규칙에 의해 차단되었습니다.",
         "filter": "필터",
         "rule": "규칙",
         "proceedAnyway": "그래도 계속 진행",
         "copy": "복사",
         "close": "닫기",
+        "copied": "복사됨",
+        "failedToCopy": "복사 실패함",
         "backBtn": "뒤로 가기",
         "adgAccessBlockedFaqTitle1": "이 웹사이트 차단을 해제하는 방법은 무엇인가요?",
         "adgAccessBlockedFaqDesc1": "<button type='button' id='adgAccessAllowToWhiteList'>이 웹사이트를 허용 목록</button>에 추가할 수 있습니다."
     },
     "lt": {
         "adgAccessBlockedTitle": "Prieiga užblokuota AdGuard",
-        "extAccessBlockedDesc": "Prieiga prie <strong id='adgAccessBlockedHost'></strong> buvo užblokuota pagal filtravimo taisyklę",
+        "extAccessBlockedDesc": "Prieiga prie <strong id='adgAccessBlockedHost'></strong> blokuojama pagal toliau pateiktą filtravimo taisyklę",
         "filter": "Filtras",
         "rule": "Taisyklė",
         "proceedAnyway": "Tęsti vis tiek",
         "copy": "Kopijuoti",
         "close": "Uždaryti",
+        "copied": "Nukopijuota",
+        "failedToCopy": "Nepavyko nukopijuoti",
         "backBtn": "Grįžti atgal",
         "adgAccessBlockedFaqTitle1": "Kaip atblokuoti šią svetainę?",
         "adgAccessBlockedFaqDesc1": "Galite <button type='button' id='adgAccessAllowToWhiteList'>pridėti šią svetainę į leidžiamų sąrašą</button>"
     },
     "pl": {
-        "adgAccessBlockedTitle": "Dostęp zablokowany przez AdGuard",
-        "extAccessBlockedDesc": "Dostęp do <strong id='adgAccessBlockedHost'></strong> został zablokowany przez regułę filtrowania",
+        "adgAccessBlockedTitle": "Dostęp jest zablokowany przez AdGuard",
+        "extAccessBlockedDesc": "Dostęp do <strong id='adgAccessBlockedHost'></strong> został zablokowany przez poniższą regułę filtrowania",
         "filter": "Filtr",
         "rule": "Reguła",
         "proceedAnyway": "Mimo wszystko kontynuuj",
         "copy": "Kopiuj",
         "close": "Zamknij",
+        "copied": "Skopiowane",
+        "failedToCopy": "Nie udało się skopiować",
         "backBtn": "Wróć",
         "adgAccessBlockedFaqTitle1": "Jak odblokować tę stronę?",
         "adgAccessBlockedFaqDesc1": "Możesz <button type='button' id='adgAccessAllowToWhiteList'>dodać tę witrynę do listy dozwolonych</button>"
     },
     "pt-BR": {
-        "adgAccessBlockedTitle": "Acesso bloqueado pelo AdGuard",
-        "extAccessBlockedDesc": "O acesso a <strong id='adgAccessBlockedHost'></strong> foi bloqueado por uma regra de filtragem",
+        "adgAccessBlockedTitle": "O acesso está bloqueado pelo AdGuard",
+        "extAccessBlockedDesc": "O acesso a <strong id='adgAccessBlockedHost'></strong> está bloqueado pela regra de filtragem abaixo",
         "filter": "Filtro",
         "rule": "Regra",
         "proceedAnyway": "Continuar mesmo assim",
         "copy": "Copiar",
         "close": "Fechar",
+        "copied": "Copiado",
+        "failedToCopy": "Falha ao copiar",
         "backBtn": "Voltar",
         "adgAccessBlockedFaqTitle1": "Como desbloquear este site?",
         "adgAccessBlockedFaqDesc1": "Você pode <button type='button' id='adgAccessAllowToWhiteList'>adicionar este site à lista de permissões</button>"
     },
     "pt-PT": {
-        "adgAccessBlockedTitle": "Acesso bloqueado pelo AdGuard",
-        "extAccessBlockedDesc": "O acesso a <strong id='adgAccessBlockedHost'></strong> foi bloqueado por uma regra de filtragem",
+        "adgAccessBlockedTitle": "O acesso está bloqueado pelo AdGuard",
+        "extAccessBlockedDesc": "O acesso a <strong id='adgAccessBlockedHost'></strong> está bloqueado pela regra de filtragem abaixo",
         "filter": "Filtro",
         "rule": "Regra",
         "proceedAnyway": "Continuar mesmo assim",
         "copy": "Copiar",
         "close": "Fechar",
+        "copied": "Copiado",
+        "failedToCopy": "Falha ao copiar",
         "backBtn": "Voltar",
         "adgAccessBlockedFaqTitle1": "Como desbloquear este sítio Web?",
         "adgAccessBlockedFaqDesc1": "Pode <button type='button' id='adgAccessAllowToWhiteList'>adicionar este sítio Web à lista de permissões</button>"
     },
     "ru": {
         "adgAccessBlockedTitle": "Доступ заблокирован AdGuard",
-        "extAccessBlockedDesc": "Доступ к <strong id='adgAccessBlockedHost'></strong> был заблокирован правилом фильтрации",
+        "extAccessBlockedDesc": "Доступ к <strong id='adgAccessBlockedHost'></strong> заблокирован правилом фильтрации ниже",
         "filter": "Фильтр",
         "rule": "Правило",
         "proceedAnyway": "Всё равно перейти",
         "copy": "Скопировать",
         "close": "Закрыть",
+        "copied": "Скопировано",
+        "failedToCopy": "Не удалось скопировать",
         "backBtn": "Назад",
         "adgAccessBlockedFaqTitle1": "Как разблокировать сайт?",
         "adgAccessBlockedFaqDesc1": "Вы можете <button type='button' id='adgAccessAllowToWhiteList'>добавить этот сайт в белый список</button>"
     },
     "sk": {
         "adgAccessBlockedTitle": "Prístup bol zablokovaný aplikáciou AdGuard",
-        "extAccessBlockedDesc": "Prístup k <strong id='adgAccessBlockedHost'></strong> bol zablokovaný filtračným pravidlom",
+        "extAccessBlockedDesc": "Prístup k <strong id='adgAccessBlockedHost'></strong> je zablokovaný nižšie uvedeným filtračným pravidlom",
         "filter": "Filter",
         "rule": "Pravidlo",
         "proceedAnyway": "Aj tak pokračovať",
         "copy": "Kopírovať",
         "close": "Zavrieť",
+        "copied": "Skopírované",
+        "failedToCopy": "Kopírovanie zlyhalo",
         "backBtn": "Naspäť",
         "adgAccessBlockedFaqTitle1": "Ako odblokovať túto webovú stránku?",
         "adgAccessBlockedFaqDesc1": "Môžete <button type='button' id='adgAccessAllowToWhiteList'>pridať túto webovú stránku do zoznamu povolených</button>"
     },
     "sl": {
         "adgAccessBlockedTitle": "Dostop blokira AdGuard",
-        "extAccessBlockedDesc": "Dostop do <strong id='adgAccessBlockedHost'></strong> je bil blokiran s pravilom filtriranja",
+        "extAccessBlockedDesc": "Dostop do <strong id='adgAccessBlockedHost'></strong> je blokiran s spodnjim pravilom filtriranja",
         "filter": "Filtriraj",
         "rule": "Pravilo",
         "proceedAnyway": "Vseeno nadaljuj",
         "copy": "Kopiraj",
         "close": "Zapri",
+        "copied": "Kopirano",
+        "failedToCopy": "Kopiranje ni uspelo",
         "backBtn": "Pojdi nazaj",
         "adgAccessBlockedFaqTitle1": "Kako znova omogočiti to spletno stran?",
         "adgAccessBlockedFaqDesc1": "Lahko <button type='button' id='adgAccessAllowToWhiteList'>dodate to spletno stran na dovoljen seznam</button>"
     },
     "sv": {
         "adgAccessBlockedTitle": "Åtkomst blockerad av AdGuard",
-        "extAccessBlockedDesc": "Åtkomst till <strong id='adgAccessBlockedHost'></strong> blockerades av en filtreringsregel",
+        "extAccessBlockedDesc": "Åtkomst till <strong id='adgAccessBlockedHost'></strong> blockeras av filtreringsregeln nedan",
         "filter": "Filter",
         "rule": "Regel",
         "proceedAnyway": "Fortsätt ändå",
         "copy": "Kopiera",
         "close": "Stäng",
+        "copied": "Kopierade",
+        "failedToCopy": "Kopiering misslyckad",
         "backBtn": "Gå tillbaka",
         "adgAccessBlockedFaqTitle1": "Hur avblockerar jag den här webbplatsen?",
         "adgAccessBlockedFaqDesc1": "Du kan <button type='button' id='adgAccessAllowToWhiteList'>lägga till den här webbplatsen i tillåtlistan</button>"
     },
     "tr": {
         "adgAccessBlockedTitle": "AdGuard tarafından erişim engellendi",
-        "extAccessBlockedDesc": "<strong id='adgAccessBlockedHost'></strong> erişimi bir filtreleme kuralı tarafından engellendi",
+        "extAccessBlockedDesc": "<strong id='adgAccessBlockedHost'></strong> erişimi aşağıdaki filtreleme kuralı tarafından engellendi",
         "filter": "Filtre",
         "rule": "Kural",
         "proceedAnyway": "Yine de devam et",
         "copy": "Kopyala",
         "close": "Kapat",
+        "copied": "Kopyalandı",
+        "failedToCopy": "Kopyalanamadı",
         "backBtn": "Geri dön",
         "adgAccessBlockedFaqTitle1": "Bu sitenin engeli nasıl kaldırılır?",
         "adgAccessBlockedFaqDesc1": "<button type='button' id='adgAccessAllowToWhiteList'>Bu siteyi izin listesine ekleyebilirsiniz</button>"
     },
     "uk": {
         "adgAccessBlockedTitle": "Доступ заблоковано AdGuard",
-        "extAccessBlockedDesc": "Доступ до <strong id='adgAccessBlockedHost'></strong> заблоковано правилом фільтрації",
+        "extAccessBlockedDesc": "Доступ до <strong id='adgAccessBlockedHost'></strong> заблоковано правилом фільтрації нижче",
         "filter": "Фільтр",
         "rule": "Правило",
         "proceedAnyway": "Все одно продовжити",
         "copy": "Копіювати",
         "close": "Закрити",
+        "copied": "Скопійовано",
+        "failedToCopy": "Не вдалося скопіювати",
         "backBtn": "Назад",
         "adgAccessBlockedFaqTitle1": "Як розблокувати сайт?",
         "adgAccessBlockedFaqDesc1": "Ви можете <button type='button' id='adgAccessAllowToWhiteList'>додати цей сайт до білого списку</button>"
     },
     "zh-CN": {
-        "adgAccessBlockedTitle": "AdGuard 禁止访问",
-        "extAccessBlockedDesc": "启用的过滤规则禁止访问 <strong id='adgAccessBlockedHost'></strong>",
+        "adgAccessBlockedTitle": "访问已被 AdGuard 拦截",
+        "extAccessBlockedDesc": "对 <strong id='adgAccessBlockedHost'></strong> 的访问已被下方过滤规则拦截",
         "filter": "过滤器",
         "rule": "规则",
         "proceedAnyway": "继续访问",
         "copy": "复制",
         "close": "关闭",
+        "copied": "已复制",
+        "failedToCopy": "复制失败",
         "backBtn": "返回",
         "adgAccessBlockedFaqTitle1": "如何解除对此网站的拦截？",
         "adgAccessBlockedFaqDesc1": "您可以<button type='button' id='adgAccessAllowToWhiteList'>将此网站添加到白名单</button>"
     },
     "zh-TW": {
-        "adgAccessBlockedTitle": "AdGuard 禁止存取",
-        "extAccessBlockedDesc": "啟用的過濾規則禁止存取 <strong id='adgAccessBlockedHost'></strong>",
+        "adgAccessBlockedTitle": "存取已被 AdGuard 封鎖",
+        "extAccessBlockedDesc": "對 <strong id='adgAccessBlockedHost'></strong> 的存取已被下方過濾規則封鎖",
         "filter": "過濾器",
         "rule": "規則",
         "proceedAnyway": "仍要繼續",
         "copy": "複製",
         "close": "關閉",
+        "copied": "已複製",
+        "failedToCopy": "複製出錯",
         "backBtn": "返回",
         "adgAccessBlockedFaqTitle1": "如何解除對此網站的封鎖？",
         "adgAccessBlockedFaqDesc1": "您可以<button type='button' id='adgAccessAllowToWhiteList'>將此網站新增到允許清單</button>"
@@ -2960,7 +3028,8 @@ const getConfig = ()=>{
     config = {
         appName: window.APP_NAME,
         pageType: window.PAGE_TYPE,
-        host: window.location.host
+        host: window.location.host,
+        pageUrl: window.location.href
     };
     return config;
 };
@@ -3003,9 +3072,10 @@ const getPlaceholders = ()=>{
     const config2 = getConfig();
     placeholders = {
         host: config2.host,
+        page_url: config2.pageUrl,
         reports_url: `https://link.adtidy.org/forward.html?action=site_report_page&domain=${config2.host}&from=${config2.pageType}&app=${config2.appName}`,
         dns_reports_new_issue_url: `https://link.adtidy.org/forward.html?action=report_issue&from=${config2.pageType}&app=${config2.appName}`,
-        common_reports_new_issue_url: `https://link.adtidy.org/forward.html?action=report&from=${config2.pageType}&app=${config2.appName}`,
+        support_url: `mailto:support@adguard.com`,
         adg_website_url: `https://link.adtidy.org/forward.html?action=adguard_site&from=${config2.pageType}&app=${config2.appName}`,
         vpn_website_url: `https://link.adtidy.org/forward.html?action=vpn_site&from=${config2.pageType}&app=${config2.appName}`,
         dns_website_url: `https://link.adtidy.org/forward.html?action=dns_site&from=${config2.pageType}&app=${config2.appName}`,
@@ -3013,14 +3083,14 @@ const getPlaceholders = ()=>{
         user_rules_url: `https://link.adtidy.org/forward.html?action=dns_site_user_rules&from=${config2.pageType}&app=${config2.appName}`,
         locations_count: 65,
         users_count: "100",
-        vpn_product_name: "AdGuard VPN"
+        vpn_product_name: "AdGuard VPN",
+        core_libs_certificate_kb_url: "https://link.adtidy.org/forward.html?action=how_to_install_cert&from=certificate&app=corelibs"
     };
     return placeholders;
 };
 const translate = (id)=>{
     const dict = getDictionary();
-    var _dict_id;
-    return (_dict_id = dict[id]) !== null && _dict_id !== void 0 ? _dict_id : id;
+    return dict[id] ?? id;
 };
 const replacePlaceholders = (text)=>{
     if (!text) {
@@ -3028,7 +3098,7 @@ const replacePlaceholders = (text)=>{
     }
     const placeholders2 = getPlaceholders();
     return Object.entries(placeholders2).reduce((acc, [key, value])=>{
-        return acc.replace(new RegExp(`%${key}%`, "g"), value);
+        return acc.replaceAll(`%${key}%`, ()=>value);
     }, text);
 };
 const translateNode = (node)=>{
@@ -3158,18 +3228,131 @@ const copyButtons = document.querySelectorAll(".js-copy-button");
 handleCopy(copyButtons);
 
 // EXTERNAL MODULE: ./Extension/src/pages/services/messenger/index.ts
-var messenger = __webpack_require__(32706);
+var messenger = __webpack_require__("./Extension/src/pages/services/messenger/index.ts");
 // EXTERNAL MODULE: ./Extension/src/common/logger.ts
-var logger = __webpack_require__(42228);
+var logger = __webpack_require__("./Extension/src/common/logger.ts");
 // EXTERNAL MODULE: ./Extension/src/pages/helpers.ts
-var helpers = __webpack_require__(91788);
-// EXTERNAL MODULE: ./Extension/pages/blocking/helpers.ts
-var blocking_helpers = __webpack_require__(27283);
+var helpers = __webpack_require__("./Extension/src/pages/helpers.ts");
+// EXTERNAL MODULE: ./Extension/src/common/constants.ts
+var constants = __webpack_require__("./Extension/src/common/constants.ts");
+;// CONCATENATED MODULE: ./Extension/pages/blocking/helpers.ts
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ 
+/**
+ * Minimal value of `window.history.length` for a blocked page in MV3 —
+ * when a new tab is opened (+1) and the blocked page is shown after redirection (+1).
+ * That's why it is not usual `1` but `2`.
+ */ const MIN_BLOCKED_PAGE_HISTORY_LENGTH_MV3 = 2;
+/**
+ * Map of AppearanceTheme to BlockingPagesSupportedTheme.
+ */ const themeMap = new Map([
+    [
+        constants/* .AppearanceTheme.System */.i0.System,
+        "auto"
+    ],
+    [
+        constants/* .AppearanceTheme.Light */.i0.Light,
+        "light"
+    ],
+    [
+        constants/* .AppearanceTheme.Dark */.i0.Dark,
+        "dark"
+    ]
+]);
+/**
+ * Updates the theme on the blocking page.
+ *
+ * @param theme Extension theme.
+ */ const updateTheme = (theme)=>{
+    const blockingPageTheme = themeMap.get(theme) ?? "auto";
+    window.themeManager.switchTheme(blockingPageTheme);
+};
+/**
+ * Parses 'window.location.search' value passed as `locationSearch`.
+ *
+ * @param locationSearch Value of `window.location.search` to parse.
+ *
+ * @returns Object with parsed search parameters.
+ */ const getParams = (locationSearch)=>{
+    const urlSearchParams = new URLSearchParams(locationSearch);
+    return Object.fromEntries(urlSearchParams.entries());
+};
+/**
+ * Finds element by id on the page.
+ *
+ * @param elementId Id of the element to find.
+ *
+ * @returns Found element.
+ *
+ * @throws Error if element with id `elementId` is not found.
+ */ const getElementById = (elementId)=>{
+    const element = document.getElementById(elementId);
+    if (!element) {
+        throw new Error(`Element with id "${elementId}" not found`);
+    }
+    return element;
+};
+/**
+ * Updates the text content of an element with the given ID.
+ *
+ * @param elementId The ID of the element to update.
+ * @param text The text to set in the element.
+ */ const updatePlaceholder = (elementId, text)=>{
+    const element = getElementById(elementId);
+    element.textContent = text;
+};
+/**
+ * Goes back for MV2.
+ */ const goBackMv2 = ()=>{
+    window.history.back();
+};
+/**
+ * Goes back for MV3.
+ */ const goBackMv3 = ()=>{
+    if (window.history.length > MIN_BLOCKED_PAGE_HISTORY_LENGTH_MV3) {
+        try {
+            window.history.go(-MIN_BLOCKED_PAGE_HISTORY_LENGTH_MV3);
+        } catch (e) {
+            // eslint-disable-next-line no-console
+            console.debug(`Error while going back: ${e instanceof Error ? e.message : e}`);
+        }
+    } else {
+        window.close();
+    }
+};
+/**
+ * Adds listener to handle "Go back" button click.
+ *
+ * @param id The ID of the "Go back" button.
+ */ const addGoBackButtonListener = (id)=>{
+    const backBtn = getElementById(id);
+    if (true) {
+        backBtn.addEventListener('click', goBackMv3);
+    } else {}
+};
+
 // EXTERNAL MODULE: ./Extension/src/common/translators/translator.ts
-var translator = __webpack_require__(78466);
+var translator = __webpack_require__("./Extension/src/common/translators/translator.ts");
 ;// CONCATENATED MODULE: ./Extension/pages/blocking/blocked/loader.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3287,7 +3470,7 @@ const LOADER_ID = 'adg-loader-overlay';
 
 ;// CONCATENATED MODULE: ./Extension/pages/blocking/blocked/page-handler.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3305,9 +3488,6 @@ const LOADER_ID = 'adg-loader-overlay';
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
  */ 
-
-
-
 
 
 
@@ -3334,14 +3514,6 @@ const LOADER_ID = 'adg-loader-overlay';
  * Id of the "Rule" placeholder.
  */ const PLACEHOLDER_RULE_ID = 'adgAccessBlockingRule';
 /**
- * Updates the theme of the page.
- *
- * @param theme The theme to set.
- */ const updateTheme = (theme)=>{
-    // @ts-ignore
-    window.themeManager.switchTheme(theme);
-};
-/**
  * Updates the placeholders of the page.
  *
  * @param data Data to set in the placeholders.
@@ -3349,21 +3521,21 @@ const LOADER_ID = 'adg-loader-overlay';
  * @param data.filterName Filter name to set in the placeholder.
  * @param data.rule Rule to set in the placeholder.
  */ const updatePlaceholders = ({ url, filterName, rule })=>{
-    (0,blocking_helpers/* .updatePlaceholder */.Vo)(PLACEHOLDER_HOST_ID, new URL(url).host);
-    (0,blocking_helpers/* .updatePlaceholder */.Vo)(PLACEHOLDER_URL_ID, url);
-    (0,blocking_helpers/* .updatePlaceholder */.Vo)(PLACEHOLDER_FILTER_ID, filterName);
-    (0,blocking_helpers/* .updatePlaceholder */.Vo)(PLACEHOLDER_RULE_ID, rule);
+    updatePlaceholder(PLACEHOLDER_HOST_ID, new URL(url).host);
+    updatePlaceholder(PLACEHOLDER_URL_ID, url);
+    updatePlaceholder(PLACEHOLDER_FILTER_ID, filterName);
+    updatePlaceholder(PLACEHOLDER_RULE_ID, rule);
 };
 /**
  * Adds listener to handle "Proceed Anyway" button click.
  *
  * @param url URL to add to trusted.
  */ const addProceedAnywayListener = async (url)=>{
-    const proceedAnywayBtn = (0,blocking_helpers/* .getElementById */.h0)(BLOCKED_PROCEED_ANYWAY_BTN_ID);
+    const proceedAnywayBtn = getElementById(BLOCKED_PROCEED_ANYWAY_BTN_ID);
     proceedAnywayBtn.addEventListener('click', async (e)=>{
         e.preventDefault();
         // Show the loader while waiting for the response in MV3
-        toggleLoader(false);
+        toggleLoader(true);
         try {
             await messenger/* .messenger.addUrlToTrusted */.ee.addUrlToTrusted(url);
             // Redirect to the trusted URL after successful response
@@ -3380,11 +3552,11 @@ const LOADER_ID = 'adg-loader-overlay';
  *
  * @param url URL of blocked request.
  */ const addAddToAllowlistListener = async (url)=>{
-    const addToAllowlistBtn = (0,blocking_helpers/* .getElementById */.h0)(ADD_TO_ALLOWLIST_BTN_ID);
+    const addToAllowlistBtn = getElementById(ADD_TO_ALLOWLIST_BTN_ID);
     addToAllowlistBtn.addEventListener('click', async (e)=>{
         e.preventDefault();
         // Show the loader while waiting for the response in MV3
-        toggleLoader(false);
+        toggleLoader(true);
         try {
             await messenger/* .messenger.addAllowlistDomainForUrl */.ee.addAllowlistDomainForUrl(url);
             window.location.href = url;
@@ -3420,12 +3592,12 @@ const LOADER_ID = 'adg-loader-overlay';
     });
     addProceedAnywayListener(url);
     addAddToAllowlistListener(url);
-    (0,blocking_helpers/* .addGoBackButtonListener */.Fo)(BLOCKED_GO_BACK_BTN_ID);
+    addGoBackButtonListener(BLOCKED_GO_BACK_BTN_ID);
 };
 /**
  * Initializes the blocked by rules page handler.
  */ const initBlockedPageHandler = async ()=>{
-    const { url, filterId, rule } = (0,blocking_helpers/* .getParams */.tI)(window.location.search);
+    const { url, filterId, rule } = getParams(window.location.search);
     if (!url) {
         logger/* .logger.error */.v.error(`[ext.page-handler]: cannot parse "url" param in page url: ${window.location.href}`);
         return;
@@ -3462,7 +3634,7 @@ const LOADER_ID = 'adg-loader-overlay';
 
 ;// CONCATENATED MODULE: ./Extension/pages/blocking/blocked/index.ts
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3485,150 +3657,13 @@ initBlockedPageHandler();
 
 
 },
-27283(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-"use strict";
-__webpack_require__.d(__webpack_exports__, {
-  Fo: () => (addGoBackButtonListener),
-  V_: () => (updateTheme),
-  Vo: () => (updatePlaceholder),
-  h0: () => (getElementById),
-  tI: () => (getParams)
-});
-/* import */ var core_js_modules_web_url_search_params_delete_js__rspack_import_0 = __webpack_require__(70279);
-/* import */ var core_js_modules_web_url_search_params_delete_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_url_search_params_delete_js__rspack_import_0);
-/* import */ var core_js_modules_web_url_search_params_has_js__rspack_import_1 = __webpack_require__(16786);
-/* import */ var core_js_modules_web_url_search_params_has_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_url_search_params_has_js__rspack_import_1);
-/* import */ var core_js_modules_web_url_search_params_size_js__rspack_import_2 = __webpack_require__(77269);
-/* import */ var core_js_modules_web_url_search_params_size_js__rspack_import_2_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_url_search_params_size_js__rspack_import_2);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_3 = __webpack_require__(38796);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_3_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_error_cause_js__rspack_import_3);
-/* import */ var _src_common_constants__rspack_import_4 = __webpack_require__(88819);
-/**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
- *
- * @file
- * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
- *
- * AdGuard Browser Extension is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * AdGuard Browser Extension is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ 
-
-
-
-
-/**
- * Minimal value of `window.history.length` for a blocked page in MV3 —
- * when a new tab is opened (+1) and the blocked page is shown after redirection (+1).
- * That's why it is not usual `1` but `2`.
- */ const MIN_BLOCKED_PAGE_HISTORY_LENGTH_MV3 = 2;
-/**
- * Map of AppearanceTheme to BlockingPagesSupportedTheme.
- */ const themeMap = new Map([
-    [
-        _src_common_constants__rspack_import_4/* .AppearanceTheme.System */.i0.System,
-        "auto"
-    ],
-    [
-        _src_common_constants__rspack_import_4/* .AppearanceTheme.Light */.i0.Light,
-        "light"
-    ],
-    [
-        _src_common_constants__rspack_import_4/* .AppearanceTheme.Dark */.i0.Dark,
-        "dark"
-    ]
-]);
-/**
- * Updates the theme on the blocking page.
- *
- * @param theme Extension theme.
- */ const updateTheme = (theme)=>{
-    var _themeMap_get;
-    const blockingPageTheme = (_themeMap_get = themeMap.get(theme)) !== null && _themeMap_get !== void 0 ? _themeMap_get : "auto";
-    window.themeManager.switchTheme(blockingPageTheme);
-};
-/**
- * Parses 'window.location.search' value passed as `locationSearch`.
- *
- * @param locationSearch Value of `window.location.search` to parse.
- *
- * @returns Object with parsed search parameters.
- */ const getParams = (locationSearch)=>{
-    const urlSearchParams = new URLSearchParams(locationSearch);
-    return Object.fromEntries(urlSearchParams.entries());
-};
-/**
- * Finds element by id on the page.
- *
- * @param elementId Id of the element to find.
- *
- * @returns Found element.
- *
- * @throws Error if element with id `elementId` is not found.
- */ const getElementById = (elementId)=>{
-    const element = document.getElementById(elementId);
-    if (!element) {
-        throw new Error(`Element with id "${elementId}" not found`);
-    }
-    return element;
-};
-/**
- * Updates the text content of an element with the given ID.
- *
- * @param elementId The ID of the element to update.
- * @param text The text to set in the element.
- */ const updatePlaceholder = (elementId, text)=>{
-    const element = getElementById(elementId);
-    element.textContent = text;
-};
-/**
- * Goes back for MV2.
- */ const goBackMv2 = ()=>{
-    window.history.back();
-};
-/**
- * Goes back for MV3.
- */ const goBackMv3 = ()=>{
-    if (window.history.length > MIN_BLOCKED_PAGE_HISTORY_LENGTH_MV3) {
-        try {
-            window.history.go(-MIN_BLOCKED_PAGE_HISTORY_LENGTH_MV3);
-        } catch (e) {
-            // eslint-disable-next-line no-console
-            console.debug(`Error while going back: ${e instanceof Error ? e.message : e}`);
-        }
-    } else {
-        window.close();
-    }
-};
-/**
- * Adds listener to handle "Go back" button click.
- *
- * @param id The ID of the "Go back" button.
- */ const addGoBackButtonListener = (id)=>{
-    const backBtn = getElementById(id);
-    if (false) {} else {
-        backBtn.addEventListener('click', goBackMv2);
-    }
-};
-
-
-},
-93926(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/background/storages/browser-storage.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   s: () => (BrowserStorage)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3645,24 +3680,19 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-/**
+ */ /**
  * Wrapper for StorageArea with dev-friendly interface.
  *
  * @template Data The type of the value stored in the storage.
  */ class BrowserStorage {
+    storage;
+    /**
+     * Constructs an instance of the BrowserStorage class.
+     *
+     * @param storage The storage area to use.
+     */ constructor(storage){
+        this.storage = storage;
+    }
     /**
      * Sets data to storage.
      *
@@ -3752,32 +3782,68 @@ __webpack_require__.d(__webpack_exports__, {
      */ async clear() {
         await this.storage.clear();
     }
-    /**
-     * Constructs an instance of the BrowserStorage class.
-     *
-     * @param storage The storage area to use.
-     */ constructor(storage){
-        _define_property(this, "storage", void 0);
-        this.storage = storage;
-    }
 }
 
 
 },
-36570(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/background/storages/constants.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"use strict";
+__webpack_require__.d(__webpack_exports__, {
+  De: () => (IDB_STORAGE_VERSION),
+  aL: () => (IDB_STORE_NAME),
+  uT: () => (IDB_STORAGE_NAME)
+});
+/**
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
+ *
+ * @file
+ * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
+ *
+ * AdGuard Browser Extension is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * AdGuard Browser Extension is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
+ */ /**
+ * Name of the IndexedDB database used by the extension.
+ */ const IDB_STORAGE_NAME = 'adguardIDB';
+/**
+ * Version of the IndexedDB database used by the extension.
+ */ const IDB_STORAGE_VERSION = 1;
+/**
+ * Name of the object store inside the IndexedDB database.
+ */ const IDB_STORE_NAME = 'defaultStore';
+/**
+ * Separator between a storage key prefix and a filter identifier.
+ */ const FILTER_STORAGE_KEY_COMBINER = '_';
+/**
+ * Prefix of the storage key that contains preprocessed filter content.
+ */ const FILTER_CONTENT_STORAGE_KEY = 'filterContent';
+/**
+ * Prefix of the storage key that contains filter conversion data.
+ */ const FILTER_CONVERSION_DATA_STORAGE_KEY = 'conversionData';
+
+
+},
+"./Extension/src/background/storages/hybrid-storage.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   w: () => (HybridStorage)
 });
-/* import */ var core_js_modules_es_array_reduce_js__rspack_import_0 = __webpack_require__(80852);
-/* import */ var core_js_modules_es_array_reduce_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_reduce_js__rspack_import_0);
-/* import */ var nanoid__rspack_import_5 = __webpack_require__(6500);
-/* import */ var superjson__rspack_import_1 = __webpack_require__(49812);
-/* import */ var idb__rspack_import_2 = __webpack_require__(93051);
-/* import */ var _browser_storage__rspack_import_4 = __webpack_require__(93926);
-/* import */ var _idb_storage__rspack_import_3 = __webpack_require__(58863);
+/* import */ var nanoid__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js");
+/* import */ var superjson__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/index.js");
+/* import */ var idb__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/idb@8.0.2/node_modules/idb/build/index.js");
+/* import */ var _browser_storage__rspack_import_3 = __webpack_require__("./Extension/src/background/storages/browser-storage.ts");
+/* import */ var _idb_storage__rspack_import_2 = __webpack_require__("./Extension/src/background/storages/idb-storage.ts");
 /* eslint-disable @typescript-eslint/no-explicit-any */ /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -3798,21 +3864,7 @@ __webpack_require__.d(__webpack_exports__, {
  * This file implements a hybrid storage solution that abstracts over different storage mechanisms,
  * providing a unified API for storage operations. It automatically chooses between IndexedDB storage and
  * a fallback storage mechanism based on the environment's capabilities.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 
 
@@ -3825,13 +3877,50 @@ __webpack_require__.d(__webpack_exports__, {
  * @template Data The type of the value stored in the storage.
  */ class HybridStorage {
     /**
+     * A flag indicating whether IndexedDB support has already been checked.
+     */ static isIDBCapabilityChecked = false;
+    /**
+     * A promise that resolves to whether IndexedDB is supported in the environment.
+     * This promise is used to cache the result of the support check to prevent multiple checks.
+     */ static idbCapabilityCheckerPromise = null;
+    /**
+     * A flag that stores the result of the IndexedDB support check.
+     * If true, IndexedDB is supported in the environment.
+     */ static idbSupported = false;
+    /**
+     * Prefix for the test IndexedDB database name.
+     * This test database is used to check if IndexedDB is supported in the current environment.
+     */ static TEST_IDB_NAME_PREFIX = 'test_';
+    /**
+     * Version number for the test IndexedDB database.
+     */ static TEST_IDB_VERSION = 1;
+    /**
+     * The key used to store metadata in SuperJSON-serialized data.
+     */ static SUPERJSON_META_KEY = 'meta';
+    /**
+     * Holds the instance of the selected storage mechanism.
+     *
+     * @note We use SuperJSON to serialize and deserialize the data when using the fallback storage mechanism,
+     * because it only supports storing JSON-serializable data.
+     */ storage = null;
+    /**
+     * The storage area to use when IndexedDB is not supported.
+     */ fallbackStorage;
+    /**
+     * Constructs an instance of the HybridStorage class.
+     *
+     * @param fallbackStorage The storage area to use when IndexedDB is not supported.
+     */ constructor(fallbackStorage){
+        this.fallbackStorage = fallbackStorage;
+    }
+    /**
      * Checks if the given storage is an instance of IDBStorage.
      *
      * @param storage The storage instance to check.
      *
      * @returns True if the storage is an instance of IDBStorage, false otherwise.
      */ static isIdbStorage(storage) {
-        return storage instanceof _idb_storage__rspack_import_3/* .IDBStorage */.l;
+        return storage instanceof _idb_storage__rspack_import_2/* .IDBStorage */.l;
     }
     /**
      * Determines the appropriate storage mechanism to use. If IndexedDB is supported, it uses IDBStorage;
@@ -3844,12 +3933,26 @@ __webpack_require__.d(__webpack_exports__, {
             return this.storage;
         }
         if (await HybridStorage.isIDBSupported()) {
-            this.storage = new _idb_storage__rspack_import_3/* .IDBStorage */.l();
+            this.storage = new _idb_storage__rspack_import_2/* .IDBStorage */.l();
         } else {
-            this.storage = new _browser_storage__rspack_import_4/* .BrowserStorage */.s(this.fallbackStorage);
+            this.storage = new _browser_storage__rspack_import_3/* .BrowserStorage */.s(this.fallbackStorage);
         }
         return this.storage;
     }
+    /**
+     * Serializes the given data using SuperJSON.
+     *
+     * @param data The data to serialize.
+     *
+     * @returns The serialized data.
+     */ static serialize = (data)=>superjson__rspack_import_0/* .SuperJSON.serialize */.mb.serialize(data);
+    /**
+     * Deserializes the given data using SuperJSON.
+     *
+     * @param data The data to deserialize.
+     *
+     * @returns The deserialized data.
+     */ static deserialize = (data)=>superjson__rspack_import_0/* .SuperJSON.deserialize */.mb.deserialize(data);
     /**
      * Checks if the given value is a SuperJSONResult.
      *
@@ -3874,10 +3977,10 @@ __webpack_require__.d(__webpack_exports__, {
         }
         HybridStorage.idbCapabilityCheckerPromise = (async ()=>{
             try {
-                const testDbName = `${HybridStorage.TEST_IDB_NAME_PREFIX}${(0,nanoid__rspack_import_5/* .nanoid */.Ak)()}`;
-                const testDb = await (0,idb__rspack_import_2/* .openDB */.P2)(testDbName, HybridStorage.TEST_IDB_VERSION);
+                const testDbName = `${HybridStorage.TEST_IDB_NAME_PREFIX}${(0,nanoid__rspack_import_4/* .nanoid */.Ak)()}`;
+                const testDb = await (0,idb__rspack_import_1/* .openDB */.P2)(testDbName, HybridStorage.TEST_IDB_VERSION);
                 testDb.close();
-                await (0,idb__rspack_import_2/* .deleteDB */.MR)(testDbName);
+                await (0,idb__rspack_import_1/* .deleteDB */.MR)(testDbName);
                 HybridStorage.idbSupported = true;
             } catch (e) {
                 HybridStorage.idbSupported = false;
@@ -3968,11 +4071,10 @@ __webpack_require__.d(__webpack_exports__, {
      */ async setMultiple(data) {
         const storage = await this.getStorage();
         if (HybridStorage.isIdbStorage(storage)) {
-            var _ref;
-            return (_ref = await storage.setMultiple(data)) !== null && _ref !== void 0 ? _ref : false;
+            return await storage.setMultiple(data) ?? false;
         }
         const cloneData = Object.entries(data).reduce((acc, [key, value])=>{
-            const serialized = superjson__rspack_import_1/* .SuperJSON.serialize */.mb.serialize(value);
+            const serialized = superjson__rspack_import_0/* .SuperJSON.serialize */.mb.serialize(value);
             // If the serialized value contains a meta key, it means that the value provided
             // contains special data that are not JSON-serializable and require SuperJSON serialization,
             // like typed arrays, dates, and other complex objects.
@@ -3988,8 +4090,7 @@ __webpack_require__.d(__webpack_exports__, {
             acc[key] = value;
             return acc;
         }, {});
-        var _ref1;
-        return (_ref1 = await storage.setMultiple(cloneData)) !== null && _ref1 !== void 0 ? _ref1 : false;
+        return await storage.setMultiple(cloneData) ?? false;
     }
     /**
      * Removes multiple key-value pairs from the storage.
@@ -3999,8 +4100,7 @@ __webpack_require__.d(__webpack_exports__, {
      * @returns True if all operations were successful, false otherwise.
      */ async removeMultiple(keys) {
         const storage = await this.getStorage();
-        var _ref;
-        return (_ref = await storage.removeMultiple(keys)) !== null && _ref !== void 0 ? _ref : false;
+        return await storage.removeMultiple(keys) ?? false;
     }
     /**
      * Get the entire contents of the storage.
@@ -4041,70 +4141,20 @@ __webpack_require__.d(__webpack_exports__, {
         const storage = await this.getStorage();
         await storage.clear();
     }
-    /**
-     * Constructs an instance of the HybridStorage class.
-     *
-     * @param fallbackStorage The storage area to use when IndexedDB is not supported.
-     */ constructor(fallbackStorage){
-        /**
-     * Holds the instance of the selected storage mechanism.
-     *
-     * @note We use SuperJSON to serialize and deserialize the data when using the fallback storage mechanism,
-     * because it only supports storing JSON-serializable data.
-     */ _define_property(this, "storage", null);
-        /**
-     * The storage area to use when IndexedDB is not supported.
-     */ _define_property(this, "fallbackStorage", void 0);
-        this.fallbackStorage = fallbackStorage;
-    }
 }
-/**
-     * A flag indicating whether IndexedDB support has already been checked.
-     */ _define_property(HybridStorage, "isIDBCapabilityChecked", false);
-/**
-     * A promise that resolves to whether IndexedDB is supported in the environment.
-     * This promise is used to cache the result of the support check to prevent multiple checks.
-     */ _define_property(HybridStorage, "idbCapabilityCheckerPromise", null);
-/**
-     * A flag that stores the result of the IndexedDB support check.
-     * If true, IndexedDB is supported in the environment.
-     */ _define_property(HybridStorage, "idbSupported", false);
-/**
-     * Prefix for the test IndexedDB database name.
-     * This test database is used to check if IndexedDB is supported in the current environment.
-     */ _define_property(HybridStorage, "TEST_IDB_NAME_PREFIX", 'test_');
-/**
-     * Version number for the test IndexedDB database.
-     */ _define_property(HybridStorage, "TEST_IDB_VERSION", 1);
-/**
-     * The key used to store metadata in SuperJSON-serialized data.
-     */ _define_property(HybridStorage, "SUPERJSON_META_KEY", 'meta');
-/**
-     * Serializes the given data using SuperJSON.
-     *
-     * @param data The data to serialize.
-     *
-     * @returns The serialized data.
-     */ _define_property(HybridStorage, "serialize", (data)=>superjson__rspack_import_1/* .SuperJSON.serialize */.mb.serialize(data));
-/**
-     * Deserializes the given data using SuperJSON.
-     *
-     * @param data The data to deserialize.
-     *
-     * @returns The deserialized data.
-     */ _define_property(HybridStorage, "deserialize", (data)=>superjson__rspack_import_1/* .SuperJSON.deserialize */.mb.deserialize(data));
 
 
 },
-58863(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/background/storages/idb-storage.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   l: () => (IDBStorage)
 });
-/* import */ var idb__rspack_import_0 = __webpack_require__(93051);
-/* import */ var _common_logger__rspack_import_1 = __webpack_require__(42228);
+/* import */ var idb__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/idb@8.0.2/node_modules/idb/build/index.js");
+/* import */ var _common_logger__rspack_import_1 = __webpack_require__("./Extension/src/common/logger.ts");
+/* import */ var _constants__rspack_import_2 = __webpack_require__("./Extension/src/background/storages/constants.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4121,19 +4171,7 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
+ */ 
 
 
 /**
@@ -4142,6 +4180,41 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * @template Data The type of the value stored in the storage.
  */ class IDBStorage {
+    /**
+     * The default name of the store within the database.
+     */ static DEFAULT_STORE_NAME = _constants__rspack_import_2/* .IDB_STORE_NAME */.aL;
+    /**
+     * The default version of the database.
+     */ static DEFAULT_IDB_VERSION = _constants__rspack_import_2/* .IDB_STORAGE_VERSION */.De;
+    /**
+     * The default name of the database.
+     */ static DEFAULT_IDB_NAME = _constants__rspack_import_2/* .IDB_STORAGE_NAME */.uT;
+    /**
+     * Holds the instance of the IndexedDB database.
+     */ db = null;
+    /**
+     * Promise to get IndexedDB database.
+     */ dbGetterPromise = null;
+    /**
+     * The name of the database.
+     */ name;
+    /**
+     * The version of the database. Used for upgrades.
+     */ version;
+    /**
+     * The name of the store within the database.
+     */ store;
+    /**
+     * Constructs an instance of the IDBStorage class.
+     *
+     * @param [name=IDBStorage.DEFAULT_IDB_NAME] The name of the database.
+     * @param [version=1] The version of the database.
+     * @param [store=IDBStorage.DEFAULT_STORE_NAME] The name of the store within the database.
+     */ constructor(name = IDBStorage.DEFAULT_IDB_NAME, version = IDBStorage.DEFAULT_IDB_VERSION, store = IDBStorage.DEFAULT_STORE_NAME){
+        this.name = name;
+        this.version = version;
+        this.store = store;
+    }
     /**
      * Ensures the database is opened before any operations. If the database
      * is not already opened, it opens the database.
@@ -4285,60 +4358,22 @@ __webpack_require__.d(__webpack_exports__, {
         const db = await this.getOpenedDb();
         await db.clear(this.store);
     }
-    /**
-     * Constructs an instance of the IDBStorage class.
-     *
-     * @param [name=IDBStorage.DEFAULT_IDB_NAME] The name of the database.
-     * @param [version=1] The version of the database.
-     * @param [store=IDBStorage.DEFAULT_STORE_NAME] The name of the store within the database.
-     */ constructor(name = IDBStorage.DEFAULT_IDB_NAME, version = IDBStorage.DEFAULT_IDB_VERSION, store = IDBStorage.DEFAULT_STORE_NAME){
-        /**
-     * Holds the instance of the IndexedDB database.
-     */ _define_property(this, "db", null);
-        /**
-     * Promise to get IndexedDB database.
-     */ _define_property(this, "dbGetterPromise", null);
-        /**
-     * The name of the database.
-     */ _define_property(this, "name", void 0);
-        /**
-     * The version of the database. Used for upgrades.
-     */ _define_property(this, "version", void 0);
-        /**
-     * The name of the store within the database.
-     */ _define_property(this, "store", void 0);
-        this.name = name;
-        this.version = version;
-        this.store = store;
-    }
 }
-/**
-     * The default name of the store within the database.
-     */ _define_property(IDBStorage, "DEFAULT_STORE_NAME", 'defaultStore');
-/**
-     * The default version of the database.
-     */ _define_property(IDBStorage, "DEFAULT_IDB_VERSION", 1);
-/**
-     * The default name of the database.
-     */ _define_property(IDBStorage, "DEFAULT_IDB_NAME", 'adguardIDB');
 
 
 },
-81764(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/background/storages/shared-instances.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
-  W: () => (hybridStorage),
   g: () => (browserStorage)
 });
-/* import */ var core_js_modules_web_self_js__rspack_import_0 = __webpack_require__(73175);
-/* import */ var core_js_modules_web_self_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_self_js__rspack_import_0);
-/* import */ var webextension_polyfill__rspack_import_1 = __webpack_require__(28467);
-/* import */ var webextension_polyfill__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_1);
-/* import */ var _browser_storage__rspack_import_4 = __webpack_require__(93926);
-/* import */ var _hybrid_storage__rspack_import_2 = __webpack_require__(36570);
-/* import */ var _idb_storage__rspack_import_3 = __webpack_require__(58863);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
+/* import */ var _browser_storage__rspack_import_3 = __webpack_require__("./Extension/src/background/storages/browser-storage.ts");
+/* import */ var _hybrid_storage__rspack_import_1 = __webpack_require__("./Extension/src/background/storages/hybrid-storage.ts");
+/* import */ var _idb_storage__rspack_import_2 = __webpack_require__("./Extension/src/background/storages/idb-storage.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4359,13 +4394,12 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 
-
 /**
  * Storage instance for accessing `browser.storage.local`.
- */ const browserStorage = new _browser_storage__rspack_import_4/* .BrowserStorage */.s((webextension_polyfill__rspack_import_1_default().storage.local));
+ */ const browserStorage = new _browser_storage__rspack_import_3/* .BrowserStorage */.s((webextension_polyfill__rspack_import_0_default().storage.local));
 /**
  * Storage instance for accessing `IndexedDB` with fallback to `browser.storage.local`.
- */ const hybridStorage = new _hybrid_storage__rspack_import_2/* .HybridStorage */.w((webextension_polyfill__rspack_import_1_default().storage.local));
+ */ const hybridStorage = new _hybrid_storage__rspack_import_1/* .HybridStorage */.w((webextension_polyfill__rspack_import_0_default().storage.local));
 // Expose storage instances to the global scope for debugging purposes,
 // because it's hard to access them from the console in the background
 // page or impossible from Application tab -> IndexedDB (showing empty page).
@@ -4373,54 +4407,38 @@ if (false) {}
 
 
 },
-88819(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/constants.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   $1: () => (NavigationTag),
-  $2: () => (FILTERING_LOG_WINDOW_STATE),
-  $F: () => (SCHEMA_VERSION_KEY),
   Cb: () => (MIN_UPDATE_DISPLAY_DURATION_MS),
   DY: () => (NotifierType),
   Eg: () => (TOTAL_BLOCKED_STATS_GROUP_ID),
   FF: () => (BACKGROUND_TAB_ID),
-  Fr: () => (HIT_STATISTIC_KEY),
   Fx: () => (TRUSTED_TAG_KEYWORD),
   GE: () => (FiltersUpdateTime),
-  He: () => (SB_SUSPENDED_CACHE_KEY),
   JP: () => (NEWLINE_CHAR_UNIX),
-  Ke: () => (TRUSTED_DOCUMENTS_CACHE_KEY),
-  LT: () => (CONTENT_SCRIPT_INJECTION_FLAG),
-  Lf: () => (APP_SCHEMA_VERSION),
-  N3: () => (LAST_NOTIFICATION_TIME_KEY),
+  Nb: () => (WILDCARD_SUBDOMAIN_PREFIX),
   Nq: () => (RECOMMENDED_TAG_ID),
   SG: () => (CHROME_EXTENSIONS_SETTINGS_URL),
-  TR: () => (OPTIONS_PAGE),
-  Tx: () => (CUSTOM_FILTERS_GROUP_DISPLAY_NUMBER),
+  TK: () => (EDGE_EXTENSIONS_SETTINGS_URL),
   UA: () => (NOTIFICATION_TTL_MS),
-  Vx: () => (PAGE_STATISTIC_KEY),
+  Vv: () => (OPERA_EXTENSIONS_SETTINGS_URL),
   WC: () => (NEWLINE_CHAR_REGEX),
-  WT: () => (CLIENT_ID_KEY),
   Xu: () => (CUSTOM_FILTERS_START_ID),
-  Xy: () => (SEPARATE_ANNOYANCE_FILTER_IDS),
-  Zm: () => (ANNOYANCES_CONSENT_KEY),
-  a2: () => (TELEMETRY_SYNTHETIC_ID_KEY),
-  aX: () => (FILTER_LIST_EXTENSION),
+  fE: () => (DAYS_PER_WEEK),
+  gD: () => (ExtensionUpdateFSMState),
   gU: () => (SCROLLBAR_WIDTH),
   ge: () => (AntibannerGroupsId),
-  hd: () => (APP_VERSION_KEY),
   i0: () => (AppearanceTheme),
   iR: () => (WASTE_CHARACTERS),
   j8: () => (AntiBannerFiltersId),
-  j9: () => (RULES_LIMITS_KEY),
-  oW: () => (KEEP_ALIVE_PORT_NAME),
-  qj: () => (VIEWED_NOTIFICATIONS_KEY),
   rv: () => (USER_SCRIPTS_API_MIN_CHROME_VERSION_REQUIRED),
-  tj: () => (ADGUARD_SETTINGS_KEY),
-  vs: () => (SB_LRU_CACHE_KEY),
+  uw: () => (WILDCARD_TLD_SUFFIX),
   xG: () => (TRUSTED_TAG_ID)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4443,7 +4461,10 @@ __webpack_require__.d(__webpack_exports__, {
  * Schema version is used on extension version update.
  *
  * Note: Do not to be confused with the protocol version of the imported config.
- */ const APP_SCHEMA_VERSION = 14;
+ */ const APP_SCHEMA_VERSION = 16;
+/**
+ * Number of days in the week statistics window shown in the popup "Week" tab.
+ */ const DAYS_PER_WEEK = 7;
 const CLIENT_ID_KEY = 'client-id';
 const APP_VERSION_KEY = 'app-version';
 const SCHEMA_VERSION_KEY = 'schema-version';
@@ -4454,11 +4475,16 @@ const SB_LRU_CACHE_KEY = 'sb-lru-cache';
 const SB_SUSPENDED_CACHE_KEY = 'safebrowsing-suspended-from';
 const VIEWED_NOTIFICATIONS_KEY = 'viewed-notifications';
 const LAST_NOTIFICATION_TIME_KEY = 'viewed-notification-time';
-const FILTERING_LOG_WINDOW_STATE = 'filtering-log-window-state';
 const HIT_STATISTIC_KEY = 'filters-hit-count';
 const ANNOYANCES_CONSENT_KEY = 'annoyances-consent';
 const RULES_LIMITS_KEY = 'rules-limits';
 const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
+/**
+ * Marker key indicating that {@link MANUAL_EXTENSION_UPDATE_KEY} data
+ * has already been processed by handleReload and the target page was opened.
+ *
+ * Prevents re-opening the page on subsequent service worker restarts.
+ */ const MANUAL_EXTENSION_UPDATE_PAGE_OPENED_KEY = 'manual-extension-update-page-opened';
 /**
  * Storage key to prevent double injection of content scripts after extension update.
  * Set before extension reload, checked and cleared after reload.
@@ -4470,8 +4496,30 @@ const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
  * Storage key for auto-update configuration override, used only in MV3 for testing.
  */ const AUTO_UPDATE_CONFIG_KEY_MV3 = 'auto-update-config-mv3';
 /**
+ * Storage keys for the periodic extension update check service.
+ *
+ * - `timestamp`: Timestamp of the last successful check, used to determine if 24h has elapsed.
+ * - `availableVersion`: Version reported by the backend as available.
+ *   Absent/undefined means no update is available.
+ */ const EXTENSION_UPDATE_CHECK_KEYS = (/* unused pure expression or super */ null && ({
+    timestamp: 'extension-update-check-timestamp',
+    availableVersion: 'extension-update-available-version'
+}));
+/**
+ * Storage key for filtering log window state (position and size),
+ * persisted in browser.storage.local.
+ */ const FILTERING_LOG_WINDOW_STATE_KEY = 'filtering-log-window-state';
+/**
  * Storage key for telemetry synthetic ID.
  */ const TELEMETRY_SYNTHETIC_ID_KEY = 'telemetry-synthetic-id';
+/**
+ * Storage key for search page access state.
+ */ const SEARCH_PAGE_ACCESS_KEY = 'search-page-access-state';
+/**
+ * Storage key for the language filters auto-disable state: active day counter,
+ * last active day per language, active day of each filter's latest enable and
+ * pending notification filter IDs. Used only in MV2.
+ */ const AUTO_DISABLE_FILTERS_KEY = 'auto-disable-filters-state';
 /**
  * Filter ids used in the code on the background page and filtering log page.
  */ var AntiBannerFiltersId = /*#__PURE__*/ function(AntiBannerFiltersId) {
@@ -4500,13 +4548,13 @@ const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
  * AdGuard Annoyances filter has been splitted into 5 other filters:
  * Cookie Notices, Popups, Mobile App Banners, Other Annoyances
  * and Widgets - which we should enabled instead of the Annoyances filter.
- */ const SEPARATE_ANNOYANCE_FILTER_IDS = [
+ */ const SEPARATE_ANNOYANCE_FILTER_IDS = (/* unused pure expression or super */ null && ([
     18,
     19,
     20,
     21,
     22
-];
+]));
 /**
  * Group ids used in the code on the multiple entry points.
  */ var AntibannerGroupsId = /*#__PURE__*/ function(AntibannerGroupsId) {
@@ -4542,6 +4590,7 @@ const MANUAL_EXTENSION_UPDATE_KEY = 'manual-extension-update';
     NotifierType["SettingUpdated"] = "event.update.setting.value";
     NotifierType["FiltersUpdateCheckReady"] = "event.update.filters.check";
     NotifierType["ExtensionUpdateStateChange"] = "event.update.extension.state.change";
+    NotifierType["AvailableUpdateVersionChanged"] = "event.update.available.version.changed";
     // Filtering log events.
     NotifierType["TabAdded"] = "log.tab.added";
     NotifierType["TabClose"] = "log.tab.close";
@@ -4569,6 +4618,23 @@ var NavigationTag = /*#__PURE__*/ function(NavigationTag) {
 /**
  * Custom filters identifiers starts from this number
  */ const CUSTOM_FILTERS_START_ID = 1000;
+/**
+ * Custom filter download timeout, in milliseconds.
+ *
+ * Large custom filters, e.g. lists with more than 100,000 rules, can take longer
+ * than three seconds to download on a slow connection.
+ */ const CUSTOM_FILTER_DOWNLOAD_TIMEOUT_MS = (/* unused pure expression or super */ null && (15 * 1000));
+/**
+ * Time during which an in-flight custom filter download can be reused, in milliseconds.
+ *
+ * Must stay greater than {@link CUSTOM_FILTER_DOWNLOAD_TIMEOUT_MS}: after the
+ * caller-side timeout rejects, a retry must be able to join the download that is
+ * still in progress instead of starting it from scratch.
+ */ const CUSTOM_FILTER_IN_FLIGHT_TTL_MS = (/* unused pure expression or super */ null && (60 * 1000));
+/**
+ * Time during which a custom filter downloaded by `getFilterInfo` can be reused
+ * by `createFilter` without a second request, in milliseconds.
+ */ const CUSTOM_FILTER_INFO_CACHE_TTL_MS = (/* unused pure expression or super */ null && (60 * 1000));
 // Unnecessary characters that will be replaced
 const WASTE_CHARACTERS = /[.*+?^${}()|[\]\\]/g;
 // Custom scrollbar width
@@ -4588,7 +4654,7 @@ const TOTAL_BLOCKED_STATS_GROUP_ID = 'total';
     return FiltersUpdateTime;
 }({});
 const NEWLINE_CHAR_UNIX = '\n';
-const NEWLINE_CHAR_REGEX = /\r?\n/;
+const NEWLINE_CHAR_REGEX = /\r\n|\r|\n/;
 const OPTIONS_PAGE = 'pages/options.html';
 const FILTER_LIST_EXTENSION = '.txt';
 /**
@@ -4598,6 +4664,12 @@ const FILTER_LIST_EXTENSION = '.txt';
 /**
  * Chrome's extensions settings page url.
  */ const CHROME_EXTENSIONS_SETTINGS_URL = 'chrome://extensions';
+/**
+ * Edge's extensions settings page url.
+ */ const EDGE_EXTENSIONS_SETTINGS_URL = 'edge://extensions';
+/**
+ * Opera's extensions settings page url.
+ */ const OPERA_EXTENSIONS_SETTINGS_URL = 'opera://extensions';
 /**
  * Time-to-live for notifications in milliseconds.
  */ const NOTIFICATION_TTL_MS = 4000;
@@ -4628,7 +4700,7 @@ const FILTER_LIST_EXTENSION = '.txt';
  */ const USER_SCRIPTS_API_WARNING_RECHECK_DELAY_MS = 2000;
 /**
  * States for the extension update finite state machine (FSM).
- */ var ExtensionUpdateFSMState = /*#__PURE__*/ (/* unused pure expression or super */ null && (function(ExtensionUpdateFSMState) {
+ */ var ExtensionUpdateFSMState = /*#__PURE__*/ function(ExtensionUpdateFSMState) {
     /**
      * Idle state.
      */ ExtensionUpdateFSMState["Idle"] = "Idle";
@@ -4653,7 +4725,7 @@ const FILTER_LIST_EXTENSION = '.txt';
      * Update success state.
      */ ExtensionUpdateFSMState["Success"] = "Success";
     return ExtensionUpdateFSMState;
-}({})));
+}({});
 /**
  * Events for the extension update finite state machine (FSM).
  *
@@ -4693,22 +4765,24 @@ const FILTER_LIST_EXTENSION = '.txt';
     AppearanceTheme["Light"] = "light";
     return AppearanceTheme;
 }({});
+/**
+ * Wildcard prefix for subdomains matching.
+ */ const WILDCARD_SUBDOMAIN_PREFIX = '*.';
+/**
+ * Wildcard suffix for top-level domains matching.
+ */ const WILDCARD_TLD_SUFFIX = '.*';
 
 
 },
-42228(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/logger.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   v: () => (logger)
 });
-/* import */ var core_js_modules_es_array_includes_js__rspack_import_0 = __webpack_require__(45403);
-/* import */ var core_js_modules_es_array_includes_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_includes_js__rspack_import_0);
-/* import */ var core_js_modules_web_self_js__rspack_import_1 = __webpack_require__(73175);
-/* import */ var core_js_modules_web_self_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_web_self_js__rspack_import_1);
-/* import */ var _adguard_logger__rspack_import_2 = __webpack_require__(44469);
-/* import */ var _background_storages_shared_instances__rspack_import_3 = __webpack_require__(81764);
+/* import */ var _adguard_logger__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/@adguard+logger@2.0.0/node_modules/@adguard/logger/dist/es/index.mjs");
+/* import */ var _background_storages_shared_instances__rspack_import_1 = __webpack_require__("./Extension/src/background/storages/shared-instances.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4725,28 +4799,19 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
-
+ */ 
 
 /**
  * Extended logger with persistent log level setting.
  * Extends the base Logger class with browser storage integration
  * for saving and retrieving log level preferences.
- */ class ExtendedLogger extends _adguard_logger__rspack_import_2/* .Logger */.Vy {
+ */ class ExtendedLogger extends _adguard_logger__rspack_import_0/* .Logger */.Vy {
+    /**
+     * Key for storing the current log level in browser storage.
+     */ static LOG_LEVEL_LOCAL_STORAGE_KEY = 'log-level';
+    /**
+     * Default log level based on the build configuration.
+     */ static DEFAULT_LOG_LEVEL =  true ? _adguard_logger__rspack_import_0/* .LogLevel.Info */.$b.Info : 0;
     /**
      * Checks if the current log level is verbose (Debug or Verbose).
      *
@@ -4756,7 +4821,7 @@ __webpack_require__.d(__webpack_exports__, {
      *
      * @returns True if current log level is Debug or Verbose, false otherwise.
      */ isVerbose() {
-        return this.currentLevel === _adguard_logger__rspack_import_2/* .LogLevel.Debug */.$b.Debug || this.currentLevel === _adguard_logger__rspack_import_2/* .LogLevel.Verbose */.$b.Verbose;
+        return this.currentLevel === _adguard_logger__rspack_import_0/* .LogLevel.Debug */.$b.Debug || this.currentLevel === _adguard_logger__rspack_import_0/* .LogLevel.Verbose */.$b.Verbose;
     }
     /**
      * Sets log with persistent value, which will be saved, if
@@ -4765,7 +4830,7 @@ __webpack_require__.d(__webpack_exports__, {
      * @param level Log level to set.
      */ setLogLevel(level) {
         this.currentLevel = level;
-        _background_storages_shared_instances__rspack_import_3/* .browserStorage.set */.g.set(ExtendedLogger.LOG_LEVEL_LOCAL_STORAGE_KEY, level).catch((error)=>{
+        _background_storages_shared_instances__rspack_import_1/* .browserStorage.set */.g.set(ExtendedLogger.LOG_LEVEL_LOCAL_STORAGE_KEY, level).catch((error)=>{
             // eslint-disable-next-line max-len
             this.error('[ext.ExtendedLogger.setLogLevel]: failed to save log level in browser.storage.local: ', error);
         });
@@ -4777,7 +4842,7 @@ __webpack_require__.d(__webpack_exports__, {
      *
      * @returns {boolean} True if the value is a valid LogLevel, false otherwise.
      */ static isValidLogLevel(value) {
-        return typeof value === 'string' && Object.values(_adguard_logger__rspack_import_2/* .LogLevel */.$b).includes(value);
+        return typeof value === 'string' && Object.values(_adguard_logger__rspack_import_0/* .LogLevel */.$b).includes(value);
     }
     /**
      * Initializes the logger by loading the saved log level from browser storage.
@@ -4786,7 +4851,7 @@ __webpack_require__.d(__webpack_exports__, {
      * @returns Promise that resolves when initialization is complete.
      */ async init() {
         try {
-            const logLevel = await _background_storages_shared_instances__rspack_import_3/* .browserStorage.get */.g.get(ExtendedLogger.LOG_LEVEL_LOCAL_STORAGE_KEY);
+            const logLevel = await _background_storages_shared_instances__rspack_import_1/* .browserStorage.get */.g.get(ExtendedLogger.LOG_LEVEL_LOCAL_STORAGE_KEY);
             if (!ExtendedLogger.isValidLogLevel(logLevel)) {
                 // Print a warning only if the log level is valuable.
                 if (logLevel !== null && logLevel !== undefined) {
@@ -4815,12 +4880,6 @@ __webpack_require__.d(__webpack_exports__, {
         this.currentLevel = ExtendedLogger.DEFAULT_LOG_LEVEL;
     }
 }
-/**
-     * Key for storing the current log level in browser storage.
-     */ _define_property(ExtendedLogger, "LOG_LEVEL_LOCAL_STORAGE_KEY", 'log-level');
-/**
-     * Default log level based on the build configuration.
-     */ _define_property(ExtendedLogger, "DEFAULT_LOG_LEVEL",  true ? _adguard_logger__rspack_import_2/* .LogLevel.Info */.$b.Info : 0);
 const logger = new ExtendedLogger();
 // Expose logger to the window object,
 // to have possibility to switch log level from the console.
@@ -4836,14 +4895,15 @@ Object.assign(self, {
 
 
 },
-29086(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/constants.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
-  G: () => (MessageType),
-  z: () => (APP_MESSAGE_HANDLER_NAME)
+  Go: () => (MessageType),
+  Wd: () => (FULLSCREEN_STATE),
+  zk: () => (APP_MESSAGE_HANDLER_NAME)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -4878,6 +4938,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["ApplySettingsJson"] = "applySettingsJson";
     MessageType["OpenFilteringLog"] = "openFilteringLog";
     MessageType["OpenFullscreenUserRules"] = "openFullscreenUserRules";
+    MessageType["CloseFullscreenUserRules"] = "closeFullscreenUserRules";
     MessageType["UpdateFullscreenUserRulesTheme"] = "updateFullscreenUserRulesTheme";
     MessageType["ResetBlockedAdsCount"] = "resetBlockedAdsCount";
     MessageType["ResetSettings"] = "resetSettings";
@@ -4886,10 +4947,12 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["GetAllowlistDomains"] = "getAllowlistDomains";
     MessageType["SaveAllowlistDomains"] = "saveAllowlistDomains";
     MessageType["CheckFiltersUpdate"] = "checkFiltersUpdate";
+    MessageType["GetCategoriesFilters"] = "getCategoriesFilters";
     MessageType["CheckExtensionUpdateMv3"] = "checkExtensionUpdateMv3";
     MessageType["UpdateExtensionMv3"] = "updateExtensionMv3";
     MessageType["DisableFiltersGroup"] = "disableFiltersGroup";
     MessageType["DisableFilter"] = "disableFilter";
+    MessageType["ClearUnusedFiltersStatus"] = "clearUnusedFiltersStatus";
     MessageType["LoadCustomFilterInfo"] = "loadCustomFilterInfo";
     MessageType["SubscribeToCustomFilter"] = "subscribeToCustomFilter";
     MessageType["RemoveAntiBannerFilter"] = "removeAntiBannerFilter";
@@ -4901,8 +4964,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["OpenAssistant"] = "openAssistant";
     MessageType["OpenAbuseTab"] = "openAbuseTab";
     MessageType["OpenSiteReportTab"] = "openSiteReportTab";
-    MessageType["OpenComparePage"] = "openComparePage";
-    MessageType["OpenChromeExtensionsSettingsPage"] = "openChromeExtensionsSettingsPage";
+    MessageType["OpenExtensionsSettingsPage"] = "openExtensionsSettingsPage";
     MessageType["OpenExtensionDetailsPage"] = "openExtensionDetailsPage";
     MessageType["ResetUserRulesForPage"] = "resetUserRulesForPage";
     MessageType["RemoveAllowlistDomain"] = "removeAllowlistDomain";
@@ -4923,6 +4985,8 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["NotifyListeners"] = "notifyListeners";
     MessageType["AddLongLivedConnection"] = "addLongLivedConnection";
     MessageType["GetOptionsData"] = "getOptionsData";
+    MessageType["GetAutoDisableNotifications"] = "getAutoDisableNotifications";
+    MessageType["AcknowledgeAutoDisableNotifications"] = "acknowledgeAutoDisableNotifications";
     MessageType["ChangeUserSettings"] = "changeUserSetting";
     MessageType["CheckRequestFilterReady"] = "checkRequestFilterReady";
     MessageType["OpenThankYouPage"] = "openThankYouPage";
@@ -4949,6 +5013,7 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["ShowRuleLimitsAlert"] = "showRuleLimitsAlert";
     MessageType["ShowAlertPopup"] = "showAlertPopup";
     MessageType["ShowVersionUpdatedPopup"] = "showVersionUpdatedPopup";
+    MessageType["ShowEdgeMv3MigrationPopup"] = "showEdgeMv3MigrationPopup";
     MessageType["UpdateListeners"] = "updateListeners";
     MessageType["SetConsentedFilters"] = "setConsentedFilters";
     MessageType["GetIsConsentedFilter"] = "getIsConsentedFilter";
@@ -4956,34 +5021,43 @@ __webpack_require__.d(__webpack_exports__, {
     MessageType["SendTelemetryPageViewEvent"] = "sendTelemetryPageViewEvent";
     MessageType["AddTelemetryOpenedPage"] = "addTelemetryOpenedPage";
     MessageType["RemoveTelemetryOpenedPage"] = "removeTelemetryOpenedPage";
+    MessageType["DismissSearchPageAccessNotification"] = "dismissSearchPageAccessNotification";
     MessageType["GetRulesLimitsCountersMv3"] = "getRulesLimitsCountersMv3";
     MessageType["CanEnableStaticFilterMv3"] = "canEnableStaticFilterMv3";
     MessageType["CanEnableStaticGroupMv3"] = "canEnableStaticGroupMv3";
     MessageType["ClearRulesLimitsWarningMv3"] = "clearRulesLimitsWarningMv3";
-    MessageType["RestoreFiltersMv3"] = "restoreFiltersMv3";
     MessageType["CurrentLimitsMv3"] = "currentLimitsMv3";
     MessageType["GetExtensionStatusForPopupMV3"] = "getExtensionStatusForPopupMV3";
+    MessageType["ImportConfiguration"] = "importConfiguration";
+    MessageType["IsPendingForImport"] = "isPendingForImport";
+    MessageType["GetPendingImportBlockWebrtc"] = "getPendingImportBlockWebrtc";
+    MessageType["ApplyImportConfiguration"] = "applyImportConfiguration";
+    MessageType["CancelImportConfiguration"] = "cancelImportConfiguration";
+    MessageType["GenerateShareUrl"] = "generateShareUrl";
+    MessageType["ReapplyCanvasProtection"] = "reapplyCanvasProtection";
     return MessageType;
 }({});
+const FULLSCREEN_STATE = 'fullscreen';
+/**
+ * Id of the link to the extension settings in the Edge MV3 migration popup.
+ * The background renders the link into `userScriptsText`, the content script handles its clicks.
+ */ const EDGE_MV3_MIGRATION_SETTINGS_LINK_ID = 'adguard-edge-mv3-migration-settings-link';
 
 
 },
-8115(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Et: () => (/* reexport safe */ _message_handler__rspack_import_2.Et),
-  Go: () => (/* reexport safe */ _constants__rspack_import_0.G),
-  _z: () => (/* reexport safe */ _send_message__rspack_import_1._),
-  aC: () => (/* reexport safe */ _message_handler__rspack_import_2.aC),
-  hC: () => (/* reexport safe */ _send_message__rspack_import_1.h),
+  Go: () => (/* reexport safe */ _constants__rspack_import_0.Go),
   oL: () => (/* reexport safe */ _message_handler__rspack_import_2.oL),
-  zk: () => (/* reexport safe */ _constants__rspack_import_0.z)
+  zk: () => (/* reexport safe */ _constants__rspack_import_0.zk)
 });
-/* import */ var _constants__rspack_import_0 = __webpack_require__(29086);
-/* import */ var _send_message__rspack_import_1 = __webpack_require__(36083);
-/* import */ var _message_handler__rspack_import_2 = __webpack_require__(81125);
+/* import */ var _constants__rspack_import_0 = __webpack_require__("./Extension/src/common/messages/constants.ts");
+/* import */ var _send_message__rspack_import_1 = __webpack_require__("./Extension/src/common/messages/send-message.ts");
+/* import */ var _message_handler__rspack_import_2 = __webpack_require__("./Extension/src/common/messages/message-handler.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5009,20 +5083,16 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-81125(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/message-handler.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Et: () => (messageHasTypeField),
-  aC: () => (MessageHandler),
   oL: () => (messageHasTypeAndDataFields)
 });
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0 = __webpack_require__(38796);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_error_cause_js__rspack_import_0);
-/* import */ var webextension_polyfill__rspack_import_1 = __webpack_require__(28467);
-/* import */ var webextension_polyfill__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_1);
-/* import */ var _constants__rspack_import_2 = __webpack_require__(29086);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5039,21 +5109,7 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 /**
  * Type guard for messages that have a 'type' field with possible {@link MessageType}.
@@ -5080,8 +5136,12 @@ __webpack_require__.d(__webpack_exports__, {
 /**
  * API for handling Messages via {@link browser.runtime.onMessage}
  */ class MessageHandler {
+    listeners = new Map();
+    constructor(){
+        this.handleMessage = this.handleMessage.bind(this);
+    }
     init() {
-        webextension_polyfill__rspack_import_1_default().runtime.onMessage.addListener(this.handleMessage);
+        browser.runtime.onMessage.addListener(this.handleMessage);
     }
     /**
      * Add message listener.
@@ -5121,27 +5181,18 @@ __webpack_require__.d(__webpack_exports__, {
      *
      * @returns True if the message is of type {@link Message}.
      */ static isValidMessageType(message) {
-        return message.handlerName === _constants__rspack_import_2/* .APP_MESSAGE_HANDLER_NAME */.z && 'type' in message;
-    }
-    constructor(){
-        _define_property(this, "listeners", new Map());
-        this.handleMessage = this.handleMessage.bind(this);
+        return message.handlerName === APP_MESSAGE_HANDLER_NAME && 'type' in message;
     }
 }
 
 
 },
-36083(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/messages/send-message.ts"(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 "use strict";
-__webpack_require__.d(__webpack_exports__, {
-  _: () => (sendMessage),
-  h: () => (sendTabMessage)
-});
-/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__(28467);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
-/* import */ var _constants__rspack_import_1 = __webpack_require__(29086);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5173,8 +5224,8 @@ __webpack_require__.d(__webpack_exports__, {
  * @returns message handler response
  */ async function sendMessage(message) {
     try {
-        return await webextension_polyfill__rspack_import_0_default().runtime.sendMessage({
-            handlerName: _constants__rspack_import_1/* .APP_MESSAGE_HANDLER_NAME */.z,
+        return await browser.runtime.sendMessage({
+            handlerName: APP_MESSAGE_HANDLER_NAME,
             ...message
         });
     } catch (e) {
@@ -5190,25 +5241,23 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * @returns tab message handler response
  */ async function sendTabMessage(tabId, message) {
-    return webextension_polyfill__rspack_import_0_default().tabs.sendMessage(tabId, {
-        handlerName: _constants__rspack_import_1/* .APP_MESSAGE_HANDLER_NAME */.z,
+    return browser.tabs.sendMessage(tabId, {
+        handlerName: APP_MESSAGE_HANDLER_NAME,
         ...message
     });
 }
 
 
 },
-37940(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/translators/i18n.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   R: () => (i18n)
 });
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0 = __webpack_require__(38796);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_error_cause_js__rspack_import_0);
-/* import */ var webextension_polyfill__rspack_import_1 = __webpack_require__(28467);
-/* import */ var webextension_polyfill__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_1);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5226,10 +5275,9 @@ __webpack_require__.d(__webpack_exports__, {
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
  */ 
-
 const BASE_LOCALE = 'en';
-const baseMessages = __webpack_require__(21987);
-const uiLanguage = webextension_polyfill__rspack_import_1_default().i18n.getUILanguage();
+const baseMessages = __webpack_require__("./Extension/_locales/en/messages.json");
+const uiLanguage = webextension_polyfill__rspack_import_0_default().i18n.getUILanguage();
 /**
  * Retrieves the localized message for the given key.
  *
@@ -5240,10 +5288,9 @@ const uiLanguage = webextension_polyfill__rspack_import_1_default().i18n.getUILa
  *
  * @throws {Error} If there is no such key in the messages
  */ const getMessage = (key)=>{
-    const receivedMessage = webextension_polyfill__rspack_import_1_default().i18n.getMessage(key);
+    const receivedMessage = webextension_polyfill__rspack_import_0_default().i18n.getMessage(key);
     if (uiLanguage !== BASE_LOCALE) {
-        var _baseMessages_key;
-        const baseMessage = (_baseMessages_key = baseMessages[key]) === null || _baseMessages_key === void 0 ? void 0 : _baseMessages_key.message;
+        const baseMessage = baseMessages[key]?.message;
         if (!baseMessage) {
             throw new Error(`There is no such key "${key}" in the messages`);
         }
@@ -5270,22 +5317,22 @@ const i18n = {
     getBaseMessage: (key)=>{
         // thus we can test the base messages with keys without translations
         if (false) {}
-        return webextension_polyfill__rspack_import_1_default().i18n.getMessage(key);
+        return webextension_polyfill__rspack_import_0_default().i18n.getMessage(key);
     },
     getBaseUILanguage: ()=>BASE_LOCALE
 };
 
 
 },
-78466(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/common/translators/translator.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   N: () => (translator)
 });
-/* import */ var _adguard_translate__rspack_import_0 = __webpack_require__(40484);
-/* import */ var _i18n__rspack_import_1 = __webpack_require__(37940);
+/* import */ var _adguard_translate__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/@adguard+translate@2.0.1/node_modules/@adguard/translate/dist/index.esm.js");
+/* import */ var _i18n__rspack_import_1 = __webpack_require__("./Extension/src/common/translators/i18n.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5310,16 +5357,19 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-81166(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/constants.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
+  Ay: () => (TABLET_BREAKPOINT_PX),
+  QW: () => (REACT_MODAL_OVERLAY_CLASS),
+  Sk: () => (MOBILE_BREAKPOINT_PX),
   VD: () => (FILE_WRONG_EXTENSION_CAUSE),
   it: () => (TIME_TO_REMOVE_NOTIFICATION_MS),
   kG: () => (MIN_LOADER_SHOWING_TIME_MS),
   ph: () => (MIN_USER_RULES_REMOVAL_DISPLAY_DURATION_MS)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5346,16 +5396,35 @@ __webpack_require__.d(__webpack_exports__, {
 /**
  * Timeout for closing the notification, same as in the styles animation.
  */ const TIME_TO_REMOVE_NOTIFICATION_MS = 300;
+/**
+ * Deduplication key for the automatic language-filter disable notification.
+ */ const AUTO_DISABLE_NOTIFICATION_DEDUPE_KEY = 'auto-disable-filter-notification';
+/**
+ * Mobile screen breakpoint in px.
+ */ const MOBILE_BREAKPOINT_PX = 640;
+/**
+ * Tablet screen breakpoint in px.
+ */ const TABLET_BREAKPOINT_PX = 1024;
+/**
+ * Class react-modal puts on the overlay element it portals to the end of
+ * `<body>` when `overlayClassName` is a string, i.e. for every modal in this
+ * app. Code that must keep a modal's own controls interactive — e.g. the user
+ * rules list, which swallows pointer events outside the row being edited — uses
+ * it to tell the modal subtree from the page behind it.
+ *
+ * Note: with the object form of `overlayClassName` react-modal would drop the
+ * class, so this check only holds for string values.
+ */ const REACT_MODAL_OVERLAY_CLASS = 'ReactModal__Overlay';
 
 
 },
-39046(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/common/types.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   _: () => (NotificationType)
 });
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5384,12 +5453,15 @@ __webpack_require__.d(__webpack_exports__, {
     /**
      * Notification type for error state.
      */ NotificationType["Error"] = "error";
+    /**
+     * Notification type for a warning with an information icon.
+     */ NotificationType["Warning"] = "warning";
     return NotificationType;
 }({});
 
 
 },
-91788(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/helpers.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Gt: () => (containsIgnoreCase),
@@ -5402,16 +5474,14 @@ __webpack_require__.d(__webpack_exports__, {
   w5: () => (findChunks),
   wh: () => (passiveEventSupported)
 });
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0 = __webpack_require__(38796);
-/* import */ var core_js_modules_es_error_cause_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_error_cause_js__rspack_import_0);
-/* import */ var core_js_modules_es_array_push_js__rspack_import_1 = __webpack_require__(75126);
-/* import */ var core_js_modules_es_array_push_js__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_push_js__rspack_import_1);
-/* import */ var _common_constants__rspack_import_5 = __webpack_require__(88819);
-/* import */ var _common_translators_translator__rspack_import_2 = __webpack_require__(78466);
-/* import */ var _common_constants__rspack_import_3 = __webpack_require__(81166);
-/* import */ var _common_types__rspack_import_4 = __webpack_require__(39046);
+/* import */ var core_js_modules_es_array_push_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js");
+/* import */ var core_js_modules_es_array_push_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_push_js__rspack_import_0);
+/* import */ var _common_constants__rspack_import_4 = __webpack_require__("./Extension/src/common/constants.ts");
+/* import */ var _common_translators_translator__rspack_import_1 = __webpack_require__("./Extension/src/common/translators/translator.ts");
+/* import */ var _common_constants__rspack_import_2 = __webpack_require__("./Extension/src/pages/common/constants.ts");
+/* import */ var _common_types__rspack_import_3 = __webpack_require__("./Extension/src/pages/common/types.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5429,7 +5499,6 @@ __webpack_require__.d(__webpack_exports__, {
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
  */ 
-
 
 
 
@@ -5455,10 +5524,10 @@ const getFilenameExtension = (filename)=>{
  */ const handleFileUpload = (file, requiredExtension)=>{
     return new Promise((resolve, reject)=>{
         if (getFilenameExtension(file.name) !== requiredExtension) {
-            reject(new Error(_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_import_settings_wrong_file_ext', {
+            reject(new Error(_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_import_settings_wrong_file_ext', {
                 extension: requiredExtension
             }), {
-                cause: _common_constants__rspack_import_3/* .FILE_WRONG_EXTENSION_CAUSE */.VD
+                cause: _common_constants__rspack_import_2/* .FILE_WRONG_EXTENSION_CAUSE */.VD
             }));
         }
         const reader = new FileReader();
@@ -5470,7 +5539,7 @@ const getFilenameExtension = (filename)=>{
             }
         };
         reader.onerror = ()=>{
-            reject(new Error(_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_import_error_file_description')));
+            reject(new Error(_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_import_error_file_description')));
         };
     });
 };
@@ -5544,7 +5613,7 @@ const measureTextWidth = (text)=>{
         display: hidden;
         height: 0;
         white-space: nowrap;
-        font-family: Roboto, "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, Arial, sans-serif;
+        font-family: 'Roboto Flex', system-ui;
         font-size: 14px;
     `;
     document.body.appendChild(el);
@@ -5587,20 +5656,20 @@ const measureTextWidth = (text)=>{
  */ const updateFilterDescription = (updatedFilters)=>{
     if (!updatedFilters) {
         return {
-            type: _common_types__rspack_import_4/* .NotificationType.Error */._.Error,
-            text: _common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_error')
+            type: _common_types__rspack_import_3/* .NotificationType.Error */._.Error,
+            text: _common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_error')
         };
     }
     const filterNames = updatedFilters.map((filter)=>filter.name).join(', ');
     // no updated filters
-    let text = `${filterNames} ${_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_not_found')}`;
+    let text = `${filterNames} ${_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_not_found')}`;
     if (updatedFilters.length === 1) {
-        text = `${filterNames} ${_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_filter')}`;
+        text = `${filterNames} ${_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_filter')}`;
     } else if (updatedFilters.length > 1) {
-        text = `${filterNames} ${_common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_popup_update_filters')}`;
+        text = `${filterNames} ${_common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_popup_update_filters')}`;
     }
     return {
-        type: _common_types__rspack_import_4/* .NotificationType.Success */._.Success,
+        type: _common_types__rspack_import_3/* .NotificationType.Success */._.Success,
         text
     };
 };
@@ -5615,11 +5684,11 @@ const measureTextWidth = (text)=>{
     if (filterId === undefined || !filtersMetadata) {
         return null;
     }
-    if (filterId === _common_constants__rspack_import_5/* .AntiBannerFiltersId.UserFilterId */.j8.UserFilterId) {
-        return _common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_userfilter');
+    if (filterId === _common_constants__rspack_import_4/* .AntiBannerFiltersId.UserFilterId */.j8.UserFilterId) {
+        return _common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_userfilter');
     }
-    if (filterId === _common_constants__rspack_import_5/* .AntiBannerFiltersId.AllowlistFilterId */.j8.AllowlistFilterId) {
-        return _common_translators_translator__rspack_import_2/* .translator.getMessage */.N.getMessage('options_allowlist');
+    if (filterId === _common_constants__rspack_import_4/* .AntiBannerFiltersId.AllowlistFilterId */.j8.AllowlistFilterId) {
+        return _common_translators_translator__rspack_import_1/* .translator.getMessage */.N.getMessage('options_allowlist');
     }
     const filterMetadata = filtersMetadata.find((el)=>el.filterId === filterId);
     return filterMetadata ? filterMetadata.name : null;
@@ -5627,17 +5696,17 @@ const measureTextWidth = (text)=>{
 
 
 },
-32706(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/services/messenger/index.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   YW: () => (/* reexport safe */ _messenger_common__rspack_import_1.Y),
   e0: () => (/* reexport safe */ _messenger_common__rspack_import_1.H),
   ee: () => (/* reexport safe */ messenger__rspack_import_0.N)
 });
-/* import */ var messenger__rspack_import_0 = __webpack_require__(70579);
-/* import */ var _messenger_common__rspack_import_1 = __webpack_require__(28339);
+/* import */ var messenger__rspack_import_0 = __webpack_require__("./Extension/src/pages/services/messenger/messenger-mv3.ts");
+/* import */ var _messenger_common__rspack_import_1 = __webpack_require__("./Extension/src/pages/services/messenger/messenger-common.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5659,21 +5728,19 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 },
-28339(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/services/messenger/messenger-common.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   H: () => (MessengerCommon),
   Y: () => (Page)
 });
-/* import */ var core_js_modules_es_array_includes_js__rspack_import_0 = __webpack_require__(45403);
-/* import */ var core_js_modules_es_array_includes_js__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_array_includes_js__rspack_import_0);
-/* import */ var webextension_polyfill__rspack_import_1 = __webpack_require__(28467);
-/* import */ var webextension_polyfill__rspack_import_1_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_1);
-/* import */ var nanoid__rspack_import_4 = __webpack_require__(6500);
-/* import */ var _common_logger__rspack_import_2 = __webpack_require__(42228);
-/* import */ var _common_messages__rspack_import_3 = __webpack_require__(8115);
+/* import */ var webextension_polyfill__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/webextension-polyfill@0.12.0/node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* import */ var webextension_polyfill__rspack_import_0_default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__rspack_import_0);
+/* import */ var nanoid__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js");
+/* import */ var _common_logger__rspack_import_1 = __webpack_require__("./Extension/src/common/logger.ts");
+/* import */ var _common_messages__rspack_import_2 = __webpack_require__("./Extension/src/common/messages/index.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -5690,21 +5757,7 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
-
+ */ 
 
 
 
@@ -5718,6 +5771,7 @@ var Page = /*#__PURE__*/ function(Page) {
  * MessengerCommon class, used to communicate with the background page from the UI.
  * Actually, it's a wrapper around the browser.runtime.sendMessage method.
  */ class MessengerCommon {
+    onMessage = (webextension_polyfill__rspack_import_0_default().runtime.onMessage);
     /**
      * Sends a message to the background page.
      *
@@ -5732,16 +5786,81 @@ var Page = /*#__PURE__*/ function(Page) {
      * to see all possible message types and their responses.
      */ // eslint-disable-next-line class-methods-use-this
     async sendMessage(type, data) {
-        const response = await webextension_polyfill__rspack_import_1_default().runtime.sendMessage({
-            handlerName: _common_messages__rspack_import_3/* .APP_MESSAGE_HANDLER_NAME */.zk,
+        const response = await webextension_polyfill__rspack_import_0_default().runtime.sendMessage({
+            handlerName: _common_messages__rspack_import_2/* .APP_MESSAGE_HANDLER_NAME */.zk,
             type,
             data
         });
         return response;
     }
-    constructor(){
-        _define_property(this, "onMessage", (webextension_polyfill__rspack_import_1_default().runtime.onMessage));
-        /**
+    /**
+     * Creates long-lived connections between an extension page and the background page.
+     *
+     * @param page Page name.
+     * @param events List of events to which subscribe.
+     * @param callback Callback called when event fires.
+     *
+     * @returns Object with onUnload callback and portId.
+     */ static createLongLivedConnection = (page, events, callback)=>{
+        let port;
+        let forceDisconnected = false;
+        const portId = `${page}_${(0,nanoid__rspack_import_3/* .nanoid */.Ak)()}`;
+        const connect = ()=>{
+            port = webextension_polyfill__rspack_import_0_default().runtime.connect({
+                name: portId
+            });
+            port.postMessage({
+                type: _common_messages__rspack_import_2/* .MessageType.AddLongLivedConnection */.Go.AddLongLivedConnection,
+                data: {
+                    events
+                }
+            });
+            port.onMessage.addListener((message)=>{
+                if (!(0,_common_messages__rspack_import_2/* .messageHasTypeField */.Et)(message)) {
+                    _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createLongLivedConnection has no type field:', message);
+                    return;
+                }
+                if (message.type === _common_messages__rspack_import_2/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
+                    if (!(0,_common_messages__rspack_import_2/* .messageHasTypeAndDataFields */.oL)(message)) {
+                        _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
+                        return;
+                    }
+                    const castedMessage = message;
+                    const [type, ...data] = castedMessage.data;
+                    callback({
+                        type,
+                        data
+                    });
+                }
+            });
+            port.onDisconnect.addListener(()=>{
+                if ((webextension_polyfill__rspack_import_0_default().runtime.lastError)) {
+                    _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received error on disconnect:', (webextension_polyfill__rspack_import_0_default().runtime.lastError.message));
+                }
+                // we try to connect again if the background page was terminated
+                if (!forceDisconnected) {
+                    connect();
+                }
+            });
+        };
+        connect();
+        const onUnload = ()=>{
+            if (port) {
+                forceDisconnected = true;
+                port.disconnect();
+            }
+        };
+        // `pagehide` instead of `beforeunload`: `beforeunload` fires before the
+        // browser's leave confirmation, so tearing the connection down there
+        // would disconnect the page even when the user chooses to stay.
+        window.addEventListener('pagehide', onUnload);
+        window.addEventListener('unload', onUnload);
+        return {
+            onUnload,
+            portId
+        };
+    };
+    /**
      * Method subscribes to notifier module events.
      *
      * @param events List of events to which subscribe.
@@ -5749,438 +5868,452 @@ var Page = /*#__PURE__*/ function(Page) {
      * @param onUnloadCallback Callback used to remove listener on unload.
      *
      * @returns Function to remove listener on unload.
-     */ _define_property(this, "createEventListener", async (events, callback, onUnloadCallback)=>{
-            let listenerId;
-            const response = await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
+     */ createEventListener = async (events, callback, onUnloadCallback)=>{
+        let listenerId;
+        const response = await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
+            events
+        });
+        listenerId = response.listenerId;
+        const onUpdateListeners = async ()=>{
+            const updatedResponse = await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
                 events
             });
-            listenerId = response.listenerId;
-            const onUpdateListeners = async ()=>{
-                const updatedResponse = await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CreateEventListener */.Go.CreateEventListener, {
-                    events
-                });
-                listenerId = updatedResponse.listenerId;
-            };
-            const messageHandler = (message)=>{
-                if (!(0,_common_messages__rspack_import_3/* .messageHasTypeField */.Et)(message)) {
-                    _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createEventListener has no type field:', message);
+            listenerId = updatedResponse.listenerId;
+        };
+        const messageHandler = (message)=>{
+            if (!(0,_common_messages__rspack_import_2/* .messageHasTypeField */.Et)(message)) {
+                _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createEventListener has no type field:', message);
+                return undefined;
+            }
+            if (message.type === _common_messages__rspack_import_2/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
+                if (!(0,_common_messages__rspack_import_2/* .messageHasTypeAndDataFields */.oL)(message)) {
+                    _common_logger__rspack_import_1/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
                     return undefined;
                 }
-                if (message.type === _common_messages__rspack_import_3/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
-                    if (!(0,_common_messages__rspack_import_3/* .messageHasTypeAndDataFields */.oL)(message)) {
-                        _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
-                        return undefined;
-                    }
-                    const castedMessage = message;
-                    const [type, ...data] = castedMessage.data;
-                    if (events.includes(type)) {
-                        callback({
-                            type,
-                            data
-                        });
-                    }
+                const castedMessage = message;
+                const [type, ...data] = castedMessage.data;
+                if (events.includes(type)) {
+                    callback({
+                        type,
+                        data
+                    });
                 }
-                if (message.type === _common_messages__rspack_import_3/* .MessageType.UpdateListeners */.Go.UpdateListeners) {
-                    onUpdateListeners();
-                }
-            };
-            const onUnload = ()=>{
-                if (!listenerId) {
-                    return;
-                }
-                webextension_polyfill__rspack_import_1_default().runtime.onMessage.removeListener(messageHandler);
-                window.removeEventListener('beforeunload', onUnload);
-                window.removeEventListener('unload', onUnload);
-                this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveListener */.Go.RemoveListener, {
-                    listenerId
-                });
-                listenerId = null;
-                if (typeof onUnloadCallback === 'function') {
-                    onUnloadCallback();
-                }
-            };
-            webextension_polyfill__rspack_import_1_default().runtime.onMessage.addListener(messageHandler);
-            window.addEventListener('beforeunload', onUnload);
-            window.addEventListener('unload', onUnload);
-            return onUnload;
-        });
-        /**
+            }
+            if (message.type === _common_messages__rspack_import_2/* .MessageType.UpdateListeners */.Go.UpdateListeners) {
+                onUpdateListeners();
+            }
+        };
+        const onUnload = ()=>{
+            if (!listenerId) {
+                return;
+            }
+            webextension_polyfill__rspack_import_0_default().runtime.onMessage.removeListener(messageHandler);
+            window.removeEventListener('pagehide', onUnload);
+            window.removeEventListener('unload', onUnload);
+            this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveListener */.Go.RemoveListener, {
+                listenerId
+            });
+            listenerId = null;
+            if (typeof onUnloadCallback === 'function') {
+                onUnloadCallback();
+            }
+        };
+        webextension_polyfill__rspack_import_0_default().runtime.onMessage.addListener(messageHandler);
+        // `pagehide` instead of `beforeunload`: `beforeunload` fires before the
+        // browser's leave confirmation, so unsubscribing there would drop the
+        // page's listeners even when the user chooses to stay.
+        window.addEventListener('pagehide', onUnload);
+        window.addEventListener('unload', onUnload);
+        return onUnload;
+    };
+    /**
      * Sends a message from background page to update listeners on the UI.
      *
      * @returns Promise that resolves when the message is sent.
-     */ _define_property(this, "updateListeners", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.UpdateListeners */.Go.UpdateListeners);
-        });
-        /**
+     */ updateListeners = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.UpdateListeners */.Go.UpdateListeners);
+    };
+    /**
      * Sends a message to the background page to get the settings data for
      * the options page with some additional info.
      *
      * @returns Promise that resolves with the settings data for
      * the options page with some additional info.
-     */ _define_property(this, "getOptionsData", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetOptionsData */.Go.GetOptionsData);
-        });
-        /**
+     */ getOptionsData = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetOptionsData */.Go.GetOptionsData);
+    };
+    /**
+     * Sends a message to the background page to get all filters
+     * with current version timestamps and state data.
+     * Lightweight alternative to {@link getOptionsData} for refreshing
+     * only filter timestamps.
+     *
+     * @returns Promise that resolves with the list of filters.
+     */ getCategoriesFilters = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetCategoriesFilters */.Go.GetCategoriesFilters);
+    };
+    /**
      * Sends a message to the background page to change the user setting.
      *
      * @param settingId Setting identifier.
      * @param value Setting value.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "changeUserSetting", async (settingId, value)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ChangeUserSettings */.Go.ChangeUserSettings, {
-                key: settingId,
-                value
-            });
+     */ changeUserSetting = async (settingId, value)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ChangeUserSettings */.Go.ChangeUserSettings, {
+            key: settingId,
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the extension store.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openExtensionStore", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenExtensionStore */.Go.OpenExtensionStore);
-        });
-        /**
-     * Sends a message to the background page to open the compare page.
+     */ openExtensionStore = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenExtensionStore */.Go.OpenExtensionStore);
+    };
+    /**
+     * Sends a message to the background page to open the extensions settings page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openComparePage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenComparePage */.Go.OpenComparePage);
-        });
-        /**
-     * Sends a message to the background page to open the Chrome extensions settings page.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openChromeExtensionsPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenChromeExtensionsSettingsPage */.Go.OpenChromeExtensionsSettingsPage);
-        });
-        /**
+     */ openExtensionsSettingsPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenExtensionsSettingsPage */.Go.OpenExtensionsSettingsPage);
+    };
+    /**
      * Sends a message to the background page to open the extension details page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openExtensionDetailsPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenExtensionDetailsPage */.Go.OpenExtensionDetailsPage);
-        });
-        /**
+     */ openExtensionDetailsPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenExtensionDetailsPage */.Go.OpenExtensionDetailsPage);
+    };
+    /**
      * Sends a message to the background page to enable a filter by filter id.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "enableFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddAndEnableFilter */.Go.AddAndEnableFilter, {
-                filterId
-            });
+     */ enableFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddAndEnableFilter */.Go.AddAndEnableFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to disable a filter by filter id.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "disableFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.DisableFilter */.Go.DisableFilter, {
-                filterId
-            });
+     */ disableFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.DisableFilter */.Go.DisableFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to apply settings from a JSON object.
      *
      * @param json JSON object representing the settings to apply.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "applySettingsJson", async (json)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ApplySettingsJson */.Go.ApplySettingsJson, {
-                json
-            });
+     */ applySettingsJson = async (json)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ApplySettingsJson */.Go.ApplySettingsJson, {
+            json
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the filtering log.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openFilteringLog", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenFilteringLog */.Go.OpenFilteringLog);
+     */ openFilteringLog = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenFilteringLog */.Go.OpenFilteringLog);
+    };
+    /**
+     * Sends a message to the background page to save filtering log window state.
+     *
+     * @param windowState Window state (position and size) to save.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ saveFilteringLogWindowState = async (windowState)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetFilteringLogWindowState */.Go.SetFilteringLogWindowState, {
+            windowState
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to reset the blocked ads statistics.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "resetStatistics", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ResetBlockedAdsCount */.Go.ResetBlockedAdsCount);
-        });
-        /**
-     * Sends a message to the background page to set the filtering log window state.
-     *
-     * @param windowState State of the filtering log window.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setFilteringLogWindowState", async (windowState)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetFilteringLogWindowState */.Go.SetFilteringLogWindowState, {
-                windowState
-            });
-        });
-        /**
+     */ resetStatistics = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ResetBlockedAdsCount */.Go.ResetBlockedAdsCount);
+    };
+    /**
      * Sends a message to the background page to reset the settings.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "resetSettings", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ResetSettings */.Go.ResetSettings);
-        });
-        /**
+     */ resetSettings = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ResetSettings */.Go.ResetSettings);
+    };
+    /**
      * Sends a message to the background page to get the user rules.
      *
      * @returns Promise that resolves with the user rules.
-     */ _define_property(this, "getUserRules", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetUserRules */.Go.GetUserRules);
-        });
-        /**
+     */ getUserRules = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetUserRules */.Go.GetUserRules);
+    };
+    /**
      * Sends a message to the background page to save user rules.
      *
      * @param value User rules value to save.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "saveUserRules", async (value)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SaveUserRules */.Go.SaveUserRules, {
-                value
-            });
+     */ saveUserRules = async (value)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SaveUserRules */.Go.SaveUserRules, {
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open user rules editor in fullscreen.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openFullscreenUserRules", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenFullscreenUserRules */.Go.OpenFullscreenUserRules);
-        });
-        /**
+     */ openFullscreenUserRules = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenFullscreenUserRules */.Go.OpenFullscreenUserRules);
+    };
+    /**
+     * Sends a message to the background page to close the fullscreen user rules
+     * editor window if it is open.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ closeFullscreenUserRules = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CloseFullscreenUserRules */.Go.CloseFullscreenUserRules);
+    };
+    /**
      * Sends a message to the background page to get the allowlist domains.
      *
      * @returns Promise that resolves with the list of allowlist domains.
-     */ _define_property(this, "getAllowlist", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
-        });
-        /**
+     */ getAllowlist = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
+    };
+    /**
      * Sends a message to the background page to save the allowlist domains.
      *
      * @param value Allowlist domains value to save.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "saveAllowlist", async (value)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SaveAllowlistDomains */.Go.SaveAllowlistDomains, {
-                value
-            });
+     */ saveAllowlist = async (value)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SaveAllowlistDomains */.Go.SaveAllowlistDomains, {
+            value
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to mark a notification as viewed.
      *
      * @param withDelay Whether the notification should be marked as viewed after a delay.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setNotificationViewed", async (withDelay)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetNotificationViewed */.Go.SetNotificationViewed, {
-                withDelay
-            });
+     */ setNotificationViewed = async (withDelay)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetNotificationViewed */.Go.SetNotificationViewed, {
+            withDelay
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to update the status of a filter group.
      *
      * @param groupId Group identifier.
      * @param enabled Whether the group should be enabled or disabled.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "updateGroupStatus", async (groupId, enabled)=>{
-            const type = enabled ? _common_messages__rspack_import_3/* .MessageType.EnableFiltersGroup */.Go.EnableFiltersGroup : _common_messages__rspack_import_3/* .MessageType.DisableFiltersGroup */.Go.DisableFiltersGroup;
-            return this.sendMessage(type, {
-                groupId
-            });
+     */ updateGroupStatus = async (groupId, enabled)=>{
+        const type = enabled ? _common_messages__rspack_import_2/* .MessageType.EnableFiltersGroup */.Go.EnableFiltersGroup : _common_messages__rspack_import_2/* .MessageType.DisableFiltersGroup */.Go.DisableFiltersGroup;
+        return this.sendMessage(type, {
+            groupId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to set consented filters.
      *
      * @param filterIds List of filter identifiers.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setConsentedFilters", async (filterIds)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetConsentedFilters */.Go.SetConsentedFilters, {
-                filterIds
-            });
+     */ setConsentedFilters = async (filterIds)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetConsentedFilters */.Go.SetConsentedFilters, {
+            filterIds
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if a filter is consented.
      *
      * @param filterId Filter identifier.
      *
      * @returns Promise that resolves with the result of the check.
-     */ _define_property(this, "getIsConsentedFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetIsConsentedFilter */.Go.GetIsConsentedFilter, {
-                filterId
-            });
+     */ getIsConsentedFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetIsConsentedFilter */.Go.GetIsConsentedFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check a custom filter URL.
      *
      * @param url Custom filter URL.
      *
      * @returns Promise that resolves with the result of the check.
-     */ _define_property(this, "checkCustomUrl", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.LoadCustomFilterInfo */.Go.LoadCustomFilterInfo, {
-                url
-            });
+     */ checkCustomUrl = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.LoadCustomFilterInfo */.Go.LoadCustomFilterInfo, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add a custom filter.
      *
      * @param {CustomFilterSubscriptionData} filter Custom filter data.
      *
      * @returns {Promise<CustomFilterMetadata>} Custom filter metadata.
-     */ _define_property(this, "addCustomFilter", async (filter)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SubscribeToCustomFilter */.Go.SubscribeToCustomFilter, {
-                filter
-            });
+     */ addCustomFilter = async (filter)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SubscribeToCustomFilter */.Go.SubscribeToCustomFilter, {
+            filter
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to remove a custom filter.
      *
      * @param filterId Custom filter ID.
      *
      * @returns Promise that resolves after the filter is removed.
-     */ _define_property(this, "removeCustomFilter", async (filterId)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveAntiBannerFilter */.Go.RemoveAntiBannerFilter, {
-                filterId
-            });
+     */ removeCustomFilter = async (filterId)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveAntiBannerFilter */.Go.RemoveAntiBannerFilter, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if the application is initialized.
      *
      * @returns Promise that resolves to a boolean value:
      * true if the application is initialized, false otherwise.
-     */ _define_property(this, "getIsAppInitialized", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetIsAppInitialized */.Go.GetIsAppInitialized);
-        });
-        /**
+     */ getIsAppInitialized = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetIsAppInitialized */.Go.GetIsAppInitialized);
+    };
+    /**
      * Sends a message to the background to get the tab info for the popup.
      *
      * @param tabId Tab ID.
      *
      * @returns Promise that resolves with the tab info or undefined.
-     */ _define_property(this, "getTabInfoForPopup", async (tabId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetTabInfoForPopup */.Go.GetTabInfoForPopup, {
-                tabId
-            });
+     */ getTabInfoForPopup = async (tabId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetTabInfoForPopup */.Go.GetTabInfoForPopup, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to change application filtering state.
      *
      * @param state Application filtering state.
      *
      * @returns Promise that resolves after the state is changed.
-     */ _define_property(this, "changeApplicationFilteringPaused", async (state)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ChangeApplicationFilteringPaused */.Go.ChangeApplicationFilteringPaused, {
-                state
-            });
+     */ changeApplicationFilteringPaused = async (state)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ChangeApplicationFilteringPaused */.Go.ChangeApplicationFilteringPaused, {
+            state
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to update the theme of the fullscreen user rules.
      *
      * @param theme Theme to set.
      *
      * @returns Promise that resolves after the theme is updated.
-     */ _define_property(this, "updateFullscreenUserRulesTheme", async (theme)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.UpdateFullscreenUserRulesTheme */.Go.UpdateFullscreenUserRulesTheme, {
-                theme
-            });
+     */ updateFullscreenUserRulesTheme = async (theme)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.UpdateFullscreenUserRulesTheme */.Go.UpdateFullscreenUserRulesTheme, {
+            theme
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to open the rules limits tab.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ _define_property(this, "openRulesLimitsTab", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenRulesLimitsTab */.Go.OpenRulesLimitsTab);
-        });
-        /**
+     */ openRulesLimitsTab = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenRulesLimitsTab */.Go.OpenRulesLimitsTab);
+    };
+    /**
      * Sends a message to the background page to open the settings tab.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ _define_property(this, "openSettingsTab", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenSettingsTab */.Go.OpenSettingsTab);
-        });
-        /**
+     */ openSettingsTab = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenSettingsTab */.Go.OpenSettingsTab);
+    };
+    /**
      * Sends a message to the background page to open the assistant.
      *
      * @returns Promise that resolves after the assistant is opened.
-     */ _define_property(this, "openAssistant", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenAssistant */.Go.OpenAssistant);
-        });
-        /**
+     */ openAssistant = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenAssistant */.Go.OpenAssistant);
+    };
+    /**
      * Sends a message to the background page to open the abuse reporting tab for a site.
      *
      * @param url The URL of the site to report abuse for.
      * @param from The source of the request.
      *
      * @returns Promise that resolves after the tab is opened.
-     */ _define_property(this, "openAbuseSite", async (url, from)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenAbuseTab */.Go.OpenAbuseTab, {
-                url,
-                from
-            });
+     */ openAbuseSite = async (url, from)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenAbuseTab */.Go.OpenAbuseTab, {
+            url,
+            from
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check site security.
      *
      * @param url The URL of the site to check.
      * @param from The source of the request.
      *
      * @returns Promise that resolves with the site security info.
-     */ _define_property(this, "checkSiteSecurity", async (url, from)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenSiteReportTab */.Go.OpenSiteReportTab, {
-                url,
-                from
-            });
+     */ checkSiteSecurity = async (url, from)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenSiteReportTab */.Go.OpenSiteReportTab, {
+            url,
+            from
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to reset user rules for a specific page.
      *
      * @param url The URL of the page.
      *
      * @returns Promise that resolves after the user rules are reset.
-     */ _define_property(this, "resetUserRulesForPage", async (url)=>{
-            const [currentTab] = await webextension_polyfill__rspack_import_1_default().tabs.query({
-                active: true,
-                currentWindow: true
-            });
-            if (!(currentTab === null || currentTab === void 0 ? void 0 : currentTab.id)) {
-                _common_logger__rspack_import_2/* .logger.warn */.v.warn('[ext.MessengerCommon]: cannot get current tab id');
-                return;
-            }
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ResetUserRulesForPage */.Go.ResetUserRulesForPage, {
-                url,
-                tabId: currentTab === null || currentTab === void 0 ? void 0 : currentTab.id
-            });
+     */ resetUserRulesForPage = async (url)=>{
+        const [currentTab] = await webextension_polyfill__rspack_import_0_default().tabs.query({
+            active: true,
+            currentWindow: true
         });
-        /**
+        if (!currentTab?.id) {
+            _common_logger__rspack_import_1/* .logger.warn */.v.warn('[ext.MessengerCommon]: cannot get current tab id');
+            return;
+        }
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ResetUserRulesForPage */.Go.ResetUserRulesForPage, {
+            url,
+            tabId: currentTab?.id
+        });
+    };
+    /**
      * Sends a message to the background page to remove an allowlist domain.
      *
      * @param tabId The ID of the tab.
      * @param tabRefresh Whether the tab should be refreshed.
      *
      * @returns Promise that resolves after the domain is removed.
-     */ _define_property(this, "removeAllowlistDomain", async (tabId, tabRefresh)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveAllowlistDomain */.Go.RemoveAllowlistDomain, {
-                tabId,
-                tabRefresh
-            });
+     */ removeAllowlistDomain = async (tabId, tabRefresh)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveAllowlistDomain */.Go.RemoveAllowlistDomain, {
+            tabId,
+            tabRefresh
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add an allowlist domain for a specific tab.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves after the domain is added.
-     */ _define_property(this, "addAllowlistDomainForTabId", async (tabId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddAllowlistDomainForTabId */.Go.AddAllowlistDomainForTabId, {
-                tabId
-            });
+     */ addAllowlistDomainForTabId = async (tabId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddAllowlistDomainForTabId */.Go.AddAllowlistDomainForTabId, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add an allowlist domain for a specific URL.
      *
      * Please note that after adding an allowlist domain, the tab will not be reloaded,
@@ -6189,133 +6322,133 @@ var Page = /*#__PURE__*/ function(Page) {
      * @param url The URL of the page.
      *
      * @returns Promise that resolves after the domain is added.
-     */ _define_property(this, "addAllowlistDomainForUrl", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddAllowlistDomainForUrl */.Go.AddAllowlistDomainForUrl, {
-                url
-            });
+     */ addAllowlistDomainForUrl = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddAllowlistDomainForUrl */.Go.AddAllowlistDomainForUrl, {
+            url
         });
-        /**
+    };
+    /**
      * Works only in MV2, since MV3 doesn't support filtering log yet.
      *
      * @returns Promise that resolves after the filtering log page is opened.
-     */ _define_property(this, "onOpenFilteringLogPage", async ()=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OnOpenFilteringLogPage */.Go.OnOpenFilteringLogPage);
-        });
-        /**
+     */ onOpenFilteringLogPage = async ()=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OnOpenFilteringLogPage */.Go.OnOpenFilteringLogPage);
+    };
+    /**
      * Sends a message to the background page to get filtering log data.
      *
      * @returns Promise that resolves with filtering log data.
-     */ _define_property(this, "getFilteringLogData", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetFilteringLogData */.Go.GetFilteringLogData);
-        });
-        /**
+     */ getFilteringLogData = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetFilteringLogData */.Go.GetFilteringLogData);
+    };
+    /**
      * Sends a message to the background page to close the filtering log page.
      *
      * @returns Promise that resolves after the page is closed.
-     */ _define_property(this, "onCloseFilteringLogPage", async ()=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OnCloseFilteringLogPage */.Go.OnCloseFilteringLogPage);
-        });
-        /**
+     */ onCloseFilteringLogPage = async ()=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OnCloseFilteringLogPage */.Go.OnCloseFilteringLogPage);
+    };
+    /**
      * Sends a message to the background page to get filtering info by tab ID.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves with filtering info about the tab.
-     */ _define_property(this, "getFilteringInfoByTabId", async (tabId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetFilteringInfoByTabId */.Go.GetFilteringInfoByTabId, {
-                tabId
-            });
+     */ getFilteringInfoByTabId = async (tabId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetFilteringInfoByTabId */.Go.GetFilteringInfoByTabId, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to synchronize the list of open tabs.
      *
      * @returns Promise that resolves with an array of filtering info about open tabs.
-     */ _define_property(this, "synchronizeOpenTabs", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SynchronizeOpenTabs */.Go.SynchronizeOpenTabs);
-        });
-        /**
+     */ synchronizeOpenTabs = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SynchronizeOpenTabs */.Go.SynchronizeOpenTabs);
+    };
+    /**
      * Sends a message to the background page to clear events by tab ID.
      *
      * @param tabId The ID of the tab.
      * @param ignorePreserveLog Optional flag to ignore the preserve log state.
      *
      * @returns Promise that resolves after the events are cleared.
-     */ _define_property(this, "clearEventsByTabId", async (tabId, ignorePreserveLog)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ClearEventsByTabId */.Go.ClearEventsByTabId, {
-                tabId,
-                ignorePreserveLog
-            });
+     */ clearEventsByTabId = async (tabId, ignorePreserveLog)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ClearEventsByTabId */.Go.ClearEventsByTabId, {
+            tabId,
+            ignorePreserveLog
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to refresh the current page by tab ID.
      *
      * @param tabId The ID of the tab.
      *
      * @returns Promise that resolves after the page is refreshed.
-     */ _define_property(this, "refreshPage", async (tabId)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RefreshPage */.Go.RefreshPage, {
-                tabId
-            });
+     */ refreshPage = async (tabId)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RefreshPage */.Go.RefreshPage, {
+            tabId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to add a user rule.
      *
      * @param ruleText User rule text to be added.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "addUserRule", async (ruleText)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddUserRule */.Go.AddUserRule, {
-                ruleText
-            });
+     */ addUserRule = async (ruleText)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddUserRule */.Go.AddUserRule, {
+            ruleText
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to remove a user rule.
      *
      * @param ruleText User rule text to be removed.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "removeUserRule", async (ruleText)=>{
-            await this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveUserRule */.Go.RemoveUserRule, {
-                ruleText
-            });
+     */ removeUserRule = async (ruleText)=>{
+        await this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveUserRule */.Go.RemoveUserRule, {
+            ruleText
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to set the preserve log state.
      *
      * @param state State indicating whether to preserve the log.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setPreserveLogState", async (state)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetPreserveLogState */.Go.SetPreserveLogState, {
-                state
-            });
+     */ setPreserveLogState = async (state)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetPreserveLogState */.Go.SetPreserveLogState, {
+            state
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the editor storage content.
      *
      * @returns Promise that resolves with the editor storage content.
-     */ _define_property(this, "getEditorStorageContent", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetEditorStorageContent */.Go.GetEditorStorageContent);
-        });
-        /**
+     */ getEditorStorageContent = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetEditorStorageContent */.Go.GetEditorStorageContent);
+    };
+    /**
      * Sends a message to the background page to set the editor storage content.
      *
      * @param content Content to be stored in the editor.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "setEditorStorageContent", async (content)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SetEditorStorageContent */.Go.SetEditorStorageContent, {
-                content
-            });
+     */ setEditorStorageContent = async (content)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SetEditorStorageContent */.Go.SetEditorStorageContent, {
+            content
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the rules limits counters for MV3.
      *
      * @returns Promise that resolves with the rules limits counters for MV3.
-     */ _define_property(this, "getRulesLimitsCounters", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetRulesLimitsCountersMv3 */.Go.GetRulesLimitsCountersMv3);
-        });
-        /**
+     */ getRulesLimitsCounters = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetRulesLimitsCountersMv3 */.Go.GetRulesLimitsCountersMv3);
+    };
+    /**
      * Sends a message to the background page to check if it is possible to enable a static filter.
      *
      * @param filterId Filter ID to check.
@@ -6323,235 +6456,215 @@ var Page = /*#__PURE__*/ function(Page) {
      * @returns Promise that resolves with the result of the static filter check.
      *
      * @throws Error If the filter is not static.
-     */ _define_property(this, "canEnableStaticFilter", async (filterId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CanEnableStaticFilterMv3 */.Go.CanEnableStaticFilterMv3, {
-                filterId
-            });
+     */ canEnableStaticFilter = async (filterId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CanEnableStaticFilterMv3 */.Go.CanEnableStaticFilterMv3, {
+            filterId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to check if all dynamic rules for a user rules' group can be enabled.
      *
      * @param groupId Group identifier to check.
      *
      * @returns Promise that resolves with the result of the static group check.
-     */ _define_property(this, "canEnableStaticGroup", async (groupId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CanEnableStaticGroupMv3 */.Go.CanEnableStaticGroupMv3, {
-                groupId
-            });
+     */ canEnableStaticGroup = async (groupId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CanEnableStaticGroupMv3 */.Go.CanEnableStaticGroupMv3, {
+            groupId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get the current static filters limits.
      *
      * @returns Promise that resolves with the current static filters limits.
-     */ _define_property(this, "getCurrentLimits", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CurrentLimitsMv3 */.Go.CurrentLimitsMv3);
-        });
-        /**
+     */ getCurrentLimits = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CurrentLimitsMv3 */.Go.CurrentLimitsMv3);
+    };
+    /**
      * Sends a message to the background page to check if the request filter is ready.
      *
      * @returns Promise that resolves to a boolean indicating if the request filter is ready.
-     */ _define_property(this, "checkRequestFilterReady", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.CheckRequestFilterReady */.Go.CheckRequestFilterReady);
-        });
-        /**
+     */ checkRequestFilterReady = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CheckRequestFilterReady */.Go.CheckRequestFilterReady);
+    };
+    /**
      * Sends a message to the background page to add a URL to the trusted list.
      *
      * @param url URL to be added to the trusted list.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "addUrlToTrusted", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddUrlToTrusted */.Go.AddUrlToTrusted, {
-                url
-            });
+     */ addUrlToTrusted = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddUrlToTrusted */.Go.AddUrlToTrusted, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to get user rules editor data.
      *
      * @returns Promise that resolves with the user rules editor data.
-     */ _define_property(this, "getUserRulesEditorData", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetUserRulesEditorData */.Go.GetUserRulesEditorData);
-        });
-        /**
-     * Sends a message to the background page to restore filters in MV3.
-     *
-     * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "restoreFiltersMv3", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RestoreFiltersMv3 */.Go.RestoreFiltersMv3);
-        });
-        /**
+     */ getUserRulesEditorData = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetUserRulesEditorData */.Go.GetUserRulesEditorData);
+    };
+    /**
      * Sends a message to the background page to clear the rules limits warning in MV3.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "clearRulesLimitsWarningMv3", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.ClearRulesLimitsWarningMv3 */.Go.ClearRulesLimitsWarningMv3);
-        });
-        /**
+     */ clearRulesLimitsWarningMv3 = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ClearRulesLimitsWarningMv3 */.Go.ClearRulesLimitsWarningMv3);
+    };
+    /**
      * Sends a message to the background page to get the allowlist domains.
      *
      * @returns Promise that resolves with the allowlist domains.
-     */ _define_property(this, "getAllowlistDomains", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
-        });
-        /**
+     */ getAllowlistDomains = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetAllowlistDomains */.Go.GetAllowlistDomains);
+    };
+    /**
      * Sends a message to the background page to load the settings JSON.
      *
      * @returns Promise that resolves with the loaded settings JSON.
-     */ _define_property(this, "loadSettingsJson", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.LoadSettingsJson */.Go.LoadSettingsJson);
-        });
-        /**
+     */ loadSettingsJson = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.LoadSettingsJson */.Go.LoadSettingsJson);
+    };
+    /**
+     * Sends a message to the background to generate a share settings URL.
+     *
+     * @returns Promise that resolves with the share URL string.
+     */ generateShareUrl = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GenerateShareUrl */.Go.GenerateShareUrl);
+    };
+    /**
+     * Sends a message to the background to re-apply the stored canvas
+     * protection setting.
+     *
+     * @returns Promise that resolves after the message is handled.
+     */ reapplyCanvasProtection = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ReapplyCanvasProtection */.Go.ReapplyCanvasProtection);
+    };
+    /**
      * Sends a message to the background page to open the thank you page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "openThankYouPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenThankYouPage */.Go.OpenThankYouPage);
-        });
-        /**
+     */ openThankYouPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenThankYouPage */.Go.OpenThankYouPage);
+    };
+    /**
      * Sends a message to the background page to initialize the frame script.
      *
      * @returns Promise that resolves with the initialization data for the frame script.
-     */ _define_property(this, "initializeFrameScript", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.InitializeFrameScript */.Go.InitializeFrameScript);
-        });
-        /**
+     */ initializeFrameScript = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.InitializeFrameScript */.Go.InitializeFrameScript);
+    };
+    /**
      * Sends a message to the background page to initialize the blocking page script.
      *
      * @returns Promise that resolves with the initialization data for the blocking page script.
-     */ _define_property(this, "initializeBlockingPageScript", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.InitializeBlockingPageScript */.Go.InitializeBlockingPageScript);
-        });
-        /**
+     */ initializeBlockingPageScript = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.InitializeBlockingPageScript */.Go.InitializeBlockingPageScript);
+    };
+    /**
      * Sends a message to the background page to mark url as trusted and ignore
      * safebrowsing checks for it.
      *
+     * @param url URL to mark as trusted.
+     *
      * @returns Promise that resolves with the initialization data for the frame script.
-     */ _define_property(this, "openSafebrowsingTrusted", async (url)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.OpenSafebrowsingTrusted */.Go.OpenSafebrowsingTrusted, {
-                url
-            });
+     */ openSafebrowsingTrusted = async (url)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.OpenSafebrowsingTrusted */.Go.OpenSafebrowsingTrusted, {
+            url
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to send a telemetry page view event.
      *
      * @param screenName Screen name of the page.
      * @param pageId Page ID of the page.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "sendTelemetryPageViewEvent", async (screenName, pageId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SendTelemetryPageViewEvent */.Go.SendTelemetryPageViewEvent, {
-                screenName,
-                pageId
-            });
+     */ sendTelemetryPageViewEvent = async (screenName, pageId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SendTelemetryPageViewEvent */.Go.SendTelemetryPageViewEvent, {
+            screenName,
+            pageId
         });
-        /**
+    };
+    /**
      * Sends a message to the background page to send a telemetry custom event.
      *
      * @param screenName Screen name of the page.
      * @param eventName Name of the event.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "sendTelemetryCustomEvent", async (screenName, eventName)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.SendTelemetryCustomEvent */.Go.SendTelemetryCustomEvent, {
-                screenName,
-                eventName
-            });
+     */ sendTelemetryCustomEvent = async (screenName, eventName)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.SendTelemetryCustomEvent */.Go.SendTelemetryCustomEvent, {
+            screenName,
+            eventName
         });
-        /**
+    };
+    /**
      * Adds opened page to telemetry tracking.
      *
      * @returns Promise that resolves with the page ID.
-     */ _define_property(this, "addTelemetryOpenedPage", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.AddTelemetryOpenedPage */.Go.AddTelemetryOpenedPage);
-        });
-        /**
+     */ addTelemetryOpenedPage = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.AddTelemetryOpenedPage */.Go.AddTelemetryOpenedPage);
+    };
+    /**
      * Removes opened page from telemetry tracking.
      *
      * @param pageId Page ID to remove.
      *
      * @returns Promise that resolves after the message is sent.
-     */ _define_property(this, "removeTelemetryOpenedPage", async (pageId)=>{
-            return this.sendMessage(_common_messages__rspack_import_3/* .MessageType.RemoveTelemetryOpenedPage */.Go.RemoveTelemetryOpenedPage, {
-                pageId
-            });
+     */ removeTelemetryOpenedPage = async (pageId)=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.RemoveTelemetryOpenedPage */.Go.RemoveTelemetryOpenedPage, {
+            pageId
         });
-    }
+    };
+    /**
+     * Dismisses the search page access notification permanently.
+     *
+     * @returns Promise that resolves after the notification is dismissed.
+     */ dismissSearchPageAccessNotification = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.DismissSearchPageAccessNotification */.Go.DismissSearchPageAccessNotification);
+    };
+    /**
+     * Checks whether there is a pending import configuration in the background.
+     *
+     * @returns `true` if there is a pending import config, `false` otherwise.
+     */ isPendingForImport = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.IsPendingForImport */.Go.IsPendingForImport);
+    };
+    /**
+     * Returns whether the pending import configuration requests WebRTC blocking.
+     *
+     * @returns `true` if the pending config sets `blockWebrtc` to `true`.
+     */ getPendingImportBlockWebrtc = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.GetPendingImportBlockWebrtc */.Go.GetPendingImportBlockWebrtc);
+    };
+    /**
+     * Applies the pending import configuration.
+     *
+     * @returns `true` if the import succeeded, `false` otherwise.
+     */ applyImportConfiguration = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.ApplyImportConfiguration */.Go.ApplyImportConfiguration);
+    };
+    /**
+     * Cancels and discards the pending import configuration.
+     *
+     * @returns Promise that resolves after the message is sent.
+     */ cancelImportConfiguration = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_2/* .MessageType.CancelImportConfiguration */.Go.CancelImportConfiguration);
+    };
 }
-/**
-     * Creates long-lived connections between an extension page and the background page.
-     *
-     * @param page Page name.
-     * @param events List of events to which subscribe.
-     * @param callback Callback called when event fires.
-     *
-     * @returns Object with onUnload callback and portId.
-     */ _define_property(MessengerCommon, "createLongLivedConnection", (page, events, callback)=>{
-    let port;
-    let forceDisconnected = false;
-    const portId = `${page}_${(0,nanoid__rspack_import_4/* .nanoid */.Ak)()}`;
-    const connect = ()=>{
-        port = webextension_polyfill__rspack_import_1_default().runtime.connect({
-            name: portId
-        });
-        port.postMessage({
-            type: _common_messages__rspack_import_3/* .MessageType.AddLongLivedConnection */.Go.AddLongLivedConnection,
-            data: {
-                events
-            }
-        });
-        port.onMessage.addListener((message)=>{
-            if (!(0,_common_messages__rspack_import_3/* .messageHasTypeField */.Et)(message)) {
-                _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message in MessengerCommon.createLongLivedConnection has no type field:', message);
-                return;
-            }
-            if (message.type === _common_messages__rspack_import_3/* .MessageType.NotifyListeners */.Go.NotifyListeners) {
-                if (!(0,_common_messages__rspack_import_3/* .messageHasTypeAndDataFields */.oL)(message)) {
-                    _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received message with type MessageType.NotifyListeners has no data:', message);
-                    return;
-                }
-                const castedMessage = message;
-                const [type, ...data] = castedMessage.data;
-                callback({
-                    type,
-                    data
-                });
-            }
-        });
-        port.onDisconnect.addListener(()=>{
-            if ((webextension_polyfill__rspack_import_1_default().runtime.lastError)) {
-                _common_logger__rspack_import_2/* .logger.error */.v.error('[ext.MessengerCommon]: received error on disconnect:', (webextension_polyfill__rspack_import_1_default().runtime.lastError.message));
-            }
-            // we try to connect again if the background page was terminated
-            if (!forceDisconnected) {
-                connect();
-            }
-        });
-    };
-    connect();
-    const onUnload = ()=>{
-        if (port) {
-            forceDisconnected = true;
-            port.disconnect();
-        }
-    };
-    window.addEventListener('beforeunload', onUnload);
-    window.addEventListener('unload', onUnload);
-    return {
-        onUnload,
-        portId
-    };
-});
 
 
 },
-70579(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+"./Extension/src/pages/services/messenger/messenger-mv3.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   N: () => (messenger)
 });
-/* import */ var _common_messages__rspack_import_0 = __webpack_require__(8115);
-/* import */ var _messenger_common__rspack_import_1 = __webpack_require__(28339);
+/* import */ var _common_messages__rspack_import_0 = __webpack_require__("./Extension/src/common/messages/index.ts");
+/* import */ var _messenger_common__rspack_import_1 = __webpack_require__("./Extension/src/pages/services/messenger/messenger-common.ts");
 /**
- * Copyright (c) 2015-2025 Adguard Software Ltd.
+ * Copyright (c) 2015-2026 Adguard Software Ltd.
  *
  * @file
  * This file is part of AdGuard Browser Extension (https://github.com/AdguardTeam/AdguardBrowserExtension).
@@ -6568,41 +6681,40 @@ __webpack_require__.d(__webpack_exports__, {
  *
  * You should have received a copy of the GNU General Public License
  * along with AdGuard Browser Extension. If not, see <http://www.gnu.org/licenses/>.
- */ function _define_property(obj, key, value) {
-    if (key in obj) {
-        Object.defineProperty(obj, key, {
-            value: value,
-            enumerable: true,
-            configurable: true,
-            writable: true
-        });
-    } else {
-        obj[key] = value;
-    }
-    return obj;
-}
-
+ */ 
 
 class Messenger extends _messenger_common__rspack_import_1/* .MessengerCommon */.H {
-    constructor(...args){
-        super(...args), /**
-     * Sends a message to the background page to update filters.
+    /**
+     * Sends a message to the background page to check for extension updates.
+     */ checkUpdates = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.CheckExtensionUpdateMv3 */.Go.CheckExtensionUpdateMv3);
+    };
+    /**
+     * Sends a message to the background page to update extension.
      *
-     * @returns Promise that resolves with the list of filters.
-     */ _define_property(this, "updateFilters", async ()=>{
-            return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.CheckFiltersUpdate */.Go.CheckFiltersUpdate);
+     * @param UpdateExtensionMessageMv3Data Message data with from field.
+     */ updateExtension = async ({ from })=>{
+        return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.UpdateExtensionMv3 */.Go.UpdateExtensionMv3, {
+            from
         });
-    }
+    };
+    /**
+     * Sends a message to the background page to get extension status for popup.
+     *
+     * @returns Promise that resolves with extension status
+     */ getExtensionStatusForPopup = async ()=>{
+        return this.sendMessage(_common_messages__rspack_import_0/* .MessageType.GetExtensionStatusForPopupMV3 */.Go.GetExtensionStatusForPopupMV3);
+    };
 }
 const messenger = new Messenger();
 
 
 },
-1110(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/a-callable.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isCallable = __webpack_require__(83513);
-var tryToString = __webpack_require__(38691);
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var tryToString = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/try-to-string.js");
 
 var $TypeError = TypeError;
 
@@ -6614,51 +6726,10 @@ module.exports = function (argument) {
 
 
 },
-96790(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/an-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isPossiblePrototype = __webpack_require__(6545);
-
-var $String = String;
-var $TypeError = TypeError;
-
-module.exports = function (argument) {
-  if (isPossiblePrototype(argument)) return argument;
-  throw new $TypeError("Can't set " + $String(argument) + ' as a prototype');
-};
-
-
-},
-35681(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var wellKnownSymbol = __webpack_require__(21735);
-var create = __webpack_require__(88156);
-var defineProperty = (__webpack_require__(3597)/* .f */.f);
-
-var UNSCOPABLES = wellKnownSymbol('unscopables');
-var ArrayPrototype = Array.prototype;
-
-// Array.prototype[@@unscopables]
-// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
-if (ArrayPrototype[UNSCOPABLES] === undefined) {
-  defineProperty(ArrayPrototype, UNSCOPABLES, {
-    configurable: true,
-    value: create(null)
-  });
-}
-
-// add a key to Array.prototype[@@unscopables]
-module.exports = function (key) {
-  ArrayPrototype[UNSCOPABLES][key] = true;
-};
-
-
-},
-55339(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
 
 var $String = String;
 var $TypeError = TypeError;
@@ -6671,12 +6742,12 @@ module.exports = function (argument) {
 
 
 },
-17909(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-includes.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toIndexedObject = __webpack_require__(94993);
-var toAbsoluteIndex = __webpack_require__(29670);
-var lengthOfArrayLike = __webpack_require__(69290);
+var toIndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js");
+var toAbsoluteIndex = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-absolute-index.js");
+var lengthOfArrayLike = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/length-of-array-like.js");
 
 // `Array.prototype.{ indexOf, includes }` methods implementation
 var createMethod = function (IS_INCLUDES) {
@@ -6710,77 +6781,11 @@ module.exports = {
 
 
 },
-37402(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-set-length.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var fails = __webpack_require__(63195);
-
-module.exports = function (METHOD_NAME, argument) {
-  var method = [][METHOD_NAME];
-  return !!method && fails(function () {
-    // eslint-disable-next-line no-useless-call -- required for testing
-    method.call(null, argument || function () { return 1; }, 1);
-  });
-};
-
-
-},
-19450(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var aCallable = __webpack_require__(1110);
-var toObject = __webpack_require__(76945);
-var IndexedObject = __webpack_require__(74187);
-var lengthOfArrayLike = __webpack_require__(69290);
-
-var $TypeError = TypeError;
-
-var REDUCE_EMPTY = 'Reduce of empty array with no initial value';
-
-// `Array.prototype.{ reduce, reduceRight }` methods implementation
-var createMethod = function (IS_RIGHT) {
-  return function (that, callbackfn, argumentsLength, memo) {
-    var O = toObject(that);
-    var self = IndexedObject(O);
-    var length = lengthOfArrayLike(O);
-    aCallable(callbackfn);
-    if (length === 0 && argumentsLength < 2) throw new $TypeError(REDUCE_EMPTY);
-    var index = IS_RIGHT ? length - 1 : 0;
-    var i = IS_RIGHT ? -1 : 1;
-    if (argumentsLength < 2) while (true) {
-      if (index in self) {
-        memo = self[index];
-        index += i;
-        break;
-      }
-      index += i;
-      if (IS_RIGHT ? index < 0 : length <= index) {
-        throw new $TypeError(REDUCE_EMPTY);
-      }
-    }
-    for (;IS_RIGHT ? index >= 0 : length > index; index += i) if (index in self) {
-      memo = callbackfn(memo, self[index], index, O);
-    }
-    return memo;
-  };
-};
-
-module.exports = {
-  // `Array.prototype.reduce` method
-  // https://tc39.es/ecma262/#sec-array.prototype.reduce
-  left: createMethod(false),
-  // `Array.prototype.reduceRight` method
-  // https://tc39.es/ecma262/#sec-array.prototype.reduceright
-  right: createMethod(true)
-};
-
-
-},
-84811(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var isArray = __webpack_require__(51076);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var isArray = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-array.js");
 
 var $TypeError = TypeError;
 // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
@@ -6808,10 +6813,10 @@ module.exports = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function (O, length) {
 
 
 },
-70788(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/classof-raw.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
 
 var toString = uncurryThis({}.toString);
 var stringSlice = uncurryThis(''.slice);
@@ -6822,48 +6827,13 @@ module.exports = function (it) {
 
 
 },
-76975(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/copy-constructor-properties.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var TO_STRING_TAG_SUPPORT = __webpack_require__(59328);
-var isCallable = __webpack_require__(83513);
-var classofRaw = __webpack_require__(70788);
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var $Object = Object;
-
-// ES3 wrong here
-var CORRECT_ARGUMENTS = classofRaw(function () { return arguments; }()) === 'Arguments';
-
-// fallback for IE11 Script Access Denied error
-var tryGet = function (it, key) {
-  try {
-    return it[key];
-  } catch (error) { /* empty */ }
-};
-
-// getting tag from ES6+ `Object.prototype.toString`
-module.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function (it) {
-  var O, tag, result;
-  return it === undefined ? 'Undefined' : it === null ? 'Null'
-    // @@toStringTag case
-    : typeof (tag = tryGet(O = $Object(it), TO_STRING_TAG)) == 'string' ? tag
-    // builtinTag case
-    : CORRECT_ARGUMENTS ? classofRaw(O)
-    // ES3 arguments fallback
-    : (result = classofRaw(O)) === 'Object' && isCallable(O.callee) ? 'Arguments' : result;
-};
-
-
-},
-4768(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var hasOwn = __webpack_require__(63477);
-var ownKeys = __webpack_require__(99379);
-var getOwnPropertyDescriptorModule = __webpack_require__(61959);
-var definePropertyModule = __webpack_require__(3597);
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var ownKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/own-keys.js");
+var getOwnPropertyDescriptorModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-descriptor.js");
+var definePropertyModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js");
 
 module.exports = function (target, source, exceptions) {
   var keys = ownKeys(source);
@@ -6879,12 +6849,12 @@ module.exports = function (target, source, exceptions) {
 
 
 },
-88663(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-non-enumerable-property.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var definePropertyModule = __webpack_require__(3597);
-var createPropertyDescriptor = __webpack_require__(34184);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var definePropertyModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js");
+var createPropertyDescriptor = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-property-descriptor.js");
 
 module.exports = DESCRIPTORS ? function (object, key, value) {
   return definePropertyModule.f(object, key, createPropertyDescriptor(1, value));
@@ -6895,7 +6865,7 @@ module.exports = DESCRIPTORS ? function (object, key, value) {
 
 
 },
-34184(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-property-descriptor.js"(module) {
 "use strict";
 
 module.exports = function (bitmap, value) {
@@ -6909,27 +6879,13 @@ module.exports = function (bitmap, value) {
 
 
 },
-55390(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-built-in.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var makeBuiltIn = __webpack_require__(58391);
-var defineProperty = __webpack_require__(3597);
-
-module.exports = function (target, name, descriptor) {
-  if (descriptor.get) makeBuiltIn(descriptor.get, name, { getter: true });
-  if (descriptor.set) makeBuiltIn(descriptor.set, name, { setter: true });
-  return defineProperty.f(target, name, descriptor);
-};
-
-
-},
-59356(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isCallable = __webpack_require__(83513);
-var definePropertyModule = __webpack_require__(3597);
-var makeBuiltIn = __webpack_require__(58391);
-var defineGlobalProperty = __webpack_require__(24157);
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var definePropertyModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js");
+var makeBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/make-built-in.js");
+var defineGlobalProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js");
 
 module.exports = function (O, key, value, options) {
   if (!options) options = {};
@@ -6956,10 +6912,10 @@ module.exports = function (O, key, value, options) {
 
 
 },
-24157(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
 
 // eslint-disable-next-line es/no-object-defineproperty -- safe
 var defineProperty = Object.defineProperty;
@@ -6974,10 +6930,10 @@ module.exports = function (key, value) {
 
 
 },
-15144(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var fails = __webpack_require__(63195);
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 // Detect IE8's incomplete defineProperty implementation
 module.exports = !fails(function () {
@@ -6987,11 +6943,11 @@ module.exports = !fails(function () {
 
 
 },
-14475(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/document-create-element.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
 
 var document = globalThis.document;
 // typeof document.createElement is 'object' in old IE
@@ -7003,7 +6959,7 @@ module.exports = function (it) {
 
 
 },
-68785(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/does-not-exceed-safe-integer.js"(module) {
 "use strict";
 
 var $TypeError = TypeError;
@@ -7016,7 +6972,7 @@ module.exports = function (it) {
 
 
 },
-28939(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/enum-bug-keys.js"(module) {
 "use strict";
 
 // IE8- don't enum bug keys
@@ -7032,19 +6988,10 @@ module.exports = [
 
 
 },
-41573(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-user-agent.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var ENVIRONMENT = __webpack_require__(35803);
-
-module.exports = ENVIRONMENT === 'NODE';
-
-
-},
-57427(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
 
 var navigator = globalThis.navigator;
 var userAgent = navigator && navigator.userAgent;
@@ -7053,11 +7000,11 @@ module.exports = userAgent ? String(userAgent) : '';
 
 
 },
-55011(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-v8-version.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var userAgent = __webpack_require__(57427);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var userAgent = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-user-agent.js");
 
 var process = globalThis.process;
 var Deno = globalThis.Deno;
@@ -7086,98 +7033,16 @@ module.exports = version;
 
 
 },
-35803(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/export.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-/* global Bun, Deno -- detection */
-var globalThis = __webpack_require__(95516);
-var userAgent = __webpack_require__(57427);
-var classof = __webpack_require__(70788);
-
-var userAgentStartsWith = function (string) {
-  return userAgent.slice(0, string.length) === string;
-};
-
-module.exports = (function () {
-  if (userAgentStartsWith('Bun/')) return 'BUN';
-  if (userAgentStartsWith('Cloudflare-Workers')) return 'CLOUDFLARE';
-  if (userAgentStartsWith('Deno/')) return 'DENO';
-  if (userAgentStartsWith('Node.js/')) return 'NODE';
-  if (globalThis.Bun && typeof Bun.version == 'string') return 'BUN';
-  if (globalThis.Deno && typeof Deno.version == 'object') return 'DENO';
-  if (classof(globalThis.process) === 'process') return 'NODE';
-  if (globalThis.window && globalThis.document) return 'BROWSER';
-  return 'REST';
-})();
-
-
-},
-25109(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-
-var $Error = Error;
-var replace = uncurryThis(''.replace);
-
-var TEST = (function (arg) { return String(new $Error(arg).stack); })('zxcasd');
-// eslint-disable-next-line redos/no-vulnerable, sonarjs/slow-regex -- safe
-var V8_OR_CHAKRA_STACK_ENTRY = /\n\s*at [^:]*:[^\n]*/;
-var IS_V8_OR_CHAKRA_STACK = V8_OR_CHAKRA_STACK_ENTRY.test(TEST);
-
-module.exports = function (stack, dropEntries) {
-  if (IS_V8_OR_CHAKRA_STACK && typeof stack == 'string' && !$Error.prepareStackTrace) {
-    while (dropEntries--) stack = replace(stack, V8_OR_CHAKRA_STACK_ENTRY, '');
-  } return stack;
-};
-
-
-},
-46847(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var createNonEnumerableProperty = __webpack_require__(88663);
-var clearErrorStack = __webpack_require__(25109);
-var ERROR_STACK_INSTALLABLE = __webpack_require__(94279);
-
-// non-standard V8
-var captureStackTrace = Error.captureStackTrace;
-
-module.exports = function (error, C, stack, dropEntries) {
-  if (ERROR_STACK_INSTALLABLE) {
-    if (captureStackTrace) captureStackTrace(error, C);
-    else createNonEnumerableProperty(error, 'stack', clearErrorStack(stack, dropEntries));
-  }
-};
-
-
-},
-94279(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
-var createPropertyDescriptor = __webpack_require__(34184);
-
-module.exports = !fails(function () {
-  var error = new Error('a');
-  if (!('stack' in error)) return true;
-  // eslint-disable-next-line es/no-object-defineproperty -- safe
-  Object.defineProperty(error, 'stack', createPropertyDescriptor(1, 7));
-  return error.stack !== 7;
-});
-
-
-},
-3234(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var getOwnPropertyDescriptor = (__webpack_require__(61959)/* .f */.f);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var defineBuiltIn = __webpack_require__(59356);
-var defineGlobalProperty = __webpack_require__(24157);
-var copyConstructorProperties = __webpack_require__(4768);
-var isForced = __webpack_require__(71072);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var getOwnPropertyDescriptor = (__webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-descriptor.js")/* .f */.f);
+var createNonEnumerableProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-non-enumerable-property.js");
+var defineBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-built-in.js");
+var defineGlobalProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js");
+var copyConstructorProperties = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/copy-constructor-properties.js");
+var isForced = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-forced.js");
 
 /*
   options.target         - name of the target object
@@ -7228,7 +7093,7 @@ module.exports = function (options, source) {
 
 
 },
-63195(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js"(module) {
 "use strict";
 
 module.exports = function (exec) {
@@ -7241,26 +7106,10 @@ module.exports = function (exec) {
 
 
 },
-86237(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-bind-native.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var NATIVE_BIND = __webpack_require__(40076);
-
-var FunctionPrototype = Function.prototype;
-var apply = FunctionPrototype.apply;
-var call = FunctionPrototype.call;
-
-// eslint-disable-next-line es/no-function-prototype-bind, es/no-reflect -- safe
-module.exports = typeof Reflect == 'object' && Reflect.apply || (NATIVE_BIND ? call.bind(apply) : function () {
-  return call.apply(apply, arguments);
-});
-
-
-},
-40076(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var fails = __webpack_require__(63195);
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 module.exports = !fails(function () {
   // eslint-disable-next-line es/no-function-prototype-bind -- safe
@@ -7271,10 +7120,10 @@ module.exports = !fails(function () {
 
 
 },
-26673(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var NATIVE_BIND = __webpack_require__(40076);
+var NATIVE_BIND = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-bind-native.js");
 
 var call = Function.prototype.call;
 // eslint-disable-next-line es/no-function-prototype-bind -- safe
@@ -7284,11 +7133,11 @@ module.exports = NATIVE_BIND ? call.bind(call) : function () {
 
 
 },
-58634(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-name.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var hasOwn = __webpack_require__(63477);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
 
 var FunctionPrototype = Function.prototype;
 // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
@@ -7307,25 +7156,10 @@ module.exports = {
 
 
 },
-65726(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var aCallable = __webpack_require__(1110);
-
-module.exports = function (object, key, method) {
-  try {
-    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-    return uncurryThis(aCallable(Object.getOwnPropertyDescriptor(object, key)[method]));
-  } catch (error) { /* empty */ }
-};
-
-
-},
-89852(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_BIND = __webpack_require__(40076);
+var NATIVE_BIND = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-bind-native.js");
 
 var FunctionPrototype = Function.prototype;
 var call = FunctionPrototype.call;
@@ -7340,11 +7174,11 @@ module.exports = NATIVE_BIND ? uncurryThisWithBind : function (fn) {
 
 
 },
-56771(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-built-in.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 var aFunction = function (argument) {
   return isCallable(argument) ? argument : undefined;
@@ -7356,11 +7190,11 @@ module.exports = function (namespace, method) {
 
 
 },
-9386(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-method.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var aCallable = __webpack_require__(1110);
-var isNullOrUndefined = __webpack_require__(98489);
+var aCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/a-callable.js");
+var isNullOrUndefined = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-null-or-undefined.js");
 
 // `GetMethod` abstract operation
 // https://tc39.es/ecma262/#sec-getmethod
@@ -7371,7 +7205,7 @@ module.exports = function (V, P) {
 
 
 },
-95516(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 var check = function (it) {
@@ -7392,11 +7226,11 @@ module.exports =
 
 
 },
-63477(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var toObject = __webpack_require__(76945);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var toObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-object.js");
 
 var hasOwnProperty = uncurryThis({}.hasOwnProperty);
 
@@ -7409,28 +7243,19 @@ module.exports = Object.hasOwn || function hasOwn(it, key) {
 
 
 },
-10257(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/hidden-keys.js"(module) {
 "use strict";
 
 module.exports = {};
 
 
 },
-78473(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ie8-dom-define.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var getBuiltIn = __webpack_require__(56771);
-
-module.exports = getBuiltIn('document', 'documentElement');
-
-
-},
-32089(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
-var createElement = __webpack_require__(14475);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var createElement = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/document-create-element.js");
 
 // Thanks to IE8 for its funny defineProperty
 module.exports = !DESCRIPTORS && !fails(function () {
@@ -7442,12 +7267,12 @@ module.exports = !DESCRIPTORS && !fails(function () {
 
 
 },
-74187(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/indexed-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var classof = __webpack_require__(70788);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var classof = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/classof-raw.js");
 
 var $Object = Object;
 var split = uncurryThis(''.split);
@@ -7463,36 +7288,12 @@ module.exports = fails(function () {
 
 
 },
-41627(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/inspect-source.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
-var setPrototypeOf = __webpack_require__(89883);
-
-// makes subclassing work correct for wrapped built-ins
-module.exports = function ($this, dummy, Wrapper) {
-  var NewTarget, NewTargetPrototype;
-  if (
-    // it can work only with native `setPrototypeOf`
-    setPrototypeOf &&
-    // we haven't completely correct pre-ES6 way for getting `new.target`, so use this
-    isCallable(NewTarget = dummy.constructor) &&
-    NewTarget !== Wrapper &&
-    isObject(NewTargetPrototype = NewTarget.prototype) &&
-    NewTargetPrototype !== Wrapper.prototype
-  ) setPrototypeOf($this, NewTargetPrototype);
-  return $this;
-};
-
-
-},
-1974(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var uncurryThis = __webpack_require__(89852);
-var isCallable = __webpack_require__(83513);
-var store = __webpack_require__(353);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var store = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js");
 
 var functionToString = uncurryThis(Function.toString);
 
@@ -7507,33 +7308,17 @@ module.exports = store.inspectSource;
 
 
 },
-94716(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/internal-state.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-
-// `InstallErrorCause` abstract operation
-// https://tc39.es/proposal-error-cause/#sec-errorobjects-install-error-cause
-module.exports = function (O, options) {
-  if (isObject(options) && 'cause' in options) {
-    createNonEnumerableProperty(O, 'cause', options.cause);
-  }
-};
-
-
-},
-11449(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var NATIVE_WEAK_MAP = __webpack_require__(63546);
-var globalThis = __webpack_require__(95516);
-var isObject = __webpack_require__(38014);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var hasOwn = __webpack_require__(63477);
-var shared = __webpack_require__(353);
-var sharedKey = __webpack_require__(1291);
-var hiddenKeys = __webpack_require__(10257);
+var NATIVE_WEAK_MAP = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/weak-map-basic-detection.js");
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
+var createNonEnumerableProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-non-enumerable-property.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var shared = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js");
+var sharedKey = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-key.js");
+var hiddenKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/hidden-keys.js");
 
 var OBJECT_ALREADY_INITIALIZED = 'Object already initialized';
 var TypeError = globalThis.TypeError;
@@ -7599,10 +7384,10 @@ module.exports = {
 
 
 },
-51076(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-array.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var classof = __webpack_require__(70788);
+var classof = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/classof-raw.js");
 
 // `IsArray` abstract operation
 // https://tc39.es/ecma262/#sec-isarray
@@ -7613,7 +7398,7 @@ module.exports = Array.isArray || function isArray(argument) {
 
 
 },
-83513(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js"(module) {
 "use strict";
 
 // https://tc39.es/ecma262/#sec-IsHTMLDDA-internal-slot
@@ -7630,11 +7415,11 @@ module.exports = typeof documentAll == 'undefined' && documentAll !== undefined 
 
 
 },
-71072(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-forced.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 var replacement = /#|\.prototype\./;
 
@@ -7658,7 +7443,7 @@ module.exports = isForced;
 
 
 },
-98489(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-null-or-undefined.js"(module) {
 "use strict";
 
 // we can't use just `it == null` since of `document.all` special case
@@ -7669,10 +7454,10 @@ module.exports = function (it) {
 
 
 },
-38014(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var isCallable = __webpack_require__(83513);
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 module.exports = function (it) {
   return typeof it == 'object' ? it !== null : isCallable(it);
@@ -7680,31 +7465,20 @@ module.exports = function (it) {
 
 
 },
-6545(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isObject = __webpack_require__(38014);
-
-module.exports = function (argument) {
-  return isObject(argument) || argument === null;
-};
-
-
-},
-35919(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-pure.js"(module) {
 "use strict";
 
 module.exports = false;
 
 
 },
-97153(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-symbol.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var getBuiltIn = __webpack_require__(56771);
-var isCallable = __webpack_require__(83513);
-var isPrototypeOf = __webpack_require__(8229);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
+var getBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-built-in.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var isPrototypeOf = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-is-prototype-of.js");
+var USE_SYMBOL_AS_UID = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/use-symbol-as-uid.js");
 
 var $Object = Object;
 
@@ -7717,10 +7491,10 @@ module.exports = USE_SYMBOL_AS_UID ? function (it) {
 
 
 },
-69290(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/length-of-array-like.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toLength = __webpack_require__(76538);
+var toLength = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-length.js");
 
 // `LengthOfArrayLike` abstract operation
 // https://tc39.es/ecma262/#sec-lengthofarraylike
@@ -7730,17 +7504,17 @@ module.exports = function (obj) {
 
 
 },
-58391(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/make-built-in.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var fails = __webpack_require__(63195);
-var isCallable = __webpack_require__(83513);
-var hasOwn = __webpack_require__(63477);
-var DESCRIPTORS = __webpack_require__(15144);
-var CONFIGURABLE_FUNCTION_NAME = (__webpack_require__(58634)/* .CONFIGURABLE */.CONFIGURABLE);
-var inspectSource = __webpack_require__(1974);
-var InternalStateModule = __webpack_require__(11449);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var CONFIGURABLE_FUNCTION_NAME = (__webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-name.js")/* .CONFIGURABLE */.CONFIGURABLE);
+var inspectSource = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/inspect-source.js");
+var InternalStateModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/internal-state.js");
 
 var enforceInternalState = InternalStateModule.enforce;
 var getInternalState = InternalStateModule.get;
@@ -7790,7 +7564,7 @@ Function.prototype.toString = makeBuiltIn(function toString() {
 
 
 },
-85705(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/math-trunc.js"(module) {
 "use strict";
 
 var ceil = Math.ceil;
@@ -7806,141 +7580,14 @@ module.exports = Math.trunc || function trunc(x) {
 
 
 },
-57943(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-define-property.js"(__unused_webpack_module, exports, __webpack_require__) {
 "use strict";
 
-var toString = __webpack_require__(19419);
-
-module.exports = function (argument, $default) {
-  return argument === undefined ? arguments.length < 2 ? '' : $default : toString(argument);
-};
-
-
-},
-88156(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* global ActiveXObject -- old IE, WSH */
-var anObject = __webpack_require__(55339);
-var definePropertiesModule = __webpack_require__(77557);
-var enumBugKeys = __webpack_require__(28939);
-var hiddenKeys = __webpack_require__(10257);
-var html = __webpack_require__(78473);
-var documentCreateElement = __webpack_require__(14475);
-var sharedKey = __webpack_require__(1291);
-
-var GT = '>';
-var LT = '<';
-var PROTOTYPE = 'prototype';
-var SCRIPT = 'script';
-var IE_PROTO = sharedKey('IE_PROTO');
-
-var EmptyConstructor = function () { /* empty */ };
-
-var scriptTag = function (content) {
-  return LT + SCRIPT + GT + content + LT + '/' + SCRIPT + GT;
-};
-
-// Create object with fake `null` prototype: use ActiveX Object with cleared prototype
-var NullProtoObjectViaActiveX = function (activeXDocument) {
-  activeXDocument.write(scriptTag(''));
-  activeXDocument.close();
-  var temp = activeXDocument.parentWindow.Object;
-  // eslint-disable-next-line no-useless-assignment -- avoid memory leak
-  activeXDocument = null;
-  return temp;
-};
-
-// Create object with fake `null` prototype: use iframe Object with cleared prototype
-var NullProtoObjectViaIFrame = function () {
-  // Thrash, waste and sodomy: IE GC bug
-  var iframe = documentCreateElement('iframe');
-  var JS = 'java' + SCRIPT + ':';
-  var iframeDocument;
-  iframe.style.display = 'none';
-  html.appendChild(iframe);
-  // https://github.com/zloirock/core-js/issues/475
-  iframe.src = String(JS);
-  iframeDocument = iframe.contentWindow.document;
-  iframeDocument.open();
-  iframeDocument.write(scriptTag('document.F=Object'));
-  iframeDocument.close();
-  return iframeDocument.F;
-};
-
-// Check for document.domain and active x support
-// No need to use active x approach when document.domain is not set
-// see https://github.com/es-shims/es5-shim/issues/150
-// variation of https://github.com/kitcambridge/es5-shim/commit/4f738ac066346
-// avoid IE GC bug
-var activeXDocument;
-var NullProtoObject = function () {
-  try {
-    activeXDocument = new ActiveXObject('htmlfile');
-  } catch (error) { /* ignore */ }
-  NullProtoObject = typeof document != 'undefined'
-    ? document.domain && activeXDocument
-      ? NullProtoObjectViaActiveX(activeXDocument) // old IE
-      : NullProtoObjectViaIFrame()
-    : NullProtoObjectViaActiveX(activeXDocument); // WSH
-  var length = enumBugKeys.length;
-  while (length--) delete NullProtoObject[PROTOTYPE][enumBugKeys[length]];
-  return NullProtoObject();
-};
-
-hiddenKeys[IE_PROTO] = true;
-
-// `Object.create` method
-// https://tc39.es/ecma262/#sec-object.create
-// eslint-disable-next-line es/no-object-create -- safe
-module.exports = Object.create || function create(O, Properties) {
-  var result;
-  if (O !== null) {
-    EmptyConstructor[PROTOTYPE] = anObject(O);
-    result = new EmptyConstructor();
-    EmptyConstructor[PROTOTYPE] = null;
-    // add "__proto__" for Object.getPrototypeOf polyfill
-    result[IE_PROTO] = O;
-  } else result = NullProtoObject();
-  return Properties === undefined ? result : definePropertiesModule.f(result, Properties);
-};
-
-
-},
-77557(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__(64746);
-var definePropertyModule = __webpack_require__(3597);
-var anObject = __webpack_require__(55339);
-var toIndexedObject = __webpack_require__(94993);
-var objectKeys = __webpack_require__(22740);
-
-// `Object.defineProperties` method
-// https://tc39.es/ecma262/#sec-object.defineproperties
-// eslint-disable-next-line es/no-object-defineproperties -- safe
-exports.f = DESCRIPTORS && !V8_PROTOTYPE_DEFINE_BUG ? Object.defineProperties : function defineProperties(O, Properties) {
-  anObject(O);
-  var props = toIndexedObject(Properties);
-  var keys = objectKeys(Properties);
-  var length = keys.length;
-  var index = 0;
-  var key;
-  while (length > index) definePropertyModule.f(O, key = keys[index++], props[key]);
-  return O;
-};
-
-
-},
-3597(__unused_webpack_module, exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
-var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__(64746);
-var anObject = __webpack_require__(55339);
-var toPropertyKey = __webpack_require__(90869);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var IE8_DOM_DEFINE = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ie8-dom-define.js");
+var V8_PROTOTYPE_DEFINE_BUG = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/v8-prototype-define-bug.js");
+var anObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/an-object.js");
+var toPropertyKey = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-property-key.js");
 
 var $TypeError = TypeError;
 // eslint-disable-next-line es/no-object-defineproperty -- safe
@@ -7982,17 +7629,17 @@ exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P
 
 
 },
-61959(__unused_webpack_module, exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-descriptor.js"(__unused_webpack_module, exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var call = __webpack_require__(26673);
-var propertyIsEnumerableModule = __webpack_require__(24049);
-var createPropertyDescriptor = __webpack_require__(34184);
-var toIndexedObject = __webpack_require__(94993);
-var toPropertyKey = __webpack_require__(90869);
-var hasOwn = __webpack_require__(63477);
-var IE8_DOM_DEFINE = __webpack_require__(32089);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var call = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js");
+var propertyIsEnumerableModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-property-is-enumerable.js");
+var createPropertyDescriptor = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/create-property-descriptor.js");
+var toIndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js");
+var toPropertyKey = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-property-key.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var IE8_DOM_DEFINE = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ie8-dom-define.js");
 
 // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
 var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
@@ -8010,11 +7657,11 @@ exports.f = DESCRIPTORS ? $getOwnPropertyDescriptor : function getOwnPropertyDes
 
 
 },
-32516(__unused_webpack_module, exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-names.js"(__unused_webpack_module, exports, __webpack_require__) {
 "use strict";
 
-var internalObjectKeys = __webpack_require__(64048);
-var enumBugKeys = __webpack_require__(28939);
+var internalObjectKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-keys-internal.js");
+var enumBugKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/enum-bug-keys.js");
 
 var hiddenKeys = enumBugKeys.concat('length', 'prototype');
 
@@ -8027,7 +7674,7 @@ exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
 
 
 },
-33593(__unused_webpack_module, exports) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-symbols.js"(__unused_webpack_module, exports) {
 "use strict";
 
 // eslint-disable-next-line es/no-object-getownpropertysymbols -- safe
@@ -8035,23 +7682,23 @@ exports.f = Object.getOwnPropertySymbols;
 
 
 },
-8229(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-is-prototype-of.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
 
 module.exports = uncurryThis({}.isPrototypeOf);
 
 
 },
-64048(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-keys-internal.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
-var hasOwn = __webpack_require__(63477);
-var toIndexedObject = __webpack_require__(94993);
-var indexOf = (__webpack_require__(17909)/* .indexOf */.indexOf);
-var hiddenKeys = __webpack_require__(10257);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var toIndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js");
+var indexOf = (__webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-includes.js")/* .indexOf */.indexOf);
+var hiddenKeys = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/hidden-keys.js");
 
 var push = uncurryThis([].push);
 
@@ -8070,22 +7717,7 @@ module.exports = function (object, names) {
 
 
 },
-22740(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var internalObjectKeys = __webpack_require__(64048);
-var enumBugKeys = __webpack_require__(28939);
-
-// `Object.keys` method
-// https://tc39.es/ecma262/#sec-object.keys
-// eslint-disable-next-line es/no-object-keys -- safe
-module.exports = Object.keys || function keys(O) {
-  return internalObjectKeys(O, enumBugKeys);
-};
-
-
-},
-24049(__unused_webpack_module, exports) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-property-is-enumerable.js"(__unused_webpack_module, exports) {
 "use strict";
 
 var $propertyIsEnumerable = {}.propertyIsEnumerable;
@@ -8104,46 +7736,12 @@ exports.f = NASHORN_BUG ? function propertyIsEnumerable(V) {
 
 
 },
-89883(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ordinary-to-primitive.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-/* eslint-disable no-proto -- safe */
-var uncurryThisAccessor = __webpack_require__(65726);
-var isObject = __webpack_require__(38014);
-var requireObjectCoercible = __webpack_require__(47930);
-var aPossiblePrototype = __webpack_require__(96790);
-
-// `Object.setPrototypeOf` method
-// https://tc39.es/ecma262/#sec-object.setprototypeof
-// Works with __proto__ only. Old v8 can't work with null proto objects.
-// eslint-disable-next-line es/no-object-setprototypeof -- safe
-module.exports = Object.setPrototypeOf || ('__proto__' in {} ? function () {
-  var CORRECT_SETTER = false;
-  var test = {};
-  var setter;
-  try {
-    setter = uncurryThisAccessor(Object.prototype, '__proto__', 'set');
-    setter(test, []);
-    CORRECT_SETTER = test instanceof Array;
-  } catch (error) { /* empty */ }
-  return function setPrototypeOf(O, proto) {
-    requireObjectCoercible(O);
-    aPossiblePrototype(proto);
-    if (!isObject(O)) return O;
-    if (CORRECT_SETTER) setter(O, proto);
-    else O.__proto__ = proto;
-    return O;
-  };
-}() : undefined);
-
-
-},
-45570(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var call = __webpack_require__(26673);
-var isCallable = __webpack_require__(83513);
-var isObject = __webpack_require__(38014);
+var call = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
 
 var $TypeError = TypeError;
 
@@ -8159,14 +7757,14 @@ module.exports = function (input, pref) {
 
 
 },
-99379(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/own-keys.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var getBuiltIn = __webpack_require__(56771);
-var uncurryThis = __webpack_require__(89852);
-var getOwnPropertyNamesModule = __webpack_require__(32516);
-var getOwnPropertySymbolsModule = __webpack_require__(33593);
-var anObject = __webpack_require__(55339);
+var getBuiltIn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-built-in.js");
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
+var getOwnPropertyNamesModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-names.js");
+var getOwnPropertySymbolsModule = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/object-get-own-property-symbols.js");
+var anObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/an-object.js");
 
 var concat = uncurryThis([].concat);
 
@@ -8179,25 +7777,10 @@ module.exports = getBuiltIn('Reflect', 'ownKeys') || function ownKeys(it) {
 
 
 },
-29268(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/require-object-coercible.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var defineProperty = (__webpack_require__(3597)/* .f */.f);
-
-module.exports = function (Target, Source, key) {
-  key in Target || defineProperty(Target, key, {
-    configurable: true,
-    get: function () { return Source[key]; },
-    set: function (it) { Source[key] = it; }
-  });
-};
-
-
-},
-47930(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var isNullOrUndefined = __webpack_require__(98489);
+var isNullOrUndefined = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-null-or-undefined.js");
 
 var $TypeError = TypeError;
 
@@ -8210,11 +7793,11 @@ module.exports = function (it) {
 
 
 },
-1291(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-key.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var shared = __webpack_require__(39877);
-var uid = __webpack_require__(92172);
+var shared = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared.js");
+var uid = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/uid.js");
 
 var keys = shared('keys');
 
@@ -8224,12 +7807,12 @@ module.exports = function (key) {
 
 
 },
-353(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var IS_PURE = __webpack_require__(35919);
-var globalThis = __webpack_require__(95516);
-var defineGlobalProperty = __webpack_require__(24157);
+var IS_PURE = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-pure.js");
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var defineGlobalProperty = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/define-global-property.js");
 
 var SHARED = '__core-js_shared__';
 var store = module.exports = globalThis[SHARED] || defineGlobalProperty(SHARED, {});
@@ -8244,10 +7827,10 @@ var store = module.exports = globalThis[SHARED] || defineGlobalProperty(SHARED, 
 
 
 },
-39877(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var store = __webpack_require__(353);
+var store = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared-store.js");
 
 module.exports = function (key, value) {
   return store[key] || (store[key] = value || {});
@@ -8255,13 +7838,13 @@ module.exports = function (key, value) {
 
 
 },
-28515(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/symbol-constructor-detection.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 /* eslint-disable es/no-symbol -- required for testing */
-var V8_VERSION = __webpack_require__(55011);
-var fails = __webpack_require__(63195);
-var globalThis = __webpack_require__(95516);
+var V8_VERSION = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/environment-v8-version.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
 
 var $String = globalThis.String;
 
@@ -8279,10 +7862,10 @@ module.exports = !!Object.getOwnPropertySymbols && !fails(function () {
 
 
 },
-29670(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-absolute-index.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toIntegerOrInfinity = __webpack_require__(59047);
+var toIntegerOrInfinity = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-integer-or-infinity.js");
 
 var max = Math.max;
 var min = Math.min;
@@ -8297,12 +7880,12 @@ module.exports = function (index, length) {
 
 
 },
-94993(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-indexed-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 // toObject with fallback for non-array-like ES3 strings
-var IndexedObject = __webpack_require__(74187);
-var requireObjectCoercible = __webpack_require__(47930);
+var IndexedObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/indexed-object.js");
+var requireObjectCoercible = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/require-object-coercible.js");
 
 module.exports = function (it) {
   return IndexedObject(requireObjectCoercible(it));
@@ -8310,10 +7893,10 @@ module.exports = function (it) {
 
 
 },
-59047(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-integer-or-infinity.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var trunc = __webpack_require__(85705);
+var trunc = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/math-trunc.js");
 
 // `ToIntegerOrInfinity` abstract operation
 // https://tc39.es/ecma262/#sec-tointegerorinfinity
@@ -8325,10 +7908,10 @@ module.exports = function (argument) {
 
 
 },
-76538(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-length.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toIntegerOrInfinity = __webpack_require__(59047);
+var toIntegerOrInfinity = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-integer-or-infinity.js");
 
 var min = Math.min;
 
@@ -8341,10 +7924,10 @@ module.exports = function (argument) {
 
 
 },
-76945(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-object.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var requireObjectCoercible = __webpack_require__(47930);
+var requireObjectCoercible = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/require-object-coercible.js");
 
 var $Object = Object;
 
@@ -8356,15 +7939,15 @@ module.exports = function (argument) {
 
 
 },
-16037(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-primitive.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var call = __webpack_require__(26673);
-var isObject = __webpack_require__(38014);
-var isSymbol = __webpack_require__(97153);
-var getMethod = __webpack_require__(9386);
-var ordinaryToPrimitive = __webpack_require__(45570);
-var wellKnownSymbol = __webpack_require__(21735);
+var call = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-call.js");
+var isObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-object.js");
+var isSymbol = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-symbol.js");
+var getMethod = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/get-method.js");
+var ordinaryToPrimitive = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/ordinary-to-primitive.js");
+var wellKnownSymbol = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/well-known-symbol.js");
 
 var $TypeError = TypeError;
 var TO_PRIMITIVE = wellKnownSymbol('toPrimitive');
@@ -8387,11 +7970,11 @@ module.exports = function (input, pref) {
 
 
 },
-90869(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-property-key.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var toPrimitive = __webpack_require__(16037);
-var isSymbol = __webpack_require__(97153);
+var toPrimitive = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-primitive.js");
+var isSymbol = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-symbol.js");
 
 // `ToPropertyKey` abstract operation
 // https://tc39.es/ecma262/#sec-topropertykey
@@ -8402,35 +7985,7 @@ module.exports = function (argument) {
 
 
 },
-59328(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var wellKnownSymbol = __webpack_require__(21735);
-
-var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-var test = {};
-
-test[TO_STRING_TAG] = 'z';
-
-module.exports = String(test) === '[object z]';
-
-
-},
-19419(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var classof = __webpack_require__(76975);
-
-var $String = String;
-
-module.exports = function (argument) {
-  if (classof(argument) === 'Symbol') throw new TypeError('Cannot convert a Symbol value to a string');
-  return $String(argument);
-};
-
-
-},
-38691(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/try-to-string.js"(module) {
 "use strict";
 
 var $String = String;
@@ -8445,10 +8000,10 @@ module.exports = function (argument) {
 
 
 },
-92172(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/uid.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var uncurryThis = __webpack_require__(89852);
+var uncurryThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/function-uncurry-this.js");
 
 var id = 0;
 var postfix = Math.random();
@@ -8460,11 +8015,11 @@ module.exports = function (key) {
 
 
 },
-56636(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/use-symbol-as-uid.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
 /* eslint-disable es/no-symbol -- required for testing */
-var NATIVE_SYMBOL = __webpack_require__(28515);
+var NATIVE_SYMBOL = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/symbol-constructor-detection.js");
 
 module.exports = NATIVE_SYMBOL &&
   !Symbol.sham &&
@@ -8472,11 +8027,11 @@ module.exports = NATIVE_SYMBOL &&
 
 
 },
-64746(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/v8-prototype-define-bug.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var DESCRIPTORS = __webpack_require__(15144);
-var fails = __webpack_require__(63195);
+var DESCRIPTORS = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/descriptors.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 // V8 ~ Chrome 36-
 // https://bugs.chromium.org/p/v8/issues/detail?id=3334
@@ -8490,23 +8045,11 @@ module.exports = DESCRIPTORS && fails(function () {
 
 
 },
-8888(module) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/weak-map-basic-detection.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var $TypeError = TypeError;
-
-module.exports = function (passed, required) {
-  if (passed < required) throw new $TypeError('Not enough arguments');
-  return passed;
-};
-
-
-},
-63546(module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var globalThis = __webpack_require__(95516);
-var isCallable = __webpack_require__(83513);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var isCallable = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/is-callable.js");
 
 var WeakMap = globalThis.WeakMap;
 
@@ -8514,15 +8057,15 @@ module.exports = isCallable(WeakMap) && /native code/.test(String(WeakMap));
 
 
 },
-21735(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/well-known-symbol.js"(module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var globalThis = __webpack_require__(95516);
-var shared = __webpack_require__(39877);
-var hasOwn = __webpack_require__(63477);
-var uid = __webpack_require__(92172);
-var NATIVE_SYMBOL = __webpack_require__(28515);
-var USE_SYMBOL_AS_UID = __webpack_require__(56636);
+var globalThis = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/global-this.js");
+var shared = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/shared.js");
+var hasOwn = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/has-own-property.js");
+var uid = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/uid.js");
+var NATIVE_SYMBOL = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/symbol-constructor-detection.js");
+var USE_SYMBOL_AS_UID = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/use-symbol-as-uid.js");
 
 var Symbol = globalThis.Symbol;
 var WellKnownSymbolsStore = shared('wks');
@@ -8538,112 +8081,15 @@ module.exports = function (name) {
 
 
 },
-58733(module, __unused_webpack_exports, __webpack_require__) {
+"./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/modules/es.array.push.js"(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 "use strict";
 
-var getBuiltIn = __webpack_require__(56771);
-var hasOwn = __webpack_require__(63477);
-var createNonEnumerableProperty = __webpack_require__(88663);
-var isPrototypeOf = __webpack_require__(8229);
-var setPrototypeOf = __webpack_require__(89883);
-var copyConstructorProperties = __webpack_require__(4768);
-var proxyAccessor = __webpack_require__(29268);
-var inheritIfRequired = __webpack_require__(41627);
-var normalizeStringArgument = __webpack_require__(57943);
-var installErrorCause = __webpack_require__(94716);
-var installErrorStack = __webpack_require__(46847);
-var DESCRIPTORS = __webpack_require__(15144);
-var IS_PURE = __webpack_require__(35919);
-
-module.exports = function (FULL_NAME, wrapper, FORCED, IS_AGGREGATE_ERROR) {
-  var STACK_TRACE_LIMIT = 'stackTraceLimit';
-  var OPTIONS_POSITION = IS_AGGREGATE_ERROR ? 2 : 1;
-  var path = FULL_NAME.split('.');
-  var ERROR_NAME = path[path.length - 1];
-  var OriginalError = getBuiltIn.apply(null, path);
-
-  if (!OriginalError) return;
-
-  var OriginalErrorPrototype = OriginalError.prototype;
-
-  // V8 9.3- bug https://bugs.chromium.org/p/v8/issues/detail?id=12006
-  if (!IS_PURE && hasOwn(OriginalErrorPrototype, 'cause')) delete OriginalErrorPrototype.cause;
-
-  if (!FORCED) return OriginalError;
-
-  var BaseError = getBuiltIn('Error');
-
-  var WrappedError = wrapper(function (a, b) {
-    var message = normalizeStringArgument(IS_AGGREGATE_ERROR ? b : a, undefined);
-    var result = IS_AGGREGATE_ERROR ? new OriginalError(a) : new OriginalError();
-    if (message !== undefined) createNonEnumerableProperty(result, 'message', message);
-    installErrorStack(result, WrappedError, result.stack, 2);
-    if (this && isPrototypeOf(OriginalErrorPrototype, this)) inheritIfRequired(result, this, WrappedError);
-    if (arguments.length > OPTIONS_POSITION) installErrorCause(result, arguments[OPTIONS_POSITION]);
-    return result;
-  });
-
-  WrappedError.prototype = OriginalErrorPrototype;
-
-  if (ERROR_NAME !== 'Error') {
-    if (setPrototypeOf) setPrototypeOf(WrappedError, BaseError);
-    else copyConstructorProperties(WrappedError, BaseError, { name: true });
-  } else if (DESCRIPTORS && STACK_TRACE_LIMIT in OriginalError) {
-    proxyAccessor(WrappedError, OriginalError, STACK_TRACE_LIMIT);
-    proxyAccessor(WrappedError, OriginalError, 'prepareStackTrace');
-  }
-
-  copyConstructorProperties(WrappedError, OriginalError);
-
-  if (!IS_PURE) try {
-    // Safari 13- bug: WebAssembly errors does not have a proper `.name`
-    if (OriginalErrorPrototype.name !== ERROR_NAME) {
-      createNonEnumerableProperty(OriginalErrorPrototype, 'name', ERROR_NAME);
-    }
-    OriginalErrorPrototype.constructor = WrappedError;
-  } catch (error) { /* empty */ }
-
-  return WrappedError;
-};
-
-
-},
-45403(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var $includes = (__webpack_require__(17909)/* .includes */.includes);
-var fails = __webpack_require__(63195);
-var addToUnscopables = __webpack_require__(35681);
-
-// FF99+ bug
-var BROKEN_ON_SPARSE = fails(function () {
-  // eslint-disable-next-line es/no-array-prototype-includes -- detection
-  return !Array(1).includes();
-});
-
-// `Array.prototype.includes` method
-// https://tc39.es/ecma262/#sec-array.prototype.includes
-$({ target: 'Array', proto: true, forced: BROKEN_ON_SPARSE }, {
-  includes: function includes(el /* , fromIndex = 0 */) {
-    return $includes(this, el, arguments.length > 1 ? arguments[1] : undefined);
-  }
-});
-
-// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
-addToUnscopables('includes');
-
-
-},
-75126(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var toObject = __webpack_require__(76945);
-var lengthOfArrayLike = __webpack_require__(69290);
-var setArrayLength = __webpack_require__(84811);
-var doesNotExceedSafeInteger = __webpack_require__(68785);
-var fails = __webpack_require__(63195);
+var $ = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/export.js");
+var toObject = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/to-object.js");
+var lengthOfArrayLike = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/length-of-array-like.js");
+var setArrayLength = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/array-set-length.js");
+var doesNotExceedSafeInteger = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/does-not-exceed-safe-integer.js");
+var fails = __webpack_require__("./node_modules/.pnpm/core-js@3.40.0/node_modules/core-js/internals/fails.js");
 
 var INCORRECT_TO_LENGTH = fails(function () {
   return [].push.call({ length: 0x100000000 }, 1) !== 4294967297;
@@ -8682,254 +8128,7 @@ $({ target: 'Array', proto: true, arity: 1, forced: FORCED }, {
 
 
 },
-80852(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var $reduce = (__webpack_require__(19450)/* .left */.left);
-var arrayMethodIsStrict = __webpack_require__(37402);
-var CHROME_VERSION = __webpack_require__(55011);
-var IS_NODE = __webpack_require__(41573);
-
-// Chrome 80-82 has a critical bug
-// https://bugs.chromium.org/p/chromium/issues/detail?id=1049982
-var CHROME_BUG = !IS_NODE && CHROME_VERSION > 79 && CHROME_VERSION < 83;
-var FORCED = CHROME_BUG || !arrayMethodIsStrict('reduce');
-
-// `Array.prototype.reduce` method
-// https://tc39.es/ecma262/#sec-array.prototype.reduce
-$({ target: 'Array', proto: true, forced: FORCED }, {
-  reduce: function reduce(callbackfn /* , initialValue */) {
-    var length = arguments.length;
-    return $reduce(this, callbackfn, length, length > 1 ? arguments[1] : undefined);
-  }
-});
-
-
-},
-38796(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-/* eslint-disable no-unused-vars -- required for functions `.length` */
-var $ = __webpack_require__(3234);
-var globalThis = __webpack_require__(95516);
-var apply = __webpack_require__(86237);
-var wrapErrorConstructorWithCause = __webpack_require__(58733);
-
-var WEB_ASSEMBLY = 'WebAssembly';
-var WebAssembly = globalThis[WEB_ASSEMBLY];
-
-// eslint-disable-next-line es/no-error-cause -- feature detection
-var FORCED = new Error('e', { cause: 7 }).cause !== 7;
-
-var exportGlobalErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  var O = {};
-  O[ERROR_NAME] = wrapErrorConstructorWithCause(ERROR_NAME, wrapper, FORCED);
-  $({ global: true, constructor: true, arity: 1, forced: FORCED }, O);
-};
-
-var exportWebAssemblyErrorCauseWrapper = function (ERROR_NAME, wrapper) {
-  if (WebAssembly && WebAssembly[ERROR_NAME]) {
-    var O = {};
-    O[ERROR_NAME] = wrapErrorConstructorWithCause(WEB_ASSEMBLY + '.' + ERROR_NAME, wrapper, FORCED);
-    $({ target: WEB_ASSEMBLY, stat: true, constructor: true, arity: 1, forced: FORCED }, O);
-  }
-};
-
-// https://tc39.es/ecma262/#sec-nativeerror
-exportGlobalErrorCauseWrapper('Error', function (init) {
-  return function Error(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('EvalError', function (init) {
-  return function EvalError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('RangeError', function (init) {
-  return function RangeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('ReferenceError', function (init) {
-  return function ReferenceError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('SyntaxError', function (init) {
-  return function SyntaxError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('TypeError', function (init) {
-  return function TypeError(message) { return apply(init, this, arguments); };
-});
-exportGlobalErrorCauseWrapper('URIError', function (init) {
-  return function URIError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('CompileError', function (init) {
-  return function CompileError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('LinkError', function (init) {
-  return function LinkError(message) { return apply(init, this, arguments); };
-});
-exportWebAssemblyErrorCauseWrapper('RuntimeError', function (init) {
-  return function RuntimeError(message) { return apply(init, this, arguments); };
-});
-
-
-},
-73175(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var $ = __webpack_require__(3234);
-var globalThis = __webpack_require__(95516);
-var defineBuiltInAccessor = __webpack_require__(55390);
-var DESCRIPTORS = __webpack_require__(15144);
-
-var $TypeError = TypeError;
-// eslint-disable-next-line es/no-object-defineproperty -- safe
-var defineProperty = Object.defineProperty;
-var INCORRECT_VALUE = globalThis.self !== globalThis;
-
-// `self` getter
-// https://html.spec.whatwg.org/multipage/window-object.html#dom-self
-try {
-  if (DESCRIPTORS) {
-    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-    var descriptor = Object.getOwnPropertyDescriptor(globalThis, 'self');
-    // some engines have `self`, but with incorrect descriptor
-    // https://github.com/denoland/deno/issues/15765
-    if (INCORRECT_VALUE || !descriptor || !descriptor.get || !descriptor.enumerable) {
-      defineBuiltInAccessor(globalThis, 'self', {
-        get: function self() {
-          return globalThis;
-        },
-        set: function self(value) {
-          if (this !== globalThis) throw new $TypeError('Illegal invocation');
-          defineProperty(globalThis, 'self', {
-            value: value,
-            writable: true,
-            configurable: true,
-            enumerable: true
-          });
-        },
-        configurable: true,
-        enumerable: true
-      });
-    }
-  } else $({ global: true, simple: true, forced: INCORRECT_VALUE }, {
-    self: globalThis
-  });
-} catch (error) { /* empty */ }
-
-
-},
-70279(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var defineBuiltIn = __webpack_require__(59356);
-var uncurryThis = __webpack_require__(89852);
-var toString = __webpack_require__(19419);
-var validateArgumentsLength = __webpack_require__(8888);
-
-var $URLSearchParams = URLSearchParams;
-var URLSearchParamsPrototype = $URLSearchParams.prototype;
-var append = uncurryThis(URLSearchParamsPrototype.append);
-var $delete = uncurryThis(URLSearchParamsPrototype['delete']);
-var forEach = uncurryThis(URLSearchParamsPrototype.forEach);
-var push = uncurryThis([].push);
-var params = new $URLSearchParams('a=1&a=2&b=3');
-
-params['delete']('a', 1);
-// `undefined` case is a Chromium 117 bug
-// https://bugs.chromium.org/p/v8/issues/detail?id=14222
-params['delete']('b', undefined);
-
-if (params + '' !== 'a=2') {
-  defineBuiltIn(URLSearchParamsPrototype, 'delete', function (name /* , value */) {
-    var length = arguments.length;
-    var $value = length < 2 ? undefined : arguments[1];
-    if (length && $value === undefined) return $delete(this, name);
-    var entries = [];
-    forEach(this, function (v, k) { // also validates `this`
-      push(entries, { key: k, value: v });
-    });
-    validateArgumentsLength(length, 1);
-    var key = toString(name);
-    var value = toString($value);
-    var index = 0;
-    var dindex = 0;
-    var found = false;
-    var entriesLength = entries.length;
-    var entry;
-    while (index < entriesLength) {
-      entry = entries[index++];
-      if (found || entry.key === key) {
-        found = true;
-        $delete(this, entry.key);
-      } else dindex++;
-    }
-    while (dindex < entriesLength) {
-      entry = entries[dindex++];
-      if (!(entry.key === key && entry.value === value)) append(this, entry.key, entry.value);
-    }
-  }, { enumerable: true, unsafe: true });
-}
-
-
-},
-16786(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var defineBuiltIn = __webpack_require__(59356);
-var uncurryThis = __webpack_require__(89852);
-var toString = __webpack_require__(19419);
-var validateArgumentsLength = __webpack_require__(8888);
-
-var $URLSearchParams = URLSearchParams;
-var URLSearchParamsPrototype = $URLSearchParams.prototype;
-var getAll = uncurryThis(URLSearchParamsPrototype.getAll);
-var $has = uncurryThis(URLSearchParamsPrototype.has);
-var params = new $URLSearchParams('a=1');
-
-// `undefined` case is a Chromium 117 bug
-// https://bugs.chromium.org/p/v8/issues/detail?id=14222
-if (params.has('a', 2) || !params.has('a', undefined)) {
-  defineBuiltIn(URLSearchParamsPrototype, 'has', function has(name /* , value */) {
-    var length = arguments.length;
-    var $value = length < 2 ? undefined : arguments[1];
-    if (length && $value === undefined) return $has(this, name);
-    var values = getAll(this, name); // also validates `this`
-    validateArgumentsLength(length, 1);
-    var value = toString($value);
-    var index = 0;
-    while (index < values.length) {
-      if (values[index++] === value) return true;
-    } return false;
-  }, { enumerable: true, unsafe: true });
-}
-
-
-},
-77269(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
-"use strict";
-
-var DESCRIPTORS = __webpack_require__(15144);
-var uncurryThis = __webpack_require__(89852);
-var defineBuiltInAccessor = __webpack_require__(55390);
-
-var URLSearchParamsPrototype = URLSearchParams.prototype;
-var forEach = uncurryThis(URLSearchParamsPrototype.forEach);
-
-// `URLSearchParams.prototype.size` getter
-// https://github.com/whatwg/url/pull/734
-if (DESCRIPTORS && !('size' in URLSearchParamsPrototype)) {
-  defineBuiltInAccessor(URLSearchParamsPrototype, 'size', {
-    get: function size() {
-      var count = 0;
-      forEach(this, function () { count++; });
-      return count;
-    },
-    configurable: true,
-    enumerable: true
-  });
-}
-
-
-},
-44469(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/@adguard+logger@2.0.0/node_modules/@adguard/logger/dist/es/index.mjs"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   $b: () => (LogLevel),
@@ -9248,12 +8447,12 @@ class Logger {
 
 
 },
-46663(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/copy-anything@3.0.5/node_modules/copy-anything/dist/index.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   C: () => (copy)
 });
-/* import */ var is_what__rspack_import_0 = __webpack_require__(83919);
+/* import */ var is_what__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/is-what@4.1.16/node_modules/is-what/dist/index.js");
 
 
 function assignProp(carry, key, newVal, originalObject, includeNonenumerable) {
@@ -9293,7 +8492,7 @@ function copy(target, options = {}) {
 
 
 },
-93051(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/idb@8.0.2/node_modules/idb/build/index.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   MR: () => (deleteDB),
@@ -9607,7 +8806,7 @@ replaceTraps((oldTraps) => ({
 
 
 },
-83919(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/is-what@4.1.16/node_modules/is-what/dist/index.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Qd: () => (isPlainObject),
@@ -9787,11 +8986,10 @@ function isWeakSet(payload) {
 
 
 },
-6500(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/nanoid@3.3.6/node_modules/nanoid/index.browser.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
-  Ak: () => (nanoid),
-  d_: () => (customAlphabet)
+  Ak: () => (nanoid)
 });
 
 let random = bytes => crypto.getRandomValues(new Uint8Array(bytes))
@@ -9830,14 +9028,14 @@ let nanoid = (size = 21) =>
 
 
 },
-33978(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/accessDeep.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   b: () => (getDeep),
   v: () => (setDeep)
 });
-/* import */ var _is_js__rspack_import_1 = __webpack_require__(23962);
-/* import */ var _util_js__rspack_import_0 = __webpack_require__(73430);
+/* import */ var _is_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/is.js");
+/* import */ var _util_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/util.js");
 
 
 const getNthKey = (value, n) => {
@@ -9961,12 +9159,12 @@ const setDeep = (object, path, mapper) => {
 
 
 },
-43402(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/class-registry.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   _: () => (ClassRegistry)
 });
-/* import */ var _registry_js__rspack_import_0 = __webpack_require__(62477);
+/* import */ var _registry_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/registry.js");
 
 class ClassRegistry extends _registry_js__rspack_import_0/* .Registry */.O {
     constructor() {
@@ -9991,12 +9189,12 @@ class ClassRegistry extends _registry_js__rspack_import_0/* .Registry */.O {
 
 
 },
-97847(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/custom-transformer-registry.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   u: () => (CustomTransformerRegistry)
 });
-/* import */ var _util_js__rspack_import_0 = __webpack_require__(73430);
+/* import */ var _util_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/util.js");
 
 class CustomTransformerRegistry {
     constructor() {
@@ -10015,7 +9213,7 @@ class CustomTransformerRegistry {
 
 
 },
-75041(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/double-indexed-kv.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Q: () => (DoubleIndexedKV)
@@ -10043,16 +9241,16 @@ class DoubleIndexedKV {
 
 
 },
-49812(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/index.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   mb: () => (SuperJSON)
 });
-/* import */ var _class_registry_js__rspack_import_0 = __webpack_require__(43402);
-/* import */ var _registry_js__rspack_import_2 = __webpack_require__(62477);
-/* import */ var _custom_transformer_registry_js__rspack_import_3 = __webpack_require__(97847);
-/* import */ var _plainer_js__rspack_import_1 = __webpack_require__(13911);
-/* import */ var copy_anything__rspack_import_4 = __webpack_require__(46663);
+/* import */ var _class_registry_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/class-registry.js");
+/* import */ var _registry_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/registry.js");
+/* import */ var _custom_transformer_registry_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/custom-transformer-registry.js");
+/* import */ var _plainer_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/plainer.js");
+/* import */ var copy_anything__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/copy-anything@3.0.5/node_modules/copy-anything/dist/index.js");
 
 
 
@@ -10144,7 +9342,7 @@ const allowErrorProps = SuperJSON.allowErrorProps;
 
 
 },
-23962(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/is.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   $P: () => (isDate),
@@ -10201,7 +9399,7 @@ const isURL = (payload) => payload instanceof URL;
 
 
 },
-81223(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/pathstringifier.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   FU: () => (stringifyPath),
@@ -10239,7 +9437,7 @@ const parsePath = (string) => {
 
 
 },
-13911(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/plainer.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   Kc: () => (applyReferentialEqualityAnnotations),
@@ -10247,11 +9445,11 @@ __webpack_require__.d(__webpack_exports__, {
   jc: () => (walker),
   m7: () => (applyValueAnnotations)
 });
-/* import */ var _is_js__rspack_import_1 = __webpack_require__(23962);
-/* import */ var _pathstringifier_js__rspack_import_3 = __webpack_require__(81223);
-/* import */ var _transformer_js__rspack_import_0 = __webpack_require__(94363);
-/* import */ var _util_js__rspack_import_2 = __webpack_require__(73430);
-/* import */ var _accessDeep_js__rspack_import_4 = __webpack_require__(33978);
+/* import */ var _is_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/is.js");
+/* import */ var _pathstringifier_js__rspack_import_3 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/pathstringifier.js");
+/* import */ var _transformer_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/transformer.js");
+/* import */ var _util_js__rspack_import_2 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/util.js");
+/* import */ var _accessDeep_js__rspack_import_4 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/accessDeep.js");
 
 
 
@@ -10427,12 +9625,12 @@ const walker = (object, identities, superJson, dedupe, path = [], objectsInThisP
 
 
 },
-62477(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/registry.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   O: () => (Registry)
 });
-/* import */ var _double_indexed_kv_js__rspack_import_0 = __webpack_require__(75041);
+/* import */ var _double_indexed_kv_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/double-indexed-kv.js");
 
 class Registry {
     constructor(generateIdentifier) {
@@ -10461,15 +9659,15 @@ class Registry {
 
 
 },
-94363(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/transformer.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   TT: () => (isInstanceOfRegisteredClass),
   oV: () => (transformValue),
   xp: () => (untransformValue)
 });
-/* import */ var _is_js__rspack_import_0 = __webpack_require__(23962);
-/* import */ var _util_js__rspack_import_1 = __webpack_require__(73430);
+/* import */ var _is_js__rspack_import_0 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/is.js");
+/* import */ var _util_js__rspack_import_1 = __webpack_require__("./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/util.js");
 
 
 function simpleTransformation(isApplicable, annotation, transform, untransform) {
@@ -10669,7 +9867,7 @@ const untransformValue = (json, type, superJson) => {
 
 
 },
-73430(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+"./node_modules/.pnpm/superjson@2.2.1/node_modules/superjson/dist/util.js"(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 "use strict";
 __webpack_require__.d(__webpack_exports__, {
   I6: () => (find),
@@ -10724,15 +9922,15 @@ function findArr(record, predicate) {
 
 
 },
-21987(module) {
+"./Extension/_locales/en/messages.json"(module) {
 "use strict";
-module.exports = JSON.parse('{"options_clipboard_permission_warning":{"message":"To copy and paste rules, allow AdGuard to access the clipboard. <a>Allow</a>"},"options_popup_title_placeholder":{"message":"Enter a filter name"},"options_filters_list_search_display_option_all_filters":{"message":"All filters"},"options_filters_list_search_display_option_enabled":{"message":"Enabled"},"options_filters_list_search_display_option_disabled":{"message":"Disabled"},"options_filters_empty_title":{"message":"Nothing found"},"options_filters_of_group":{"message":"Filters of \\"%groupName%\\" group"},"options_antibanner_custom_filter_already_exists":{"message":"This custom filter has already been added"},"options_filters_annoyances_consent_title":{"message":"Please read carefully before enabling annoyance filters"},"options_filters_annoyances_consent_description":{"message":"You are about to enable one or more annoyance filters. They block elements that are either unrelated to website content or related but annoying to your user experience. Website owners may consider these elements mandatory: if you block them, you may be violating their terms; some functionality of websites may not be available or may not work properly. You understand and agree that you are solely responsible to comply with the terms of use of websites you visit and that AdGuard is not responsible for your compliance with the terms of use of websites you visit using our products."},"options_filters_annoyances_consent_question":{"message":"Enable these filters?"},"options_filters_annoyances_consent_filter_policy":{"message":"For details on what AdGuard’s annoyance filters block, see <a>Filter policy</a>"},"options_filters_annoyances_consent_enable_button":{"message":"Enable"},"options_filters_annoyances_consent_filter_homepage_tooltip":{"message":"Homepage"},"popup_header_cta_link":{"message":"How to enhance protection"},"popup_header_update_filters":{"message":"Check for filter updates"},"options_popup_import_settings_wrong_file_ext":{"message":"The file extension must be %extension%"},"popup_resume_protection_button":{"message":"Resume"},"popup_adguard_for_ios":{"message":"AdGuard for iOS"},"popup_adguard_for_android":{"message":"AdGuard for Android"},"options_filters_filter_version":{"message":"version:"},"options_filters_filter_link":{"message":"Go to homepage"},"options_filters_filter_updated":{"message":"updated:"},"options_filters_filter_tags":{"message":"Filter tags"},"options_filters_back_button":{"message":"Go back"},"options_popup_version_update_disable_notification":{"message":"Disable notifications"},"popup_adguard_footer_title":{"message":"Protect your mobile device"},"options_popup_call_to_action":{"message":"Enter the valid URL or file path of the filter into the field above."},"options_popup_description":{"message":"You will be subscribed to that filter."},"options_popup_url_title":{"message":"New filter subscription"},"options_popup_url_placeholder":{"message":"Enter URL or file path"},"options_popup_next_button":{"message":"Next"},"options_popup_checking_filter":{"message":"Checking your filter"},"options_popup_check_false_title":{"message":"Error"},"options_popup_check_false_description":{"message":"Error while adding your custom filter."},"options_add_custom_filter_modal_title":{"message":"Add custom filter"},"options_add_custom_filter_modal_checking_filter":{"message":"Checking your filter..."},"options_add_custom_filter_modal_error_title":{"message":"Failed to add custom filter"},"options_add_custom_filter_modal_error_subtitle":{"message":"Please try again or contact support"},"options_add_custom_filter_modal_add_button":{"message":"Add"},"options_add_custom_filter_modal_filter_name":{"message":"Filter name:"},"options_add_custom_filter_modal_filter_trusted":{"message":"Trusted"},"options_add_custom_filter_modal_filter_trusted_description":{"message":"Some filter rules can significantly alter your browsing experience and compromise your privacy. Make sure to only use filters from developers you trust"},"options_popup_try_again_button":{"message":"Try again"},"options_popup_filter_title":{"message":"Title:"},"options_popup_filter_description":{"message":"Description:"},"options_popup_filter_version":{"message":"Version:"},"options_popup_filter_rules_count":{"message":"Rules count:"},"options_popup_filter_homepage":{"message":"Homepage:"},"options_popup_filter_url":{"message":"URL:"},"options_popup_subscribe_button":{"message":"Subscribe"},"name":{"message":"AdGuard AdBlocker"},"description":{"message":"Unmatched adblock extension against advertising and pop-ups. Blocks ads on Facebook, YouTube and all other websites.","description":"TEXT MAX LENGTH: 132"},"popup_tooltip_protection_enabled":{"message":"Protection enabled"},"popup_tooltip_protection_disabled":{"message":"Protection disabled"},"popup_tooltip_some_rules_not_applied":{"message":"Some rules not applied"},"popup_tooltip_update_available":{"message":"Update available"},"popup_tooltip_loading":{"message":"Loading..."},"background_tab_title":{"message":"Background tab"},"options_allowlist":{"message":"Allowlist"},"options_allowlist_desc":{"message":"AdGuard doesn’t block ads and trackers on websites from the list"},"options_allowlist_invert":{"message":"Invert allowlist"},"options_allowlist_invert_desc":{"message":"Blocks ads and trackers on allowlisted websites only"},"options_allowlist_alert_invert":{"message":"Allowlist is inverted. Ads are blocked only on websites added to it. <a>Disable</a>"},"options_allowlist_leave_subtitle":{"message":"Your changes to Allowlist will be lost"},"options_userfilter":{"message":"User rules"},"filtering_log_modified_rules":{"message":"Modified rules: %rules_count%"},"filtering_log_stealth_rules":{"message":"Tracking protection rules: %rules_count%"},"filtering_log_privacy_applied_rules":{"message":"Tracking protection applied"},"filtering_log_in_allowlist":{"message":"The site is allowed"},"filtering_log_hide_referrer":{"message":"Referer hidden from third-parties"},"filtering_log_hide_search_queries":{"message":"Your search queries hidden"},"filtering_log_remove_client_data":{"message":"X-Client-Data header removed"},"filtering_log_send_not_track":{"message":"Do-Not-Track header sent"},"options_select_update_period_default":{"message":"Default"},"options_select_update_period_48h":{"message":"48 hours"},"options_select_update_period_24h":{"message":"24 hours"},"options_select_update_period_12h":{"message":"12 hours"},"options_select_update_period_6h":{"message":"6 hours"},"options_select_update_period_1h":{"message":"1 hour"},"options_select_update_period_disabled":{"message":"Disabled"},"options_filters":{"message":"Filters"},"options_antibanner_rules_count":{"message":"Filter rules count: %rules_count%"},"options_antibanner_custom_group":{"message":"Custom"},"options_antibanner_custom_group_description":{"message":"Allows you to add filters from a file or URL"},"options_filters_enabled_per_group":{"message":"Enabled: %current% of %total%"},"options_filters_enabled":{"message":"Enabled:"},"options_filters_enabled_and_more":{"message":"%enabled% and %more% more"},"options_filters_enabled_and_last":{"message":"%enabled% and %last%"},"options_filters_no_enabled":{"message":"No filters enabled"},"options_filters_filter_trusted_tag_desc":{"message":"You chose to trust this filter."},"options_filters_info_mv3_total_rules":{"message":"Total rules: %num%"},"options_add_custom_filter":{"message":"Add custom filter"},"options_empty_custom_filter":{"message":"You don\'t have any custom filters yet"},"options_loader_applying_changes":{"message":"Applying changes..."},"options_editor_indicator_saving":{"message":"Saving..."},"options_editor_indicator_saved":{"message":"Saved"},"options_popup_import_error_required_privacy_permission":{"message":"To import this settings file, allow AdGuard to change your privacy-related settings."},"options_popup_import_success_title":{"message":"Settings imported"},"options_popup_import_error_title":{"message":"Failed to import settings"},"options_popup_import_error_file_description":{"message":"Something went wrong."},"options_popup_trusted_filter_title":{"message":"Trusted"},"options_popup_trusted_filter_description":{"message":"Trusted filters can use powerful filtering rules modifiers which can be dangerous in the wrong hands. Do not check this box unless you fully trust it."},"popup_site_filtering_state_secure_page":{"message":"Secure page"},"popup_site_filtering_state_loading":{"message":"Loading..."},"popup_site_filtering_state_enabling":{"message":"Enabling protection..."},"popup_site_filtering_state_enabled":{"message":"Protection is enabled"},"popup_site_filtering_state_disabling":{"message":"Disabling protection..."},"popup_site_filtering_state_disabled":{"message":"Protection is disabled"},"popup_site_filtering_state_pausing":{"message":"Pausing protection..."},"popup_site_filtering_state_paused":{"message":"Protection is paused"},"popup_site_filtering_state_resuming":{"message":"Resuming protection..."},"popup_site_filtering_state_subtitle_all_websites":{"message":"for all websites"},"popup_site_exception_information":{"message":"Filtering is disabled because it can interfere with this website\'s operation."},"popup_tab_current_website":{"message":"Current website"},"popup_tab_blocked_count":{"message":"Blocked: %num%"},"popup_tab_blocked_all_count":{"message":"Total blocked: %num%"},"popup_statistics_total":{"message":"Total"},"popup_statistics_category_label":{"message":"Statistics category"},"popup_statistics_all_categories":{"message":"All"},"popup_statistics_category_advertising":{"message":"Ads"},"popup_statistics_category_trackers":{"message":"Trackers"},"popup_statistics_category_social_media":{"message":"Social media"},"popup_statistics_category_cdn":{"message":"CDN"},"popup_statistics_category_other":{"message":"Other"},"popup_statistics_week_days_mon":{"message":"Mon"},"popup_statistics_week_days_tue":{"message":"Tue"},"popup_statistics_week_days_wed":{"message":"Wed"},"popup_statistics_week_days_thu":{"message":"Thu"},"popup_statistics_week_days_fri":{"message":"Fri"},"popup_statistics_week_days_sat":{"message":"Sat"},"popup_statistics_week_days_sun":{"message":"Sun"},"popup_statistics_months_jan":{"message":"Jan"},"popup_statistics_months_feb":{"message":"Feb"},"popup_statistics_months_mar":{"message":"Mar"},"popup_statistics_months_apr":{"message":"Apr"},"popup_statistics_months_may":{"message":"May"},"popup_statistics_months_jun":{"message":"Jun"},"popup_statistics_months_jul":{"message":"Jul"},"popup_statistics_months_aug":{"message":"Aug"},"popup_statistics_months_sep":{"message":"Sep"},"popup_statistics_months_oct":{"message":"Oct"},"popup_statistics_months_nov":{"message":"Nov"},"popup_statistics_months_dec":{"message":"Dec"},"options_popup_updating_filters":{"message":"Updating filters..."},"options_popup_update_title_error":{"message":"Error updating filters"},"options_popup_update_not_found":{"message":"No updates found"},"options_popup_update_error":{"message":"Failed to get updates. Please try again later."},"options_popup_update_filter":{"message":"was updated."},"options_popup_update_filters":{"message":"were updated."},"options_popup_version_update_title_text":{"message":"AdGuard extension has been updated to version %current_version%"},"options_popup_version_update_description_minor":{"message":"This version contains mostly bugfixes and minor improvements."},"options_popup_version_update_description_major":{"message":"This is a major extension upgrade that brings a lot of new features and improvements."},"options_popup_version_update_changelog_text":{"message":"What\'s new in this version?"},"options_popup_version_update_offer":{"message":"Did you know that AdGuard capabilities are not limited to this browser?"},"options_popup_version_update_offer_button_text":{"message":"LEARN MORE"},"popup_block_site_ads_option":{"message":"Block ads manually"},"popup_security_report":{"message":"Check website security"},"popup_reset_page_user_rules":{"message":"Delete user rules for this website"},"popup_open_settings":{"message":"Open AdGuard settings"},"popup_protection_button":{"message":"AdGuard protection"},"context_block_site_ads":{"message":"Block ads manually"},"context_security_report":{"message":"Check website security"},"context_complaint_website":{"message":"Report an issue"},"context_site_filtering_disabled":{"message":"AdGuard can\'t filter this page"},"context_disable_protection":{"message":"Pause AdGuard protection"},"context_enable_protection":{"message":"Resume AdGuard protection"},"context_site_protection_disabled":{"message":"AdGuard protection is paused"},"context_open_settings":{"message":"AdGuard settings"},"context_open_log":{"message":"Filtering log"},"context_site_exception":{"message":"This website is in the exceptions"},"context_site_filtering_on":{"message":"Enable filtering on this website"},"context_site_filtering_off":{"message":"Disable filtering on this website"},"context_update_antibanner_filters":{"message":"Check for filter updates"},"alert_popup_filter_enabled_title":{"message":"Auto-activation of the filters"},"alert_popup_filter_enabled_desc":{"message":"%filter_name% has been activated automatically."},"filters_download_title":{"message":"Filters database is loading..."},"filters_download_loading":{"message":"Please wait while filters database is loading..."},"post_install_loading":{"message":"Loading extension..."},"filtering_modal_element":{"message":"Element:"},"filtering_modal_cookie":{"message":"Cookie:"},"filtering_modal_important":{"message":"Give a higher priority to the rule"},"filtering_log_title":{"message":"Filtering log"},"filtering_log_search_string":{"message":"Filter log records"},"filtering_log_search_tabs_placeholder":{"message":"Search in tabs"},"filtering_log_preserve_log_off":{"message":"Do not preserve log"},"filtering_log_preserve_log_on":{"message":"Preserve log"},"filtering_refresh_tab_short":{"message":"Refresh"},"filtering_clear_log_events":{"message":"Clear log"},"filtering_type_all":{"message":"All"},"filtering_type_other":{"message":"Other"},"filtering_table_status":{"message":"Status"},"filtering_table_type":{"message":"Type"},"filtering_table_rule":{"message":"Filtering rule"},"filtering_table_source":{"message":"Source"},"filtering_table_filter":{"message":"Filter"},"filtering_table_action":{"message":"Action"},"filtering_table_open_details":{"message":"Open details"},"filtering_table_empty_reload_page_desc":{"message":"Nothing found. <reset>Disable filters</reset> or <refresh>reload the page</refresh> to view log records."},"filtering_modal_info_title":{"message":"Request details"},"filtering_modal_preview_title":{"message":"Preview"},"filtering_modal_type":{"message":"Type:"},"filtering_modal_source":{"message":"Source:"},"filtering_modal_rule":{"message":"Rule:"},"filtering_modal_rules":{"message":"Rules:"},"filtering_modal_privacy":{"message":"Tracking protection:"},"filtering_modal_filter":{"message":"Filter:"},"filtering_modal_block":{"message":"Block"},"filtering_modal_block_again":{"message":"Block again"},"filtering_modal_unblock":{"message":"Unblock"},"filtering_modal_remove_user":{"message":"Delete rule"},"filtering_modal_preview_request_button":{"message":"Preview"},"filtering_modal_remove_allowlist":{"message":"Remove from the Allowlist"},"filtering_modal_add_title":{"message":"Adding a rule"},"filtering_modal_status_text_desc":{"message":"Status:"},"filtering_modal_status_text_error":{"message":"Failed to load preview. Please try again"},"filtering_modal_status_text_loading":{"message":"Loading..."},"filtering_modal_filtering_status_text_desc":{"message":"Filtering status:"},"filtering_modal_rule_text_desc":{"message":"Rule text:"},"filtering_modal_patterns_desc":{"message":"Patterns:"},"filtering_modal_options_desc":{"message":"Options:"},"filtering_modal_apply_domains":{"message":"Apply the rule to all websites"},"filtering_modal_third_party":{"message":"Apply to third-party requests only"},"filtering_modal_remove_param":{"message":"Remove query parameters"},"filtering_modal_add_rule":{"message":"Add a rule"},"filtering_modal_exception_title":{"message":"Add an exception"},"filtering_modal_open_in_new_tab":{"message":"Open in a new tab"},"filtering_modal_show_full_url":{"message":"Show full URL"},"filtering_modal_hide_full_url":{"message":"Hide full URL"},"filtering_modal_show_full_rule":{"message":"Show full rule"},"filtering_modal_hide_full_rule":{"message":"Hide full rule"},"filtering_modal_show_full_element":{"message":"Show full element"},"filtering_modal_hide_full_element":{"message":"Hide full element"},"filtering_modal_copy_to_clipboard":{"message":"Copy to clipboard"},"filtering_modal_copied":{"message":"Copied"},"filtering_modal_converted_to":{"message":"Converted to:"},"filtering_log_filter_regular":{"message":"Regular"},"filtering_log_filter_allowed":{"message":"Allowed"},"filtering_log_filter_blocked":{"message":"Blocked"},"filtering_log_filter_modified":{"message":"Modified"},"filtering_log_filter_user_rules":{"message":"User rules"},"filtering_log_status_processed":{"message":"Processed"},"filtering_log_status_allowed":{"message":"Allowed"},"filtering_log_status_blocked":{"message":"Blocked"},"filtering_log_status_modified":{"message":"Modified"},"options_skip_to_main_content":{"message":"Skip to main content"},"options_navigation":{"message":"Navigation"},"options_settings":{"message":"AdGuard Settings"},"options_general_settings":{"message":"General"},"options_block_acceptable_ads":{"message":"Block search ads and website self-promotion"},"options_block_acceptable_ads_desc":{"message":"Blocks ads in search results and self-promotion of websites. <a>Learn more</a>"},"options_show_blocked_ads_count_title":{"message":"Indicate the number of blocked ads on the AdGuard extension icon"},"options_enable_autodetect_filter":{"message":"Activate the most appropriate filters automatically"},"options_enable_autodetect_filter_desc":{"message":"Detects the language of the website and activates appropriate filters"},"options_select_theme":{"message":"Theme"},"options_theme_selector_system":{"message":"System default"},"options_theme_selector_light":{"message":"Light"},"options_theme_selector_dark":{"message":"Dark"},"options_export_settings":{"message":"Export settings"},"options_import_settings":{"message":"Import settings"},"options_report_bug":{"message":"Report a bug"},"options_leave_feedback":{"message":"Leave feedback"},"options_privacy":{"message":"Tracking protection"},"options_update_antibanner_filters":{"message":"Check for filter updates"},"options_check_update_progress":{"message":"Checking..."},"options_set_update_interval":{"message":"Auto-update filters"},"options_set_update_interval_desc":{"message":"Keeps the filters up to date for more effective ad blocking"},"options_userfilter_export":{"message":"Export"},"options_editor_save":{"message":"Save"},"options_editor_leave_title":{"message":"Leave without saving?"},"options_editor_leave_confirm":{"message":"Yes, leave"},"options_editor_leave_cancel":{"message":"Back to editing"},"options_userfilter_import":{"message":"Import"},"options_userfilter_description_key":{"message":"You can add your own rules here. This option is recommended for advanced users familiar with HTML/CSS. Read the <a>filter rules tutorial</a> to learn how to write your own filter rules."},"options_userfilter_subtitle_key":{"message":"Allows you to add your own filtering rules"},"options_userfilter_line_break":{"message":"Line break"},"options_userfilter_line_break_off":{"message":"Line break: Disabled"},"options_userfilter_line_break_on":{"message":"Line break: Enabled"},"options_userfilter_leave_subtitle":{"message":"Your changes to the rules will be lost"},"options_open_changelog":{"message":"Changelog"},"options_safebrowsing_enabled":{"message":"Phishing and malware protection"},"options_safebrowsing_enabled_desc":{"message":"Warns about malicious and phishing websites using the AdGuard Browsing Security module. <a>Read more</a>"},"options_site":{"message":"Official website"},"options_discuss":{"message":"Discuss AdGuard"},"options_do_you_like_question":{"message":"Do you like AdGuard?"},"options_footer_like_us_cta":{"message":"Rate it!"},"options_miscellaneous_settings":{"message":"Additional settings"},"options_rule_syntax":{"message":"Rule syntax"},"options_rule_limits":{"message":"Rule limits"},"options_rule_limits_description":{"message":"Chrome limits the number of rules that can be applied"},"options_rule_limits_dynamic":{"message":"Dynamic rules"},"options_rule_limits_dynamic_user_rules":{"message":"User-added rules, such as <user_rules>user rules</user_rules>, <allowlist>allowlisted websites</allowlist>, and <custom_filters>custom filters</custom_filters>"},"options_rule_limits_dynamic_user_rules_no_custom_filters":{"message":"User-added rules, such as <user_rules>user rules</user_rules> and <allowlist>allowlisted websites</allowlist>"},"options_rule_limits_dynamic_unsafe":{"description":"Note: First dollar sign is used to escape the second one, so eventually only one dollar sign will be displayed","message":"Unsafe dynamic rules (used for some advanced modifiers, such as $$redirect or $$cookie) — included in user-added rules"},"options_rule_limits_dynamic_regex":{"message":"Regex rules — included in user-added rules"},"options_rule_limits_static_rulesets":{"message":"Static rulesets"},"options_rule_limits_static_rulesets_builtin":{"message":"<a>Built-in filters</a>, such as Block annoyances or Language-specific filters"},"options_rule_limits_static_rules":{"message":"Static rules"},"options_rule_limits_static_rules_all":{"message":"Rules from <a>built-in filters</a>"},"options_rule_limits_static_rules_regex":{"message":"Regex rules — included in the above"},"options_rule_limits_numbers":{"message":"%current% of %maximum%"},"options_rule_limits_warning_title":{"message":"The browser has modified the list of active filters"},"options_rule_limits_warning_explanation_title":{"message":"What happened?"},"options_rule_limits_warning_explanation_description":{"message":"The limit of active built-in rules was exceeded after an update or adding a new extension. As per Manifest V3, your Chrome browser reacted by disabling all the extension\'s built-in filters except the default ones."},"options_rule_limits_warning_list_enabled_before_title":{"message":"Filters enabled before the update"},"options_rule_limits_warning_list_enabled_now_title":{"message":"Filters enabled now"},"options_rule_limits_warning_actions_title":{"message":"Your possible actions"},"options_rule_limits_warning_actions_delete_filters":{"message":"Option 1. Delete unnecessary ad-blocking extensions from your browser. To reactivate the filters mentioned in the \\"Filters enabled before the update\\" section, click <a>reactivate filters.</a>"},"options_rule_limits_warning_actions_install_app":{"message":"Option 2. Install the AdGuard Ad Blocker app: it has no restrictions on filtering rules. <a>Get the AdGuard app</a>"},"options_rule_limits_warning_actions_close_warning_one_filter":{"message":"Option 3. If you\'re satisfied with the currently enabled default filter, <a>close this warning.</a>"},"options_rule_limits_warning_actions_close_warning_multiple_filters":{"message":"Option 3. If you\'re satisfied with the currently enabled default filters, <a>close this warning.</a>"},"options_all_limits_exceeded_warning":{"message":"You\'ve reached the limit of active built-in rules. Your browser has modified the list of active built-in filters. The number of filters enabled has changed from %expected% to %current%."},"options_all_limits_exceeded_warning_browser":{"message":"You\'ve reached your browser\'s limit for active built-in rules. Your browser has reduced the list of active built-in filters from %expected% to %current%"},"options_limits_warning_static_filters":{"message":"You\'ve reached the limit of active built-in filters. %maximum% of %current% filters are enabled. To activate new rules, disable some built-in filters."},"options_limits_warning_static_filters_browser":{"message":"You\'ve reached your browser\'s limit for active built-in filters. %maximum% of %current% filters are enabled. To activate new filters, disable some built-in ones"},"options_limits_warning_static_rules":{"message":"You\'ve reached the limit of active built-in rules. %maximum% of %current% rules are enabled. To activate new rules, disable some built-in filters."},"options_limits_warning_static_rules_browser":{"message":"You\'ve reached your browser\'s limit for active built-in rules. To activate new rules, disable some built-in filters"},"options_limits_warning_static_regex_rules":{"message":"You\'ve reached the limit of active built-in regex rules. %maximum% of %current% regex rules are enabled. To activate new rules, disable some built-in filters."},"options_limits_warning_static_regex_rules_no_counter":{"message":"You\'ve reached the limit of active built-in regex rules. To activate new rules, disable some built-in filters"},"options_limits_warning_dynamic_rules":{"message":"You\'ve reached the limit of user-added rules. %maximum% of %current% rules are enabled."},"options_limits_warning_dynamic_rules_hint":{"message":"You\'ve reached the limit of user-added rules. %maximum% of %current% rules are enabled. To add new rules, remove some existing ones"},"options_limits_warning_dynamic_unsafe_rules":{"message":"You\'ve reached the limit of user-added unsafe rules. %maximum% of %current% unsafe rules are enabled."},"options_limits_warning_dynamic_regex_rules":{"message":"You\'ve reached the limit of user-added regex rules. %maximum% of %current% regex rules are enabled."},"options_limits_warning_dynamic_regex_rules_hint":{"message":"You\'ve reached the limit of user-added regex rules. %maximum% of %current% rules are enabled. To add new regex rules, remove some existing ones"},"options_developer_mode_required":{"message":"Your browser restricts <external-link>some types of rules</external-link>. To apply all rules, enable <b>Developer mode</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_allow_user_scripts_required":{"message":"Your browser restricts <external-link>some types of rules</external-link>. To apply all rules, enable <b>Allow user scripts</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_custom_group_developer_mode_required":{"message":"To use custom filters, enable <b>Developer mode</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_custom_group_allow_user_scripts_required":{"message":"To use custom filters, enable <b>Allow user scripts</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_show_adguard_full_version_title":{"message":"Show information on the AdGuard full version"},"options_show_app_updated_notification":{"message":"Notify about extension updates"},"options_open_log":{"message":"Open filtering log"},"options_reset_stats":{"message":"Clear statistics"},"options_reset_stats_done":{"message":"Statistics have been reset"},"options_reset_settings":{"message":"Reset settings"},"options_reset_settings_done":{"message":"Settings have been reset"},"options_reset_settings_error":{"message":"Error while resetting settings"},"options_collect_hit_stats_title":{"message":"Help develop AdGuard filters"},"options_collect_hit_stats_desc":{"message":"Sends anonymous stats on ad filter usage to AdGuard. <a>Learn more</a>"},"options_show_context_menu_title":{"message":"Add AdGuard item to the browser\'s context menu"},"options_use_optimized_filters":{"message":"Use optimized filters"},"options_use_optimized_filters_desc":{"message":"Uses shorter versions of filters with only the most popular rules to save traffic. Better suited to mobile browsers"},"options_privacy_title":{"message":"Tracking protection"},"options_privacy_desc":{"message":"Protects your online activity and personal data from web trackers"},"options_hide_referrer_title":{"message":"Hide Referer from third parties"},"options_hide_referrer_desc":{"message":"Prevent third parties from knowing what website you are visiting"},"options_hide_search_queries_title":{"message":"Hide search queries"},"options_hide_search_queries_desc":{"message":"Hides your searches from websites visited through search engine results"},"options_send_not_track_title":{"message":"Ask websites not to track me"},"options_send_not_track_desc":{"message":"Send the <gpc>Global Privacy Control</gpc> and <dnt>Do Not Track</dnt> signals to the websites you visit"},"options_stripped_tracking_parameters":{"message":"Tracking parameters removed"},"options_modified_first_party_cookie":{"message":"First-party cookie modified"},"options_modified_third_party_cookie":{"message":"Third-party cookie modified"},"options_remove_client_data_title":{"message":"Remove X-Client-Data header"},"options_remove_client_data_desc":{"message":"Block Google Chrome from sending its version and modifications information to Google domains"},"options_disable_webrtc_title":{"message":"Block WebRTC"},"options_disable_webrtc_desc":{"message":"Blocks WebRTC that can leak your real IP address even if you use a proxy or VPN. Some messengers, streaming platforms, or games may stop working properly"},"options_strip_tracking_params_title":{"message":"Remove tracking parameters from URLs"},"options_strip_tracking_params_description":{"message":"Removes tracking parameters from page URLs using AdGuard URL Tracking filter"},"options_block_known_trackers_title":{"message":"Block trackers"},"options_block_known_trackers_description":{"message":"Blocks trackers and web analytics using AdGuard Tracking Protection filter"},"options_third_party_title":{"message":"Delete third-party cookies"},"options_third_party_desc":{"message":"Prevents advertisers from tracking your behavior across multiple pages by limiting the lifetime of third-party cookies"},"options_block_cookies_lifetime":{"message":"To block the cookies, set the lifetime to 0"},"options_third_party_block_cookies_warning":{"message":"If you block these cookies, you may have to re-log in to some websites or face other cookie-related issues"},"options_lifetime_minutes":{"message":"Lifetime, minutes"},"options_first_party_title":{"message":"Delete first-party cookies (not recommended)"},"options_first_party_desc":{"message":"Prevents websites from remembering your details, such as your login credentials and language preferences, by limiting the lifetime of first-party cookies"},"options_first_party_block_cookies_warning":{"message":"If you block these cookies, some websites may break or stop working"},"options_anonymized_usage_data_title":{"message":"Send anonymized extension usage data"},"options_anonymized_usage_data_description":{"message":"Sends anonymous stats on extension usage to AdGuard. <button>Learn more</button>"},"options_anonymized_usage_data_modal_title":{"message":"Extension usage data"},"options_anonymized_usage_data_modal_intro":{"message":"This data includes:"},"options_anonymized_usage_data_modal_list_item_screens":{"message":"Names of screens you interact with"},"options_anonymized_usage_data_modal_list_item_buttons":{"message":"Names of buttons you click"},"options_anonymized_usage_data_modal_list_item_session_ids":{"message":"Session identifiers"},"options_anonymized_usage_data_modal_reason":{"message":"We need this information to analyze and improve the functionality of AdGuard"},"options_anonymized_usage_data_modal_privacy_note":{"message":"This data is anonymous and only used internally. We never share it with third parties"},"options_anonymized_usage_data_modal_got_it_button":{"message":"Got it"},"popup_abuse_site":{"message":"Report an issue"},"popup_open_filtering_log":{"message":"Open filtering log"},"popup_tabs":{"message":"Tabs"},"popup_tab_actions":{"message":"Actions"},"popup_tab_statistics":{"message":"Statistics"},"popup_statistics_time_label":{"message":"Statistics time period"},"popup_statistics_time_day":{"message":"24 hours"},"popup_statistics_time_week":{"message":"7 days"},"popup_statistics_time_month":{"message":"30 days"},"popup_statistics_time_year":{"message":"1 year"},"popup_switch_button":{"message":"Protection for current website"},"popup_limits_exceeded_warning":{"message":"Your browser has modified the list of active built-in filters"},"snack_on_websites_limits_exceeded_warning":{"message":"Rule limit exceeded in AdGuard Browser Extension. Please check your filters and disable the ones you don\'t need"},"short_name":{"message":"AdGuard"},"options_about":{"message":"About"},"options_privacy_policy":{"message":"Privacy Policy"},"options_acknowledgment":{"message":"Acknowledgments"},"options_github":{"message":"GitHub"},"options_about_version":{"message":"Version"},"options_about_libs":{"message":"Used libraries"},"options_copyright":{"message":"All rights reserved."},"options_remove_filter_confirm_modal_title":{"message":"Remove this filter?"},"options_remove_filter_confirm_modal_ok_button":{"message":"Remove"},"options_nav_better_than_extension":{"message":"Why is the AdGuard app better than the extension?"},"options_nav_compare":{"message":"Compare"},"options_filters_search":{"message":"Search"},"options_filters_search_filter":{"message":"Search filter"},"options_about_title":{"message":"AdGuard Browser extension"},"group_description_adblocking":{"message":"Configure ad blocking here to deal with annoying banners, pop-ups, video ads and such, once and for all"},"group_description_stealth":{"message":"Protect your identity and sensitive personal info from thousands of online trackers by blocking all known popular tracking methods"},"group_description_social":{"message":"Hide unwanted \\"Like\\"/\\"Share\\" buttons and other social media widgets"},"group_description_annoyances":{"message":"Remove pop-up windows and other annoying notifications like cookie notices"},"group_description_security":{"message":"Protect yourself from malware, phishing and other online threats"},"group_description_miscellaneous":{"message":"More settings to configure your web surfing with AdGuard even further"},"group_description_custom":{"message":"Create your own filters to fine-tune web filtering to your preference."},"group_description_lang":{"message":"Don\'t limit yourself — block ads on websites in any languages"},"fullscreen_user_rules_title":{"message":"User rules"},"options_user_rules_editor_stub_title":{"message":"Editor opened in another window"},"options_user_rules_editor_stub_subtitle":{"message":"Your rules will appear here after you close it"},"options_user_rules_editor_stub_go_to_editor_button":{"message":"Go to editor"},"options_editor_open_fullscreen_button_tooltip":{"message":"Open Editor in a new window"},"options_editor_close_fullscreen_button_tooltip":{"message":"Exit the window mode"},"options_clear_stats_confirm_modal_title":{"message":"Clear statistics?"},"options_clear_stats_confirm_modal_clear_button":{"message":"Clear"},"options_reset_settings_confirm_modal_title":{"message":"Reset settings?"},"options_reset_settings_confirm_modal_clear_button":{"message":"Reset"},"options_confirm_modal_cancel_button":{"message":"Cancel"},"filtering_log_details_modal_beautify_button":{"message":"Beautify"},"filtering_log_details_modal_back_button":{"message":"Back to request"},"filtering_log_details_modal_try_again":{"message":"Try again"},"filtering_log_tag_request_source":{"message":"Request source"},"filtering_log_tag_tooltip_first_party":{"message":"First-party requests"},"filtering_log_tag_tooltip_third_party":{"message":"Third-party requests"},"filtering_log_tag_request_status":{"message":"Request status"},"filtering_log_tag_tooltip_regular":{"message":"Requests processed without filtering"},"filtering_log_tag_tooltip_allowed":{"message":"Allowed and unblocked requests"},"filtering_log_tag_tooltip_blocked":{"message":"Blocked requests"},"filtering_log_tag_tooltip_modified":{"message":"Modified requests"},"filtering_log_tag_tooltip_user_rules":{"message":"Requests affected by user rules"},"filtering_log_tag_request_type":{"message":"Request type"},"filtering_log_tag_tooltip_html":{"message":"Documents and subdocuments"},"filtering_log_tag_tooltip_css":{"message":"Stylesheets"},"filtering_log_tag_tooltip_js":{"message":"Scripts"},"filtering_log_tag_tooltip_xhr":{"message":"XMLHttpRequests and fetch requests"},"filtering_log_tag_tooltip_img":{"message":"Images"},"filtering_log_tag_tooltip_media":{"message":"Media"},"filtering_log_tag_tooltip_other":{"message":"Fonts, pings, WebRTC, WebSocket..."},"filtering_log_badge_tooltip_third_party":{"message":"Third-party request"},"filtering_log_badge_tooltip_http_req_method":{"message":"HTTP request method"},"filtering_log_badge_tooltip_http_status_code":{"message":"HTTP status code"},"filtering_log_assumed_rule_description":{"message":"This is an assumed rule. For details, see our <a>Knowledge base</a>"},"filtering_log_preserve_log_modal_title":{"message":"Preserve log?"},"filtering_log_preserve_log_modal_description":{"message":"This option may significantly increase memory usage"},"filtering_log_preserve_log_skip_modal_in_future":{"message":"Don’t show again"},"filtering_log_preserve_log_modal_confirm":{"message":"Yes, preserve"},"options_stealth_general_title":{"message":"General"},"options_stealth_tracking_methods_title":{"message":"Tracking methods"},"options_stealth_miscellaneous_title":{"message":"Miscellaneous"},"options_coming_soon":{"message":"Coming soon"},"blocking_pages_malware":{"message":"This web page at <strong>%host%</strong> has been reported as a malware page and has been blocked based on your security preferences."},"blocking_pages_phishing":{"message":"This web page at <strong>%host%</strong> has been reported as a phishing page and has been blocked based on your security preferences."},"blocking_pages_advanced_button":{"message":"Advanced"},"blocking_pages_more_info_button":{"message":"More information"},"blocking_pages_page_title":{"message":"Access denied"},"blocking_pages_safe_header_title":{"message":"AdGuard has blocked access to this page"},"blocking_pages_rule_header_title":{"message":"Blocked by AdGuard"},"blocking_pages_rule_content_title":{"message":"AdGuard has prevented this page from loading due to the following filter rule"},"blocking_pages_btn_go_back":{"message":"Go back"},"blocking_pages_btn_proceed":{"message":"Proceed anyway"},"text_collapser_show_default":{"message":"Show full text"},"text_collapser_hide_default":{"message":"Hide full text"},"close_button_title":{"message":"Close"},"clear_button_title":{"message":"Clear"},"update_check":{"message":"Check for updates"},"update_checking_in_progress":{"message":"Checking for updates..."},"update_available_title":{"message":"Updates available"},"update_available_desc":{"message":"To effectively block ads, keep your extension and filters up to date"},"update_available_update_btn":{"message":"Update"},"update_installing_in_progress_title":{"message":"Updating extension and filters..."},"update_installing_in_progress_desc":{"message":"The extension will restart after the update"},"update_not_needed":{"message":"Your extension and filters are up to date"},"update_failed_text":{"message":"Failed to complete the update"},"update_success_text":{"message":"Extension and filters updated"},"update_failed_try_again_btn":{"message":"Try again"},"filtering_modal_applied_rules":{"message":"| Applied rule: | Applied rules:","description":"WARNING: correct number of plural forms is required"},"filtering_modal_assumed_rules":{"message":"| Assumed rule: | Assumed rules:","description":"WARNING: correct number of plural forms is required"},"filtering_modal_original_rules":{"message":"| Original rule: | Original rules:","description":"WARNING: correct number of plural forms is required"},"filtering_modal_declarative_rule":{"message":"DNR rule:"}}')
+module.exports = JSON.parse('{"options_clipboard_permission_warning":{"message":"To copy and paste rules, allow AdGuard to access the clipboard. <a>Allow</a>"},"options_popup_title_placeholder":{"message":"Enter a filter name"},"options_filters_list_search_display_option_all_filters":{"message":"All filters"},"options_filters_list_search_display_option_enabled":{"message":"Enabled"},"options_filters_list_search_display_option_disabled":{"message":"Disabled"},"options_filters_empty_title":{"message":"Nothing found"},"options_filters_of_group":{"message":"Filters of \\"%groupName%\\" group"},"options_antibanner_custom_filter_already_exists":{"message":"This custom filter has already been added"},"options_filters_annoyances_consent_title":{"message":"Please read carefully before enabling annoyance filters"},"options_filters_annoyances_consent_description":{"message":"You are about to enable one or more annoyance filters. They block elements that are either unrelated to website content or related but annoying to your user experience. Website owners may consider these elements mandatory: if you block them, you may be violating their terms; some functionality of websites may not be available or may not work properly. You understand and agree that you are solely responsible to comply with the terms of use of websites you visit and that AdGuard is not responsible for your compliance with the terms of use of websites you visit using our products."},"options_filters_annoyances_consent_question":{"message":"Enable these filters?"},"options_filters_annoyances_consent_filter_policy":{"message":"For details on what AdGuard’s annoyance filters block, see <a>Filter policy</a>"},"options_filters_annoyances_consent_enable_button":{"message":"Enable"},"options_filters_annoyances_consent_filter_homepage_tooltip":{"message":"Homepage"},"popup_header_cta_link":{"message":"How to enhance protection"},"popup_get_system_wide_protection":{"message":"Get system-wide protection","description":"TEXT MAX LENGTH: 27"},"popup_header_update_filters":{"message":"Check for filter updates"},"options_popup_import_settings_wrong_file_ext":{"message":"The file extension must be %extension%"},"popup_resume_protection_button":{"message":"Resume"},"popup_adguard_for_ios":{"message":"AdGuard for iOS"},"popup_adguard_for_android":{"message":"AdGuard for Android"},"options_filters_filter_version":{"message":"version:"},"options_filters_filter_link":{"message":"Go to homepage"},"options_filters_filter_updated":{"message":"updated:"},"options_filters_filter_tags":{"message":"Filter tags"},"options_filters_filter_disabled_as_unused":{"message":"Turned off as unused","description":"Status under a language filter in the filter list: the extension turned the filter off automatically because no websites in its languages were visited for a long time."},"options_filters_back_button":{"message":"Go back"},"options_popup_version_update_disable_notification":{"message":"Disable notifications"},"popup_adguard_footer_title":{"message":"Protect your mobile device"},"options_popup_call_to_action":{"message":"Enter the valid URL or file path of the filter into the field above."},"options_popup_description":{"message":"You will be subscribed to that filter."},"options_popup_url_title":{"message":"New filter subscription"},"options_popup_url_placeholder":{"message":"Enter URL or file path"},"options_popup_next_button":{"message":"Next"},"options_popup_checking_filter":{"message":"Checking your filter"},"options_popup_check_false_title":{"message":"Error"},"options_popup_check_false_description":{"message":"Error while adding your custom filter."},"options_add_custom_filter_modal_title":{"message":"Add custom filter"},"options_add_custom_filter_modal_checking_filter":{"message":"Checking your filter..."},"options_add_custom_filter_modal_error_title":{"message":"Failed to add custom filter"},"options_add_custom_filter_modal_error_subtitle":{"message":"Please try again or contact support"},"options_add_custom_filter_modal_error_html_content":{"message":"The URL returned a web page instead of a filter list. Please provide a direct link to the filter file."},"options_add_custom_filter_modal_add_button":{"message":"Add"},"options_add_custom_filter_modal_filter_name":{"message":"Filter name:"},"options_add_custom_filter_modal_filter_trusted":{"message":"Trusted"},"options_add_custom_filter_modal_filter_trusted_description":{"message":"Some filter rules can significantly alter your browsing experience and compromise your privacy. Make sure to only use filters from developers you trust"},"options_popup_try_again_button":{"message":"Try again"},"options_popup_filter_title":{"message":"Title:"},"options_popup_filter_description":{"message":"Description:"},"options_popup_filter_version":{"message":"Version:"},"options_popup_filter_rules_count":{"message":"Rules count:"},"options_popup_filter_homepage":{"message":"Homepage:"},"options_popup_filter_url":{"message":"URL"},"options_popup_subscribe_button":{"message":"Subscribe"},"name":{"message":"AdGuard AdBlocker"},"description":{"message":"Unmatched adblock extension against advertising and pop-ups. Blocks ads on Facebook, YouTube and all other websites.","description":"TEXT MAX LENGTH: 132"},"popup_tooltip_protection_enabled":{"message":"Protection enabled"},"popup_tooltip_protection_disabled":{"message":"Protection disabled"},"popup_tooltip_some_rules_not_applied":{"message":"Some rules not applied"},"popup_tooltip_update_available":{"message":"Update available"},"popup_tooltip_loading":{"message":"Loading..."},"background_tab_title":{"message":"Background tab"},"options_allowlist":{"message":"Allowlist"},"options_allowlist_desc":{"message":"AdGuard doesn’t block ads and trackers on websites from the list"},"options_allowlist_invert":{"message":"Invert allowlist"},"options_allowlist_invert_desc":{"message":"Blocks ads and trackers on allowlisted websites only"},"options_allowlist_alert_invert":{"message":"The allowlist is inverted. Ads are only blocked on websites added to it."},"options_allowlist_alert_invert_stop":{"message":"<a>Stop inverting</a>"},"options_allowlist_leave_subtitle":{"message":"Your changes to Allowlist will be lost"},"options_allowlist_invalid_entries":{"message":"To save, keep only domains or URLs. These need fixing: %entries%"},"options_userfilter":{"message":"User rules"},"filtering_log_modified_rules":{"message":"Modified rules: %rules_count%"},"filtering_log_stealth_rules":{"message":"Tracking protection rules: %rules_count%"},"filtering_log_privacy_applied_rules":{"message":"Tracking protection applied"},"filtering_log_in_allowlist":{"message":"The site is allowed"},"filtering_log_hide_referrer":{"message":"Referer hidden from third-parties"},"filtering_log_hide_search_queries":{"message":"Your search queries hidden"},"filtering_log_remove_client_data":{"message":"X-Client-Data header removed"},"filtering_log_send_not_track":{"message":"Do-Not-Track header sent"},"options_select_update_period_default":{"message":"Default"},"options_select_update_period_48h":{"message":"48 hours"},"options_select_update_period_24h":{"message":"24 hours"},"options_select_update_period_12h":{"message":"12 hours"},"options_select_update_period_6h":{"message":"6 hours"},"options_select_update_period_1h":{"message":"1 hour"},"options_select_update_period_disabled":{"message":"Disabled"},"options_filters":{"message":"Filters"},"options_antibanner_rules_count":{"message":"Rules: %rules_count%"},"options_antibanner_updated":{"message":"Updated: %date%"},"options_filters_last_checked":{"message":"Last checked: %date%"},"options_antibanner_custom_group":{"message":"Custom"},"options_antibanner_custom_group_description":{"message":"Allows you to add filters from a file or URL"},"options_filters_enabled_per_group":{"message":"Enabled: %current% of %total%"},"options_filters_enabled":{"message":"Enabled:"},"options_filters_enabled_and_more":{"message":"%enabled% and %more% more"},"options_filters_enabled_and_last":{"message":"%enabled% and %last%"},"options_filters_no_enabled":{"message":"No filters enabled"},"options_filters_filter_trusted_tag_desc":{"message":"You chose to trust this filter."},"options_filters_info_mv3_total_rules":{"message":"Total rules: %num%"},"options_add_custom_filter":{"message":"Add custom filter"},"options_empty_custom_filter":{"message":"You don\'t have any custom filters yet"},"options_loader_applying_changes":{"message":"Applying changes..."},"options_editor_indicator_saving":{"message":"Saving..."},"options_editor_indicator_saved":{"message":"Saved"},"options_editor_save_error":{"message":"Failed to save the changes. Try again or contact support"},"options_popup_import_error_required_privacy_permission":{"message":"To import this settings file, allow AdGuard to change your privacy-related settings."},"options_popup_import_success_title":{"message":"Settings imported"},"options_popup_import_error_title":{"message":"Failed to import settings"},"options_popup_import_error_file_description":{"message":"Something went wrong."},"options_popup_trusted_filter_title":{"message":"Trusted"},"options_popup_trusted_filter_description":{"message":"Trusted filters can use powerful filtering rules modifiers which can be dangerous in the wrong hands. Do not check this box unless you fully trust it."},"popup_site_filtering_state_secure_page":{"message":"Secure page"},"popup_site_filtering_state_loading":{"message":"Loading..."},"popup_site_filtering_state_enabling":{"message":"Enabling protection..."},"popup_site_filtering_state_enabled":{"message":"Protection is enabled"},"popup_site_filtering_state_disabling":{"message":"Disabling protection..."},"popup_site_filtering_state_disabled":{"message":"Protection is disabled"},"popup_site_filtering_state_pausing":{"message":"Pausing protection..."},"popup_site_filtering_state_paused":{"message":"Protection is paused"},"popup_site_filtering_state_resuming":{"message":"Resuming protection..."},"popup_site_filtering_state_subtitle_all_websites":{"message":"for all websites"},"popup_site_exception_information":{"message":"Filtering is disabled because it can interfere with this website\'s operation."},"popup_tab_current_website":{"message":"Current website"},"popup_tab_blocked_count":{"message":"Blocked: %num%"},"popup_tab_blocked_all_count":{"message":"Total blocked: %num%"},"popup_statistics_total":{"message":"Total"},"popup_statistics_category_label":{"message":"Statistics category"},"popup_statistics_all_categories":{"message":"All"},"popup_statistics_category_advertising":{"message":"Ads"},"popup_statistics_category_trackers":{"message":"Trackers"},"popup_statistics_category_social_media":{"message":"Social media"},"popup_statistics_category_cdn":{"message":"CDN"},"popup_statistics_category_other":{"message":"Other"},"popup_statistics_week_days_mon":{"message":"Mon"},"popup_statistics_week_days_tue":{"message":"Tue"},"popup_statistics_week_days_wed":{"message":"Wed"},"popup_statistics_week_days_thu":{"message":"Thu"},"popup_statistics_week_days_fri":{"message":"Fri"},"popup_statistics_week_days_sat":{"message":"Sat"},"popup_statistics_week_days_sun":{"message":"Sun"},"popup_statistics_months_jan":{"message":"Jan"},"popup_statistics_months_feb":{"message":"Feb"},"popup_statistics_months_mar":{"message":"Mar"},"popup_statistics_months_apr":{"message":"Apr"},"popup_statistics_months_may":{"message":"May"},"popup_statistics_months_jun":{"message":"Jun"},"popup_statistics_months_jul":{"message":"Jul"},"popup_statistics_months_aug":{"message":"Aug"},"popup_statistics_months_sep":{"message":"Sep"},"popup_statistics_months_oct":{"message":"Oct"},"popup_statistics_months_nov":{"message":"Nov"},"popup_statistics_months_dec":{"message":"Dec"},"options_popup_updating_filters":{"message":"Updating filters..."},"options_popup_update_title_error":{"message":"Error updating filters"},"options_popup_update_not_found":{"message":"Your filters are up to date"},"options_popup_update_error":{"message":"Failed to get updates. Please try again later."},"options_popup_update_filter":{"message":"was updated."},"options_popup_update_filters":{"message":"were updated."},"options_popup_version_update_title_text":{"message":"AdGuard extension has been updated to version %current_version%"},"options_popup_version_update_description_minor":{"message":"This version contains mostly bugfixes and minor improvements."},"options_popup_version_update_description_major":{"message":"This is a major extension upgrade that brings a lot of new features and improvements."},"options_popup_version_update_changelog_text":{"message":"What\'s new in this version?"},"options_popup_version_update_offer":{"message":"Did you know that AdGuard capabilities are not limited to this browser?"},"options_popup_version_update_offer_button_text":{"message":"LEARN MORE"},"popup_block_site_ads_option":{"message":"Block ads manually"},"popup_security_report":{"message":"Check website security"},"popup_reset_page_user_rules":{"message":"Delete user rules for this website"},"popup_open_settings":{"message":"Open AdGuard settings"},"popup_protection_button":{"message":"AdGuard protection"},"context_block_site_ads":{"message":"Block ads manually"},"context_security_report":{"message":"Check website security"},"context_complaint_website":{"message":"Report an issue"},"context_site_filtering_disabled":{"message":"AdGuard can\'t filter this page"},"context_disable_protection":{"message":"Pause AdGuard protection"},"context_enable_protection":{"message":"Resume AdGuard protection"},"context_site_protection_disabled":{"message":"AdGuard protection is paused"},"context_open_settings":{"message":"AdGuard settings"},"context_open_log":{"message":"Filtering log"},"context_site_exception":{"message":"This website is in the exceptions"},"context_site_filtering_on":{"message":"Enable filtering on this website"},"context_site_filtering_off":{"message":"Disable filtering on this website"},"context_update_antibanner_filters":{"message":"Check for filter updates"},"alert_popup_filter_enabled_title":{"message":"Auto-activation of the filters"},"alert_popup_filter_enabled_desc":{"message":"%filter_name% has been activated automatically."},"filters_download_title":{"message":"Filters database is loading..."},"filters_download_loading":{"message":"Please wait while filters database is loading..."},"post_install_loading":{"message":"Loading extension..."},"filtering_modal_element":{"message":"Element:"},"filtering_modal_cookie":{"message":"Cookie:"},"filtering_modal_important":{"message":"Give a higher priority to the rule"},"filtering_log_title":{"message":"Filtering log"},"filtering_log_search_string":{"message":"Search"},"filtering_log_search_tabs_placeholder":{"message":"Search in tabs"},"filtering_log_preserve_log_off":{"message":"Do not preserve log"},"filtering_log_preserve_log_on":{"message":"Preserve log"},"filtering_refresh_tab_short":{"message":"Refresh"},"filtering_refresh_tab_short_mobile":{"message":"Refresh page"},"filtering_menu_open_filters":{"message":"Customize"},"filtering_clear_log_events":{"message":"Clear log"},"filtering_log_actions_menu":{"message":"Filtering log actions"},"filtering_type_all":{"message":"All"},"filtering_type_other":{"message":"Other"},"filtering_table_status":{"message":"Status"},"filtering_table_type":{"message":"Type"},"filtering_table_rule":{"message":"Filtering rule"},"filtering_table_source":{"message":"Source"},"filtering_table_filter":{"message":"Filter"},"filtering_table_action":{"message":"Action"},"filtering_table_open_details":{"message":"Open details"},"filtering_table_empty_reload_page_desc":{"message":"Nothing found. <reset>Disable filters</reset> or <refresh>reload the page</refresh> to view log records"},"filtering_modal_info_title":{"message":"Request details"},"filtering_modal_preview_title":{"message":"Preview"},"filtering_modal_type":{"message":"Type"},"filtering_modal_source":{"message":"Source"},"filtering_modal_rule":{"message":"Rule:"},"filtering_modal_rules":{"message":"Rules:"},"filtering_modal_privacy":{"message":"Tracking protection"},"filtering_modal_filter":{"message":"Filter"},"filtering_modal_block":{"message":"Block"},"filtering_modal_block_again":{"message":"Block again"},"filtering_modal_unblock":{"message":"Unblock"},"filtering_modal_remove_user":{"message":"Delete rule"},"filtering_modal_preview_request_button":{"message":"Preview"},"filtering_modal_remove_allowlist":{"message":"Remove from the Allowlist"},"filtering_modal_block_title":{"message":"Add blocking rule"},"filtering_modal_allow_title":{"message":"Add allowing rule"},"filtering_modal_status_text_desc":{"message":"Status"},"filtering_modal_status_text_error":{"message":"Failed to load preview. Please try again"},"filtering_modal_status_text_loading":{"message":"Loading..."},"filtering_modal_filtering_status_text_desc":{"message":"Filtering status"},"filtering_modal_rule_text_desc":{"message":"Rule"},"filtering_modal_patterns_desc_block":{"message":"What should be blocked"},"filtering_modal_patterns_desc_allow":{"message":"What should be allowed"},"filtering_modal_options_desc":{"message":"Options"},"filtering_modal_apply_domains":{"message":"Apply to all websites"},"filtering_modal_third_party":{"message":"Apply to third-party requests only"},"filtering_modal_remove_param":{"message":"Remove query parameters"},"filtering_modal_add_rule":{"message":"Add"},"filtering_modal_exception_title":{"message":"Add an exception"},"filtering_modal_open_in_new_tab":{"message":"Open in new tab"},"filtering_modal_show_full_url":{"message":"Show full URL"},"filtering_modal_hide_full_url":{"message":"Hide full URL"},"filtering_modal_show_full_rule":{"message":"Show full rule"},"filtering_modal_hide_full_rule":{"message":"Hide full rule"},"filtering_modal_show_full_element":{"message":"Show full element"},"filtering_modal_hide_full_element":{"message":"Hide full element"},"filtering_modal_copy_to_clipboard":{"message":"Copy to clipboard"},"filtering_modal_copied":{"message":"Copied"},"filtering_modal_converted_to":{"message":"Converted to:"},"filtering_log_filter_regular":{"message":"Regular"},"filtering_log_filter_allowed":{"message":"Allowed"},"filtering_log_filter_blocked":{"message":"Blocked"},"filtering_log_filter_modified":{"message":"Modified"},"filtering_log_filter_user_rules":{"message":"User rules"},"filtering_log_status_processed":{"message":"Processed"},"filtering_log_status_allowed":{"message":"Allowed"},"filtering_log_status_blocked":{"message":"Blocked"},"filtering_log_status_modified":{"message":"Modified"},"options_skip_to_main_content":{"message":"Skip to main content"},"options_navigation":{"message":"Navigation"},"options_settings":{"message":"AdGuard Settings"},"options_general_settings":{"message":"General"},"options_block_acceptable_ads":{"message":"Block search ads and website self-promotion"},"options_block_acceptable_ads_desc":{"message":"Blocks ads in search results and self-promotion of websites. <a>Learn more</a>"},"options_show_blocked_ads_count_title":{"message":"Indicate the number of blocked ads on the AdGuard extension icon"},"options_enable_autodetect_filter":{"message":"Activate the most appropriate filters automatically"},"options_enable_autodetect_filter_desc":{"message":"Detects the language of the website and activates appropriate filters"},"options_auto_disabled_one_filter_notification":{"message":"%filter_name% was turned off as unused. This frees up room for filters you use more often","description":"Snackbar shown for one language filter automatically disabled as unused. %filter_name% is its display name."},"options_auto_disabled_multiple_filters_notification":{"message":"| %count% language filter was turned off as unused. This frees up room for filters you use more often | %count% language filters were turned off as unused. This frees up room for filters you use more often","description":"Aggregated snackbar for automatically disabled language filters. %count% is the number of distinct filters. WARNING: correct number of plural forms is required. Plural forms are separated by pipes."},"options_auto_disabled_filters_review":{"message":"Review","description":"Snackbar action opening the Language-specific filters section."},"options_select_theme":{"message":"Theme"},"options_theme_selector_system":{"message":"System default"},"options_theme_selector_light":{"message":"Light"},"options_theme_selector_dark":{"message":"Dark"},"options_export_settings":{"message":"Export settings"},"options_share_settings":{"message":"Share settings"},"options_import_settings":{"message":"Import settings"},"options_report_bug":{"message":"Report a bug"},"options_leave_feedback":{"message":"Leave feedback"},"options_privacy":{"message":"Tracking protection"},"options_update_antibanner_filters":{"message":"Check for filter updates"},"options_check_update_progress":{"message":"Checking..."},"options_set_update_interval":{"message":"Auto-update filters"},"options_set_update_interval_desc":{"message":"Keeps the filters up to date for more effective ad blocking"},"options_userfilter_export":{"message":"Export"},"options_editor_save":{"message":"Save"},"options_editor_leave_title":{"message":"Leave without saving?"},"options_editor_leave_confirm":{"message":"Yes, leave"},"options_editor_leave_cancel":{"message":"Back to editing"},"options_userfilter_import":{"message":"Import"},"options_user_rules_delete_all":{"message":"Delete all"},"options_user_rules_delete_all_confirm_title":{"message":"Delete all?"},"options_user_rules_delete_all_confirm_subtitle":{"message":"All user rules will be permanently deleted"},"options_user_rules_delete_all_success":{"message":"All user rules deleted"},"options_user_rules_import_success":{"message":"User rules successfully imported"},"options_user_rules_import_error":{"message":"Failed to import user rules. Please try again"},"options_user_rules_load_error":{"message":"Failed to load user rules. Please try again"},"options_user_rules_menu":{"message":"User rules actions"},"options_allowlist_menu":{"message":"Allowlist actions"},"options_userfilter_description_key":{"message":"You can add your own rules here. This option is recommended for advanced users familiar with HTML/CSS. Read the <a>filter rules tutorial</a> to learn how to write your own filter rules."},"options_userfilter_subtitle_key":{"message":"Allows you to add your own filtering rules"},"options_user_rules_description_key":{"message":"Your rules for blocking and unblocking ads or entire websites"},"options_user_rules_empty_placeholder":{"message":"No rules yet"},"options_user_rules_search_placeholder":{"message":"Search"},"options_user_rules_clear_search":{"message":"Clear search"},"options_user_rules_create_rule":{"message":"Create rule"},"options_user_rules_edit_rule":{"message":"Edit rule"},"options_user_rules_delete_rule":{"message":"Delete rule"},"options_user_rules_save_rule":{"message":"Save rule"},"options_user_rules_cancel_rule_editing":{"message":"Cancel rule editing"},"options_user_rules_cancel_rule_creation":{"message":"Cancel rule creation"},"options_user_rules_deleted_notification":{"message":"User rule deleted:"},"options_user_rules_undo":{"message":"Undo"},"options_user_rules_no_match":{"message":"Nothing found"},"options_user_rules_switch_to_editor":{"message":"Switch to editor view"},"options_user_rules_switch_to_list":{"message":"Switch to list view"},"options_user_rules_highlight_loading":{"message":"Highlighting rules…","description":"Shown in the user rules list while syntax highlighting initializes."},"options_userfilter_line_break":{"message":"Line break"},"options_userfilter_line_break_off":{"message":"Line break: Disabled"},"options_userfilter_line_break_on":{"message":"Line break: Enabled"},"options_userfilter_leave_subtitle":{"message":"Your changes to the rules will be lost"},"options_open_changelog":{"message":"Changelog"},"options_safebrowsing_enabled":{"message":"Phishing and malware protection"},"options_safebrowsing_enabled_desc":{"message":"Warns about malicious and phishing websites using the AdGuard Browsing Security module. <a>Read more</a>"},"options_site":{"message":"Official website"},"options_discuss":{"message":"Discuss AdGuard"},"options_do_you_like_question":{"message":"Do you like AdGuard?"},"options_rate_us_cta":{"message":"Rate it"},"options_miscellaneous_settings":{"message":"Additional settings"},"options_rule_syntax":{"message":"Rule syntax"},"options_rule_limits":{"message":"Rule limits"},"options_rule_limits_description":{"message":"Chrome limits the number of rules that can be applied"},"options_rule_limits_dynamic":{"message":"Dynamic rules"},"options_rule_limits_dynamic_user_rules":{"message":"User-added rules, such as <user_rules>user rules</user_rules>, <allowlist>allowlisted websites</allowlist>, and <custom_filters>custom filters</custom_filters>"},"options_rule_limits_dynamic_user_rules_no_custom_filters":{"message":"User-added rules, such as <user_rules>user rules</user_rules> and <allowlist>allowlisted websites</allowlist>"},"options_rule_limits_dynamic_unsafe":{"description":"Note: First dollar sign is used to escape the second one, so eventually only one dollar sign will be displayed","message":"Unsafe dynamic rules (used for some advanced modifiers, such as $$redirect or $$cookie) — included in user-added rules"},"options_rule_limits_dynamic_regex":{"message":"Regex rules — included in user-added rules"},"options_rule_limits_static_rulesets":{"message":"Static rulesets"},"options_rule_limits_static_rulesets_builtin":{"message":"<a>Built-in filters</a>, such as Block annoyances or Language-specific filters"},"options_rule_limits_static_rules":{"message":"Static rules"},"options_rule_limits_static_rules_all":{"message":"Rules from <a>built-in filters</a>"},"options_rule_limits_static_rules_regex":{"message":"Regex rules — included in the above"},"options_rule_limits_numbers":{"message":"%current% of %maximum%"},"options_rule_limits_warning_variant_b_title_limit_reached":{"message":"Limit reached — some filters were disabled"},"options_rule_limits_warning_variant_b_subtitle":{"message":"Here’s what you can do"},"options_rule_limits_warning_variant_b_remove_blockers_title":{"message":"Remove other ad blockers"},"options_rule_limits_warning_variant_b_remove_blockers_description":{"message":"Browser extensions share the same rule limit. Removing other ad blockers may free up more rules for AdGuard Browser Extension"},"options_rule_limits_warning_variant_b_manage_extensions":{"message":"Manage extensions"},"options_rule_limits_warning_variant_b_review_filters_title":{"message":"Review available filters"},"options_rule_limits_warning_variant_b_review_filters_description":{"message":"Enable the filters you need. Language-specific and privacy filters can use many rules"},"options_rule_limits_warning_variant_b_go_to_filters":{"message":"Go to filters"},"options_rule_limits_warning_variant_b_desktop_app_title":{"message":"Install the desktop app"},"options_rule_limits_warning_variant_b_desktop_app_description":{"message":"Remove the rule limits and get extended protection that works across all browsers"},"options_all_limits_exceeded_warning":{"message":"You\'ve reached the limit of active built-in rules. Your browser has modified the list of active built-in filters. The number of filters enabled has changed from %expected% to %current%."},"options_all_limits_exceeded_warning_browser":{"message":"You\'ve reached your browser\'s limit for active built-in rules. Your browser has reduced the list of active built-in filters from %expected% to %current%"},"options_limits_warning_static_filters":{"message":"You\'ve reached the limit of active built-in filters. %maximum% of %current% filters are enabled. To activate new rules, disable some built-in filters."},"options_limits_warning_static_filters_browser":{"message":"You\'ve reached your browser\'s limit for active built-in filters. %maximum% of %current% filters are enabled. To activate new filters, disable some built-in ones"},"options_limits_warning_static_rules":{"message":"You\'ve reached the limit of active built-in rules. %maximum% of %current% rules are enabled. To activate new rules, disable some built-in filters."},"options_limits_warning_static_rules_browser":{"message":"You\'ve reached your browser\'s limit for active built-in rules. To activate new rules, disable some built-in filters"},"options_limits_warning_static_regex_rules":{"message":"You\'ve reached the limit of active built-in regex rules. %maximum% of %current% regex rules are enabled. To activate new rules, disable some built-in filters."},"options_limits_warning_static_regex_rules_no_counter":{"message":"You\'ve reached the limit of active built-in regex rules. To activate new rules, disable some built-in filters"},"options_limits_warning_dynamic_rules":{"message":"You\'ve reached the limit of user-added rules. %maximum% of %current% rules are enabled."},"options_limits_warning_dynamic_rules_hint":{"message":"You\'ve reached the limit of user-added rules. %maximum% of %current% rules are enabled. To add new rules, remove some existing ones"},"options_limits_warning_dynamic_unsafe_rules":{"message":"You\'ve reached the limit of user-added unsafe rules. %maximum% of %current% unsafe rules are enabled."},"options_limits_warning_dynamic_regex_rules":{"message":"You\'ve reached the limit of user-added regex rules. %maximum% of %current% regex rules are enabled."},"options_limits_warning_dynamic_regex_rules_hint":{"message":"You\'ve reached the limit of user-added regex rules. %maximum% of %current% rules are enabled. To add new regex rules, remove some existing ones"},"options_developer_mode_required":{"message":"Your browser restricts <external-link>some types of rules</external-link>. To apply all rules, enable <b>Developer mode</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_allow_user_scripts_required":{"message":"Your browser restricts <external-link>some types of rules</external-link>. To apply all rules, enable <b>Allow user scripts</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_custom_group_developer_mode_required":{"message":"To use custom filters, enable <b>Developer mode</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_custom_group_allow_user_scripts_required":{"message":"To use custom filters, enable <b>Allow user scripts</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> and <external-link> are just <a> tags, so it would be rendered as a link."},"options_show_adguard_full_version_title":{"message":"Show information on the AdGuard full version"},"options_clear_stats_confirm_modal_subtitle":{"message":"All stats on data usage will be permanently deleted"},"options_show_app_updated_notification":{"message":"Notify about extension updates"},"options_open_log":{"message":"Open filtering log"},"options_reset_stats":{"message":"Clear statistics"},"options_reset_stats_done":{"message":"Statistics have been reset"},"options_reset_settings":{"message":"Reset settings"},"options_reset_settings_done":{"message":"Settings have been reset"},"options_reset_settings_error":{"message":"Error while resetting settings"},"options_collect_hit_stats_title":{"message":"Help develop AdGuard filters"},"options_collect_hit_stats_desc":{"message":"Sends anonymous stats on ad filter usage to AdGuard. <a>Learn more</a>"},"options_show_context_menu_title":{"message":"Add AdGuard item to the browser\'s context menu"},"options_use_optimized_filters":{"message":"Use optimized filters"},"options_use_optimized_filters_desc":{"message":"Uses shorter versions of filters with only the most popular rules to save traffic. Better suited to mobile browsers"},"options_privacy_title":{"message":"Tracking protection"},"options_privacy_desc":{"message":"Protects your online activity and personal data from web trackers"},"options_hide_referrer_title":{"message":"Hide Referer from third parties"},"options_hide_referrer_desc":{"message":"Prevent third parties from knowing what website you are visiting"},"options_hide_search_queries_title":{"message":"Hide search queries"},"options_hide_search_queries_desc":{"message":"Hides your searches from websites visited through search engine results"},"options_send_not_track_title":{"message":"Ask websites not to track me"},"options_send_not_track_desc":{"message":"Send the <gpc>Global Privacy Control</gpc> and <dnt>Do Not Track</dnt> signals to the websites you visit"},"options_stripped_tracking_parameters":{"message":"Tracking parameters removed"},"options_modified_first_party_cookie":{"message":"First-party cookie modified"},"options_modified_third_party_cookie":{"message":"Third-party cookie modified"},"options_remove_client_data_title":{"message":"Remove X-Client-Data header"},"options_remove_client_data_desc":{"message":"Block Google Chrome from sending its version and modifications information to Google domains"},"options_disable_webrtc_title":{"message":"Block WebRTC"},"options_disable_webrtc_desc":{"message":"Blocks WebRTC that can leak your real IP address even if you use a proxy or VPN. Some messengers, streaming platforms, or games may stop working properly"},"options_prevent_webrtc_leaks_title":{"message":"Prevent IP address leaks through WebRTC"},"options_prevent_webrtc_leaks_desc":{"message":"Makes WebRTC use a stricter IP address policy to help keep your real IP address hidden when you use a proxy or VPN"},"options_strip_tracking_params_title":{"message":"Remove tracking parameters from URLs"},"options_strip_tracking_params_description":{"message":"Removes tracking parameters from page URLs using AdGuard URL Tracking filter"},"options_block_fingerprinting_title":{"message":"Block fingerprinting"},"options_block_fingerprinting_desc":{"message":"Prevents websites from identifying your browser and device by slightly changing hidden images"},"options_block_fingerprinting_developer_mode_required":{"message":"Enable <b>Developer mode</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> is just an <a> tag, so it would be rendered as a link."},"options_block_fingerprinting_allow_user_scripts_required":{"message":"Enable <b>Allow user scripts</b> in your browser’s <settings-link>extension settings</settings-link>","description":"Note: <settings-link> is just an <a> tag, so it would be rendered as a link."},"options_block_known_trackers_title":{"message":"Block trackers"},"options_block_known_trackers_description":{"message":"Blocks trackers and web analytics using AdGuard Tracking Protection filter"},"options_third_party_title":{"message":"Delete third-party cookies"},"options_third_party_desc":{"message":"Prevents advertisers from tracking your behavior across multiple pages by limiting the lifetime of third-party cookies"},"options_block_cookies_lifetime":{"message":"To block the cookies, set the lifetime to 0"},"options_third_party_block_cookies_warning":{"message":"If you block these cookies, you may have to re-log in to some websites or face other cookie-related issues"},"options_lifetime_minutes":{"message":"Lifetime, minutes"},"options_first_party_title":{"message":"Delete first-party cookies (not recommended)"},"options_first_party_desc":{"message":"Prevents websites from remembering your details, such as your login credentials and language preferences, by limiting the lifetime of first-party cookies"},"options_first_party_block_cookies_warning":{"message":"If you block these cookies, some websites may break or stop working"},"options_anonymized_usage_data_title":{"message":"Send anonymized extension usage data"},"options_anonymized_usage_data_description":{"message":"Sends anonymous stats on extension usage to AdGuard. <button>Learn more</button>"},"options_anonymized_usage_data_modal_title":{"message":"Extension usage data"},"options_anonymized_usage_data_modal_intro":{"message":"This data includes:"},"options_anonymized_usage_data_modal_list_item_screens":{"message":"Names of screens you interact with"},"options_anonymized_usage_data_modal_list_item_buttons":{"message":"Names of buttons you click"},"options_anonymized_usage_data_modal_list_item_session_ids":{"message":"Session identifiers"},"options_anonymized_usage_data_modal_reason":{"message":"We need this information to analyze and improve the functionality of AdGuard"},"options_anonymized_usage_data_modal_privacy_note":{"message":"This data is anonymous and only used internally. We never share it with third parties"},"options_anonymized_usage_data_modal_got_it_button":{"message":"Got it"},"popup_abuse_site":{"message":"Report an issue"},"popup_open_filtering_log":{"message":"Open filtering log"},"popup_tabs":{"message":"Tabs"},"popup_tab_actions":{"message":"Actions"},"popup_tab_statistics":{"message":"Statistics"},"popup_statistics_time_label":{"message":"Statistics time period"},"popup_statistics_time_day":{"message":"24 hours"},"popup_statistics_time_week":{"message":"7 days"},"popup_statistics_time_month":{"message":"30 days"},"popup_statistics_time_year":{"message":"1 year"},"popup_switch_button":{"message":"Protection for current website"},"popup_limits_exceeded_warning":{"message":"Your browser has modified the list of active built-in filters"},"snack_on_websites_limits_exceeded_warning":{"message":"Rule limit exceeded in AdGuard Browser Extension. Please check your filters and disable the ones you don\'t need"},"short_name":{"message":"AdGuard"},"options_about":{"message":"About"},"options_adguard_products":{"message":"AdGuard products"},"options_privacy_policy":{"message":"Privacy policy"},"options_acknowledgment":{"message":"Acknowledgments"},"options_github":{"message":"GitHub"},"options_about_version":{"message":"Version"},"options_about_update_available":{"message":"Version %version% is available. It will be downloaded and installed automatically."},"options_about_libs":{"message":"Used libraries"},"options_copyright":{"message":"All rights reserved."},"options_remove_filter_confirm_modal_title":{"message":"Remove this filter?"},"options_remove_filter_confirm_modal_ok_button":{"message":"Remove"},"options_nav_better_than_extension":{"message":"Why is the AdGuard app better than the extension?"},"options_nav_compare":{"message":"Compare"},"options_desktop_app_promo_title":{"message":"Extension protects the browser only"},"options_desktop_app_promo_description":{"message":"Apps like Spotify, Discord, or Zoom can still show ads and track your activity"},"options_desktop_app_promo_subdescription":{"message":"Our desktop app can protect you from them"},"options_desktop_app_promo_button_windows":{"message":"Get AdGuard for Windows"},"options_desktop_app_promo_button_mac":{"message":"Get AdGuard for Mac"},"options_desktop_app_promo_button_linux":{"message":"Get AdGuard for Linux"},"options_filters_search":{"message":"Search"},"options_filters_search_filter":{"message":"Search filter"},"options_about_title":{"message":"AdGuard Browser extension"},"group_description_adblocking":{"message":"Configure ad blocking here to deal with annoying banners, pop-ups, video ads and such, once and for all"},"group_description_stealth":{"message":"Protect your identity and sensitive personal info from thousands of online trackers by blocking all known popular tracking methods"},"group_description_social":{"message":"Hide unwanted \\"Like\\"/\\"Share\\" buttons and other social media widgets"},"group_description_annoyances":{"message":"Remove pop-up windows and other annoying notifications like cookie notices"},"group_description_security":{"message":"Protect yourself from malware, phishing and other online threats"},"group_description_miscellaneous":{"message":"More settings to configure your web surfing with AdGuard even further"},"group_description_custom":{"message":"Create your own filters to fine-tune web filtering to your preference."},"group_description_lang":{"message":"Don\'t limit yourself — block ads on websites in any languages"},"fullscreen_user_rules_title":{"message":"User rules"},"options_user_rules_editor_stub_title":{"message":"Editor opened in another window"},"options_user_rules_editor_stub_subtitle":{"message":"Your rules will appear here after you close it"},"options_user_rules_editor_stub_go_to_editor_button":{"message":"Go to editor"},"options_editor_open_fullscreen_button_tooltip":{"message":"Open Editor in a new window"},"options_editor_close_fullscreen_button_tooltip":{"message":"Exit the window mode"},"options_clear_stats_confirm_modal_title":{"message":"Clear statistics?"},"options_clear_stats_confirm_modal_clear_button":{"message":"Clear"},"options_reset_settings_confirm_modal_title":{"message":"Reset settings?"},"options_reset_settings_confirm_modal_subtitle":{"message":"All settings will be reset to their default values"},"options_reset_settings_confirm_modal_clear_button":{"message":"Reset"},"options_invert_allowlist_confirm_modal_title":{"message":"Invert allowlist?"},"options_invert_allowlist_confirm_modal_subtitle":{"message":"Ads and trackers will only be blocked on websites from the allowlist"},"options_invert_allowlist_confirm_modal_confirm_button":{"message":"Invert"},"options_confirm_modal_cancel_button":{"message":"Cancel"},"options_import_configuration_confirm_title":{"message":"Import settings"},"options_import_configuration_confirm_subtitle":{"message":"The imported settings will replace your current ones. Other settings won’t be affected"},"options_import_configuration_confirm_button":{"message":"Import"},"options_import_configuration_applying_title":{"message":"Importing..."},"options_import_configuration_applying_subtitle":{"message":"Replacing your current settings with the imported ones. Filtering is disabled during the import"},"options_import_configuration_success_title":{"message":"All done"},"options_import_configuration_success_subtitle":{"message":"Settings were successfully imported"},"options_import_configuration_success_button":{"message":"Close"},"options_import_configuration_error_title":{"message":"Failed to import settings"},"options_import_configuration_error_subtitle":{"message":"Please check the import link and try again. If it doesn’t help, contact support"},"options_import_configuration_error_button":{"message":"Close"},"filtering_log_details_modal_beautify_button":{"message":"Beautify"},"filtering_log_details_modal_back_button":{"message":"Back to request"},"filtering_log_details_modal_try_again":{"message":"Try again"},"filtering_log_tag_request_source":{"message":"Request origin"},"filtering_log_tag_tooltip_first_party":{"message":"First-party requests"},"filtering_log_tag_tooltip_third_party":{"message":"Third-party requests"},"filtering_log_tag_request_status":{"message":"Filtering status"},"filtering_log_tag_tooltip_regular":{"message":"Requests processed without filtering"},"filtering_log_tag_tooltip_allowed":{"message":"Allowed and unblocked requests"},"filtering_log_tag_tooltip_blocked":{"message":"Blocked requests"},"filtering_log_tag_tooltip_modified":{"message":"Modified requests"},"filtering_log_tag_tooltip_user_rules":{"message":"Requests affected by user rules"},"filtering_log_tag_request_type":{"message":"Request type"},"filtering_log_tag_tooltip_html":{"message":"Documents and subdocuments"},"filtering_log_tag_tooltip_css":{"message":"Stylesheets"},"filtering_log_tag_tooltip_js":{"message":"Scripts"},"filtering_log_tag_tooltip_xhr":{"message":"XMLHttpRequests and fetch requests"},"filtering_log_tag_tooltip_img":{"message":"Images"},"filtering_log_tag_tooltip_media":{"message":"Media"},"filtering_log_tag_tooltip_other":{"message":"Fonts, pings, WebRTC, WebSocket..."},"filtering_log_badge_tooltip_third_party":{"message":"Third-party request"},"filtering_log_badge_tooltip_http_req_method":{"message":"HTTP request method"},"filtering_log_badge_tooltip_http_status_code":{"message":"HTTP status code"},"filtering_log_assumed_rule_description":{"message":"This is an assumed rule. For details, see our <a>Knowledge base</a>"},"filtering_log_preserve_log_modal_title":{"message":"Preserve log?"},"filtering_log_preserve_log_modal_description":{"message":"This option may significantly increase memory usage"},"filtering_log_preserve_log_skip_modal_in_future":{"message":"Don’t show again"},"filtering_log_preserve_log_modal_confirm":{"message":"Yes, preserve"},"options_stealth_general_title":{"message":"General"},"options_stealth_tracking_methods_title":{"message":"Tracking methods"},"options_stealth_miscellaneous_title":{"message":"Miscellaneous"},"options_coming_soon":{"message":"Coming soon"},"blocking_pages_malware":{"message":"This web page at <strong>%host%</strong> has been reported as a malware page and has been blocked based on your security preferences."},"blocking_pages_phishing":{"message":"This web page at <strong>%host%</strong> has been reported as a phishing page and has been blocked based on your security preferences."},"blocking_pages_advanced_button":{"message":"Advanced"},"blocking_pages_more_info_button":{"message":"More information"},"blocking_pages_page_title":{"message":"Access denied"},"blocking_pages_safe_header_title":{"message":"AdGuard has blocked access to this page"},"blocking_pages_rule_header_title":{"message":"Blocked by AdGuard"},"blocking_pages_rule_content_title":{"message":"AdGuard has prevented this page from loading due to the following filter rule"},"blocking_pages_btn_go_back":{"message":"Go back"},"blocking_pages_btn_proceed":{"message":"Proceed anyway"},"text_collapser_show_default":{"message":"Show full text"},"text_collapser_hide_default":{"message":"Hide full text"},"close_button_title":{"message":"Close"},"clear_button_title":{"message":"Clear"},"update_check":{"message":"Check for updates"},"update_checking_in_progress":{"message":"Checking for updates..."},"update_available_title":{"message":"Updates available"},"update_available_desc":{"message":"To effectively block ads, keep your extension and filters up to date"},"update_available_update_btn":{"message":"Update"},"update_installing_in_progress_title":{"message":"Updating extension and filters..."},"update_installing_in_progress_desc":{"message":"The extension will restart after the update"},"update_not_needed":{"message":"Your extension and filters are up to date"},"update_failed_text":{"message":"Failed to complete the update"},"update_success_text":{"message":"Extension and filters updated"},"update_failed_try_again_btn":{"message":"Try again"},"filtering_modal_applied_rules":{"message":"| Applied rule | Applied rules","description":"WARNING: correct number of plural forms is required"},"filtering_modal_assumed_rules":{"message":"| Assumed rule: | Assumed rules:","description":"WARNING: correct number of plural forms is required"},"filtering_modal_original_rules":{"message":"| Original rule: | Original rules:","description":"WARNING: correct number of plural forms is required"},"filtering_modal_declarative_rule":{"message":"DNR rule:"},"opera_search_permission_warning":{"message":"To block search ads, allow access to search page results in browser\'s settings"},"opera_search_permission_go_to_settings":{"message":"Go to Settings"},"opera_search_permission_dont_show":{"message":"Don\'t show again"},"edge_mv3_migration_popup_title":{"message":"AdGuard extension migrated to Manifest V3"},"edge_mv3_migration_popup_description":{"message":"Your settings, filters, and rules are kept. Browsers now limit what ad blockers can do. Ads and trackers are still blocked, but fewer rules can be applied"},"edge_mv3_migration_popup_user_scripts":{"message":"Use custom filters and user rules? To keep them working, turn on <b>Allow user scripts</b> in the browser’s <a>extension settings</a>"},"edge_mv3_migration_popup_offer_title":{"message":"Remove limits — get the desktop app"},"edge_mv3_migration_popup_offer_button":{"message":"Get 30%% off"}}')
 
 },
 
 },function(__webpack_require__) {
 var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId) }
-var __webpack_exports__ = (__webpack_exec__(54361));
+var __webpack_exports__ = (__webpack_exec__("./Extension/pages/blocking/blocked/index.ts"));
 
 }
 ]);
