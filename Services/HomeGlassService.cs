@@ -454,6 +454,164 @@ public static class HomeGlassService
 
 
 
+    private static readonly List<WeakReference<System.Windows.Shapes.Rectangle>> BannerGlows = new();
+    private static Brush? _bannerGlowBrush;
+    private static Brush? _bannerWallBrush;
+    private static bool _bannerHomeMode;
+    private static readonly List<(WeakReference<Border> Wall, WeakReference<System.Windows.Shapes.Rectangle> Glow)> BannerLayers = new();
+
+    public static Brush? BannerWallpaperBrush
+    {
+        get => _bannerWallBrush;
+        set
+        {
+            _bannerWallBrush = value;
+            ApplyBannerLayers();
+        }
+    }
+
+    public static bool BannerHomeMode
+    {
+        get => _bannerHomeMode;
+        set
+        {
+            _bannerHomeMode = value;
+            ApplyBannerLayers();
+        }
+    }
+
+    private static void ApplyBannerLayers()
+    {
+        BannerLayers.RemoveAll(l => !l.Wall.TryGetTarget(out _) || !l.Glow.TryGetTarget(out _));
+        foreach (var l in BannerLayers)
+        {
+            if (l.Wall.TryGetTarget(out var wall))
+            {
+                
+                wall.Visibility = _bannerHomeMode ? Visibility.Visible : Visibility.Collapsed;
+            }
+            if (l.Glow.TryGetTarget(out var glow))
+                glow.Visibility = _bannerHomeMode ? Visibility.Collapsed : Visibility.Visible;
+        }
+    }
+
+    private static void AttachBannerWallpaper(Border bar, Border wall, VisualBrush brush, Border tint)
+    {
+        const double pad = 48;
+        void Update()
+        {
+            try
+            {
+                byte alpha = _bannerHomeMode ? (byte)0x59 : (byte)0x8C;
+                if (tint.Background is SolidColorBrush tb && tb.Color.A != alpha)
+                    tint.Background = new SolidColorBrush(Color.FromArgb(alpha, 0x0E, 0x0E, 0x0E));
+                var surface = WeatherBridge.WallpaperSurface;
+                if (!_bannerHomeMode || surface == null || !surface.IsVisible || !bar.IsVisible || bar.ActualWidth <= 0 || bar.ActualHeight <= 0)
+                {
+                    if (brush.Visual != null) brush.Visual = null;
+                    return;
+                }
+                var area = bar.TransformToVisual(surface).TransformBounds(new Rect(-pad, -pad, bar.ActualWidth + 2 * pad, bar.ActualHeight + 2 * pad));
+                if (!ReferenceEquals(brush.Visual, surface)) brush.Visual = surface;
+                if (brush.Viewbox != area) brush.Viewbox = area;
+            }
+            catch
+            {
+                brush.Visual = null;
+            }
+        }
+        bar.LayoutUpdated += (_, _) => Update();
+        bar.IsVisibleChanged += (_, _) => Update();
+        WeatherBridge.SurfaceChanged += () => bar.Dispatcher.BeginInvoke(new Action(Update));
+        Update();
+    }
+
+    private static void RegisterBannerWall(Border wall, System.Windows.Shapes.Rectangle glow)
+    {
+        BannerLayers.Add((new WeakReference<Border>(wall), new WeakReference<System.Windows.Shapes.Rectangle>(glow)));
+        ApplyBannerLayers();
+    }
+
+    public static Brush BuildBannerStripBrush(Brush baseBrush, Brush? glow)
+    {
+        var group = new DrawingGroup();
+        var rect = new Rect(0, 0, 1, 1);
+        group.Children.Add(new GeometryDrawing(baseBrush, null, new RectangleGeometry(rect)));
+        if (glow != null) group.Children.Add(new GeometryDrawing(glow, null, new RectangleGeometry(rect)));
+        return new DrawingBrush(group) { Stretch = Stretch.Fill };
+    }
+
+    public static Brush? BannerGlowBrush
+    {
+        get => _bannerGlowBrush;
+        set
+        {
+            _bannerGlowBrush = value;
+            foreach (var r in BannerGlows)
+                if (r.TryGetTarget(out var rect)) rect.Fill = value;
+        }
+    }
+
+    private static void RegisterBannerGlow(System.Windows.Shapes.Rectangle rect)
+    {
+        BannerGlows.RemoveAll(r => !r.TryGetTarget(out _));
+        BannerGlows.Add(new WeakReference<System.Windows.Shapes.Rectangle>(rect));
+        rect.Fill = _bannerGlowBrush;
+    }
+
+    public static void StyleBannerCard(Border bar, bool homeGlass = false)
+    {
+        if (bar.Tag is string existingTag && existingTag == "BannerCard") return;
+        bar.Tag = "BannerCard";
+        var content = bar.Child;
+        bar.Child = null;
+        var glow = new System.Windows.Shapes.Rectangle { IsHitTestVisible = false, RadiusX = 9, RadiusY = 9 };
+        RegisterBannerGlow(glow);
+        var tint = new Border
+        {
+            IsHitTestVisible = false,
+            CornerRadius = new CornerRadius(9),
+            Background = new SolidColorBrush(Color.FromArgb(0x8C, 0x0E, 0x0E, 0x0E))
+        };
+        var layers = new Grid();
+        var wall = new Border
+        {
+            IsHitTestVisible = false,
+            Margin = new Thickness(-48),
+            Effect = SettingsService.Current.DisableBlurEffects ? null : new System.Windows.Media.Effects.BlurEffect
+            {
+                Radius = 32,
+                KernelType = System.Windows.Media.Effects.KernelType.Gaussian,
+                RenderingBias = System.Windows.Media.Effects.RenderingBias.Performance
+            }
+        };
+        var wallHost = new Grid { IsHitTestVisible = false };
+        wallHost.Children.Add(wall);
+        var wallBrush = new VisualBrush { Stretch = Stretch.Fill, ViewboxUnits = BrushMappingMode.Absolute, AutoLayoutContent = false };
+        if (homeGlass) AttachBannerWallpaper(bar, wall, wallBrush, tint);
+        wall.Background = wallBrush;
+        RegisterBannerWall(wall, glow);
+        layers.Children.Add(wallHost);
+        layers.Children.Add(glow);
+        layers.SizeChanged += (_, e) => layers.Clip = new RectangleGeometry(new Rect(0, 0, e.NewSize.Width, e.NewSize.Height), 9, 9);   
+        layers.Children.Add(tint);
+        var oldPadding = bar.Padding;
+        bar.Padding = new Thickness(0);
+        if (content is FrameworkElement contentElement)
+        {
+            var m = contentElement.Margin;
+            contentElement.Margin = new Thickness(m.Left + oldPadding.Left, m.Top + oldPadding.Top, m.Right + oldPadding.Right, m.Bottom + oldPadding.Bottom);
+        }
+        if (content != null) layers.Children.Add(content);
+        bar.Child = layers;
+        bar.SetResourceReference(Border.BackgroundProperty, "Brush_DeepBackground");
+        bar.BorderBrush = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF));
+        bar.BorderThickness = new Thickness(1);
+        bar.CornerRadius = new CornerRadius(10);
+        bar.Margin = new Thickness(10, 8, 10, 8);
+        bar.HorizontalAlignment = HorizontalAlignment.Left;
+    }
+
     public const double SidebarSearchBarBlurRadius = 32.0; // matches HomeGlassInlineLayer.BlurRadius (homepage widget glass, incl. search bar)
 
 

@@ -267,7 +267,9 @@ public static class WebAppJournalService
 public static class WebAppHostService
 {
     private const string LogTag = "WEBAPP";
-    private const string MutexName = @"Local\Horizon.Stealth.WebAppHost";
+    private static string MutexName => ConfigService.IsDevMode
+        ? @"Local\Horizon.Stealth.WebAppHost.Dev." + new string(ConfigService.ProfileName.Where(char.IsLetterOrDigit).ToArray())
+        : @"Local\Horizon.Stealth.WebAppHost";
 
     private static string HostPipeName => ConfigService.IsDevMode
         ? $"HorizonWebAppHost_Dev_{ConfigService.ProfileName}_v1"
@@ -371,6 +373,52 @@ public static class WebAppHostService
     }
 
     public static bool IsHostRunning() => TrySendCommandToHost("PING");
+
+    public static string DescribeHostState()
+    {
+        var sb = new StringBuilder();
+        try
+        {
+            sb.Append("pipe=").Append(HostPipeName);
+            sb.Append(" devMode=").Append(ConfigService.IsDevMode);
+            bool mutexExists = false;
+            try
+            {
+                if (Mutex.TryOpenExisting(MutexName, out var existing))
+                {
+                    mutexExists = true;
+                    existing.Dispose();
+                }
+            }
+            catch (Exception ex) { sb.Append(" mutexProbeError=").Append(ex.GetType().Name); }
+            sb.Append(" hostMutexExists=").Append(mutexExists);
+            sb.Append(" pingOk=").Append(IsHostRunning());
+            sb.Append(" self=").Append(Environment.ProcessPath);
+            string selfName = Path.GetFileNameWithoutExtension(Environment.ProcessPath ?? "");
+            foreach (var p in Process.GetProcessesByName(selfName))
+            {
+                using (p)
+                {
+                    if (p.Id == Environment.ProcessId) continue;
+                    string title = "";
+                    string path = "";
+                    bool responding = false;
+                    try { title = p.MainWindowTitle; } catch { }
+                    try { responding = p.Responding; } catch { }
+                    try { path = p.MainModule?.FileName ?? ""; } catch { }
+                    sb.Append(Environment.NewLine).Append("  other pid=").Append(p.Id)
+                      .Append(" responding=").Append(responding)
+                      .Append(" title='").Append(title).Append("' path=").Append(path);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            sb.Append(" describeFailed=").Append(ex.Message);
+        }
+        return sb.ToString();
+    }
+    
 
     public static string ResolveWebAppRuntimeExe()
     {

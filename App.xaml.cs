@@ -681,7 +681,13 @@ public partial class App : Application
             if (!isHost)
             {
                 LogService.Write("BOOT", $"WebApp {webAppId} could not be routed or hosted.");
-                MessageBox.Show("Could not start the Web App host. Check the log for details.", "Horizon Web App", MessageBoxButton.OK, MessageBoxImage.Error);
+                LogService.Write("BOOT", "Host diagnostics: " + WebAppHostService.DescribeHostState());
+                var openLog = MessageBox.Show("Could not start the Web App host.\n\nLog:\n" + LogService.CurrentLogPath + "\n\nOpen the log folder?", "Horizon Web App", MessageBoxButton.YesNo, MessageBoxImage.Error);
+                if (openLog == MessageBoxResult.Yes)
+                {
+                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "/select,\"" + LogService.CurrentLogPath + "\"") { UseShellExecute = true }); }
+                    catch { }
+                }
                 Shutdown();
                 return;
             }

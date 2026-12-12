@@ -4654,6 +4654,10 @@ public partial class MainWindow : Window
 
 
         InitSidebarAmbientGlow();
+        HomeGlassService.BannerGlowBrush = _sidebarGlowBrush;
+        BannerStrip.Background = HomeGlassService.BuildBannerStripBrush(TryFindResource("Brush_DeepBackground") as Brush ?? Brushes.Black, _headerGlowBrush);
+        HomeGlassService.StyleBannerCard(RestoreBanner, true);
+        HomeGlassService.StyleBannerCard(OverlaySingleImage, true);
 
 
 
@@ -11953,6 +11957,31 @@ return colors.length > 0 ? colors : null;
 
     private bool IsHomeActive() => CurrentBrowser?.IsHomeActive == true;
 
+    private Brush? _bannerStripBackground;
+
+    private void ApplyBannerHomeMode(bool home)
+    {
+        HomeGlassService.BannerHomeMode = home;
+        BannerStrip.HorizontalAlignment = HorizontalAlignment.Stretch;
+        RestoreBanner.HorizontalAlignment = HorizontalAlignment.Center;
+        OverlaySingleImage.HorizontalAlignment = HorizontalAlignment.Center;
+        if (home)
+        {
+            if (!ReferenceEquals(BannerStrip.Background, Brushes.Transparent)) _bannerStripBackground = BannerStrip.Background;
+            BannerStrip.Background = Brushes.Transparent;
+            Grid.SetRow(BannerStrip, 3);
+            BannerStrip.VerticalAlignment = VerticalAlignment.Top;
+            Panel.SetZIndex(BannerStrip, 60);
+        }
+        else
+        {
+            if (_bannerStripBackground != null) BannerStrip.Background = _bannerStripBackground;
+            Grid.SetRow(BannerStrip, 2);
+            BannerStrip.VerticalAlignment = VerticalAlignment.Stretch;
+            Panel.SetZIndex(BannerStrip, 0);
+        }
+    }
+
 
 
     private void EnsureHeaderWallpaperBWBrush()
@@ -12021,6 +12050,7 @@ return colors.length > 0 ? colors : null;
 
 
         bool homeActive = IsHomeActive();
+        ApplyBannerHomeMode(homeActive);
 
 
 
@@ -13563,6 +13593,7 @@ return colors.length > 0 ? colors : null;
 
 
         SidebarWallpaperGlassBlur.Background = _sidebarOwnBlurBrush;
+        HomeGlassService.BannerWallpaperBrush = _sidebarOwnBlurBrush;
 
 
 

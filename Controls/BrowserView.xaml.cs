@@ -716,6 +716,10 @@ public partial class BrowserView : UserControl
     public BrowserView()
     {
         InitializeComponent();
+        Horizon.Stealth.Services.HomeGlassService.StyleBannerCard(ScriptWarningBar);
+        Horizon.Stealth.Services.HomeGlassService.StyleBannerCard(SavePasswordBar);
+        Horizon.Stealth.Services.HomeGlassService.StyleBannerCard(CardBar);
+        Horizon.Stealth.Services.HomeGlassService.StyleBannerCard(ExtensionInstallBar);
         MainWebView.DefaultBackgroundColor = System.Drawing.Color.White;
         _ = Task.Run(EnsureWhitelistLoaded);
         DisableScriptBtn.Click   += (_, _) => _ = DisableScriptForCurrentSiteAsync();
