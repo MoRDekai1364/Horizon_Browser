@@ -91,6 +91,11 @@ public static class WebAppService
                 (startUri.Scheme != Uri.UriSchemeHttp && startUri.Scheme != Uri.UriSchemeHttps)) return null;
             if (!string.Equals(manifest.Id, id, StringComparison.OrdinalIgnoreCase)) return null;
             if (manifest.Icon.Contains("..") || Path.IsPathRooted(manifest.Icon)) manifest.Icon = "";
+            if (Uri.TryCreate(manifest.Scope, UriKind.Absolute, out var oldScope) && oldScope.AbsolutePath == "/")
+            {
+                string narrowed = BuildScope(startUri);
+                if (!string.Equals(narrowed, manifest.Scope, StringComparison.OrdinalIgnoreCase)) manifest.Scope = narrowed;
+            }
             return manifest;
         }
         catch (Exception ex)
@@ -198,7 +203,7 @@ public static class WebAppService
                 Id = id,
                 Name = name,
                 StartUrl = uri.AbsoluteUri,
-                Scope = uri.GetLeftPart(UriPartial.Authority) + "/",
+                Scope = BuildScope(uri),
                 Icon = result.IconOk ? IconFileName : "",
                 InstalledUtc = existing?.InstalledUtc ?? DateTime.UtcNow.ToString("o"),
                 DesktopShortcutPath = desktopPath ?? (desktop ? "" : existing?.DesktopShortcutPath ?? ""),
@@ -640,6 +645,14 @@ public static class WebAppService
         }
     }
 
+    private static string BuildScope(Uri uri)
+    {
+        string authority = uri.GetLeftPart(UriPartial.Authority);
+        string[] segments = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (segments.Length == 0) return authority + "/";
+        return authority + "/" + segments[0] + "/";
+    }
+
     private static string BuildId(Uri uri)
     {
         var sb = new StringBuilder();
@@ -780,7 +793,7 @@ public static class WebAppService
         }
     }
 
-    private const int CurrentIconPipelineVersion = 3;
+    private const int CurrentIconPipelineVersion = 4;
     private const uint SHCNE_ASSOCCHANGED = 0x08000000;
     private const uint SHCNF_IDLIST = 0x0000;
 
@@ -946,6 +959,9 @@ public static class WebAppService
         Microsoft.Web.WebView2.Core.CoreWebView2 core,
         Uri pageUri)
     {
+        var knownIcon = await TryKnownProductIconAsync(pageUri);
+        if (knownIcon != null) return knownIcon;
+
         var candidateUrls = new List<string>();
         try
         {
@@ -1027,6 +1043,9 @@ public static class WebAppService
     /// </summary>
     public static async Task<Stream?> FetchHighResIconByUrlAsync(Uri startUri)
     {
+        var knownIcon = await TryKnownProductIconAsync(startUri);
+        if (knownIcon != null) return knownIcon;
+
         var candidates = new List<string>();
         try
         {
@@ -1109,6 +1128,20 @@ public static class WebAppService
         candidates.Add($"{startUri.Scheme}://{startUri.Authority}/favicon.ico");
 
         return await DownloadBestIconStreamAsync(candidates.Distinct(StringComparer.OrdinalIgnoreCase), startUri);
+    }
+
+    private static readonly Dictionary<string, string> KnownProductIcons = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["drive.google.com"] = "https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png",
+        ["mail.google.com"] = "https://www.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png",
+        ["calendar.google.com"] = "https://www.gstatic.com/images/branding/product/2x/calendar_2020q4_48dp.png",
+        ["meet.google.com"] = "https://www.gstatic.com/images/branding/product/2x/meet_2020q4_48dp.png"
+    };
+
+    private static async Task<Stream?> TryKnownProductIconAsync(Uri pageUri)
+    {
+        if (!KnownProductIcons.TryGetValue(pageUri.Host, out var iconUrl)) return null;
+        return await DownloadBestIconStreamAsync(new[] { iconUrl }, pageUri);
     }
 
     private static int ParseMaxIconSize(string? sizesAttr)

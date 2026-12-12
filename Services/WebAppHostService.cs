@@ -574,6 +574,26 @@ public static class WebAppHostService
                             });
                         }
                     }
+                    else if (cmd.StartsWith("OPENWEBAPPURL:", StringComparison.Ordinal))
+                    {
+                        string payload = cmd.Substring("OPENWEBAPPURL:".Length);
+                        int sep = payload.IndexOf('|');
+                        if (sep > 0)
+                        {
+                            string urlId = payload.Substring(0, sep).Trim();
+                            string urlTarget = payload.Substring(sep + 1).Trim();
+                            if (WebAppService.IsValidId(urlId) &&
+                                Uri.TryCreate(urlTarget, UriKind.Absolute, out var urlUri) &&
+                                (urlUri.Scheme == Uri.UriSchemeHttp || urlUri.Scheme == Uri.UriSchemeHttps))
+                            {
+                                Application.Current?.Dispatcher.Invoke(() =>
+                                {
+                                    var urlManifest = WebAppService.Load(urlId);
+                                    if (urlManifest != null) OpenAtUrl(urlManifest, urlTarget);
+                                });
+                            }
+                        }
+                    }
                     else if (cmd.StartsWith("CLOSEWEBAPP:", StringComparison.Ordinal))
                     {
                         var closeId = cmd.Substring("CLOSEWEBAPP:".Length).Trim();
@@ -703,6 +723,46 @@ public static class WebAppHostService
             Windows.Remove(manifest.Id);
             if (Windows.Count == 0 && !BackgroundKeepAliveService.HasLiveMainWindow) app.Shutdown();
         }
+    }
+
+
+
+    public static void OpenAtUrl(WebAppManifest manifest, string url)
+    {
+        var app = Application.Current;
+        if (app == null) return;
+
+        if (!app.Dispatcher.CheckAccess())
+        {
+            app.Dispatcher.BeginInvoke(new Action(() => OpenAtUrl(manifest, url)));
+            return;
+        }
+
+        OpenOrActivate(manifest);
+        if (Windows.TryGetValue(manifest.Id, out var entry)) entry.Window.NavigateToUrl(url);
+    }
+
+    public static void OpenAtUrlFromAnyProcess(WebAppManifest manifest, string url)
+    {
+        if (IsHostProcess)
+        {
+            OpenAtUrl(manifest, url);
+            return;
+        }
+
+        AllowForeground();
+        string command = "OPENWEBAPPURL:" + manifest.Id + "|" + url;
+        if (TrySendCommandToHost(command)) return;
+
+        SpawnHostProcess(manifest.Id);
+        Task.Run(async () =>
+        {
+            for (int attempt = 0; attempt < 50; attempt++)
+            {
+                await Task.Delay(300);
+                if (TrySendCommandToHost(command)) return;
+            }
+        });
     }
 
     private static void ActivateWindow(Window window)

@@ -560,6 +560,32 @@ public partial class WebAppWindow : Window
         return string.Join(".", parts.Skip(parts.Length - take));
     }
 
+
+
+    public void NavigateToUrl(string url)
+    {
+        Browser.Navigate(url);
+    }
+
+    private bool TryRouteToInstalledWebApp(string url)
+    {
+        try
+        {
+            if (!WebAppHostService.IsHostProcess) return false;
+            var target = WebAppService.FindForUrl(url);
+            if (target == null || string.Equals(target.Id, _manifest.Id, StringComparison.OrdinalIgnoreCase)) return false;
+            if (!WebAppAccessService.Load(target.Id).HandleLinks) return false;
+            WebAppHostService.OpenAtUrl(target, url);
+            LogService.Write(LogTag, "Link routed to installed Web App " + target.Id + ": " + url);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            LogService.RecordCrash(ex, "WebAppWindow.TryRouteToInstalledWebApp");
+            return false;
+        }
+    }
+
     private bool IsInScope(Uri uri)
     {
         string site = RegistrableDomain(uri.Host);
@@ -576,6 +602,14 @@ public partial class WebAppWindow : Window
             if (_bypassUrl != null && string.Equals(_bypassUrl, e.Uri, StringComparison.OrdinalIgnoreCase))
             {
                 _bypassUrl = null;
+                return;
+            }
+
+
+
+            if (TryRouteToInstalledWebApp(e.Uri))
+            {
+                e.Cancel = true;
                 return;
             }
 
@@ -609,6 +643,10 @@ public partial class WebAppWindow : Window
                     OpenLink(url, WebAppLinkAction.SameWindow);
                     return;
                 }
+
+
+
+                if (TryRouteToInstalledWebApp(url)) return;
 
                 if (!IsInScope(uri))
                 {

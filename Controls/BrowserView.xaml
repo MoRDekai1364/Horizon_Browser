@@ -133,7 +133,7 @@
                         Style="{StaticResource BannerPillButtonStyle}"/>
                 <Button x:Name="CardBarTertiaryBtn" DockPanel.Dock="Right"
                         Content="Turn off offers" Margin="8,0,0,0" Visibility="Collapsed"
-                        Style="{StaticResource BannerPillButtonStyle}"/>
+                        Style="{StaticResource BannerPillButtonStyle}"/>    
                 <Button x:Name="CardBarPrimaryBtn" DockPanel.Dock="Right"
                         Content="Fill card..." Margin="8,0,0,0"
                         Style="{StaticResource BannerAccentButtonStyle}" Background="#FF4F46E5" BorderBrush="#66818CF8"/>

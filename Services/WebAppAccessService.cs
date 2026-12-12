@@ -19,6 +19,8 @@ public sealed class WebAppAccessPolicy
 {
     public int Version { get; set; } = 1;
     public bool ExtensionsEnabled { get; set; } = true;
+
+    public bool HandleLinks { get; set; } = true;
     public List<string> DeniedPermissionTypes { get; set; } = new();
     public Dictionary<string, WebAppExtensionAccess> Extensions { get; set; } = new();
 }
@@ -262,7 +264,7 @@ public static class WebAppAccessService
 
     private static WebAppAccessPolicy Normalize(WebAppAccessPolicy policy)
     {
-        var result = new WebAppAccessPolicy { ExtensionsEnabled = policy.ExtensionsEnabled };
+        var result = new WebAppAccessPolicy { ExtensionsEnabled = policy.ExtensionsEnabled, HandleLinks = policy.HandleLinks };
 
         foreach (string permission in policy.DeniedPermissionTypes ?? new List<string>())
         {

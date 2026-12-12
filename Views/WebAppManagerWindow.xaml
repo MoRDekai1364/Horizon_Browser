@@ -152,6 +152,15 @@
                         <TextBlock x:Name="TxtGeneralStatus" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"
                                    Foreground="{DynamicResource Brush_MutedText}"/>
 
+
+
+                        <TextBlock Text="LINKS" FontSize="11" FontWeight="Bold" Margin="0,22,0,8"
+                                   Foreground="{DynamicResource Brush_Accent}"/>
+
+                        <CheckBox x:Name="ChkHandleLinks" Content="Open matching links in this Web App"
+                                  ToolTip="Links clicked inside other Web App windows that belong to this Web App's site open here."
+                                  Checked="AnyBox_Changed" Unchecked="AnyBox_Changed"/>
+
                         <TextBlock Text="EXTENSIONS" FontSize="11" FontWeight="Bold" Margin="0,22,0,8"
                                    Foreground="{DynamicResource Brush_Accent}"/>
 

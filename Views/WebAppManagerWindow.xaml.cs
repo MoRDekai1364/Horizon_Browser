@@ -79,6 +79,8 @@ public partial class WebAppManagerWindow : Window
         try
         {
             ChkExtensionsEnabled.IsChecked = _policy.ExtensionsEnabled;
+            ChkHandleLinks.IsChecked = _policy.HandleLinks;
+            ChkHandleLinks.IsChecked = _policy.HandleLinks;
             PnlTypes.Children.Clear();
             PnlExtensions.Children.Clear();
             _typeBoxes.Clear();
@@ -151,7 +153,7 @@ public partial class WebAppManagerWindow : Window
 
     private WebAppAccessPolicy CollectPolicy()
     {
-        var policy = new WebAppAccessPolicy { ExtensionsEnabled = ChkExtensionsEnabled.IsChecked == true };
+        var policy = new WebAppAccessPolicy { ExtensionsEnabled = ChkExtensionsEnabled.IsChecked == true, HandleLinks = ChkHandleLinks.IsChecked == true };
 
         foreach (var pair in _typeBoxes)
         {

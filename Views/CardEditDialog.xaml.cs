@@ -154,6 +154,7 @@ public partial class CardEditDialog : Window
             ExpMonth = month,
             ExpYear = year,
             Cvv = cvv,
+            CvvSealed = cvv.Length == 0 ? _existing?.CvvSealed ?? "" : "",
             Notes = TxtNotes.Text.Trim(),
             MonthlyLimit = limit,
             DateAdded = _existing?.DateAdded ?? DateTime.Now

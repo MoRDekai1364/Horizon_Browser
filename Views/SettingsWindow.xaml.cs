@@ -1106,11 +1106,12 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         ChkDisableBlur.IsChecked = s.DisableBlurEffects;
         ChkTabSwitcherGrid.IsChecked = s.TabSwitcherGridMode;
         ChkCompactTabs.IsChecked = s.CompactTabsEnabled;
+        ChkRouteTabLinksToWebApps.IsChecked = s.RouteTabLinksToWebApps;
         SelectComboBoxByTag(CboPinnedTabMode, string.IsNullOrEmpty(s.PinnedTabMode) ? "Hybrid" : s.PinnedTabMode);
-        int threshold = s.PinnedTabStackThreshold is >= 2 and <= 6 ? s.PinnedTabStackThreshold : 3;
-        SelectComboBoxByTag(CboPinnedTabThreshold, threshold.ToString());
+        int pinnedLimit = s.PinnedTabStackThreshold is >= 1 and <= 20 ? s.PinnedTabStackThreshold : 3;
+        TxtPinnedTabLimit.Text = pinnedLimit.ToString();
         SelectComboBoxByTag(CboTabPreviewMode, string.IsNullOrEmpty(s.TabPreviewMode) ? "Snapshot" : s.TabPreviewMode);
-        CboPinnedTabThreshold.IsEnabled = (CboPinnedTabMode.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Hybrid";
+        TxtPinnedTabLimit.IsEnabled = (CboPinnedTabMode.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Hybrid";
         ChkFullscreenOverlay.IsChecked = s.ShowFullscreenOverlay;
         ChkSplitViewOverlay.IsChecked = s.ShowSplitViewOverlay;
         CboSplitPickMode.SelectedIndex = s.SplitViewPickMode == 2 ? 1 : 0;
@@ -1417,10 +1418,11 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         s.DisableBlurEffects   = ChkDisableBlur.IsChecked == true;
         s.TabSwitcherGridMode  = ChkTabSwitcherGrid.IsChecked == true;
         s.CompactTabsEnabled   = ChkCompactTabs.IsChecked == true;
+        s.RouteTabLinksToWebApps = ChkRouteTabLinksToWebApps.IsChecked == true;
         if (CboPinnedTabMode.SelectedItem is ComboBoxItem ptm)
             s.PinnedTabMode = ptm.Tag?.ToString() ?? "Hybrid";
-        if (CboPinnedTabThreshold.SelectedItem is ComboBoxItem ptt && int.TryParse(ptt.Tag?.ToString(), out int pinnedThreshold))
-            s.PinnedTabStackThreshold = pinnedThreshold;
+         if (int.TryParse(TxtPinnedTabLimit.Text.Trim(), out int pinnedLimitValue))
+            s.PinnedTabStackThreshold = Math.Clamp(pinnedLimitValue, 1, 20);
         if (CboTabPreviewMode.SelectedItem is ComboBoxItem tpm)
             s.TabPreviewMode = tpm.Tag?.ToString() ?? "Snapshot";
         (Application.Current.MainWindow as MainWindow)?.ScheduleReflow();
@@ -2760,8 +2762,8 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
 
     private void CboPinnedTabMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (CboPinnedTabThreshold == null) return;
-        CboPinnedTabThreshold.IsEnabled = (CboPinnedTabMode.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Hybrid";
+        if (TxtPinnedTabLimit == null) return;
+        TxtPinnedTabLimit.IsEnabled = (CboPinnedTabMode.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Hybrid";
     }
 
     private void SelectComboBoxByTag(ComboBox combo, string tag)

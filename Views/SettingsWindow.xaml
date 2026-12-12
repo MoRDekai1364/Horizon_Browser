@@ -454,25 +454,25 @@
                                   Foreground="{StaticResource Brush_Text}" Margin="0,0,0,10"
                                   ToolTip="On by default. Applies the next time the tab bar re-lays out (resize, open or close a tab)."/>
 
+                        <TextBlock Text="Web App Links" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <CheckBox x:Name="ChkRouteTabLinksToWebApps" Content="Open links in installed Web Apps when they match"
+                                  local:SearchIndex.Label="Open links in installed Web Apps" local:SearchIndex.Description="Links clicked in normal tabs that belong to an installed Web App open in that Web App instead of the tab."
+                                  Foreground="{StaticResource Brush_Text}" Margin="0,0,0,10"
+                                  ToolTip="Off by default. Each Web App can also opt out in its own settings."/>
+
                         <TextBlock Text="Pinned Tabs Behavior" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,10,0,5"/>
                         <TextBlock Text="Controls how pinned tabs are displayed and stacked in the header." Foreground="#AAA" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"/>
                         <ComboBox x:Name="CboPinnedTabMode" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,6"
                                   SelectionChanged="CboPinnedTabMode_SelectionChanged"
                                   local:SearchIndex.Label="Pinned Tabs Behavior" local:SearchIndex.Description="Choose between hybrid floating preview with threshold stacking, floating preview only, always stacking in a toolbar button, or legacy inline expand.">
-                            <ComboBoxItem Content="Hybrid (Floating preview, stack at threshold)" Tag="Hybrid"/>
+                            <ComboBoxItem Content="Hybrid (Floating preview, stack above limit)" Tag="Hybrid"/>
                             <ComboBoxItem Content="Floating Preview Only (Stationary pinned icons)" Tag="FloatingTooltipOnly"/>
                             <ComboBoxItem Content="Always Stack in Toolbar Button" Tag="AlwaysStackButton"/>
                             <ComboBoxItem Content="Inline Expand on Hover (Legacy)" Tag="InlineExpand"/>
                         </ComboBox>
-                        <TextBlock Text="Stack Threshold (Hybrid Mode)" Foreground="#AAA" FontSize="11" Margin="0,2,0,4"/>
-                        <ComboBox x:Name="CboPinnedTabThreshold" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,10"
-                                  local:SearchIndex.Label="Pinned Tabs Stack Threshold" local:SearchIndex.Description="Number of pinned tabs before they stack into the toolbar button in Hybrid mode.">
-                            <ComboBoxItem Content="2" Tag="2"/>
-                            <ComboBoxItem Content="3" Tag="3"/>
-                            <ComboBoxItem Content="4" Tag="4"/>
-                            <ComboBoxItem Content="5" Tag="5"/>
-                            <ComboBoxItem Content="6" Tag="6"/>
-                        </ComboBox>
+                        <TextBlock Text="Pinned Tabs Shown Before Stacking (Hybrid Mode, 1-20)" Foreground="#AAA" FontSize="11" Margin="0,2,0,4"/>
+                        <TextBox x:Name="TxtPinnedTabLimit" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,0,0,10" MaxLength="2"
+                                 local:SearchIndex.Label="Pinned Tabs Limit" local:SearchIndex.Description="Number of pinned tabs shown in the header before extra pinned tabs move into the toolbar button menu in Hybrid mode."/>
 
                         <TextBlock Text="Tab Hover Preview" Foreground="#AAA" FontSize="11" Margin="0,2,0,4"/>
                         <ComboBox x:Name="CboTabPreviewMode" Style="{StaticResource PillComboBoxStyle}" Height="30" Margin="0,0,0,10"

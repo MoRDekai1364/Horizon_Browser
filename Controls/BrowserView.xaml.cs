@@ -136,8 +136,38 @@ public partial class BrowserView : UserControl
         public bool httpOnly { get; set; }
     }
 
+    private bool TryRouteLinkToInstalledWebApp(string url)
+    {
+        try
+        {
+            if (!string.IsNullOrEmpty(WebAppId)) return false;
+            if (!SettingsService.Current.RouteTabLinksToWebApps) return false;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
+            if (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) return false;
+
+            var target = WebAppService.FindForUrl(url);
+            if (target == null) return false;
+            if (!WebAppAccessService.Load(target.Id).HandleLinks) return false;
+
+            string? current = MainWebView?.Source?.ToString();
+            if (!string.IsNullOrEmpty(current) &&
+                string.Equals(WebAppService.FindForUrl(current)?.Id, target.Id, StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            WebAppHostService.OpenAtUrlFromAnyProcess(target, url);
+            LogService.Write("WEBAPP", "Tab link routed to installed Web App " + target.Id + ": " + url);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            LogService.RecordCrash(ex, "BrowserView.TryRouteLinkToInstalledWebApp");
+            return false;
+        }
+    }
+
     protected virtual void OnNewTabRequested(string url)
     {
+        if (TryRouteLinkToInstalledWebApp(url)) return;
         NewTabRequested?.Invoke(this, url);
     }
 
@@ -2127,6 +2157,11 @@ public partial class BrowserView : UserControl
     private async void CoreWebView2_NavigationStarting(object? sender, CoreWebView2NavigationStartingEventArgs e)
     {
         LogService.Write("NAVTRACE", $"NavStart {e.Uri} homeActive={IsHomeActive} webViewVisible={MainWebView?.Visibility} userInitiated={e.IsUserInitiated} redirected={e.IsRedirected}");
+        if (e.IsUserInitiated && !e.IsRedirected && TryRouteLinkToInstalledWebApp(e.Uri))
+        {
+            e.Cancel = true;
+            return;
+        }
         Dispatcher.Invoke(HideScriptWarning);
         Dispatcher.Invoke(HideExtensionInstallBar);
         string newHost = Uri.TryCreate(e.Uri, UriKind.Absolute, out var navUri) ? navUri.Host : string.Empty;

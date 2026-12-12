@@ -12847,7 +12847,7 @@ return colors.length > 0 ? colors : null;
     {
         return SettingsService.Current.PinnedTabMode switch
         {
-            "Hybrid" => pinnedCount >= Math.Max(2, SettingsService.Current.PinnedTabStackThreshold),
+            "Hybrid" => pinnedCount > Math.Clamp(SettingsService.Current.PinnedTabStackThreshold, 1, 20),
             "AlwaysStackButton" => pinnedCount > 0,
             _ => false
         };

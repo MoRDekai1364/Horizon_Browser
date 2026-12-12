@@ -445,6 +445,7 @@ public class SettingsData
     public bool DisableBlurEffects           { get; set; } = false;
     public bool TabSwitcherGridMode          { get; set; } = false;
     public bool CompactTabsEnabled           { get; set; } = true;
+    public bool RouteTabLinksToWebApps       { get; set; } = false;
     public string PinnedTabMode              { get; set; } = "Hybrid";
     public int PinnedTabStackThreshold       { get; set; } = 3;
     public string TabPreviewMode             { get; set; } = "Snapshot";
