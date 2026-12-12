@@ -356,6 +356,9 @@ public partial class App : Application
                         {
                             unminimizeTimer.Stop();
 
+                            if (WindowPlacementService.TryGetCursor(out int placeX, out int placeY))
+                                WindowPlacementService.TryPlaceByHeaderCenter(browser, 30.0, placeX, placeY);
+
                             browser.WindowState = WindowState.Normal;
                             browser.Topmost = true;
                             browser.Activate();

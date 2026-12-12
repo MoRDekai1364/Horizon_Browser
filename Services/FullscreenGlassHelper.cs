@@ -50,6 +50,10 @@ public static class FullscreenGlassHelper
 
     public static DateTime LastClosedUtc { get; private set; } = DateTime.MinValue;
 
+    public const double MinWindowWidth = 520.0;
+
+    public static bool HasOpenMenu => _openMenuCount > 0;
+
     public static event Action<bool>? MenuStateChanged;
     private static int _openMenuCount;
 
@@ -128,7 +132,7 @@ public static class FullscreenGlassHelper
         win.WindowState = WindowState.Normal;
         win.Left = left;
         win.Top = top;
-        win.Width = Math.Max(520, totalW - sidebarW);
+        win.Width = Math.Max(MinWindowWidth, totalW - sidebarW);
         win.Height = Math.Max(420, height);
     }
 

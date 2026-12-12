@@ -220,10 +220,10 @@
                         <TextBlock Text="Startup" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,15,0,5"/>
                         <CheckBox x:Name="ChkSessionRestore" Content="Ask to Restore Session" 
                                   Foreground="{StaticResource Brush_Text}" Margin="0,5"
-                                  ToolTip="Show a prompt to restore previous tabs when the browser opens."/>
+                                  ToolTip="Offer to restore the tabs of this installation's previous session when the browser opens. Sessions of other installations are never offered."/>
                         <CheckBox x:Name="ChkAutoRestoreSession" Content="Auto-restore previous session on startup"
-                                  Foreground="{StaticResource Brush_Text}" Margin="16,2,0,5"
-                                  ToolTip="Automatically restore the previous session without asking. Requires 'Ask to Restore Session' to be enabled."/>
+                                  Foreground="{StaticResource Brush_Text}" Margin="0,5"
+                                  ToolTip="Restore the tabs of this installation's previous session automatically, without asking. Independent of 'Ask to Restore Session'; if both are on, tabs are restored without asking."/>
                         <CheckBox x:Name="ChkBackgroundKeepAlive" Content="Keep browser alive in background (instant restart)"
                                   Foreground="{StaticResource Brush_Text}" Margin="0,5"
                                   ToolTip="Instead of exiting on close, Horizon hides to the system tray. The WebView2 engine stays warm so the next open is near-instant. Right-click the tray icon to fully exit."/>

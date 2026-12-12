@@ -3186,11 +3186,16 @@ public partial class MainWindow : Window
 
 
 
-            var urls = _allTabs.Select(t => t.Url).Where(u => !string.IsNullOrEmpty(u)).ToList();
+            var entries = _allTabs
+                .Where(t => !string.IsNullOrEmpty(t.Url))
+                .Select(t => new SessionTabEntry { Url = t.Url, Title = t.Title ?? "" })
+                .ToList();
+            var urls = entries.Select(e => e.Url).ToList();
+            SessionStoreService.SaveCurrent(entries);
 
 
 
-            SettingsService.Current.LastSessionUrls = urls;
+            
 
 
 
@@ -3270,7 +3275,100 @@ public partial class MainWindow : Window
 
 
 
+    private bool _sessionRestoreChecked;
+
     private void CheckSessionRestore()
+    {
+        if (_sessionRestoreChecked) return;
+        _sessionRestoreChecked = true;
+        try
+        {
+            bool ask = SettingsService.Current.ShowSessionRestore;
+            bool auto = SettingsService.Current.AutoRestoreSession;
+            if (!ask && !auto) return;
+
+            var snap = SessionStoreService.LoadPrevious();
+            if (snap == null) return;
+
+            var tabs = snap.Tabs.Where(t => !string.IsNullOrWhiteSpace(t.Url)).ToList();
+            bool onlyHome = tabs.All(t => string.Equals(t.Url.Trim().TrimEnd('/'), Controls.BrowserView.HomeSentinel, StringComparison.OrdinalIgnoreCase));
+            if (tabs.Count == 0 || onlyHome)
+            {
+                SessionStoreService.ClearPrevious();
+                LogService.Write("SESSION", "Skipped session restore: previous session of this installation had no real tabs.");
+                return;
+            }
+
+            LogService.Write("SESSION", $"Previous session of this installation found: {tabs.Count} tabs (ask={ask}, auto={auto}).");
+
+            if (auto)
+            {
+                _ = RestoreSessionTabsAsync(tabs);
+                return;
+            }
+
+            RestoreBanner.Visibility = Visibility.Visible;
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("SESSION", $"Session restore check failed: {ex.Message}");
+        }
+    }
+
+    private void ShowSessionRestoreWindow()
+    {
+        try
+        {
+            var snap = SessionStoreService.LoadPrevious();
+            if (snap == null || snap.Tabs.Count == 0)
+            {
+                RestoreBanner.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            var win = new SessionRestoreWindow(snap) { Owner = this };
+            win.ShowDialog();
+
+            switch (win.Choice)
+            {
+                case SessionRestoreChoice.Restore:
+                    _ = RestoreSessionTabsAsync(win.SelectedTabs);
+                    break;
+                case SessionRestoreChoice.Discard:
+                    SessionStoreService.ClearPrevious();
+                    break;
+                default:
+                    RestoreBanner.Visibility = Visibility.Visible;
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("SESSION", $"Session restore window failed: {ex.Message}");
+        }
+    }
+
+    private async Task RestoreSessionTabsAsync(IReadOnlyList<SessionTabEntry> tabs)
+    {
+        SessionStoreService.ClearPrevious();
+        int restored = 0;
+        foreach (var tab in tabs)
+        {
+            try
+            {
+                CreateNewTab(tab.Url);
+                restored++;
+            }
+            catch (Exception ex)
+            {
+                LogService.Write("SESSION", $"Could not restore tab '{tab.Url}': {ex.Message}");
+            }
+            await Task.Delay(120);
+        }
+        LogService.Write("SESSION", $"Restored {restored} of {tabs.Count} tabs from previous session.");
+    }
+
+    private void CheckSessionRestoreLegacy()
 
 
 
@@ -3435,6 +3533,7 @@ public partial class MainWindow : Window
 
 
             LogService.Write("SESSION", "User dismissed session restore.");
+            SessionStoreService.ClearPrevious();
 
 
 
@@ -3463,6 +3562,11 @@ public partial class MainWindow : Window
 
 
     private void OpenSessionRestorePicker()
+    {
+        ShowSessionRestoreWindow();
+    }
+
+    private void OpenSessionRestorePickerLegacy()
 
 
 
@@ -5347,7 +5451,7 @@ public partial class MainWindow : Window
 
 
 
-            if (!SidebarContainer.IsMouseOver && !RightSidebar.IsAnyPopupOpen)
+            if (!SidebarContainer.IsMouseOver && !RightSidebar.IsAnyPopupOpen && !ShouldKeepSidebarForManager())
 
 
 
@@ -5380,6 +5484,7 @@ public partial class MainWindow : Window
 
 
             if (_ctxOpen) return;
+            if (ShouldKeepSidebarForManager()) return;
 
 
 
@@ -8911,9 +9016,16 @@ return colors.length > 0 ? colors : null;
 
     }
 
+    private TabTransitionOverlay? _tabTransitionOverlay;
+
+    private TabTransitionOverlay TabTransition => _tabTransitionOverlay ??= new TabTransitionOverlay(ViewContainer);
+
     private void ActivateTabCore(TabViewModel selectedTab)
     {
         if (!_tabViews.ContainsKey(selectedTab)) return;
+
+        if (_activeTabView != null && !_splitActive && _fullscreenTab == null && !ReferenceEquals(_activeTabView, _tabViews[selectedTab]))
+            TabTransition.PlayIn(selectedTab.Thumbnail);
 
         if (_fullscreenTab != null && !ReferenceEquals(_fullscreenTab, selectedTab))
         {
@@ -9184,6 +9296,9 @@ return colors.length > 0 ? colors : null;
             tabToClose.IsMultiSelected = false;
 
 
+
+        if (!_splitActive && (ListTabs.SelectedItem == tabToClose || ListOverflowTabs.SelectedItem == tabToClose))
+            TabTransition.PlayOut(tabToClose.Thumbnail);
 
         int  indexToRemove = _allTabs.IndexOf(tabToClose);
 
@@ -9897,6 +10012,23 @@ return colors.length > 0 ? colors : null;
         return true;
     }
 
+    private bool ShouldKeepSidebarForManager()
+    {
+        if (!Services.FullscreenGlassHelper.HasOpenMenu) return false;
+        double sidebarW = GetVisibleSidebarWidth();
+        if (sidebarW <= 0) return false;
+        return ActualWidth - sidebarW >= Services.FullscreenGlassHelper.MinWindowWidth;
+    }
+
+    private void HideSidebarAfterManagerClosed()
+    {
+        if (Services.FullscreenGlassHelper.HasOpenMenu) return;
+        if (SidebarContainer == null || SidebarContainer.IsMouseOver) return;
+        if (RightSidebar != null && RightSidebar.IsAnyPopupOpen) return;
+        bool shouldHide = SettingsService.Current.AutoHideSidebar && !_isSidebarLocked;
+        if (shouldHide && IsSidebarOpen()) ToggleSidebar(false);
+    }
+
     private bool _widenArrowHooked;
     private bool _widenArrowOpen;
     private static readonly System.Windows.Media.Geometry WidenArrowClosedGeometry = System.Windows.Media.Geometry.Parse("M 8,2 L 2,8 L 8,14");
@@ -9906,7 +10038,11 @@ return colors.length > 0 ? colors : null;
     {
         if (_widenArrowHooked) return;
         _widenArrowHooked = true;
-        Services.FullscreenGlassHelper.MenuStateChanged += open => Dispatcher.BeginInvoke(new Action(() => SetWidenArrowState(open)));
+        Services.FullscreenGlassHelper.MenuStateChanged += open => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            SetWidenArrowState(open);
+            if (!open) HideSidebarAfterManagerClosed();
+        }));
     }
 
     private void SetWidenArrowState(bool open)
@@ -12658,6 +12794,11 @@ return colors.length > 0 ? colors : null;
     private const double PINNED_TAB_WIDTH = 38.0;
     private TabViewModel? _hoveredPinnedTab;
     private TabViewModel? _hoveredPinnedPreviewTab;
+    private DispatcherTimer? _previewDelayTimer;
+    private TabViewModel? _previewPendingTab;
+    private ListBoxItem? _previewPendingContainer;
+    private bool _tabContextMenuOpen;
+    private const int PreviewHoverDelayMs = 400;
     private Window? _pinnedPreviewWindow;
     private Border? _pinnedPreviewRoot;
     private Border? _pinnedPreviewSnapshotFrame;
@@ -12940,6 +13081,60 @@ return colors.length > 0 ? colors : null;
 
     private void HidePinnedPreviewPill()
     {
+        CancelPendingPreview();
+        HidePinnedPreviewPillCore();
+    }
+
+    private void RequestPinnedPreviewPill(TabViewModel tab, ListBoxItem container)
+    {
+        if (_tabContextMenuOpen || Mouse.RightButton == MouseButtonState.Pressed) return;
+
+        if (_isPreviewVisible && _pinnedPreviewWindow?.IsVisible == true)
+        {
+            CancelPendingPreview();
+            ShowPinnedPreviewPill(tab, container);
+            return;
+        }
+
+        if (ReferenceEquals(_previewPendingTab, tab)) return;
+
+        CancelPendingPreview();
+        _previewPendingTab = tab;
+        _previewPendingContainer = container;
+
+        if (_previewDelayTimer == null)
+        {
+            _previewDelayTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(PreviewHoverDelayMs) };
+            _previewDelayTimer.Tick += OnPreviewDelayTick;
+        }
+        _previewDelayTimer.Start();
+    }
+
+    private void OnPreviewDelayTick(object? sender, EventArgs e)
+    {
+        _previewDelayTimer?.Stop();
+        var tab = _previewPendingTab;
+        var container = _previewPendingContainer;
+        _previewPendingTab = null;
+        _previewPendingContainer = null;
+
+        if (tab == null || container == null) return;
+        if (_tabContextMenuOpen) return;
+        if (Mouse.RightButton == MouseButtonState.Pressed || Mouse.LeftButton == MouseButtonState.Pressed) return;
+        if (!container.IsMouseOver) return;
+
+        ShowPinnedPreviewPill(tab, container);
+    }
+
+    private void CancelPendingPreview()
+    {
+        _previewDelayTimer?.Stop();
+        _previewPendingTab = null;
+        _previewPendingContainer = null;
+    }
+
+    private void HidePinnedPreviewPillCore()
+    {
         _hoveredPinnedPreviewTab = null;
         if (_pinnedPreviewWindow == null || !_pinnedPreviewWindow.IsVisible || !_isPreviewVisible) return;
 
@@ -13054,6 +13249,13 @@ return colors.length > 0 ? colors : null;
     {
         ListTabs.PreviewMouseMove += ListTabs_CompactPreviewMouseMove;
         ListTabs.PreviewMouseLeftButtonDown += (_, _) => HidePinnedPreviewPill();
+        ListTabs.PreviewMouseRightButtonDown += (_, _) => HidePinnedPreviewPill();
+        ListTabs.ContextMenuOpening += (_, _) =>
+        {
+            _tabContextMenuOpen = true;
+            HidePinnedPreviewPill();
+        };
+        ListTabs.ContextMenuClosing += (_, _) => _tabContextMenuOpen = false;
         ListTabs.MouseLeave += (_, _) => ResetCompactHover(true);
     }
 
@@ -13159,7 +13361,7 @@ return colors.length > 0 ? colors : null;
                     e.OriginalSource is DependencyObject src &&
                     ItemsControl.ContainerFromElement(ListTabs, src) is ListBoxItem container)
                 {
-                    ShowPinnedPreviewPill(tab, container);
+                    RequestPinnedPreviewPill(tab, container);
                 }
             }
             return;
@@ -13172,7 +13374,7 @@ return colors.length > 0 ? colors : null;
             e.OriginalSource is DependencyObject regSrc &&
             ItemsControl.ContainerFromElement(ListTabs, regSrc) is ListBoxItem regContainer)
         {
-            ShowPinnedPreviewPill(tab, regContainer);
+            RequestPinnedPreviewPill(tab, regContainer);
         }
 
         if (!SettingsService.Current.CompactTabsEnabled) return;

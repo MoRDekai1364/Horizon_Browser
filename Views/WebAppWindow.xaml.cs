@@ -44,6 +44,15 @@ public partial class WebAppWindow : Window
     private bool _barVisible;
     private int _barGlassToken;
     private long _barLastActive;
+    private bool _barStartPending;
+    private long _barStartUntil;
+    private const long BarStartGraceMs = 2500;
+    private const double BarMinHeight = 32;
+    private const double BarMaxHeight = 160;
+    private bool _headerMeasureStarted;
+    private bool _cursorPlaced;
+    private double _loadedLeft = double.NaN;
+    private double _loadedTop = double.NaN;
     private bool _isFullscreen;
     private bool _fsDesired;
     private bool _fsBusy;
@@ -73,6 +82,7 @@ public partial class WebAppWindow : Window
             Browser.ContainerId = WebAppAccessService.ProfileKey(manifest.Id);
 
         if (_restore != null) PrepareRestore(_restore);
+        else PlaceAtCursor();
 
         Title = manifest.Name;
         BarTitle.Text = manifest.Name;
@@ -82,9 +92,15 @@ public partial class WebAppWindow : Window
         Browser.MainWebView.CoreWebView2InitializationCompleted += OnCoreInitialized;
 
         SourceInitialized += (_, _) => ApplyWindowIdentity();
-        Loaded += (_, _) => _barTimer.Start();
-        LocationChanged += (_, _) => { HideBar(true); _offerBannerWindow?.SyncToOwner(this); };
-        SizeChanged += (_, _) => { HideBar(true); _offerBannerWindow?.SyncToOwner(this); };
+        Loaded += (_, _) =>
+        {
+            _barStartPending = true;
+            _loadedLeft = Left;
+            _loadedTop = Top;
+            _barTimer.Start();
+        };
+        LocationChanged += (_, _) => { if (!InStartGrace()) HideBar(true); _offerBannerWindow?.SyncToOwner(this); };
+        SizeChanged += (_, _) => { if (!InStartGrace()) HideBar(true); _offerBannerWindow?.SyncToOwner(this); };
         StateChanged += (_, _) => { HideBar(true); _offerBannerWindow?.SyncToOwner(this); };
         Deactivated += (_, _) => HideBar(true);
         Closed += (_, _) =>
@@ -126,6 +142,22 @@ public partial class WebAppWindow : Window
 
         Browser.Navigate(!string.IsNullOrEmpty(_restore?.Url) ? _restore!.Url : manifest.StartUrl);
         LogService.Write(LogTag, $"Window created. id={manifest.Id} start={manifest.StartUrl} scopeSite={_scopeSite}");
+    }
+
+    private void PlaceAtCursor()
+    {
+        try
+        {
+            if (!WindowPlacementService.TryGetCursor(out int cursorX, out int cursorY)) return;
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            _cursorPlaced = WindowPlacementService.TryPlaceByHeaderCenter(this, BarRoot.Height / 2.0, cursorX, cursorY);
+            if (!_cursorPlaced)
+                LogService.Write(LogTag, $"Cursor placement not applied for {_manifest.Id}.");
+        }
+        catch (Exception ex)
+        {
+            LogService.Write(LogTag, $"Cursor placement failed for {_manifest.Id}: {ex.Message}");
+        }
     }
 
     private void ApplyIcon()
@@ -181,10 +213,118 @@ public partial class WebAppWindow : Window
         Services.NativeAdBlockService.Attach(core);
         core.NavigationStarting += OnNavigationStarting;
         core.NavigationCompleted += OnNavigationCompletedForRestore;
+        core.NavigationCompleted += OnNavigationCompletedForHeader;
         core.HistoryChanged += (_, _) => Dispatcher.BeginInvoke(UpdateNavButtons);
         core.DocumentTitleChanged += (_, _) => UpdateTitle();
         core.ContainsFullScreenElementChanged += (_, _) => RequestFullscreen(core.ContainsFullScreenElement);
         UpdateNavButtons();
+    }
+
+    private const string HeaderMeasureScript = """
+        (function(){try{
+        var vw=window.innerWidth,vh=window.innerHeight;if(!vw||!vh)return 0;
+        function find(y){
+        var best=0,xs=[vw*0.5,vw*0.25,vw*0.75,vw*0.1,vw*0.9];
+        for(var i=0;i<xs.length;i++){
+        var els=document.elementsFromPoint(xs[i],y);
+        for(var j=0;j<els.length;j++){
+        var el=els[j];
+        while(el&&el!==document.body&&el!==document.documentElement){
+        var r=el.getBoundingClientRect();
+        if(r.width>=vw*0.6&&r.height>=16&&r.height<=vh*0.25&&r.top<=y+4&&r.bottom>y){
+        var pos=getComputedStyle(el).position,tag=el.tagName;
+        var sem=tag==='HEADER'||tag==='NAV'||el.getAttribute('role')==='banner';
+        var gen=r.top<=1&&r.height<=120&&el.querySelectorAll('a,button').length>=3;
+        if(pos==='fixed'||pos==='sticky'||sem||gen){if(r.bottom>best)best=r.bottom;}
+        }
+        el=el.parentElement;
+        }
+        }
+        }
+        return best;
+        }
+        var total=0,y=2;
+        for(var k=0;k<3;k++){var b=find(y);if(!b||b<=total)break;total=b;y=b+2;}
+        if(total>vh*0.3)return 0;
+        return Math.round(total);
+        }catch(e){return 0;}})()
+        """;
+
+    private void OnNavigationCompletedForHeader(object? sender, CoreWebView2NavigationCompletedEventArgs e)
+    {
+        if (_headerMeasureStarted || !e.IsSuccess) return;
+        _headerMeasureStarted = true;
+        try { if (sender is CoreWebView2 c) c.NavigationCompleted -= OnNavigationCompletedForHeader; } catch { }
+        _ = MeasureSiteHeaderAsync();
+    }
+
+    private async System.Threading.Tasks.Task MeasureSiteHeaderAsync()
+    {
+        int[] delays = { 500, 1200, 2500 };
+        foreach (int delay in delays)
+        {
+            await System.Threading.Tasks.Task.Delay(delay);
+            try
+            {
+                var core = Browser?.MainWebView?.CoreWebView2;
+                if (core == null) return;
+
+                string res = await core.ExecuteScriptAsync(HeaderMeasureScript);
+                if (!double.TryParse(res?.Trim('"'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double css) || css <= 0)
+                    continue;
+
+                double zoom = Browser!.MainWebView.ZoomFactor;
+                double dip = Math.Round(css * (zoom > 0 ? zoom : 1.0));
+                ApplyMeasuredBarHeight(dip);
+                LogService.Write(LogTag, $"Site header measured for {_manifest.Id}: {css:F0}px -> bar {BarRoot.Height:F0} DIP.");
+                return;
+            }
+            catch (Exception ex)
+            {
+                LogService.Write(LogTag, $"Site header measurement failed for {_manifest.Id}: {ex.Message}");
+            }
+        }
+        LogService.Write(LogTag, $"No site header detected for {_manifest.Id}; bar stays at {BarRoot.Height:F0} DIP.");
+    }
+
+    private void ApplyMeasuredBarHeight(double measured)
+    {
+        double oldH = BarRoot.Height;
+        double newH = Math.Clamp(measured, BarMinHeight, BarMaxHeight);
+        if (Math.Abs(newH - oldH) < 0.5) return;
+
+        bool shift = _cursorPlaced && _barVisible && WindowState == WindowState.Normal
+            && !double.IsNaN(_loadedTop)
+            && Math.Abs(Left - _loadedLeft) < 2 && Math.Abs(Top - _loadedTop) < 2;
+
+        BarRoot.Height = newH;
+
+        if (shift)
+        {
+            _barStartUntil = Math.Max(_barStartUntil, Environment.TickCount64 + 1200);
+            double newTop = Top + (oldH - newH) / 2.0;
+            try
+            {
+                var source = PresentationSource.FromVisual(this);
+                if (source?.CompositionTarget != null)
+                {
+                    var workArea = Forms.Screen.FromHandle(new WindowInteropHelper(this).Handle).WorkingArea;
+                    newTop = Math.Max(newTop, workArea.Top * source.CompositionTarget.TransformFromDevice.M22);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogService.Write(LogTag, $"Bar shift clamp failed for {_manifest.Id}: {ex.Message}");
+            }
+            Top = newTop;
+            _loadedTop = Top;
+        }
+
+        if (_barVisible)
+        {
+            PrepareBarGlass();
+            _ = RefreshBarGlassAsync();
+        }
     }
 
     private const string StateScript =
@@ -751,7 +891,16 @@ public partial class WebAppWindow : Window
                 return;
             }
 
-            bool hot = IsCursorInTopEdge();
+            if (_barStartPending && IsLoaded && IsVisible && RootGrid.ActualWidth > 0)
+            {
+                _barStartPending = false;
+                _barStartUntil = Environment.TickCount64 + BarStartGraceMs;
+                _barLastActive = Environment.TickCount64;
+                if (!_barVisible) ShowBar();
+                LogService.Write(LogTag, $"Bar shown at start for {_manifest.Id}.");
+            }
+
+            bool hot = InStartGrace() || IsCursorInTopEdge();
             if (hot)
             {
                 _barLastActive = Environment.TickCount64;
@@ -768,6 +917,8 @@ public partial class WebAppWindow : Window
             LogService.RecordCrash(ex, "WebAppWindow.OnBarTick");
         }
     }
+
+    private bool InStartGrace() => _barStartUntil != 0 && Environment.TickCount64 < _barStartUntil;
 
     private bool IsCursorInTopEdge()
     {
