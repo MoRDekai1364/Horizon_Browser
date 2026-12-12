@@ -116,12 +116,12 @@ public partial class TabSwitcherWindow : Window
         var dur = TimeSpan.FromMilliseconds(140);
         var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
         double targetTop = Top;
-        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(targetTop - 14, targetTop, dur) { EasingFunction = ease });
+        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(targetTop, targetTop, dur) { EasingFunction = ease });
         OuterShadowMarginGrid.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, dur) { EasingFunction = ease });
         if (OuterShadowMarginGrid.RenderTransform is ScaleTransform st)
         {
-            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
-            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(0.97, 1.0, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 1.0, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 1.0, dur) { EasingFunction = ease });
         }
     }
 
@@ -140,11 +140,11 @@ public partial class TabSwitcherWindow : Window
         var dur = TimeSpan.FromMilliseconds(115);
         var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn };
         double curTop = Top;
-        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(curTop, curTop - 12, dur) { EasingFunction = ease });
+        BeginAnimation(Window.TopProperty, new System.Windows.Media.Animation.DoubleAnimation(curTop, curTop, dur) { EasingFunction = ease });
         if (OuterShadowMarginGrid.RenderTransform is ScaleTransform st)
         {
-            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
-            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 0.97, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 1.0, dur) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new System.Windows.Media.Animation.DoubleAnimation(1.0, 1.0, dur) { EasingFunction = ease });
         }
         var fadeOut = new System.Windows.Media.Animation.DoubleAnimation(OuterShadowMarginGrid.Opacity, 0, dur) { EasingFunction = ease };
         fadeOut.Completed += (_, _) =>

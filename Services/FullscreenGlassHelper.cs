@@ -85,6 +85,7 @@ public static class FullscreenGlassHelper
         Grid.SetRowSpan(scrimBorder, 99);
         Grid.SetColumnSpan(scrimBorder, 99);
         glassHost.Children.Insert(0, scrimBorder);
+        InsertSnapshotWall(win, glassHost);
 
         win.Background = Brushes.Transparent;
 
@@ -102,6 +103,44 @@ public static class FullscreenGlassHelper
                 EnableNativeBlur(win, scrimBorder, glassHost);
             }
             win.SourceInitialized += OnSourceInitialized;
+        }
+    }
+
+    private static void InsertSnapshotWall(Window win, Panel glassHost)
+    {
+        try
+        {
+            MainWindow? mw = (win.Owner as MainWindow) ?? (Application.Current?.MainWindow as MainWindow);
+            if (mw == null) return;
+            double sc = VisualTreeHelper.GetDpi(mw).DpiScaleX;
+            if (sc <= 0) sc = 1.0;
+            const double pad = 40;
+            int px = (int)Math.Round((win.Left - pad) * sc);
+            int py = (int)Math.Round((win.Top - pad) * sc);
+            int pw = (int)Math.Round((win.Width + 2 * pad) * sc);
+            int ph = (int)Math.Round((win.Height + 2 * pad) * sc);
+            var snap = Views.TabSwitcherWindow.CaptureScreenArea(px, py, pw, ph);
+            if (snap == null) return;
+            var wall = new Border
+            {
+                Margin = new Thickness(-pad),
+                IsHitTestVisible = false,
+                Background = new ImageBrush(snap) { Stretch = Stretch.Fill },
+                Effect = new System.Windows.Media.Effects.BlurEffect
+                {
+                    Radius = 28,
+                    KernelType = System.Windows.Media.Effects.KernelType.Gaussian,
+                    RenderingBias = System.Windows.Media.Effects.RenderingBias.Performance
+                }
+            };
+            Grid.SetRowSpan(wall, 99);
+            Grid.SetColumnSpan(wall, 99);
+            glassHost.ClipToBounds = true;
+            glassHost.Children.Insert(0, wall);
+        }
+        catch (Exception ex)
+        {
+            LogService.Debug("glass", () => $"fullscreen snapshot failed: {ex.Message}");
         }
     }
 
@@ -211,6 +250,40 @@ public static class FullscreenGlassHelper
         CompositionTarget.Rendering += handler;
     }
 
+    private static void ReapplyAccent(Window win)
+    {
+        IntPtr ptr = IntPtr.Zero;
+        try
+        {
+            IntPtr hwnd = new WindowInteropHelper(win).Handle;
+            if (hwnd == IntPtr.Zero || SettingsService.Current.DisableBlurEffects) return;
+            var accent = new AccentPolicy
+            {
+                AccentState = 3,
+                AccentFlags = 0,
+                GradientColor = 0,
+                AnimationId = 0
+            };
+            int size = Marshal.SizeOf(accent);
+            ptr = Marshal.AllocHGlobal(size);
+            Marshal.StructureToPtr(accent, ptr, false);
+            var data = new WindowCompositionAttributeData
+            {
+                Attribute = 19,
+                Data = ptr,
+                SizeOfData = size
+            };
+            SetWindowCompositionAttribute(hwnd, ref data);
+        }
+        catch
+        {
+        }
+        finally
+        {
+            if (ptr != IntPtr.Zero) Marshal.FreeHGlobal(ptr);
+        }
+    }
+
     private static void AttachSidebarSlideAnimations(Window win)
     {
         FrameworkElement? root = win.Content as FrameworkElement;
@@ -234,7 +307,7 @@ public static class FullscreenGlassHelper
             win.Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (!win.IsHitTestVisible) return;
-                StartReveal(win, root, state, 1.0, TimeSpan.FromMilliseconds(340), true, null);
+                StartReveal(win, root, state, 1.0, TimeSpan.FromMilliseconds(340), true, () => ReapplyAccent(win));
             }), System.Windows.Threading.DispatcherPriority.Background);
         };
 

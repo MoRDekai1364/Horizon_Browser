@@ -11,11 +11,11 @@ namespace Horizon.Stealth.Services;
 internal sealed class TabTransitionOverlay
 {
     private const string Tag = "TABANIM";
-    private const int InMs = 140;
-    private const int OutMs = 115;
-    private const double ScaleEdge = 0.97;
+    private const int InMs = 120;
+    private const int OutMs = 150;
+    private const double ScaleEdge = 1.0;
     private const double MinHostSize = 40;
-    private static readonly Color DipColor = Color.FromRgb(0x0E, 0x0E, 0x0E);
+    private static readonly Color DipColor = Color.FromRgb(0x13, 0x13, 0x13);
 
     private readonly FrameworkElement _host;
     private readonly Popup _popup;
@@ -25,6 +25,7 @@ internal sealed class TabTransitionOverlay
     private readonly ScaleTransform _scale;
     private int _generation;
     private long _suppressInUntil;
+    private Window? _hostWindow;
 
     public TabTransitionOverlay(FrameworkElement host)
     {
@@ -148,6 +149,21 @@ internal sealed class TabTransitionOverlay
         }
     }
 
+    private void Park()
+    {
+        _root.BeginAnimation(UIElement.OpacityProperty, null);
+        _root.Opacity = 0;
+    }
+
+    private void HookHostWindow()
+    {
+        if (_hostWindow != null) return;
+        _hostWindow = Window.GetWindow(_host);
+        if (_hostWindow == null) return;
+        _hostWindow.Deactivated += (_, _) => { Park(); _popup.IsOpen = false; };
+        _hostWindow.StateChanged += (_, _) => { Park(); _popup.IsOpen = false; };
+    }
+
     private bool CanRun()
     {
         if (!_host.IsLoaded || !_host.IsVisible) return false;
@@ -172,10 +188,14 @@ internal sealed class TabTransitionOverlay
         _layer.Width = _host.ActualWidth;
         _layer.Height = _host.ActualHeight;
 
+        _image.Width = _host.ActualWidth;
+        _image.Height = _host.ActualHeight;
         _image.Source = snapshot;
         _image.Visibility = snapshot != null ? Visibility.Visible : Visibility.Collapsed;
         _root.Background = new SolidColorBrush(snapshot != null ? SampleEdgeColor(snapshot) : DipColor);
 
+        HookHostWindow();
+        _popup.HorizontalOffset = _popup.HorizontalOffset == 0 ? 0.01 : 0;
         _popup.IsOpen = true;
         return gen;
     }
@@ -196,7 +216,7 @@ internal sealed class TabTransitionOverlay
         if (gen != _generation) return;
         try
         {
-            _popup.IsOpen = false;
+            Park();
         }
         catch (Exception ex)
         {

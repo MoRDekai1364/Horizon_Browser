@@ -3150,6 +3150,80 @@ public partial class FluxSidebar : UserControl
         _ => "Widen into full menu"
     };
 
+    private void SidebarTabControl_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount != 2) return;
+        DependencyObject? node = e.OriginalSource as DependencyObject;
+        while (node != null && node is not TabItem)
+        {
+            node = node is Visual || node is System.Windows.Media.Media3D.Visual3D
+                ? VisualTreeHelper.GetParent(node)
+                : LogicalTreeHelper.GetParent(node);
+        }
+        if (node is not TabItem header) return;
+        int idx = SidebarTabControl.Items.IndexOf(header);
+        if (idx < 0) return;
+        SidebarTabControl.SelectedIndex = idx;
+        OpenFullMenuForIndex(idx);
+        e.Handled = true;
+    }
+
+    private void OpenFullMenuForIndex(int idx)
+    {
+        if (Application.Current?.MainWindow is not MainWindow mw) return;
+        Type? targetType = idx switch
+        {
+            0 => typeof(Horizon.Stealth.Views.FavoritesManagerWindow),
+            1 => typeof(Horizon.Stealth.Views.BookmarksManagerWindow),
+            2 => typeof(Horizon.Stealth.Views.HistoryManagerWindow),
+            3 => typeof(Horizon.Stealth.Views.DownloadsManagerWindow),
+            4 => typeof(Horizon.Stealth.Views.PasswordsManagerWindow),
+            5 => typeof(Horizon.Stealth.Views.ExtensionsManagerWindow),
+            _ => null
+        };
+        if (targetType == null) return;
+        Type[] managerTypes =
+        {
+            typeof(Horizon.Stealth.Views.FavoritesManagerWindow),
+            typeof(Horizon.Stealth.Views.BookmarksManagerWindow),
+            typeof(Horizon.Stealth.Views.HistoryManagerWindow),
+            typeof(Horizon.Stealth.Views.DownloadsManagerWindow),
+            typeof(Horizon.Stealth.Views.PasswordsManagerWindow),
+            typeof(Horizon.Stealth.Views.ExtensionsManagerWindow)
+        };
+        var open = Application.Current.Windows.OfType<Window>()
+            .Where(w => w.IsVisible && managerTypes.Contains(w.GetType()))
+            .ToList();
+        if (open.Any(w => w.GetType() == targetType)) return;
+        foreach (var w in open) w.Close();
+
+        void ShowTarget()
+        {
+            switch (idx)
+            {
+                case 0: Horizon.Stealth.Views.FavoritesManagerWindow.ShowSingleton(mw); break;
+                case 1: Horizon.Stealth.Views.BookmarksManagerWindow.ShowSingleton(mw); break;
+                case 2: Horizon.Stealth.Views.HistoryManagerWindow.ShowSingleton(mw); break;
+                case 3: Horizon.Stealth.Views.DownloadsManagerWindow.ShowSingleton(mw); break;
+                case 4: Horizon.Stealth.Views.PasswordsManagerWindow.ShowSingleton(mw); break;
+                case 5: Horizon.Stealth.Views.ExtensionsManagerWindow.ShowSingleton(mw); break;
+            }
+        }
+
+        if (open.Count == 0)
+        {
+            ShowTarget();
+            return;
+        }
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            ShowTarget();
+        };
+        timer.Start();
+    }
+
     public void OpenActiveTabFullMenu()
     {
         if (Application.Current?.MainWindow is not MainWindow mw) return;

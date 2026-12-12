@@ -9020,12 +9020,29 @@ return colors.length > 0 ? colors : null;
 
     private TabTransitionOverlay TabTransition => _tabTransitionOverlay ??= new TabTransitionOverlay(ViewContainer);
 
+
+
+    private void FadeInHomeView(Controls.BrowserView view)
+    {
+        view.BeginAnimation(UIElement.OpacityProperty, null);
+        view.Opacity = 1;
+        view.BeginAnimation(
+            UIElement.OpacityProperty,
+            new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150))
+            {
+                EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
+                FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop
+            });
+    }
+
     private void ActivateTabCore(TabViewModel selectedTab)
     {
         if (!_tabViews.ContainsKey(selectedTab)) return;
 
         if (_activeTabView != null && !_splitActive && _fullscreenTab == null && !ReferenceEquals(_activeTabView, _tabViews[selectedTab]))
-            TabTransition.PlayIn(selectedTab.Thumbnail);
+            if (!IsActive) { }
+            else if (_tabViews[selectedTab].IsHomeActive) FadeInHomeView(_tabViews[selectedTab]);
+            else TabTransition.PlayIn(null);
 
         if (_fullscreenTab != null && !ReferenceEquals(_fullscreenTab, selectedTab))
         {
@@ -9035,6 +9052,15 @@ return colors.length > 0 ? colors : null;
             if (fsView != null) _ = ExitTabFullscreenAsync(fsView);
         }
 
+        if (_activeTabView != null && _activeTabView.IsHomeActive)
+        {
+            var leavingTab = _tabViews.FirstOrDefault(kv => ReferenceEquals(kv.Value, _activeTabView)).Key;
+            if (leavingTab != null)
+            {
+                ImageSource? leavingSnap = null;
+                if (leavingSnap != null) leavingTab.Thumbnail = leavingSnap;
+            }
+        }
         if (_activeTabView != null && !SplitViewPrepareSwitch(selectedTab)) _activeTabView.Visibility = Visibility.Collapsed;
 
         _headerWallpaperGlassRefresh?.Invoke();
@@ -9298,7 +9324,7 @@ return colors.length > 0 ? colors : null;
 
 
         if (!_splitActive && (ListTabs.SelectedItem == tabToClose || ListOverflowTabs.SelectedItem == tabToClose))
-            TabTransition.PlayOut(tabToClose.Thumbnail);
+            TabTransition.Cancel();
 
         int  indexToRemove = _allTabs.IndexOf(tabToClose);
 
@@ -16184,6 +16210,44 @@ return colors.length > 0 ? colors : null;
 
 
 
+    private ImageSource? RenderHomeSnapshot(Controls.BrowserView browser)
+    {
+        try
+        {
+            var home = browser.NativeHomePage;
+            double w = home.ActualWidth;
+            double h = home.ActualHeight;
+            if (w < 2 || h < 2) return null;
+            var presentation = PresentationSource.FromVisual(home);
+            double scaleX = presentation?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
+            double scaleY = presentation?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
+            int pixelW = Math.Max(1, (int)Math.Round(w * scaleX * 0.25));
+            int pixelH = Math.Max(1, (int)Math.Round(h * scaleY * 0.25));
+            var target = new System.Windows.Media.Imaging.RenderTargetBitmap(pixelW, pixelH, 48 * scaleX, 48 * scaleY, PixelFormats.Pbgra32);
+            var visual = new DrawingVisual();
+            using (var dc = visual.RenderOpen())
+            {
+                dc.DrawRectangle(
+                    new VisualBrush(home)
+                    {
+                        Stretch = Stretch.None,
+                        AlignmentX = AlignmentX.Left,
+                        AlignmentY = AlignmentY.Top
+                    },
+                    null,
+                    new Rect(0, 0, w, h));
+            }
+            target.Render(visual);
+            target.Freeze();
+            return target;
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("SWITCHER", $"Home snapshot failed: {ex.Message}");
+            return null;
+        }
+    }
+
     internal async Task<ImageSource?> CaptureTabSnapshotAsync(TabViewModel tab)
 
 
@@ -16200,6 +16264,12 @@ return colors.length > 0 ? colors : null;
 
 
 
+            if (_tabViews.TryGetValue(tab, out var homeBrowser) && homeBrowser.IsHomeActive)
+            {
+                var homeSnap = RenderHomeSnapshot(homeBrowser);
+                if (homeSnap != null) tab.Thumbnail = homeSnap;
+                return tab.Thumbnail;
+            }
             if (tab.Thumbnail != null) return tab.Thumbnail;
 
 

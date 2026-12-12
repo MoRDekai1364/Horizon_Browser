@@ -551,7 +551,8 @@
         </Border>
 
         <TabControl x:Name="SidebarTabControl" Grid.Row="1" Background="Transparent" BorderThickness="0" Margin="0" Padding="0"
-                    SelectionChanged="SidebarTabControl_SelectionChanged">
+                    SelectionChanged="SidebarTabControl_SelectionChanged"
+                    PreviewMouseLeftButtonDown="SidebarTabControl_PreviewMouseLeftButtonDown">
             <TabControl.Template>
                 <ControlTemplate TargetType="TabControl">
                     <Grid>
