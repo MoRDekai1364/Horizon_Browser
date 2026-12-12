@@ -1,6 +1,7 @@
 <Window x:Class="Horizon.Stealth.Views.FavoritesManagerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:Horizon.Stealth.Controls"
         Title="Favorites"
         WindowStyle="None" WindowState="Normal" ResizeMode="CanResize"
         WindowStartupLocation="Manual" ShowInTaskbar="False"
@@ -9,6 +10,8 @@
         PreviewKeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
+        <ctl:FluxAccentGradientConverter x:Key="FavAccentGradConv"/>
+        <ctl:FluxAccentColorConverter x:Key="FavAccentColorConv"/>
         <Style x:Key="FavFilterRadioStyle" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{DynamicResource Brush_SoftText}"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -68,7 +71,7 @@
         <Style x:Key="FavRowStyle" TargetType="ListBoxItem">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush_SidebarTileStroke}"/>
             <Setter Property="Margin" Value="0,2"/>
             <Setter Property="Padding" Value="12,9"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -76,20 +79,24 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Bd" CornerRadius="9"
-                                Background="{TemplateBinding Background}"
+                        <Border x:Name="Bd" CornerRadius="6" ClipToBounds="True"
+                                Background="{Binding Source, Converter={StaticResource FavAccentGradConv}}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter/>
+                            <Grid>
+                                <Border Width="4" HorizontalAlignment="Right" Margin="0,-1,-1,-1"
+                                        Background="{Binding Source, Converter={StaticResource FavAccentColorConv}}"
+                                        CornerRadius="0,5,5,0" IsHitTestVisible="False"/>
+                                <ContentPresenter/>
+                            </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#18FFFFFF"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#666666"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Neon}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

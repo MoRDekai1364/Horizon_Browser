@@ -20,8 +20,24 @@ namespace Horizon.Stealth.Views;
 
 public partial class HistoryManagerWindow : Window
 {
-    public sealed class HistoryRowView
+    public sealed class HistoryRowView : System.ComponentModel.INotifyPropertyChanged
     {
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+        private HistoryItemViewModel? _gradientVm;
+        public System.Windows.Media.Brush ItemGradient
+        {
+            get
+            {
+                if (_gradientVm == null)
+                {
+                    _gradientVm = new HistoryItemViewModel(Source);
+                    _gradientVm.PropertyChanged += (_, _) =>
+                        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(ItemGradient)));
+                }
+                return _gradientVm.ItemGradient;
+            }
+        }
+
         public HistoryItem Source { get; }
         public string DisplayTitle { get; }
         public string Domain { get; }

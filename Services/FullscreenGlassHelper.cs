@@ -77,15 +77,17 @@ public static class FullscreenGlassHelper
             return;
         }
 
+        var ownerMain = (win.Owner as MainWindow) ?? (Application.Current?.MainWindow as MainWindow);
+        bool siteGlass = ownerMain != null && ownerMain.SidebarSiteGlow.Visibility == Visibility.Visible;
         var scrimBorder = new Border
         {
-            Background = new SolidColorBrush(Color.FromArgb(0x8C, 0x0E, 0x0E, 0x0E)),
+            Background = new SolidColorBrush(Color.FromArgb(siteGlass ? (byte)0x8C : (byte)0x00, 0x0E, 0x0E, 0x0E)),
             IsHitTestVisible = false
         };
         Grid.SetRowSpan(scrimBorder, 99);
         Grid.SetColumnSpan(scrimBorder, 99);
         glassHost.Children.Insert(0, scrimBorder);
-        InsertSnapshotWall(win, glassHost);
+        InsertSnapshotWall(win, glassHost, siteGlass ? 60.0 : HomeGlassService.SidebarSearchBarBlurRadius);
 
         win.Background = Brushes.Transparent;
 
@@ -106,7 +108,7 @@ public static class FullscreenGlassHelper
         }
     }
 
-    private static void InsertSnapshotWall(Window win, Panel glassHost)
+    private static void InsertSnapshotWall(Window win, Panel glassHost, double blurRadius)
     {
         try
         {
@@ -128,7 +130,7 @@ public static class FullscreenGlassHelper
                 Background = new ImageBrush(snap) { Stretch = Stretch.Fill },
                 Effect = new System.Windows.Media.Effects.BlurEffect
                 {
-                    Radius = 28,
+                    Radius = blurRadius,
                     KernelType = System.Windows.Media.Effects.KernelType.Gaussian,
                     RenderingBias = System.Windows.Media.Effects.RenderingBias.Performance
                 }

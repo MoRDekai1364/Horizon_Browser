@@ -67,6 +67,23 @@ public partial class FavoritesManagerWindow : Window
         _mainWindow = mainWindow;
         InitializeComponent();
         FullscreenGlassHelper.Attach(this, GlassBackdropHost);
+        var gradientTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        gradientTimer.Tick += (_, _) =>
+        {
+            gradientTimer.Stop();
+            (LstFavorites.ItemsSource as System.ComponentModel.ICollectionView)?.Refresh();
+        };
+        Action onColorResolved = () => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            gradientTimer.Stop();
+            gradientTimer.Start();
+        }));
+        FluxAccentColorConverter.ColorResolved += onColorResolved;
+        Closed += (_, _) =>
+        {
+            gradientTimer.Stop();
+            FluxAccentColorConverter.ColorResolved -= onColorResolved;
+        };
         Loaded += (_, _) =>
         {
             RefreshView();

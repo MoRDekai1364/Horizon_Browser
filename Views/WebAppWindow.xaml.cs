@@ -91,7 +91,11 @@ public partial class WebAppWindow : Window
         Browser.NewTabRequested += OnNewTabRequested;
         Browser.MainWebView.CoreWebView2InitializationCompleted += OnCoreInitialized;
 
-        SourceInitialized += (_, _) => ApplyWindowIdentity();
+        SourceInitialized += (_, _) =>
+        {
+            ApplyWindowIdentity();
+            HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WebAppWndProc);
+        };
         Loaded += (_, _) =>
         {
             _barStartPending = true;
@@ -1107,6 +1111,44 @@ public partial class WebAppWindow : Window
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+
+    private const int WM_GETMINMAXINFO_WA = 0x0024;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WaPt { public int x, y; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WaRect { public int left, top, right, bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WaMinMax { public WaPt ptReserved, ptMaxSize, ptMaxPosition, ptMinTrackSize, ptMaxTrackSize; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WaMonitorInfo { public int cbSize; public WaRect rcMonitor; public WaRect rcWork; public uint dwFlags; }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
+
+    [DllImport("user32.dll")]
+    private static extern bool GetMonitorInfo(IntPtr hMonitor, ref WaMonitorInfo mi);
+
+    private IntPtr WebAppWndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg != WM_GETMINMAXINFO_WA || _isFullscreen) return IntPtr.Zero;
+        var monitor = MonitorFromWindow(hwnd, 2);
+        if (monitor == IntPtr.Zero) return IntPtr.Zero;
+        var mi = new WaMonitorInfo { cbSize = Marshal.SizeOf(typeof(WaMonitorInfo)) };
+        if (!GetMonitorInfo(monitor, ref mi)) return IntPtr.Zero;
+        int bottom = Math.Min(mi.rcWork.bottom, mi.rcMonitor.bottom - 1);
+        var mmi = (WaMinMax)Marshal.PtrToStructure(lParam, typeof(WaMinMax))!;
+        mmi.ptMaxPosition.x = mi.rcWork.left - mi.rcMonitor.left;
+        mmi.ptMaxPosition.y = mi.rcWork.top - mi.rcMonitor.top;
+        mmi.ptMaxSize.x = mi.rcWork.right - mi.rcWork.left;
+        mmi.ptMaxSize.y = bottom - mi.rcWork.top;
+        Marshal.StructureToPtr(mmi, lParam, true);
+        handled = true;
+        return IntPtr.Zero;
+    }
 }
 
 internal static class WindowPropertyStore

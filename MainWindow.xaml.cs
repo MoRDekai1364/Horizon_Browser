@@ -2355,6 +2355,7 @@ public partial class MainWindow : Window
 
 
         if (!_isFullscreen) AdjustForAutoHideTaskbar(monitor, mi, ref work);
+        if (!_isFullscreen && work.bottom >= mi.rcMonitor.bottom) work.bottom = mi.rcMonitor.bottom - 1;
 
 
 
@@ -2485,6 +2486,8 @@ public partial class MainWindow : Window
             AdjustForAutoHideTaskbar(monitor, mi, ref work);
 
 
+
+        if (work.bottom >= mi.rcMonitor.bottom) work.bottom = mi.rcMonitor.bottom - 1;
 
         GetWindowRect(hwnd, out var cur);
 
@@ -2698,7 +2701,7 @@ public partial class MainWindow : Window
 
 
 
-            case ABE_BOTTOM: work.bottom -= AUTOHIDE_GAP; break;
+            case ABE_BOTTOM: work.bottom -= 1; break;
 
 
 
