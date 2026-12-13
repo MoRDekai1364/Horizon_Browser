@@ -1,4 +1,9 @@
 version 2.8.0
++ fixed web links opening in the wrong installation: only the installation where "Set as default" was pressed now owns the default browser registration, other installations no longer overwrite it at startup, and each installation now uses its own activation channel
++ fixed a clicked link not opening when Horizon is already running: the link is now forwarded to the running window and opens in a new tab
++ fixed the sidebar closing by itself when the cursor reaches the far right edge of the window while it is open
++ banner minimize animation now collapses straight up instead of sliding to the right, and the minimized handle grows in afterwards
++ removed the border from the floating banners and the Install Update button, matching the Restore Session window style
 + added dedicated full-screen manager windows matching the History menu style for Downloads & File Browser, Bookmarks, Favorites, Passwords/Vault, and Extensions
 + added a left-edge wide arrow handle on the sidebar to widen any active sidebar pane directly into its dedicated full-screen menu
 + made browser shortcuts (Ctrl+T, Ctrl+H, Ctrl+Shift+T, Ctrl+J, Ctrl+W, Ctrl+Tab, Ctrl+1-9) truly global across WebView2 pages and inputs via thread message pre-processing (no longer requires clicking the tab bar first)

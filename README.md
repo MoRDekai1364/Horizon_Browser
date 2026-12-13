@@ -191,6 +191,10 @@ Requires Windows 10 or 11 (64-bit) and the [WebView2 Runtime](https://developer.
 2. Extract it anywhere.
 3. Run `Horizon.exe`.
 
+**Multiple installations**
+
+You can keep several installations side by side (for example a stable release and a beta). Only the installation where you press "Set as default" in Settings receives links from other apps, and links clicked while it is already running open as a new tab in that same window.
+
 **From source**
 
 You need the [.NET 8 SDK](https://dotnet.microsoft.com/download) and Visual Studio 2022 (or the Windows C++ build tools, for the Rust library).
