@@ -502,7 +502,7 @@ public static class HomeGlassService
         {
             try
             {
-                byte alpha = _bannerHomeMode ? (byte)0x59 : (byte)0x8C;
+                byte alpha = _bannerHomeMode ? (byte)0x00 : (byte)0x8C;
                 if (tint.Background is SolidColorBrush tb && tb.Color.A != alpha)
                     tint.Background = new SolidColorBrush(Color.FromArgb(alpha, 0x0E, 0x0E, 0x0E));
                 var surface = WeatherBridge.WallpaperSurface;

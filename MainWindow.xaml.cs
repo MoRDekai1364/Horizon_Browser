@@ -4656,8 +4656,8 @@ public partial class MainWindow : Window
         InitSidebarAmbientGlow();
         HomeGlassService.BannerGlowBrush = _sidebarGlowBrush;
         BannerStrip.Background = HomeGlassService.BuildBannerStripBrush(TryFindResource("Brush_DeepBackground") as Brush ?? Brushes.Black, _headerGlowBrush);
-        HomeGlassService.StyleBannerCard(RestoreBanner, true);
-        HomeGlassService.StyleBannerCard(OverlaySingleImage, true);
+        InitBannerOverlay();
+        
 
 
 

@@ -97,7 +97,8 @@ public partial class SessionRestoreWindow : Window
                 this,
                 GlassBackdropHost,
                 use => CardBaseBg.Visibility = use ? Visibility.Collapsed : Visibility.Visible,
-                cornerRadius: 8);
+                cornerRadius: 8,
+                forceActive: true);
         }
         catch (Exception ex)
         {

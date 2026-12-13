@@ -45,7 +45,7 @@ public static class CommandBarGlass
     /// <param name="onModeChanged">Called with true when Command Bar glass becomes active (hide own wallpaper glass), false otherwise.</param>
     /// <param name="cornerRadius">Corner radius of the surface.</param>
     /// <returns>Detach action.</returns>
-    public static Action Attach(Window win, Panel host, Action<bool>? onModeChanged = null, double cornerRadius = 8)
+    public static Action Attach(Window win, Panel host, Action<bool>? onModeChanged = null, double cornerRadius = 8, bool forceActive = false)
     {
         // Same tint as the Command Bar card (0x8C0E0E0E).
         var tint = new Border
@@ -104,7 +104,7 @@ public static class CommandBarGlass
 
         void Evaluate()
         {
-            bool use = ShouldUse();
+            bool use = forceActive ? !SettingsService.Current.DisableBlurEffects : ShouldUse();
             if (active == use) return;
             active = use;
             tint.Visibility = use ? Visibility.Visible : Visibility.Collapsed;
