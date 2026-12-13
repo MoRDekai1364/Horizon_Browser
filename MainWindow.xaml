@@ -2060,7 +2060,7 @@
                         <StackPanel x:Name="PanelUpdateBanner" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0" Visibility="Collapsed">
 
                             <Button x:Name="BtnInstallUpdate" Click="BtnInstallUpdate_Click"
-                                    Background="#263B82F6" Foreground="#E0F2FE" BorderBrush="#6660A5FA" BorderThickness="1"
+                                    Background="#2244AAFF" Foreground="#E0F2FE" BorderThickness="0"
                                     Height="32" Padding="12,0" Cursor="Hand" FontWeight="SemiBold" FontSize="12"
                                     Content="&#x2B06; Install Update"
                                     ToolTip="Closes Horizon, backs up your data, installs the update, then restores and relaunches.">
@@ -3540,7 +3540,7 @@
                 <!-- Session Restore Banner (Ctrl+Tab smoked-glass palette) -->
                 <Border x:Name="RestoreBanner"
                         Visibility="Collapsed"
-                        Background="{Binding Fill, ElementName=HeaderAmbientGlow}" BorderBrush="#333B82F6" BorderThickness="0,0,0,1"
+                        Background="#8C0E0E0E" BorderThickness="0"
                         Padding="14,7">
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="&#x2715;" Click="BtnDismissRestore_Click"
@@ -3575,7 +3575,7 @@
                 <!-- Image Detected Banner (Ctrl+Tab smoked-glass palette) -->
                 <Border x:Name="OverlaySingleImage"
                         Visibility="Collapsed"
-                        Background="{Binding Fill, ElementName=HeaderAmbientGlow}" BorderBrush="#3310B981" BorderThickness="0,0,0,1"
+                        Background="#8C0E0E0E" BorderThickness="0"
                         Padding="14,7">
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="&#x2715;" Click="BtnDismissImageOverlay_Click"

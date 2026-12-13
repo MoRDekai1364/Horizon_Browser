@@ -240,8 +240,6 @@ public partial class MainWindow
         grid.Children.Add(minimize);
         var root = new Border
         {
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)),
-            BorderThickness = new Thickness(1),
             Child = grid
         };
         Window win = CreateBannerShell(root);
@@ -367,12 +365,12 @@ public partial class MainWindow
         _bannerBusy++;
         var duration = TimeSpan.FromMilliseconds(380);
         var ease = new CubicEase { EasingMode = EasingMode.EaseInOut };
-        var height = new DoubleAnimation(win.ActualHeight, BannerHandleHeight, duration) { EasingFunction = ease };
+        var height = new DoubleAnimation(win.ActualHeight, 1, duration) { EasingFunction = ease };
         height.Completed += (_, _) =>
         {
             try
             {
-                ShowBannerHandle(false);
+                ShowBannerHandle(true);
                 DisposeBannerWindow(win, () =>
                 {
                     if (_bannerStack != null) grid?.Children.Remove(_bannerStack);
@@ -386,8 +384,6 @@ public partial class MainWindow
         if (win.Content is UIElement root)
             root.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(root.Opacity, 0, TimeSpan.FromMilliseconds(260)));
         win.BeginAnimation(FrameworkElement.HeightProperty, height);
-        win.BeginAnimation(FrameworkElement.WidthProperty, new DoubleAnimation(win.ActualWidth, BannerHandleWidth, duration) { EasingFunction = ease });
-        win.BeginAnimation(Window.LeftProperty, new DoubleAnimation(win.Left, handlePos.X, duration) { EasingFunction = ease });
         win.BeginAnimation(Window.TopProperty, new DoubleAnimation(win.Top, handlePos.Y, duration) { EasingFunction = ease });
     }
 
@@ -419,8 +415,6 @@ public partial class MainWindow
         content.Children.Add(glyph);
         var root = new Border
         {
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)),
-            BorderThickness = new Thickness(1),
             Cursor = System.Windows.Input.Cursors.Hand,
             ToolTip = "Show banner",
             Child = content

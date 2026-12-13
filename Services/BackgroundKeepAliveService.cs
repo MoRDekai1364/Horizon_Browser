@@ -12,17 +12,48 @@ public static class BackgroundKeepAliveService
 {
     private static string PipeName => ConfigService.IsDevMode
         ? $"HorizonBrowserActivate_Dev_{ConfigService.ProfileName}_v1"
-        : "HorizonBrowserActivate_v1";
+        : $"HorizonBrowserActivate_{InstallTag}_v1";
 
     public static bool IsMainInstanceRunning()
     {
         try
         {
+            if (AnyMainPipeExists()) return true;
             using var client = new NamedPipeClientStream(".", "HorizonBrowserActivate_v1", PipeDirection.Out);
             client.Connect(100);
             return true;
         }
         catch { return false; }
+    }
+
+    private static string InstallTag
+    {
+        get
+        {
+            try
+            {
+                string dir = Path.GetFullPath(AppContext.BaseDirectory).TrimEnd('\\', '/').ToLowerInvariant();
+                byte[] hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(dir));
+                return Convert.ToHexString(hash, 0, 6).ToLowerInvariant();
+            }
+            catch { return "default"; }
+        }
+    }
+
+    private static bool AnyMainPipeExists()
+    {
+        try
+        {
+            foreach (string path in Directory.GetFiles(@"\\.\pipe\"))
+            {
+                string name = Path.GetFileName(path);
+                if (name.StartsWith("HorizonBrowserActivate_", StringComparison.Ordinal) &&
+                    !name.StartsWith("HorizonBrowserActivate_Dev_", StringComparison.Ordinal))
+                    return true;
+            }
+        }
+        catch { }
+        return false;
     }
 
     private static Forms.NotifyIcon? _trayIcon;

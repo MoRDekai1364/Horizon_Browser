@@ -70,6 +70,70 @@ public static class DefaultBrowserService
     private static readonly Guid ClsidApplicationAssociationRegistration =
         new("591209c7-767b-42b2-9fba-44ee4615f2c7");
 
+    private const string OwnerKeyPath = @"Software\Horizon Browser";
+    private const string OwnerValueName = "DefaultInstallExe";
+
+    private static string NormalizePath(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return "";
+        try { return Path.GetFullPath(path.Trim().Trim('"')).TrimEnd('\\', '/'); }
+        catch { return path.Trim(); }
+    }
+
+    private static bool SamePath(string? a, string? b)
+    {
+        string left = NormalizePath(a);
+        return left.Length > 0 && string.Equals(left, NormalizePath(b), StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string? ReadRegisteredExe()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey($@"Software\Classes\{ProgId}\shell\open\command");
+            string? cmd = (key?.GetValue("") as string)?.Trim();
+            if (string.IsNullOrEmpty(cmd)) return null;
+            if (cmd.StartsWith("\""))
+            {
+                int end = cmd.IndexOf('"', 1);
+                return end > 1 ? cmd.Substring(1, end - 1) : null;
+            }
+            int space = cmd.IndexOf(' ');
+            return space > 0 ? cmd.Substring(0, space) : cmd;
+        }
+        catch { return null; }
+    }
+
+    private static string? ReadOwnerExe()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(OwnerKeyPath);
+            string? owner = key?.GetValue(OwnerValueName) as string;
+            if (!string.IsNullOrWhiteSpace(owner)) return owner;
+        }
+        catch { }
+        return ReadRegisteredExe();
+    }
+
+    private static bool OwnedByAnotherInstall(string exePath)
+    {
+        string? owner = ReadOwnerExe();
+        if (string.IsNullOrWhiteSpace(owner) || SamePath(owner, exePath)) return false;
+        try { return File.Exists(NormalizePath(owner)); }
+        catch { return false; }
+    }
+
+    private static void WriteOwner(string exePath)
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(OwnerKeyPath);
+            key.SetValue(OwnerValueName, exePath);
+        }
+        catch { }
+    }
+
     public static string ResolveExecutablePath()
     {
         try
@@ -99,6 +163,12 @@ public static class DefaultBrowserService
 
     public static bool IsDefaultBrowser()
     {
+        if (!IsHorizonProgIdDefault()) return false;
+        return SamePath(ReadRegisteredExe(), ResolveExecutablePath());
+    }
+
+    private static bool IsHorizonProgIdDefault()
+    {
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(
@@ -126,7 +196,7 @@ public static class DefaultBrowserService
     /// Ensures Horizon Browser is registered in HKCU for Windows 11 Default Apps &amp; Installed Apps.
     /// Safe to call on startup (idempotent, non-elevated).
     /// </summary>
-    public static bool EnsureRegistered(bool notifyShell = true)
+    public static bool EnsureRegistered(bool notifyShell = true, bool claim = false)
     {
         try
         {
@@ -134,6 +204,12 @@ public static class DefaultBrowserService
             if (string.IsNullOrEmpty(exePath) || !File.Exists(exePath))
             {
                 LogService.Write("DEFAULT", $"Skipped default browser registration; exe not found: '{exePath}'");
+                return false;
+            }
+
+            if (!claim && OwnedByAnotherInstall(exePath))
+            {
+                LogService.Write("DEFAULT", $"Skipped registration; default browser owner is another installation: '{ReadOwnerExe()}'");
                 return false;
             }
 
@@ -198,6 +274,7 @@ public static class DefaultBrowserService
                 catch { }
             }
 
+            WriteOwner(exePath);
             LogService.Write("DEFAULT", $"Registered {AppDisplayName} for Windows Default Apps -> {exePath}");
             return true;
         }
@@ -297,7 +374,7 @@ public static class DefaultBrowserService
     /// </summary>
     public static bool TrySetAsDefaultBrowser()
     {
-        EnsureRegistered(notifyShell: true);
+        EnsureRegistered(notifyShell: true, claim: true);
 
         // Attempt official Windows IApplicationAssociationRegistration COM API
         IApplicationAssociationRegistration? reg = null;
