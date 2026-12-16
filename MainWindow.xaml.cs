@@ -4638,6 +4638,7 @@ public partial class MainWindow : Window
 
 
         InitializeComponent();
+        Services.BottomEdgeGuard.Attach(this);
 
 
 
@@ -4668,6 +4669,7 @@ public partial class MainWindow : Window
         InitSidebarWallpaperGlass();
         InitCompactTabHover();
         InitOverflowWallpaperGlass();
+        SettleChromeEffects();
 
 
 
@@ -5102,7 +5104,9 @@ public partial class MainWindow : Window
 
 
 
-            var detected = await Task.Run(() => InstallationDiscoveryService.DiscoverInstallations());
+            var detected = ConfigService.IsDevMode
+                ? new System.Collections.Generic.List<HorizonInstallationInfo>()
+                : await Task.Run(() => InstallationDiscoveryService.DiscoverInstallations());
 
 
 
@@ -12848,6 +12852,35 @@ return colors.length > 0 ? colors : null;
         var crop = new Rect(xStart, cropY, xVisibleFraction, cropH);
         _overflowOwnBlurBrush.Viewbox = HomeGlassService.ExpandViewboxForBleedMargin(
             crop, w, h, bleedPadDip: 48.0);
+    }
+
+    private void SettleChromeEffects()
+    {
+        int ticks = 0;
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        timer.Tick += (_, _) =>
+        {
+            if (_closedForReal || ++ticks > 12)
+            {
+                timer.Stop();
+                return;
+            }
+            ApplyChromeEffects();
+        };
+        ContentRendered += (_, _) => timer.Start();
+        WeatherBridge.ThemeUpdated += () => Dispatcher.BeginInvoke(
+            System.Windows.Threading.DispatcherPriority.ContextIdle, new Action(ApplyChromeEffects));
+    }
+
+    private void ApplyChromeEffects()
+    {
+        if (_closedForReal || IsSidebarAnimating) return;
+        UpdateHeaderHomeState();
+        _headerWallpaperGlassRefresh?.Invoke();
+        _headerHomeBlurBleedRefresh?.Invoke();
+        _sidebarWallpaperGlassRefresh?.Invoke();
+        RefreshHeaderWallpaperCrop();
+        UpdateHeaderAmbientGlow(GetCurrentTabViewModel());
     }
 
     private void InitOverflowWallpaperGlass()

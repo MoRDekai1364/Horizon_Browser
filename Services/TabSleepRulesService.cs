@@ -14,9 +14,7 @@ namespace Horizon.Stealth.Services;
 /// </summary>
 public static class TabSleepRulesService
 {
-    private static readonly string _filePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Horizon_Browser", "sleep_rules.json");
+    private static readonly string _filePath = Path.Combine(ConfigService.DataRoot, "sleep_rules.json");
 
     public class DomainRule
     {

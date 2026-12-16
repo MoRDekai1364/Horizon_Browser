@@ -39,6 +39,10 @@ internal sealed class WebAppOfferBannerWindow : Window
 
     public bool RememberChoice => _rememberBox.IsChecked == true;
 
+    private readonly Button _appButton;
+    private readonly Button _alwaysButton;
+
+    public event Action<bool>? AppClicked;
     public event Action? StayClicked;
     public event Action? HorizonClicked;
     public event Action? BrowserClicked;
@@ -91,6 +95,16 @@ internal sealed class WebAppOfferBannerWindow : Window
         DockPanel.SetDock(iconBadge, Dock.Left);
         dock.Children.Add(iconBadge);
 
+        _appButton = MakeButton("", accent: true, subtle: false);
+        _appButton.Click += (_, _) => AppClicked?.Invoke(false);
+        DockPanel.SetDock(_appButton, Dock.Left);
+        dock.Children.Add(_appButton);
+
+        _alwaysButton = MakeButton("", accent: false, subtle: false);
+        _alwaysButton.Click += (_, _) => AppClicked?.Invoke(true);
+        DockPanel.SetDock(_alwaysButton, Dock.Left);
+        dock.Children.Add(_alwaysButton);
+
         var btnStay = MakeButton("Stay here", accent: true, subtle: false);
         btnStay.Click += (_, _) => StayClicked?.Invoke();
         DockPanel.SetDock(btnStay, Dock.Left);
@@ -141,6 +155,17 @@ internal sealed class WebAppOfferBannerWindow : Window
         Content = _cardBg;
 
         SourceInitialized += (_, _) => EnableCtrlTabBlur();
+    }
+
+    public void SetTargetApp(string? name)
+    {
+        var visibility = name == null ? Visibility.Collapsed : Visibility.Visible;
+        _appButton.Content = "Open in " + name;
+        _alwaysButton.Content = "Always open " + name;
+        _appButton.Visibility = visibility;
+        _alwaysButton.Visibility = visibility;
+        _rememberBox.IsChecked = false;
+        _rememberBox.Visibility = name == null ? Visibility.Visible : Visibility.Collapsed;
     }
 
     public void ShowOffer(string message, Window owner)

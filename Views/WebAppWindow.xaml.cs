@@ -38,6 +38,7 @@ public partial class WebAppWindow : Window
     private readonly DispatcherTimer _barTimer = new() { Interval = TimeSpan.FromMilliseconds(33) };
 
     private string? _pendingOfferUrl;
+    private WebAppManifest? _pendingTargetApp;
     private string? _bypassUrl;
     private WebAppOfferBannerWindow? _offerBannerWindow;
     private bool _coreHooked;
@@ -76,13 +77,13 @@ public partial class WebAppWindow : Window
         _scopeSite = RegistrableDomain(_scopeHost);
 
         InitializeComponent();
+        Services.BottomEdgeGuard.Attach(this);
 
         Browser.WebAppId = manifest.Id;
         if (WebAppAccessService.RequiresIsolation(WebAppAccessService.Load(manifest.Id)))
             Browser.ContainerId = WebAppAccessService.ProfileKey(manifest.Id);
 
-        if (_restore != null) PrepareRestore(_restore);
-        else PlaceAtCursor();
+            if (_restore != null) PrepareRestore(_restore);
 
         Title = manifest.Name;
         BarTitle.Text = manifest.Name;
@@ -96,6 +97,7 @@ public partial class WebAppWindow : Window
             ApplyWindowIdentity();
             HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WebAppWndProc);
         };
+        if (_restore == null) PlaceAtCursor();
         Loaded += (_, _) =>
         {
             _barStartPending = true;
@@ -186,7 +188,7 @@ public partial class WebAppWindow : Window
             var hwnd = new WindowInteropHelper(this).Handle;
             if (hwnd == IntPtr.Zero) return;
 
-            string exe = Environment.ProcessPath ?? "";
+            string exe = Path.Combine(ConfigService.SourceDir, "Horizon.Browser.exe");
             string iconResource = exe + ",0";
             if (!string.IsNullOrEmpty(_manifest.Icon))
             {
@@ -194,7 +196,7 @@ public partial class WebAppWindow : Window
                 if (File.Exists(iconPath)) iconResource = iconPath + ",0";
             }
 
-            string aumid = "Horizon.Stealth.WebApp." + _manifest.Id;
+            string aumid = "Horizon.Stealth.WebApp." + _manifest.Id + ConfigService.InstanceSuffix;
             bool a = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidRelaunchCommand, "\"" + exe + "\" --webapp-id=" + _manifest.Id);
             bool b = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidRelaunchIconResource, iconResource);
             bool c = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidRelaunchDisplayName, _manifest.Name);
@@ -571,12 +573,30 @@ public partial class WebAppWindow : Window
     {
         try
         {
+            if (!SettingsService.Current.WebAppOpenLinksInOwnApp) return false;
             if (!WebAppHostService.IsHostProcess) return false;
-            var target = WebAppService.FindForUrl(url);
-            if (target == null || string.Equals(target.Id, _manifest.Id, StringComparison.OrdinalIgnoreCase)) return false;
-            if (!WebAppAccessService.Load(target.Id).HandleLinks) return false;
-            WebAppHostService.OpenAtUrl(target, url);
-            LogService.Write(LogTag, "Link routed to installed Web App " + target.Id + ": " + url);
+            string link = WebAppService.UnwrapLink(url);
+            if (!Uri.TryCreate(link, UriKind.Absolute, out var uri) || !IsWebScheme(uri)) return false;
+
+            var target = WebAppService.FindForUrl(link);
+            if (target != null && string.Equals(target.Id, _manifest.Id, StringComparison.OrdinalIgnoreCase)) return false;
+            if (target != null && WebAppAccessService.Load(target.Id).HandleLinks)
+            {
+                if (SettingsService.Current.WebAppAutoOpenIds.Contains(target.Id))
+                    OpenInTargetApp(target, link);
+                else
+                    ShowOffer(link, target);
+                return true;
+            }
+
+            string path = uri.AbsolutePath;
+            if (IsInScope(uri) || Controls.BrowserView.IsAuthUrl(link) ||
+                path.Contains("oauth", StringComparison.OrdinalIgnoreCase) ||
+                path.Contains("login", StringComparison.OrdinalIgnoreCase) ||
+                path.Contains("signin", StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            OpenLink(link, WebAppLinkAction.Horizon);
             return true;
         }
         catch (Exception ex)
@@ -669,17 +689,21 @@ public partial class WebAppWindow : Window
         }));
     }
 
-    private void ShowOffer(string url)
+    private void ShowOffer(string url, WebAppManifest? targetApp = null)
     {
         _pendingOfferUrl = url;
         string host = Uri.TryCreate(url, UriKind.Absolute, out var u) ? u.Host : url;
-        string msg = "This link leaves " + _scopeHost + " and goes to " + host + ".";
+        _pendingTargetApp = targetApp;
+        string msg = targetApp == null
+            ? "This link leaves " + _scopeHost + " and goes to " + host + "."
+            : "This link belongs to " + targetApp.Name + ".";
 
         try
         {
             if (_offerBannerWindow == null)
             {
                 _offerBannerWindow = new WebAppOfferBannerWindow(this);
+                _offerBannerWindow.AppClicked += ResolveAppOffer;
                 _offerBannerWindow.StayClicked += () => ResolveOffer(WebAppLinkAction.SameWindow, false, _offerBannerWindow?.RememberChoice == true);
                 _offerBannerWindow.HorizonClicked += () => ResolveOffer(WebAppLinkAction.Horizon, false, _offerBannerWindow?.RememberChoice == true);
                 _offerBannerWindow.BrowserClicked += () => ResolveOffer(WebAppLinkAction.SystemBrowser, false, _offerBannerWindow?.RememberChoice == true);
@@ -691,6 +715,7 @@ public partial class WebAppWindow : Window
                 };
             }
             OfferBar.Visibility = Visibility.Collapsed;
+            _offerBannerWindow.SetTargetApp(targetApp?.Name);
             _offerBannerWindow.ShowOffer(msg, this);
         }
         catch
@@ -700,6 +725,29 @@ public partial class WebAppWindow : Window
             OfferBar.Visibility = Visibility.Visible;
         }
         LogService.Write(LogTag, "Offer shown for: " + url);
+    }
+
+    private void OpenInTargetApp(WebAppManifest target, string url)
+    {
+        WebAppHostService.OpenAtUrl(target, url);
+        LogService.Write(LogTag, "Link routed to installed Web App " + target.Id + ": " + url);
+    }
+
+    private void ResolveAppOffer(bool always)
+    {
+        string? url = _pendingOfferUrl;
+        var target = _pendingTargetApp;
+        _pendingOfferUrl = null;
+        _pendingTargetApp = null;
+        try { _offerBannerWindow?.Hide(); } catch { }
+        if (string.IsNullOrEmpty(url) || target == null) return;
+
+        if (always && !SettingsService.Current.WebAppAutoOpenIds.Contains(target.Id))
+        {
+            SettingsService.Current.WebAppAutoOpenIds.Add(target.Id);
+            SettingsService.Save();
+        }
+        OpenInTargetApp(target, url);
     }
 
     private void ResolveOffer(WebAppLinkAction action, bool neverAskAgain, bool remember = false)
@@ -1097,6 +1145,42 @@ public partial class WebAppWindow : Window
         => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
 
     private WebAppManagerWindow? _managerWindow;
+
+    private void BtnBarInstall_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var menu = new System.Windows.Controls.ContextMenu();
+            foreach (var pair in InstallationSwitcher.Others())
+            {
+                string dir = pair.Key;
+                string data = pair.Value;
+                var item = new System.Windows.Controls.MenuItem { Header = Path.GetFileName(dir).Replace("_", "__") };
+                item.ToolTip = dir;
+                item.Click += (_, _) =>
+                {
+                    try
+                    {
+                        InstallationSwitcher.Open(dir, data, _manifest.Id);
+                        Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        LogService.RecordCrash(ex, "WebAppWindow.SwitchInstallation");
+                    }
+                };
+                menu.Items.Add(item);
+            }
+            if (menu.Items.Count == 0)
+                menu.Items.Add(new System.Windows.Controls.MenuItem { Header = "No other installations found", IsEnabled = false });
+            menu.PlacementTarget = (UIElement)sender;
+            menu.IsOpen = true;
+        }
+        catch (Exception ex)
+        {
+            LogService.RecordCrash(ex, "WebAppWindow.BtnBarInstall_Click");
+        }
+    }
 
     private void BtnBarSettings_Click(object sender, RoutedEventArgs e)
     {

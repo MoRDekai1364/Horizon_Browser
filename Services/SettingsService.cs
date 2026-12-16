@@ -483,6 +483,8 @@ public class SettingsData
     public bool WebAppShortcutStartMenu { get; set; } = true;
     public bool WebAppOfferOnLeave { get; set; } = true;
     public int WebAppOfferDefaultAction { get; set; } = 0;
+    public bool WebAppOpenLinksInOwnApp { get; set; } = true;
+    public System.Collections.Generic.List<string> WebAppAutoOpenIds { get; set; } = new();
     public int VpnRelayPort { get; set; } = 0;
     public int HeaderSensitivityMs { get; set; } = 300;
     public int SidebarSensitivityMs { get; set; } = 300;

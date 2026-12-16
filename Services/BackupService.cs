@@ -29,9 +29,7 @@ public class BackupInfo
 public static class BackupService
 {
     public static string DefaultBackupsRoot =>
-        Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Horizon_Browser", "Backups");
+        Path.Combine(ConfigService.DataRoot, "Backups");
 
     private static readonly string[] ExcludedFolders = new[]
     {
@@ -87,9 +85,7 @@ public static class BackupService
                 string destinationFolder = targetDir ?? Path.Combine(DefaultBackupsRoot, $"Backup_{timestamp}");
                 Directory.CreateDirectory(destinationFolder);
 
-                string localAppData = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "Horizon_Browser");
+                string localAppData = ConfigService.DataRoot;
                 string appDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\', '/');
 
                 // 1. Export core user files

@@ -187,9 +187,7 @@ public partial class BrowserView : UserControl
     private static string? _pdfOpenPreference = null; // null = not set, "external", "browser"
 
     private static string GetPdfPreferencePath() =>
-        System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Horizon_Browser", "pdf_pref.txt");
+        System.IO.Path.Combine(ConfigService.DataRoot, "pdf_pref.txt");
 
     private static void LoadPdfPreference()
     {
@@ -560,6 +558,7 @@ public partial class BrowserView : UserControl
 
                     var popupWv = new Microsoft.Web.WebView2.Wpf.WebView2();
                     popupWin.Content = popupWv;
+                    Services.BottomEdgeGuard.Attach(popupWin);  
                     popupWin.Show();
 
                     // Share the same environment AND container profile options so window.opener and cookies match
@@ -645,7 +644,7 @@ public partial class BrowserView : UserControl
     /// Returns true for well-known OAuth / SSO domains.
     /// Catches cases where a site opens the auth window without explicit dimensions.
     /// </summary>
-    private static bool IsAuthUrl(string uri)
+    internal static bool IsAuthUrl(string uri)
     {
         if (string.IsNullOrEmpty(uri)) return false;
         ReadOnlySpan<char> u = uri.AsSpan();
@@ -1846,9 +1845,7 @@ public partial class BrowserView : UserControl
     }
 
     private static string GetWhitelistPath() =>
-        System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Horizon_Browser", "script_disabled_hosts.json");
+        System.IO.Path.Combine(ConfigService.DataRoot, "script_disabled_hosts.json");
 
     private static void EnsureWhitelistLoaded()
     {

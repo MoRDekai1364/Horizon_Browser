@@ -35,6 +35,7 @@ public partial class WebAppManagerWindow : Window
         TxtTitle.Text = name;
         TxtUrl.Text = manifest?.StartUrl ?? "";
         TxtName.Text = name;
+        ChkOwnApp.IsChecked = SettingsService.Current.WebAppOpenLinksInOwnApp;
         ChkOffer.IsChecked = SettingsService.Current.WebAppOfferOnLeave;
         foreach (System.Windows.Controls.ComboBoxItem offerDefaultOption in CboOfferDefault.Items)
         {
@@ -260,6 +261,13 @@ public partial class WebAppManagerWindow : Window
         _policy = new WebAppAccessPolicy();
         BuildUi();
         TxtStatus.Text = "Reset to full access. Press Save to apply.";
+    }
+
+    private void ChkOwnApp_Click(object sender, RoutedEventArgs e)
+    {
+        SettingsService.Current.WebAppOpenLinksInOwnApp = ChkOwnApp.IsChecked == true;
+        if (ChkOwnApp.IsChecked != true) SettingsService.Current.WebAppAutoOpenIds.Clear();
+        SettingsService.Save();
     }
 
     private void ChkOffer_Click(object sender, RoutedEventArgs e)

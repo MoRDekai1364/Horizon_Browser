@@ -63,7 +63,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "D:\Programming\Personal_projects_D\Horizon_Browser\Horizon_Browser_AI_channel\horizon-browser\bin\Release\*"; DestDir: "{app}"; Excludes: "net8.0-windows*,logs\*,*.pdb,*.bat,*.hta,*.ps1"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "D:\Programming\Personal_projects_D\Horizon_Browser\Horizon_Browser_AI_channel\horizon-browser\bin\Release\*"; DestDir: "{app}"; Excludes: "net8.0-windows*,logs\*,*.pdb,*.bat,*.hta,*.ps1,portable-test.txt,origin.txt"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Registry]

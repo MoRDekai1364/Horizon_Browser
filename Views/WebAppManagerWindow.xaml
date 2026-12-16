@@ -135,6 +135,9 @@
                                     Style="{DynamicResource Style_StealthButton}" Click="BtnUninstall_Click"/>
                         </StackPanel>
 
+                        <CheckBox x:Name="ChkOwnApp" Margin="0,6,0,0" Click="ChkOwnApp_Click"
+                                  Content="Open links in the Web App that owns them, otherwise in Horizon (all Web Apps)"/>
+
                         <CheckBox x:Name="ChkOffer" Margin="0,6,0,0" Click="ChkOffer_Click"
                                   Content="Ask what to do when a link leaves a Web App's site (all Web Apps)"/>
 

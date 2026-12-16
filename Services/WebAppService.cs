@@ -51,7 +51,7 @@ public static class WebAppService
     private const string LogTag = "WEBAPP";
     private const string ManifestFileName = "manifest.json";
     private const string IconFileName = "icon.ico";
-    private const string StartMenuFolderName = "Horizon Web Apps";
+    private static string StartMenuFolderName => "Horizon Web Apps" + (ConfigService.IsDevMode ? " Dev" : "");
 
     private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true };
 
@@ -64,7 +64,7 @@ public static class WebAppService
 
     public static string RootDir => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "Horizon_Browser", "WebApps");
+        Path.GetFileName(ConfigService.DataRoot), "WebApps");
 
     public static string GetAppDir(string id) => Path.Combine(RootDir, id);
 
@@ -241,7 +241,9 @@ public static class WebAppService
     private const string UninstallKeyRoot = @"Software\Microsoft\Windows\CurrentVersion\Uninstall";
     private static bool _uninstallEntriesSynced;
 
-    private static string UninstallKeyPath(string id) => UninstallKeyRoot + "\\HorizonWebApp_" + id;
+    private static string UninstallPrefix => ConfigService.IsDevMode ? "HorizonDevWebApp_" : "HorizonWebApp_";
+
+    private static string UninstallKeyPath(string id) => UninstallKeyRoot + "\\" + UninstallPrefix + id;
 
     public static void RegisterUninstallEntry(WebAppManifest m)
     {
@@ -282,10 +284,10 @@ public static class WebAppService
         {
             using var root = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(UninstallKeyRoot);
             if (root == null) return;
-            var live = new HashSet<string>(list.Select(x => "HorizonWebApp_" + x.Id), StringComparer.OrdinalIgnoreCase);
+            var live = new HashSet<string>(list.Select(x => UninstallPrefix + x.Id), StringComparer.OrdinalIgnoreCase);
             foreach (var sub in root.GetSubKeyNames())
             {
-                if (sub.StartsWith("HorizonWebApp_", StringComparison.OrdinalIgnoreCase) && !live.Contains(sub))
+                if (sub.StartsWith(UninstallPrefix, StringComparison.OrdinalIgnoreCase) && !live.Contains(sub))
                     Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(UninstallKeyRoot + "\\" + sub, false);
             }
         }
@@ -384,6 +386,39 @@ public static class WebAppService
             LogService.RecordCrash(ex, "WebAppService.FindForUrl");
             return null;
         }
+    }
+
+    public static string UnwrapLink(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return url;
+        string host = NormalizeHost(uri.Host).ToLowerInvariant();
+
+        if (host == "youtu.be" && uri.AbsolutePath.Length > 1)
+        {
+            string extra = uri.Query.Length > 1 ? "&" + uri.Query.Substring(1) : "";
+            return "https://www.youtube.com/watch?v=" + uri.AbsolutePath.Trim('/') + extra;
+        }
+
+        bool wrapper =
+            (host.StartsWith("google.") && uri.AbsolutePath == "/url") ||
+            (host == "youtube.com" && uri.AbsolutePath == "/redirect") ||
+            host == "l.facebook.com" ||
+            host == "l.instagram.com" ||
+            host.EndsWith("safelinks.protection.outlook.com");
+        if (!wrapper) return url;
+
+        foreach (string part in uri.Query.TrimStart('?').Split('&'))
+        {
+            int eq = part.IndexOf('=');
+            if (eq <= 0) continue;
+            string key = part.Substring(0, eq);
+            if (key != "q" && key != "url" && key != "u") continue;
+            string value = Uri.UnescapeDataString(part.Substring(eq + 1));
+            if (value.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                value.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                return UnwrapLink(value);
+        }
+        return url;
     }
 
     private static string NormalizeHost(string host)

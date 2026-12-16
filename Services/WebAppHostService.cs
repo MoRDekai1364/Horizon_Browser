@@ -281,7 +281,7 @@ public static class WebAppHostService
         {
             try
             {
-                string dir = Path.GetFullPath(AppContext.BaseDirectory).TrimEnd('\\', '/').ToLowerInvariant();
+                string dir = Path.GetFullPath(ConfigService.SourceDir).TrimEnd('\\', '/').ToLowerInvariant();
                 byte[] hash = System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(dir));
                 return Convert.ToHexString(hash, 0, 6).ToLowerInvariant();
             }
@@ -452,11 +452,13 @@ public static class WebAppHostService
                 return currentExe;
 
             var exeInfo = new FileInfo(currentExe);
-            string stamp = $"{exeInfo.LastWriteTimeUtc.Ticks}_{exeInfo.Length}";
+            var dllInfo = new FileInfo(Path.ChangeExtension(currentExe, ".dll"));
+            string stamp = $"{exeInfo.LastWriteTimeUtc.Ticks}_{exeInfo.Length}_{(dllInfo.Exists ? dllInfo.LastWriteTimeUtc.Ticks : 0)}";
             string runtimeRoot = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "Horizon_Browser",
                 "WebAppRuntime");
+            stamp += "_" + InstallTag;
             string stampDir = Path.Combine(runtimeRoot, stamp);
             string targetExe = Path.Combine(stampDir, Path.GetFileName(currentExe));
             string readyMarker = Path.Combine(stampDir, ".ready");
@@ -516,6 +518,7 @@ public static class WebAppHostService
                     CopyDirectoryRecursive(srcRuntimes, Path.Combine(stampDir, "runtimes"));
                 }
 
+                File.WriteAllText(Path.Combine(stampDir, "origin.txt"), ConfigService.SourceDir, Encoding.UTF8);
                 File.WriteAllText(readyMarker, stamp, Encoding.UTF8);
                 PruneOldRuntimeDirs(runtimeRoot, stamp);
                 return targetExe;
@@ -557,6 +560,7 @@ public static class WebAppHostService
             {
                 string name = Path.GetFileName(dir);
                 if (string.Equals(name, currentStamp, StringComparison.OrdinalIgnoreCase)) continue;
+                if (name.Split('_').Length == 4 && !name.EndsWith(InstallTag, StringComparison.OrdinalIgnoreCase)) continue;
                 try
                 {
                     Directory.Delete(dir, recursive: true);

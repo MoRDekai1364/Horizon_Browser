@@ -32,7 +32,7 @@ public static class BackgroundKeepAliveService
         {
             try
             {
-                string dir = Path.GetFullPath(AppContext.BaseDirectory).TrimEnd('\\', '/').ToLowerInvariant();
+                string dir = Path.GetFullPath(ConfigService.SourceDir).TrimEnd('\\', '/').ToLowerInvariant();
                 byte[] hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(dir));
                 return Convert.ToHexString(hash, 0, 6).ToLowerInvariant();
             }

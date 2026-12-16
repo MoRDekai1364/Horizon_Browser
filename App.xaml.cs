@@ -113,7 +113,7 @@ public partial class App : Application
         ExtensionService.EnsureInstalled();
         _ = Task.Run(() =>
         {
-            try { DefaultBrowserService.EnsureRegistered(notifyShell: false); }
+            try { if (!ConfigService.IsDevMode) DefaultBrowserService.EnsureRegistered(notifyShell: false); }
             catch (Exception ex) { LogService.RecordCrash(ex, "DefaultBrowserService.EnsureRegistered (startup)"); }
         });
         _ = Task.Run(() =>
@@ -573,7 +573,7 @@ public partial class App : Application
             bool a = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidRelaunchCommand, "\"" + exe + "\"");
             bool b = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidRelaunchIconResource, exe + ",0");
             bool c = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidRelaunchDisplayName, "Horizon Browser");
-            bool d = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidAppUserModelId, "Horizon.Stealth.Browser");
+            bool d = WindowPropertyStore.SetString(hwnd, WindowPropertyStore.PidAppUserModelId, "Horizon.Stealth.Browser" + ConfigService.InstanceSuffix);
             LogService.Write("BOOT", $"Browser window identity set in host process. relaunch={a} icon={b} name={c} id={d}");
         }
         catch (Exception ex)

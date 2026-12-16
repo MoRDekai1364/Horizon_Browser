@@ -209,6 +209,7 @@
                             VerticalAlignment="Stretch" Margin="0">
                     <Button x:Name="BtnBarBack" Style="{StaticResource BarButton}" Content="&#x1F814;" FontSize="16" Visibility="Collapsed" ToolTip="Go Back (Alt + Left)" Click="BtnBarBack_Click"/>
                     <Button x:Name="BtnBarForward" Style="{StaticResource BarButton}" Content="&#x1F816;" FontSize="16" Visibility="Collapsed" ToolTip="Go Forward (Alt + Right)" Click="BtnBarForward_Click"/>
+                    <Button x:Name="BtnBarInstall" Style="{StaticResource BarButton}" Content="&#x21C4;" FontFamily="Segoe UI Symbol" FontSize="16" ToolTip="Open in another installation" Click="BtnBarInstall_Click"/>
                     <Button x:Name="BtnBarSettings" Style="{StaticResource BarButton}" Content="&#x2699;" FontFamily="Segoe UI Symbol" FontSize="16" ToolTip="Web App settings" Click="BtnBarSettings_Click"/>
                     <Button x:Name="BtnBarMin" Style="{StaticResource BarButton}" Content="&#x2500;" Click="BtnBarMin_Click"/>
                     <Button x:Name="BtnBarMax" Style="{StaticResource BarButton}" Content="&#x25A1;" Click="BtnBarMax_Click"/>
