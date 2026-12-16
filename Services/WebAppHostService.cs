@@ -269,11 +269,25 @@ public static class WebAppHostService
     private const string LogTag = "WEBAPP";
     private static string MutexName => ConfigService.IsDevMode
         ? @"Local\Horizon.Stealth.WebAppHost.Dev." + new string(ConfigService.ProfileName.Where(char.IsLetterOrDigit).ToArray())
-        : @"Local\Horizon.Stealth.WebAppHost";
+        : @"Local\Horizon.Stealth.WebAppHost." + InstallTag;
 
     private static string HostPipeName => ConfigService.IsDevMode
         ? $"HorizonWebAppHost_Dev_{ConfigService.ProfileName}_v1"
-        : "HorizonWebAppHost_v1";
+        : $"HorizonWebAppHost_{InstallTag}_v1";
+
+    private static string InstallTag
+    {
+        get
+        {
+            try
+            {
+                string dir = Path.GetFullPath(AppContext.BaseDirectory).TrimEnd('\\', '/').ToLowerInvariant();
+                byte[] hash = System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(dir));
+                return Convert.ToHexString(hash, 0, 6).ToLowerInvariant();
+            }
+            catch { return "default"; }
+        }
+    }
 
     private static readonly Dictionary<string, (WebAppManifest Manifest, WebAppWindow Window)> Windows =
         new(StringComparer.OrdinalIgnoreCase);

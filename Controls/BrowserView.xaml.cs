@@ -2827,6 +2827,14 @@ public partial class BrowserView : UserControl
                 _ = DownloadContextMediaAsync(imgUri, "image");
 
             e.MenuItems.Insert(0, env.CreateContextMenuItem("", null, CoreWebView2ContextMenuItemKind.Separator));
+            if (Uri.TryCreate(imgUri, UriKind.Absolute, out var searchImgUri) && (searchImgUri.Scheme == Uri.UriSchemeHttp || searchImgUri.Scheme == Uri.UriSchemeHttps))
+            {
+                var searchImgItem = env.CreateContextMenuItem(
+                    "Search Image with Google", null, CoreWebView2ContextMenuItemKind.Command);
+                searchImgItem.CustomItemSelected += (s, args) =>
+                    Dispatcher.Invoke(() => OnNewTabRequested("https://lens.google.com/uploadbyurl?url=" + Uri.EscapeDataString(imgUri)));
+                e.MenuItems.Insert(0, searchImgItem);
+            }
             e.MenuItems.Insert(0, downloadCopyItem);
             e.MenuItems.Insert(0, downloadItem);
             e.MenuItems.Insert(0, copyImgItem);

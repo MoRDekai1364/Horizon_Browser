@@ -9,6 +9,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 
         xmlns:controls="clr-namespace:Horizon.Stealth.Controls"
+        xmlns:beh="clr-namespace:Horizon.Stealth.Services"
 
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
 
@@ -334,7 +335,27 @@
                     </Path.Effect>
                 </Path>
 
-                <!-- Sidebar Monochrome Proximity Glow Hints (Microsoft Store soft blurry glow style) -->
+                <Path x:Name="SidebarProximityArc" HorizontalAlignment="Right" VerticalAlignment="Top"
+                      Width="40" Height="240" IsHitTestVisible="False" Opacity="0"
+                      RenderTransformOrigin="1,0.5"
+                      Data="M 40,0 C 40,70 0,95 0,120 C 0,145 40,170 40,240 Z">
+                    <Path.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="SidebarProximityArcScale" ScaleX="1" ScaleY="1"/>
+                            <TranslateTransform x:Name="SidebarProximityArcShift" X="0" Y="0"/>
+                        </TransformGroup>
+                    </Path.RenderTransform>
+                    <Path.Fill>
+                        <LinearGradientBrush StartPoint="1,0.5" EndPoint="0,0.5">
+                            <GradientStop Color="#38FFFFFF" Offset="0"/>
+                            <GradientStop Color="#A0FFFFFF" Offset="0.55"/>
+                            <GradientStop Color="#FFFFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Path.Fill>
+                    <Path.Effect>
+                        <BlurEffect Radius="12"/>
+                    </Path.Effect>
+                </Path>
                 <Border x:Name="SidebarProximityGlowTop" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Width="5" Height="70" CornerRadius="2.5" Margin="0,4,1,0"
                         Background="#E6FFFFFF" IsHitTestVisible="False" Opacity="0">
@@ -3409,11 +3430,26 @@
                     </Grid.RenderTransform>
 
                     <!-- External left-edge floating glass pill overlaid on the sidebar -->
+                    <Ellipse HorizontalAlignment="Left" VerticalAlignment="Center" Width="72" Height="110" Margin="-22,0,0,0"
+                             IsHitTestVisible="False" Panel.ZIndex="240"
+                             Opacity="{Binding Path=(beh:ElementProximity.GlowOpacity), ElementName=BtnWidenToMenu}">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#30FFFFFF" Offset="0"/>
+                                <GradientStop Color="#14FFFFFF" Offset="0.5"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
                     <Button x:Name="BtnWidenToMenu" Panel.ZIndex="250"
                             HorizontalAlignment="Left" VerticalAlignment="Center"
                             Width="20" Height="52" Margin="4,0,0,0"
                             Cursor="Hand" ToolTip="Widen into full menu"
-                            Click="BtnWidenToMenu_Click" MouseEnter="BtnWidenToMenu_MouseEnter" Loaded="BtnWidenToMenu_Loaded">
+                            Click="BtnWidenToMenu_Click" MouseEnter="BtnWidenToMenu_MouseEnter" Loaded="BtnWidenToMenu_Loaded"
+                            beh:ElementProximity.Enabled="True" RenderTransformOrigin="0,0.5">
+                        <Button.RenderTransform>
+                            <ScaleTransform ScaleX="{Binding Path=(beh:ElementProximity.Scale), ElementName=BtnWidenToMenu}" ScaleY="1"/>
+                        </Button.RenderTransform>
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border x:Name="Bd" BorderBrush="#35FFFFFF" BorderThickness="1"
@@ -3426,7 +3462,11 @@
                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                           Width="8" Height="12" Stretch="Uniform"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                                          Opacity="0.92"/>
+                                          Opacity="0.92" RenderTransformOrigin="0.5,0.5">
+                                        <Path.RenderTransform>
+                                            <ScaleTransform ScaleX="{Binding Path=(beh:ElementProximity.InverseScale), RelativeSource={RelativeSource TemplatedParent}}" ScaleY="1"/>
+                                        </Path.RenderTransform>
+                                    </Path>
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">

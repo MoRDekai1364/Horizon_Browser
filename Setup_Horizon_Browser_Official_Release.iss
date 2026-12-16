@@ -28,7 +28,7 @@ VersionInfoProductName={#MyAppName}
 VersionInfoProductVersion={#MyAppVersion}
 VersionInfoDescription=Horizon Browser — High-Performance Desktop Web Browser
 VersionInfoCopyright=Copyright (C) 2026 {#MyAppPublisher}
-DefaultDirName={autopf}\Horizon_Browser_Official_Release
+DefaultDirName={code:GetDefaultInstallDir}
 UninstallDisplayIcon={app}\{#MyAppExeName}
 ; "ArchitecturesAllowed=x64compatible" specifies that Setup cannot run
 ; on anything but x64 and Windows 11 on Arm.
@@ -88,6 +88,29 @@ const
   DotNet8InstallerName = 'windowsdesktop-runtime-8.0-win-x64.exe';
   WebView2BootstrapperUrl = 'https://go.microsoft.com/fwlink/p/?LinkId=2124703';
   WebView2InstallerName = 'MicrosoftEdgeWebview2Setup.exe';
+
+function GetDriveTypeW(lpRootPathName: String): Cardinal;
+  external 'GetDriveTypeW@kernel32.dll stdcall';
+
+function HasFixedDDrive: Boolean;
+begin
+  Result := GetDriveTypeW('D:\') = 3;
+end;
+
+function GetDefaultInstallDir(Param: string): string;
+begin
+  if HasFixedDDrive then
+    Result := 'D:\Horizon_Browser_Official_Release'
+  else if IsAdminInstallMode then
+    Result := ExpandConstant('{sd}\Horizon_Browser_Official_Release')
+  else
+    Result := ExpandConstant('{localappdata}\Programs\Horizon_Browser_Official_Release');
+end;
+
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := (PageID = wpSelectDir) and HasFixedDDrive;
+end;
 
 function OnDownloadProgress(const Url, FileName: String; const Progress, ProgressMax: Int64): Boolean;
 begin
@@ -207,10 +230,25 @@ begin
   end;
 end;
 
+procedure StopRunningInstances;
+var
+  AppDir, Params: string;
+  ResultCode: Integer;
+begin
+  AppDir := RemoveBackslash(ExpandConstant('{app}'));
+  StringChangeEx(AppDir, '''', '''''', True);
+  Params := '-NoProfile -ExecutionPolicy Bypass -Command "Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith(''' + AppDir + '\'', [System.StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force"';
+  Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(800);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   AppRootExe, SubBinExe: string;
 begin
+  if CurStep = ssInstall then
+    StopRunningInstances;
+
   if CurStep = ssPostInstall then
   begin
     AppRootExe := ExpandConstant('{app}\Horizon.Browser.exe');

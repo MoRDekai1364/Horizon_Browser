@@ -5391,26 +5391,41 @@ public partial class MainWindow : Window
             bool autoHide = SettingsService.Current.AutoHideSidebar && !_isFullscreen;
             bool sidebarHidden = SidebarContainer.Width < 10;
 
-            if (autoHide && sidebarHidden && (SidebarProximityGlowTop != null || SidebarProximityGlowBottom != null))
+            if (autoHide && sidebarHidden && SidebarProximityArc != null)
             {
                 double distFromRight = this.ActualWidth - clientPt.X;
                 if (distFromRight >= 0 && distFromRight <= 100 && clientPt.Y >= 0 && clientPt.Y <= this.ActualHeight)
                 {
                     double sFactor = (100.0 - distFromRight) / 100.0;
                     double sOpacity = Math.Clamp(Math.Pow(sFactor, 1.3) * 0.95, 0.0, 1.0);
-                    if (SidebarProximityGlowTop != null) SidebarProximityGlowTop.Opacity = sOpacity;
-                    if (SidebarProximityGlowBottom != null) SidebarProximityGlowBottom.Opacity = sOpacity;
+                    var arcHost = (FrameworkElement)SidebarProximityArc.Parent;
+                    double arcStrength = Math.Pow(sFactor, 1.15);
+                    double arcApexY = this.TranslatePoint(new Point(clientPt.X, clientPt.Y), arcHost).Y;
+                    SidebarProximityArcShift.Y = arcApexY - SidebarProximityArc.Height / 2.0;
+                    SidebarProximityArcScale.ScaleX = 0.3 + 0.7 * arcStrength;
+                    SidebarProximityArc.Opacity = Math.Clamp(arcStrength, 0.0, 1.0);
+                    if (SidebarProximityGlowTop != null) SidebarProximityGlowTop.Opacity = 0;
                 }
                 else
                 {
                     if (SidebarProximityGlowTop != null) SidebarProximityGlowTop.Opacity = 0;
-                    if (SidebarProximityGlowBottom != null) SidebarProximityGlowBottom.Opacity = 0;
+                    SidebarProximityArc.Opacity = 0;
                 }
             }
             else
             {
-                if (SidebarProximityGlowTop != null && SidebarProximityGlowTop.Opacity > 0) SidebarProximityGlowTop.Opacity = 0;
+                if (SidebarProximityArc != null && SidebarProximityArc.Opacity > 0) SidebarProximityArc.Opacity = 0;
                 if (SidebarProximityGlowBottom != null && SidebarProximityGlowBottom.Opacity > 0) SidebarProximityGlowBottom.Opacity = 0;
+            }
+
+            if (_sidebarEdgeHold && !IsInWindowRightEdge(clientPt))
+            {
+                _sidebarEdgeHold = false;
+                if (!SidebarContainer.IsMouseOver && !RightSidebar.IsAnyPopupOpen && !ShouldKeepSidebarForManager())
+                {
+                    bool holdHide = (SettingsService.Current.AutoHideSidebar && !_isSidebarLocked) || _isFullscreen;
+                    if (holdHide) ToggleSidebar(false);
+                }
             }
 
             if (!autoHide || !sidebarHidden)
@@ -5491,6 +5506,12 @@ public partial class MainWindow : Window
 
 
             if (_ctxOpen) return;
+            GetCursorPos(out var leavePt);
+            if (IsInWindowRightEdge(this.PointFromScreen(new Point(leavePt.X, leavePt.Y))))
+            {
+                _sidebarEdgeHold = true;
+                return;
+            }
             if (ShouldKeepSidebarForManager()) return;
 
 
@@ -10036,6 +10057,11 @@ return colors.length > 0 ? colors : null;
     }
 
 
+
+    private bool _sidebarEdgeHold;
+
+    private bool IsInWindowRightEdge(Point clientPt)
+        => clientPt.X >= ActualWidth - 8 && clientPt.X <= ActualWidth + 8 && clientPt.Y >= 0 && clientPt.Y <= ActualHeight;
 
     private bool IsSidebarOpen()
     {
@@ -21919,7 +21945,15 @@ return colors.length > 0 ? colors : null;
 
 
                 Height = (mi.rcMonitor.bottom - mi.rcMonitor.top) * sy;
-                FsSetWindowPos(hwnd, new IntPtr(-2), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010);
+                int fsX = mi.rcMonitor.left;
+                int fsY = mi.rcMonitor.top;
+                int fsW = mi.rcMonitor.right - mi.rcMonitor.left;
+                int fsH = mi.rcMonitor.bottom - mi.rcMonitor.top;
+                FsSetWindowPos(hwnd, new IntPtr(-2), fsX, fsY, fsW, fsH, 0x0013);
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (_isFullscreen) FsSetWindowPos(hwnd, new IntPtr(-2), fsX, fsY, fsW, fsH, 0x0010);
+                }), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
 
 
 

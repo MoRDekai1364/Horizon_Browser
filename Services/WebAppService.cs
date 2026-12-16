@@ -748,25 +748,23 @@ public static class WebAppService
             string? folder = Path.GetDirectoryName(lnkPath);
             if (!string.IsNullOrEmpty(folder)) Directory.CreateDirectory(folder);
 
-            Type? shellType = Type.GetTypeFromProgID("WScript.Shell");
-            if (shellType == null)
+            link = new ShellLinkCom();
+            var sl = (IShellLinkCom)link;
+            sl.SetPath(target);
+            sl.SetArguments(args);
+            sl.SetWorkingDirectory(workDir);
+            int iconIndex = 0;
+            string iconFile = iconLocation;
+            int comma = iconLocation.LastIndexOf(',');
+            if (comma > 0 && int.TryParse(iconLocation.Substring(comma + 1).Trim(), out int parsedIndex))
             {
-                errors.Add(label + " shortcut: WScript.Shell is not available.");
-                LogService.Write(LogTag, label + " shortcut failed: WScript.Shell not available.");
-                return false;
+                iconFile = iconLocation.Substring(0, comma);
+                iconIndex = parsedIndex;
             }
-
-            shell = Activator.CreateInstance(shellType);
-            dynamic ws = shell!;
-            link = ws.CreateShortcut(lnkPath);
-            dynamic sc = link!;
-            sc.TargetPath = target;
-            sc.Arguments = args;
-            sc.WorkingDirectory = workDir;
-            sc.IconLocation = iconLocation;
-            sc.Description = description;
-            sc.WindowStyle = 1;
-            sc.Save();
+            sl.SetIconLocation(iconFile, iconIndex);
+            sl.SetDescription(description);
+            sl.SetShowCmd(1);
+            ((IPersistFileCom)link).Save(lnkPath, true);
 
             bool ok = File.Exists(lnkPath);
             if (ok)
@@ -791,6 +789,43 @@ public static class WebAppService
             if (link != null && Marshal.IsComObject(link)) Marshal.ReleaseComObject(link);
             if (shell != null && Marshal.IsComObject(shell)) Marshal.ReleaseComObject(shell);
         }
+    }
+
+    [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+    private class ShellLinkCom { }
+
+    [ComImport, Guid("000214F9-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IShellLinkCom
+    {
+        void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder pszFile, int cchMaxPath, IntPtr pfd, uint fFlags);
+        void GetIDList(out IntPtr ppidl);
+        void SetIDList(IntPtr pidl);
+        void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder pszName, int cchMaxName);
+        void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string pszName);
+        void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder pszDir, int cchMaxPath);
+        void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string pszDir);
+        void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder pszArgs, int cchMaxPath);
+        void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string pszArgs);
+        void GetHotkey(out short pwHotkey);
+        void SetHotkey(short wHotkey);
+        void GetShowCmd(out int piShowCmd);
+        void SetShowCmd(int iShowCmd);
+        void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder pszIconPath, int cchIconPath, out int piIcon);
+        void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string pszIconPath, int iIcon);
+        void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string pszPathRel, uint dwReserved);
+        void Resolve(IntPtr hwnd, uint fFlags);
+        void SetPath([MarshalAs(UnmanagedType.LPWStr)] string pszFile);
+    }
+
+    [ComImport, Guid("0000010B-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IPersistFileCom
+    {
+        void GetClassID(out Guid pClassID);
+        [PreserveSig] int IsDirty();
+        void Load([MarshalAs(UnmanagedType.LPWStr)] string pszFileName, uint dwMode);
+        void Save([MarshalAs(UnmanagedType.LPWStr)] string pszFileName, [MarshalAs(UnmanagedType.Bool)] bool fRemember);
+        void SaveCompleted([MarshalAs(UnmanagedType.LPWStr)] string pszFileName);
+        void GetCurFile([MarshalAs(UnmanagedType.LPWStr)] out string ppszFileName);
     }
 
     private const int CurrentIconPipelineVersion = 4;

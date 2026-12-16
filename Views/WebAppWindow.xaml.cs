@@ -259,7 +259,7 @@ public partial class WebAppWindow : Window
         if (_headerMeasureStarted || !e.IsSuccess) return;
         _headerMeasureStarted = true;
         try { if (sender is CoreWebView2 c) c.NavigationCompleted -= OnNavigationCompletedForHeader; } catch { }
-        _ = MeasureSiteHeaderAsync();
+        _headerMeasureStarted = true;
     }
 
     private async System.Threading.Tasks.Task MeasureSiteHeaderAsync()

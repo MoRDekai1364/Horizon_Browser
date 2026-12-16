@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    xmlns:beh="clr-namespace:Horizon.Stealth.Services"
                     mc:Ignorable="po">
 
     <Color x:Key="Color_Accent">#606060</Color> 
@@ -588,13 +589,32 @@
         <Setter Property="OverridesDefaultStyle" Value="True"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Width" Value="10"/>
-        <Setter Property="MinWidth" Value="10"/>
+        <Setter Property="Width" Value="12.4"/>
+        <Setter Property="MinWidth" Value="12.4"/>
+        <Setter Property="beh:ScrollBarProximity.Enabled" Value="True"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollBar">
                     <Grid Background="{TemplateBinding Background}">
-                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Grid Margin="-34,0,0,0" IsHitTestVisible="False"
+                              Opacity="{Binding Path=(beh:ScrollBarProximity.GlowOpacity), RelativeSource={RelativeSource TemplatedParent}}">
+                            <Ellipse Width="46" Height="150" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Ellipse.RenderTransform>
+                                    <TranslateTransform Y="{Binding Path=(beh:ScrollBarProximity.GlowOffsetY), RelativeSource={RelativeSource TemplatedParent}}"/>
+                                </Ellipse.RenderTransform>
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush Center="1,0.5" GradientOrigin="1,0.5" RadiusX="1" RadiusY="0.5">
+                                        <GradientStop Color="#2EFFFFFF" Offset="0"/>
+                                        <GradientStop Color="#14FFFFFF" Offset="0.5"/>
+                                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                        </Grid>
+                        <Track x:Name="PART_Track" IsDirectionReversed="True" RenderTransformOrigin="1,0.5">
+                            <Track.RenderTransform>
+                                <ScaleTransform ScaleX="{Binding Path=(beh:ScrollBarProximity.ThumbScale), RelativeSource={RelativeSource TemplatedParent}}" ScaleY="1"/>
+                            </Track.RenderTransform>
                             <Track.Thumb>
                                 <Thumb>
                                     <Thumb.Template>
