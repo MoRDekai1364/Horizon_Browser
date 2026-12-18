@@ -2505,6 +2505,10 @@ public partial class HomePageView : UserControl
 
 
 
+    public bool IsWallpaperReady =>
+        IsLoaded && (BgImageBrush.ImageSource != null ||
+                     (BgVideoElement.Visibility == Visibility.Visible && BgVideoElement.Source != null));
+
     private async void ApplyWallpaper()
 
     {

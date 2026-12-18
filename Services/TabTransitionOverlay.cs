@@ -12,7 +12,7 @@ internal sealed class TabTransitionOverlay
 {
     private const string Tag = "TABANIM";
     private const int InMs = 120;
-    private const int OutMs = 150;
+    private const int OutMs = 140;
     private const double ScaleEdge = 1.0;
     private const double MinHostSize = 40;
     private static readonly Color DipColor = Color.FromRgb(0x13, 0x13, 0x13);
@@ -104,6 +104,11 @@ internal sealed class TabTransitionOverlay
             LogService.Write(Tag, $"PlayIn failed: {ex.Message}");
             Cancel();
         }
+    }
+
+    public void SetExactFit(bool exact)
+    {
+        _image.Stretch = exact ? Stretch.Fill : Stretch.UniformToFill;
     }
 
     public void PlayOut(ImageSource? snapshot)

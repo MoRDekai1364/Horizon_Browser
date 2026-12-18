@@ -14,6 +14,8 @@ public partial class App : Application
         string targetDir = "";
         int parentPid = 0;
         bool silent = false;
+        string dataRoot = "";
+        string webAppsRoot = "";
 
         for (int i = 0; i < e.Args.Length; i++)
         {
@@ -26,11 +28,17 @@ public partial class App : Application
                 targetDir = e.Args[++i];
             else if (arg.Equals("--pid", StringComparison.OrdinalIgnoreCase) && i + 1 < e.Args.Length)
                 int.TryParse(e.Args[++i], out parentPid);
+            else if (arg.Equals("--data", StringComparison.OrdinalIgnoreCase) && i + 1 < e.Args.Length)
+                dataRoot = e.Args[++i];
+            else if (arg.Equals("--webapps", StringComparison.OrdinalIgnoreCase) && i + 1 < e.Args.Length)
+                webAppsRoot = e.Args[++i];
             else if (arg.Equals("--silent", StringComparison.OrdinalIgnoreCase))
                 silent = true;
         }
 
         var win = new MainWindow(installerPath, restoreSource, targetDir, parentPid, silent);
+        if (!string.IsNullOrWhiteSpace(dataRoot)) win.DataRoot = dataRoot;
+        if (!string.IsNullOrWhiteSpace(webAppsRoot)) win.WebAppsRoot = webAppsRoot;
         if (!silent)
         {
             win.Show();

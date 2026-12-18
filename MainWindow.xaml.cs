@@ -8935,7 +8935,8 @@ return colors.length > 0 ? colors : null;
         ReflowTabs();
         if (activate)
         {
-            if (Tabs.Contains(newTab)) ListTabs.SelectedItem = newTab;
+            if (newBrowser.IsHomeActive && !newBrowser.NativeHomePage.IsWallpaperReady) BeginPreloadActivate(newTab, newBrowser);
+            else if (Tabs.Contains(newTab)) ListTabs.SelectedItem = newTab;
             else if (OverflowTabs.Contains(newTab)) ListOverflowTabs.SelectedItem = newTab;
         }
         AnimateTabIn(newTab);
@@ -8950,6 +8951,43 @@ return colors.length > 0 ? colors : null;
 }
 
 
+
+    private void BeginPreloadActivate(TabViewModel tab, Controls.BrowserView view)
+    {
+        view.Opacity = 0;
+        view.IsHitTestVisible = false;
+        Panel.SetZIndex(view, -1);
+        WeatherBridge.HoldThemeUpdates();
+        view.Visibility = Visibility.Visible;
+
+        long started = Environment.TickCount64;
+        var timer = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Render)
+        {
+            Interval = TimeSpan.FromMilliseconds(16)
+        };
+        timer.Tick += (_, _) =>
+        {
+            bool ready = view.NativeHomePage.IsWallpaperReady
+                         || !view.IsHomeActive
+                         || Environment.TickCount64 - started > 800;
+            if (!ready) return;
+
+            timer.Stop();
+            if (_closedForReal || !_tabViews.ContainsKey(tab))
+            {
+                WeatherBridge.ReleaseThemeUpdates();
+                return;
+            }
+
+            view.Opacity = 1;
+            view.IsHitTestVisible = true;
+            Panel.SetZIndex(view, 0);
+            if (Tabs.Contains(tab)) ListTabs.SelectedItem = tab;
+            else if (OverflowTabs.Contains(tab)) ListOverflowTabs.SelectedItem = tab;
+            WeatherBridge.ReleaseThemeUpdates();
+        };
+        timer.Start();
+    }
 
     private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
 
@@ -9069,12 +9107,137 @@ return colors.length > 0 ? colors : null;
 
     private void ActivateTabCore(TabViewModel selectedTab)
     {
+        ImageSource? outgoingSnapshot = null;
+        bool exactFit = false;
+        try
+        {
+            if (_activeTabView != null && !_splitActive && _fullscreenTab == null && IsActive
+                && _tabViews.TryGetValue(selectedTab, out var incoming)
+                && !ReferenceEquals(_activeTabView, incoming))
+            {
+                exactFit = _activeTabView.IsHomeActive;
+                outgoingSnapshot = TakeOutgoingSnapshot();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("TABANIM", "Outgoing snapshot failed: " + ex.Message);
+        }
+
+        _chromeSwitching = true;
+        try { ActivateTabCoreInner(selectedTab); }
+        finally { _chromeSwitching = false; }
+
+        if (outgoingSnapshot != null)
+        {
+            DissolveCover(outgoingSnapshot, exactFit, selectedTab);
+
+        }
+    }
+
+    private System.Windows.Controls.Image? _tabCover;
+    private bool _chromeSwitching;
+
+    private void DissolveCover(ImageSource snapshot, bool exact, TabViewModel incoming)
+    {
+        try
+        {
+            bool known = _tabViews.TryGetValue(incoming, out var view);
+            LogService.Write("TABANIM", "Dissolve requested, known=" + known + ", incomingHome=" + (known && view!.IsHomeActive) + ", snapshot=" + snapshot.Width + "x" + snapshot.Height);
+            if (!known || !view!.IsHomeActive) return;
+
+            if (_tabCover != null)
+            {
+                _tabCover.BeginAnimation(UIElement.OpacityProperty, null);
+                ViewContainer.Children.Remove(_tabCover);
+                _tabCover = null;
+            }
+
+            var cover = new System.Windows.Controls.Image
+            {
+                Source = snapshot,
+                Stretch = exact ? Stretch.Fill : Stretch.UniformToFill,
+                IsHitTestVisible = false
+            };
+            Panel.SetZIndex(cover, 1000);
+            ViewContainer.Children.Add(cover);
+            _tabCover = cover;
+
+            var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(140))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+            fade.Completed += (_, _) =>
+            {
+                if (!ReferenceEquals(_tabCover, cover)) return;
+                ViewContainer.Children.Remove(cover);
+                _tabCover = null;
+            };
+            cover.BeginAnimation(UIElement.OpacityProperty, fade);
+            LogService.Write("TABANIM", "Dissolve started, container=" + ViewContainer.ActualWidth + "x" + ViewContainer.ActualHeight);
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("TABANIM", "Dissolve failed: " + ex.Message);
+        }
+    }
+
+    private ImageSource? RenderContainerSnapshot()
+    {
+        try
+        {
+            double w = ViewContainer.ActualWidth;
+            double h = ViewContainer.ActualHeight;
+            if (w < 2 || h < 2) return null;
+            var presentation = PresentationSource.FromVisual(ViewContainer);
+            double scaleX = presentation?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
+            double scaleY = presentation?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
+            const double quality = 0.5;
+            int pixelW = Math.Max(1, (int)Math.Round(w * scaleX * quality));
+            int pixelH = Math.Max(1, (int)Math.Round(h * scaleY * quality));
+            var target = new System.Windows.Media.Imaging.RenderTargetBitmap(
+                pixelW, pixelH, 96 * scaleX * quality, 96 * scaleY * quality, PixelFormats.Pbgra32);
+            var visual = new DrawingVisual();
+            using (var dc = visual.RenderOpen())
+            {
+                dc.DrawRectangle(
+                    new VisualBrush(ViewContainer)
+                    {
+                        Stretch = Stretch.None,
+                        AlignmentX = AlignmentX.Left,
+                        AlignmentY = AlignmentY.Top
+                    },
+                    null,
+                    new Rect(0, 0, w, h));
+            }
+            target.Render(visual);
+            target.Freeze();
+            return target;
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("TABANIM", "Container snapshot failed: " + ex.Message);
+            return null;
+        }
+    }
+
+    private ImageSource? TakeOutgoingSnapshot()
+    {
+        var view = _activeTabView;
+        if (view == null) return null;
+        if (view.IsHomeActive) return RenderContainerSnapshot();
+        var tab = _tabViews.FirstOrDefault(kv => ReferenceEquals(kv.Value, view)).Key;
+        return tab?.Thumbnail;
+    }
+
+    private void ActivateTabCoreInner(TabViewModel selectedTab)
+    {
         if (!_tabViews.ContainsKey(selectedTab)) return;
 
         if (_activeTabView != null && !_splitActive && _fullscreenTab == null && !ReferenceEquals(_activeTabView, _tabViews[selectedTab]))
             if (!IsActive) { }
-            else if (_tabViews[selectedTab].IsHomeActive) FadeInHomeView(_tabViews[selectedTab]);
-            else TabTransition.PlayIn(null);
+            else if (_tabViews[selectedTab].IsHomeActive) { }
+            else { }
 
         if (_fullscreenTab != null && !ReferenceEquals(_fullscreenTab, selectedTab))
         {
@@ -12664,7 +12827,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-            if (headerWallpaperChanged) FadeGlassIn(HeaderWallpaperGlass);
+
 
 
 
@@ -12710,6 +12873,7 @@ return colors.length > 0 ? colors : null;
 
 
 
+                if (_chromeSwitching) return;
                 bool headerGlassWasHidden = HeaderWallpaperGlass.Visibility != Visibility.Visible;
 
 
@@ -12900,7 +13064,7 @@ return colors.length > 0 ? colors : null;
             if (_closedForReal) return;
             bool changed = !ReferenceEquals(_overflowOwnBlurBrush!.ImageSource, WeatherBridge.ThemeWallpaper);
             _overflowOwnBlurBrush.ImageSource = WeatherBridge.ThemeWallpaper;
-            if (changed && IsHomeActive()) FadeGlassIn(OverflowWallpaperGlass);
+
             RefreshOverflowWallpaperCrop();
         }));
     }
@@ -13712,7 +13876,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-            if (sidebarWallpaperChanged) FadeGlassIn(SidebarWallpaperGlass);
+
 
 
 
@@ -13776,6 +13940,7 @@ return colors.length > 0 ? colors : null;
 
 
 
+                if (_chromeSwitching) return;
                 bool sidebarGlassWasHidden = SidebarWallpaperGlass.Visibility != Visibility.Visible;
 
 
@@ -14600,7 +14765,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-    private const int GlowFadeMs = 300;
+    private const int GlowFadeMs = 140;
 
 
 
@@ -16316,7 +16481,7 @@ return colors.length > 0 ? colors : null;
             double scaleY = presentation?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
             int pixelW = Math.Max(1, (int)Math.Round(w * scaleX * 0.25));
             int pixelH = Math.Max(1, (int)Math.Round(h * scaleY * 0.25));
-            var target = new System.Windows.Media.Imaging.RenderTargetBitmap(pixelW, pixelH, 48 * scaleX, 48 * scaleY, PixelFormats.Pbgra32);
+            var target = new System.Windows.Media.Imaging.RenderTargetBitmap(pixelW, pixelH, 24 * scaleX, 24 * scaleY, PixelFormats.Pbgra32);
             var visual = new DrawingVisual();
             using (var dc = visual.RenderOpen())
             {

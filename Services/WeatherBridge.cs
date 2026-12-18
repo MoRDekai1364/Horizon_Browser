@@ -25,6 +25,34 @@ public static class WeatherBridge
     public static MediaColor ThemeAccentSubtle    { get; private set; } = MediaColor.FromRgb(0xA0, 0xA0, 0xA0);
 
     public static event Action? ThemeUpdated;
+
+    private static int _themeHold;
+    private static bool _themePending;
+
+    private static void RaiseThemeUpdated()
+    {
+        if (_themeHold > 0)
+        {
+            _themePending = true;
+            return;
+        }
+        ThemeUpdated?.Invoke();
+    }
+
+    public static void HoldThemeUpdates()
+    {
+        _themeHold++;
+    }
+
+    public static void ReleaseThemeUpdates()
+    {
+        if (_themeHold > 0) _themeHold--;
+        if (_themeHold == 0 && _themePending)
+        {
+            _themePending = false;
+            ThemeUpdated?.Invoke();
+        }
+    }
     public static event Action? SurfaceChanged;
 
     public static void SetWallpaper(System.Windows.Media.Imaging.BitmapSource? wallpaper)
@@ -51,7 +79,7 @@ public static class WeatherBridge
         ThemeAdaptive        = adaptive;
         HasTheme             = true;
         LogService.Write("WeatherTheme", $"published avg={average} pill={pill} dark={darkWallpaper} adaptive={adaptive} wallpaper={(ThemeWallpaper != null)}");
-        ThemeUpdated?.Invoke();
+        RaiseThemeUpdated();
     }
 
     public static void ClearTheme()

@@ -19,6 +19,14 @@ public partial class MainWindow : Window
     private readonly int _parentPid;
     private readonly bool _silent;
 
+    public string DataRoot { get; set; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "Horizon_Browser");
+
+    public string WebAppsRoot { get; set; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "Horizon_Browser", "WebApps");
+
     private static readonly string[] VolatileFolderNames = new[]
     {
         "Cache", "Code Cache", "GPUCache", "ShaderCache",
@@ -81,9 +89,7 @@ public partial class MainWindow : Window
 
             // ── Step 2: Safety snapshot of current state ──
             SetStatus("Creating safety snapshot of current data...", 25);
-            string snapshotDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Horizon_Browser", "Backups", "pre_restore_snapshot");
+            string snapshotDir = Path.Combine(DataRoot, "Backups", "pre_restore_snapshot");
             CreateSafetySnapshot(_targetDir, snapshotDir);
 
             // ── Step 3: Perform Out-of-Process Data Restoration ──
@@ -133,8 +139,7 @@ public partial class MainWindow : Window
         if (!Directory.Exists(sourceDir))
             throw new DirectoryNotFoundException($"Source restore directory not found: {sourceDir}");
 
-        string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        string appDataTarget = Path.Combine(localAppData, "Horizon_Browser", "HorizonData");
+        string appDataTarget = Path.Combine(DataRoot, "HorizonData");
         string localTargetData = Path.Combine(targetDir, "HorizonData");
 
         Directory.CreateDirectory(appDataTarget);
@@ -213,6 +218,12 @@ public partial class MainWindow : Window
 
         // 8. Prevent restored installation from triggering startup warning dialog
         DismissSourceInstallationInConfigs(sourceDir, localTargetData, appDataTarget, targetDir);
+
+        string srcWebApps = Path.Combine(sourceDir, "webapps");
+        if (Directory.Exists(srcWebApps))
+        {
+            CopyDirectoryFiltered(srcWebApps, WebAppsRoot);
+        }
     }
 
     private static void DismissSourceInstallationInConfigs(string sourceDir, string localTargetData, string appDataTarget, string targetDir)

@@ -389,8 +389,7 @@ public static class InstallationDiscoveryService
 
                 string currentBaseDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\', '/');
                 string currentDataDir = Path.Combine(currentBaseDir, "HorizonData");
-                string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                string currentAppDataDir = Path.Combine(localAppData, "Horizon_Browser");
+                string currentAppDataDir = ConfigService.DataRoot;
                 string currentAppDataHorizonData = Path.Combine(currentAppDataDir, "HorizonData");
 
                 try { Directory.CreateDirectory(currentDataDir); } catch { }

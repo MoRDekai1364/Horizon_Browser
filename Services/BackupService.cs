@@ -128,7 +128,7 @@ public static class BackupService
 
                 // 3. WebApps and custom configs
                 progress?.Report(("Backing up WebApps and extensions catalog...", 75));
-                string webAppsSrc = Path.Combine(localAppData, "webapps");
+                string webAppsSrc = WebAppService.RootDir;
                 if (Directory.Exists(webAppsSrc))
                 {
                     CopyDirectoryFiltered(webAppsSrc, Path.Combine(destinationFolder, "webapps"));
@@ -182,7 +182,7 @@ public static class BackupService
                 var psi = new System.Diagnostics.ProcessStartInfo
                 {
                     FileName = updaterExe,
-                    Arguments = $"--restore \"{backupFolderPath}\" --target \"{baseDir}\" --pid {currentPid}",
+                    Arguments = $"--restore \"{backupFolderPath}\" --target \"{baseDir}\" --pid {currentPid} --data \"{ConfigService.DataRoot}\" --webapps \"{WebAppService.RootDir}\"",
                     UseShellExecute = true
                 };
                 System.Diagnostics.Process.Start(psi);
@@ -227,9 +227,7 @@ public static class BackupService
 
                 progress?.Report(("Validating backup package...", 10));
 
-                string localAppData = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "Horizon_Browser");
+                string localAppData = ConfigService.DataRoot;
                 string appDataHorizonData = Path.Combine(localAppData, "HorizonData");
                 Directory.CreateDirectory(localAppData);
                 Directory.CreateDirectory(appDataHorizonData);
@@ -283,7 +281,7 @@ public static class BackupService
                 string webAppsSrc = Path.Combine(backupFolderPath, "webapps");
                 if (Directory.Exists(webAppsSrc))
                 {
-                    string webAppsDest = Path.Combine(localAppData, "webapps");
+                    string webAppsDest = WebAppService.RootDir;
                     CopyDirectoryFiltered(webAppsSrc, webAppsDest);
                 }
 
