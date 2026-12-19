@@ -306,7 +306,7 @@ public partial class MainWindow
                 (Color)ColorConverter.ConvertFromString("#FFC542"),
                 new Point(0, 0),
                 new Point(0, 1)),
-            BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E3BE23")),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(3),
             Padding = new Thickness(3, 1, 3, 1),

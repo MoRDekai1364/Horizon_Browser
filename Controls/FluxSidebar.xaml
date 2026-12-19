@@ -31,7 +31,7 @@
                 <Setter Property="Cursor"          Value="Hand"/>
                 <Setter Property="Background"      Value="#7810141C"/>
                 <Setter Property="Foreground"      Value="#F3F4F6"/>
-                <Setter Property="BorderBrush"     Value="#2CFFFFFF"/>
+                <Setter Property="BorderBrush"     Value="Transparent"/>
                 <Setter Property="BorderThickness" Value="1"/>
                 <Setter Property="Template">
                     <Setter.Value>
@@ -48,7 +48,7 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="#9E1A202E"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
                                     <Setter TargetName="StateBd" Property="Background" Value="#28FFFFFF"/>
@@ -67,7 +67,7 @@
                 <Setter Property="HorizontalContentAlignment" Value="Left"/>
                 <Setter Property="Background"      Value="#7810141C"/>
                 <Setter Property="Foreground"      Value="#F3F4F6"/>
-                <Setter Property="BorderBrush"     Value="#2CFFFFFF"/>
+                <Setter Property="BorderBrush"     Value="Transparent"/>
                 <Setter Property="BorderThickness" Value="1"/>
                 <Setter Property="Height"          Value="32"/>
                 <Setter Property="Padding"         Value="8,0"/>
@@ -89,7 +89,7 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="#9E1A202E"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
                                     <Setter TargetName="StateBd" Property="Background" Value="#28FFFFFF"/>
@@ -107,7 +107,7 @@
             <Style x:Key="Style.SidebarIconBtn" TargetType="Button">
                 <Setter Property="Background"      Value="#7810141C"/>
                 <Setter Property="Foreground"      Value="#F3F4F6"/>
-                <Setter Property="BorderBrush"     Value="#2CFFFFFF"/>
+                <Setter Property="BorderBrush"     Value="Transparent"/>
                 <Setter Property="BorderThickness" Value="1"/>
                 <Setter Property="Padding"         Value="4,0"/>
                 <Setter Property="HorizontalContentAlignment" Value="Center"/>
@@ -129,7 +129,7 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="#9E1A202E"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
                                     <Setter TargetName="StateBd" Property="Background" Value="#28FFFFFF"/>
@@ -169,18 +169,18 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
-                            <Border x:Name="Bd" Background="#8C0E0E0E" BorderBrush="#24FFFFFF"
+                            <Border x:Name="Bd" Background="#8C0E0E0E" BorderBrush="Transparent"
                                     BorderThickness="1" CornerRadius="8" Padding="4">
                                 <ContentPresenter/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="#B3181A20"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#44FFFFFF"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                                 <Trigger Property="IsSelected" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="#283B82F6"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#553B82F6"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -196,15 +196,15 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
                             <Border x:Name="Bd" Background="{Binding ItemGradient}"
-                                    BorderBrush="#24FFFFFF" BorderThickness="1" CornerRadius="8" Padding="4">
+                                    BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="4">
                                 <ContentPresenter/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#44FFFFFF"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                                 <Trigger Property="IsSelected" Value="True">
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#553B82F6"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -232,11 +232,11 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="#1AFFFFFF"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#33FFFFFF"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                                 <Trigger Property="IsSelected" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="#283B82F6"/>
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#553B82F6"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -254,7 +254,7 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
                             <Border x:Name="Bd" Background="{Binding Converter={StaticResource FluxAccentGradientConverter}}"
-                                    BorderBrush="{DynamicResource Brush_SidebarTileStroke}" BorderThickness="1" CornerRadius="6" Padding="4" ClipToBounds="True">
+                                    BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="4" ClipToBounds="True">
                                 <Grid>
                                     <Border Width="4" HorizontalAlignment="Right" Margin="0,-1,-1,-1"
                                             Background="{Binding Converter={StaticResource FluxAccentColorConverter}}"
@@ -264,10 +264,10 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#666"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                                 <Trigger Property="IsSelected" Value="True">
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Neon}"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -441,10 +441,10 @@
             </DataTemplate>
 
                         <DataTemplate x:Key="Template.UtilitySidebarItemMini">
-                <Border x:Name="BdUtilMini" Width="38" Height="38" Margin="0,0,0,6" CornerRadius="8" Background="{DynamicResource Brush_SidebarTile}" BorderBrush="{DynamicResource Brush_SidebarTileStroke}" BorderThickness="1"
+                <Border x:Name="BdUtilMini" Width="38" Height="38" Margin="0,0,0,6" CornerRadius="8" Background="{DynamicResource Brush_SidebarTile}" BorderBrush="Transparent" BorderThickness="1"
                         Cursor="Hand">
                     <Border.ToolTip>
-                        <ToolTip Background="#1A202C" Foreground="#FFFFFF" BorderBrush="#33FFFFFF">
+                        <ToolTip Background="#1A202C" Foreground="#FFFFFF" BorderBrush="Transparent">
                             <StackPanel>
                                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="0,0,0,2"/>
                                 <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#A0AEC0" MaxWidth="220" TextWrapping="Wrap"/>
@@ -456,13 +456,13 @@
                 <DataTemplate.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
                         <Setter TargetName="BdUtilMini" Property="Background" Value="#222A3C"/>
-                        <Setter TargetName="BdUtilMini" Property="BorderBrush" Value="#4A9EFF"/>
+                        <Setter TargetName="BdUtilMini" Property="BorderBrush" Value="Transparent"/>
                     </Trigger>
                 </DataTemplate.Triggers>
             </DataTemplate>
 
 <DataTemplate x:Key="Template.UtilitySidebarItem">
-                <Border x:Name="BdUtil" Margin="0,0,0,6" CornerRadius="8" Background="#8C0E0E0E" BorderBrush="#24FFFFFF" BorderThickness="1" Padding="8,6"
+                <Border x:Name="BdUtil" Margin="0,0,0,6" CornerRadius="8" Background="#8C0E0E0E" BorderBrush="Transparent" BorderThickness="1" Padding="8,6"
                         Cursor="Hand" ToolTip="{Binding Description}">
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -472,7 +472,7 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- Icon badge -->
-                        <Border Grid.Column="0" Width="30" Height="30" CornerRadius="6" Background="#222838" BorderBrush="#4A9EFF" BorderThickness="1" Margin="0,0,8,0">
+                        <Border Grid.Column="0" Width="30" Height="30" CornerRadius="6" Background="#222838" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,8,0">
                             <TextBlock Text="{Binding Icon}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
 
@@ -499,7 +499,7 @@
                 <DataTemplate.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
                         <Setter TargetName="BdUtil" Property="Background" Value="#B3181A20"/>
-                        <Setter TargetName="BdUtil" Property="BorderBrush" Value="#553B82F6"/>
+                        <Setter TargetName="BdUtil" Property="BorderBrush" Value="Transparent"/>
                     </Trigger>
                 </DataTemplate.Triggers>
             </DataTemplate>
@@ -526,7 +526,7 @@
                     </Grid.RowDefinitions>
 
                     <Border x:Name="BtnSidebarPanesTab" Grid.Row="0" Grid.Column="0" Margin="0,0,2,0" CornerRadius="8"
-                            Height="32" Background="#283B82F6" BorderBrush="#553B82F6" BorderThickness="1"
+                            Height="32" Background="#283B82F6" BorderBrush="Transparent" BorderThickness="1"
                             Cursor="Hand" MouseLeftButtonUp="BtnSidebarPanesTab_Click" ToolTip="Browser Panes">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock x:Name="TxtPanesTabLabel" Text="&#x1F5C2;&#xFE0F; Panes" FontSize="11" FontWeight="SemiBold" Foreground="#E5E7EB" VerticalAlignment="Center"/>
@@ -534,7 +534,7 @@
                     </Border>
 
                     <Border x:Name="BtnSidebarUtilitiesTab" Grid.Row="0" Grid.Column="1" Margin="2,0,2,0" CornerRadius="8"
-                            Height="32" Background="#16FFFFFF" BorderBrush="#25FFFFFF" BorderThickness="1"
+                            Height="32" Background="#16FFFFFF" BorderBrush="Transparent" BorderThickness="1"
                             Cursor="Hand" MouseLeftButtonUp="BtnSidebarUtilitiesTab_Click" ToolTip="Horizon Utilities Hub">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock x:Name="TxtUtilitiesTabLabel" Text="&#x26A1; Utilities" FontSize="11" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center"/>
@@ -579,7 +579,7 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="TabItem">
-                                <Border x:Name="Bd" Background="#7810141C" BorderBrush="#2CFFFFFF"
+                                <Border x:Name="Bd" Background="#7810141C" BorderBrush="Transparent"
                                         BorderThickness="1" CornerRadius="8" Height="38" Padding="{TemplateBinding Padding}">
                                     <Grid>
                                         <Border x:Name="ActivePip" Width="3" HorizontalAlignment="Left" Margin="2,6,0,6" CornerRadius="1.5"
@@ -592,7 +592,7 @@
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsSelected" Value="True">
                                         <Setter TargetName="Bd" Property="Background" Value="#38FFFFFF"/>
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#78FFFFFF"/>
+                                        <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                         <Setter TargetName="ActivePip" Property="Visibility" Value="Visible"/>
                                         <Setter Property="Foreground" Value="White"/>
                                     </Trigger>
@@ -602,7 +602,7 @@
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter Property="Foreground" Value="White"/>
                                         <Setter TargetName="Bd" Property="Background" Value="#9E1A202E"/>
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                                        <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -638,7 +638,7 @@
                     </UniformGrid>
 
                     <Border x:Name="PinSearchRow" Grid.Row="1" Visibility="Collapsed"
-                            Background="{DynamicResource Brush_SidebarPanel}" BorderBrush="{DynamicResource Brush_SidebarTileStroke}" BorderThickness="1"
+                            Background="{DynamicResource Brush_SidebarPanel}" BorderBrush="Transparent" BorderThickness="1"
                             CornerRadius="4" Margin="0,0,0,6">
                         <Grid>
                             <TextBox x:Name="TxtPinSearchBar" Style="{StaticResource Style.CtxSearchBox}"
@@ -697,7 +697,7 @@
                         <Button x:Name="BtnBmSortDate"   Content="&#x1F4C5; DATE"   Click="BtnBmSortDate_Click"
                                 Style="{StaticResource Style.SortBtn}"
                                 MouseRightButtonUp="SortBtn_RightClick"
-                                Background="#283B82F6" Foreground="#93C5FD" BorderBrush="#553B82F6"
+                                Background="#283B82F6" Foreground="#93C5FD" BorderBrush="Transparent"
                                 ToolTip="Sort by date added"/>
                         <Button x:Name="BtnBmSortName"   Content="&#x1F524; NAME"   Click="BtnBmSortName_Click"
                                 Style="{StaticResource Style.SortBtn}"
@@ -771,7 +771,7 @@
                         <Button x:Name="BtnHistSortDate"   Content="&#x1F4C5; DATE"   Click="BtnHistSortDate_Click"
                                 Style="{StaticResource Style.SortBtn}"
                                 MouseRightButtonUp="SortBtn_RightClick"
-                                Background="#283B82F6" Foreground="#93C5FD" BorderBrush="#553B82F6"
+                                Background="#283B82F6" Foreground="#93C5FD" BorderBrush="Transparent"
                                 ToolTip="Sort by visit date"/>
                         <Button x:Name="BtnHistSortTitle"  Content="&#x1F524; TITLE"  Click="BtnHistSortTitle_Click"
                                 Style="{StaticResource Style.SortBtn}"
@@ -842,7 +842,7 @@
                     <!-- Active download card &#x2014; live during any ongoing download -->
                     <Border x:Name="ActiveDownloadPanel" Grid.Row="1"
                             Visibility="Collapsed"
-                            Background="#0D1A2D" BorderBrush="#1A3A5C" BorderThickness="1"
+                            Background="#0D1A2D" BorderBrush="Transparent" BorderThickness="1"
                             CornerRadius="5" Padding="8,6" Margin="0,0,0,6"
                             MouseRightButtonUp="ActiveDownloadPanel_RightClick">
                         <Grid>
@@ -878,7 +878,7 @@
                                         Click="BtnDlPause_Click"
                                         Height="20" Padding="6,0"
                                         Background="#0D2A45" Foreground="#4A9EFF"
-                                        BorderBrush="#1A4A7C" BorderThickness="1"
+                                        BorderBrush="Transparent" BorderThickness="1"
                                         FontSize="10" Cursor="Hand"
                                         ToolTip="Pause / Resume">
                                     <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="3"/></Style></Button.Resources>
@@ -887,7 +887,7 @@
                                         Click="BtnDlCancel_Click"
                                         Height="20" Padding="6,0" Margin="6,0,0,0"
                                         Background="#2D0D0D" Foreground="#FF6666"
-                                        BorderBrush="#5C1A1A" BorderThickness="1"
+                                        BorderBrush="Transparent" BorderThickness="1"
                                         FontSize="10" Cursor="Hand"
                                         ToolTip="Cancel Download">
                                     <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="3"/></Style></Button.Resources>
@@ -901,7 +901,7 @@
                         <Button x:Name="BtnSortDate" Content="&#x1F4C5; DATE" Click="BtnSortDate_Click"
                                 Style="{StaticResource Style.SortBtn}"
                                 MouseRightButtonUp="SortBtn_RightClick"
-                                Background="#283B82F6" Foreground="#93C5FD" BorderBrush="#553B82F6"/>
+                                Background="#283B82F6" Foreground="#93C5FD" BorderBrush="Transparent"/>
                         <Button x:Name="BtnSortName" Content="&#x1F524; NAME" Click="BtnSortName_Click"
                                 Style="{StaticResource Style.SortBtn}"
                                 MouseRightButtonUp="SortBtn_RightClick"/>
@@ -981,7 +981,7 @@
                     </UniformGrid>
 
                     <Border x:Name="BannerStatus" Grid.Row="3"
-                            Background="#0D1A0D" BorderBrush="{DynamicResource Brush.NeonDim}"
+                            Background="#0D1A0D" BorderBrush="Transparent"
                             BorderThickness="1" CornerRadius="5" Padding="8,5" Margin="0,2,0,0"
                             Visibility="Collapsed">
                         <TextBlock x:Name="TxtStatus" Foreground="{DynamicResource Brush.Neon}"
@@ -1028,7 +1028,7 @@
             <!-- Category Filter Chips -->
             <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly" Margin="0,0,0,6">
                 <StackPanel Orientation="Horizontal">
-                    <Button x:Name="BtnSidebarCatAll" Content="All" Click="BtnSidebarCat_Click" Tag="All" Margin="0,0,4,0" Style="{StaticResource Style.SortBtn}" Background="#38FFFFFF" Foreground="White" BorderBrush="#88FFFFFF"/>
+                    <Button x:Name="BtnSidebarCatAll" Content="All" Click="BtnSidebarCat_Click" Tag="All" Margin="0,0,4,0" Style="{StaticResource Style.SortBtn}" Background="#38FFFFFF" Foreground="White" BorderBrush="Transparent"/>
                     <Button Content="Research" Click="BtnSidebarCat_Click" Tag="Academic &amp; Research" Margin="0,0,4,0" Style="{StaticResource Style.SortBtn}"/>
                     <Button Content="System" Click="BtnSidebarCat_Click" Tag="System &amp; Network" Margin="0,0,4,0" Style="{StaticResource Style.SortBtn}"/>
                     <Button Content="Security" Click="BtnSidebarCat_Click" Tag="Security &amp; Privacy" Margin="0,0,4,0" Style="{StaticResource Style.SortBtn}"/>
@@ -1060,7 +1060,7 @@
 
         <Grid x:Name="OverlayPreview" Background="#CC000000"
               Visibility="Collapsed" Grid.RowSpan="2" Panel.ZIndex="100">
-            <Border Background="#0f0f0f" BorderBrush="{DynamicResource Brush_SidebarTileStroke}" BorderThickness="1"
+            <Border Background="#0f0f0f" BorderBrush="Transparent" BorderThickness="1"
                     CornerRadius="8" Margin="6" Padding="10">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -1087,7 +1087,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Border Grid.Column="0" Background="#1a1a1a" BorderBrush="#333"
+                        <Border Grid.Column="0" Background="#1a1a1a" BorderBrush="Transparent"
                                 BorderThickness="1" CornerRadius="3">
                             <Grid>
                                 <TextBox x:Name="TxtPreviewSearch"
@@ -1210,7 +1210,7 @@
         </Grid>
 
         <Popup x:Name="PinsContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="6">
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="6">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="380">
                 <StackPanel MinWidth="200">
@@ -1247,7 +1247,7 @@
         </Popup>
 
         <Popup x:Name="BookmarksContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="6">
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="6">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="380">
                 <StackPanel MinWidth="200">
@@ -1283,7 +1283,7 @@
         </Popup>
 
         <Popup x:Name="HistoryContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="6">
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="6">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="380">
                 <StackPanel MinWidth="200">
@@ -1312,7 +1312,7 @@
 
         <!-- Active download right-click popup -->
         <Popup x:Name="DlContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="6">
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="6">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <StackPanel MinWidth="190">
                     <Button Content="&#x1F4C2;  Show in Folder"  Click="DlCtxShowFolder_Click" Style="{StaticResource Style.CtxBtn}"/>
@@ -1326,7 +1326,7 @@
 
         <!-- FIX: Added BtnCtxPinLocation button that was referenced in code-behind but missing from XAML -->
         <Popup x:Name="FluxContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="6">
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="6">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="380">
                 <StackPanel MinWidth="200">
@@ -1383,7 +1383,7 @@
         </Popup>
 
         <Popup x:Name="ExtContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="6">
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="6">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="380">
                 <StackPanel MinWidth="200">
@@ -1418,7 +1418,7 @@
 
         <Grid x:Name="OverlayFileInfo" Background="#B0080A10"
               Visibility="Collapsed" Grid.RowSpan="2" Panel.ZIndex="101">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12"
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12"
                     VerticalAlignment="Center" HorizontalAlignment="Center"
                     Width="260" Padding="16" Margin="10">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
@@ -1440,7 +1440,7 @@
         </Grid>
 
         <Grid x:Name="OverlayRename" Background="#B0080A10" Visibility="Collapsed" Grid.RowSpan="3">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12"
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12"
                     VerticalAlignment="Center" HorizontalAlignment="Center" Width="230" Padding="16">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <StackPanel>
@@ -1460,7 +1460,7 @@
         </Grid>
 
         <Grid x:Name="OverlayChangeCategory" Background="#B0080A10" Visibility="Collapsed" Grid.RowSpan="3" Panel.ZIndex="102">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12"
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12"
                     VerticalAlignment="Center" HorizontalAlignment="Center" Width="250" Padding="16">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <StackPanel>
@@ -1471,7 +1471,7 @@
                                FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,10"/>
                     <TextBlock Text="Select category:" Foreground="{DynamicResource Brush_MutedText}" FontSize="10" Margin="0,0,0,4"/>
                     <ListBox x:Name="ListChangeCatOptions"
-                             Background="#16FFFFFF" BorderBrush="#25FFFFFF" BorderThickness="1"
+                             Background="#16FFFFFF" BorderBrush="Transparent" BorderThickness="1"
                              Foreground="{DynamicResource Brush_SoftText}" FontSize="13" MaxHeight="160"
                              SelectionChanged="ListChangeCatOptions_SelectionChanged"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
@@ -1486,7 +1486,7 @@
         </Grid>
 
         <Grid x:Name="OverlayCategoryEdit" Background="#B0080A10" Visibility="Collapsed" Grid.RowSpan="3" Panel.ZIndex="103">
-            <Border Background="#F012151E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12"
+            <Border Background="#F012151E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12"
                     VerticalAlignment="Center" HorizontalAlignment="Center" Width="250" Padding="16">
                 <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.7"/></Border.Effect>
                 <StackPanel>

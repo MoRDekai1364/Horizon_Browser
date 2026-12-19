@@ -605,7 +605,7 @@ public static class HomeGlassService
         if (content != null) layers.Children.Add(content);
         bar.Child = layers;
         bar.SetResourceReference(Border.BackgroundProperty, "Brush_DeepBackground");
-        bar.BorderBrush = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF));
+        bar.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         bar.BorderThickness = new Thickness(1);
         bar.CornerRadius = new CornerRadius(10);
         bar.Margin = new Thickness(10, 8, 10, 8);

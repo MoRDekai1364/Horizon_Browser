@@ -45,6 +45,8 @@ public partial class CommandBarWindow
             DwmExtendFrameRaw(hwnd, ref margins);
             int cornerPreference = 2;
             DwmSetWindowAttribute(hwnd, 33, ref cornerPreference, sizeof(int));
+            int dwmBorderNone = unchecked((int)0xFFFFFFFE);
+            DwmSetWindowAttribute(hwnd, 34, ref dwmBorderNone, sizeof(int));
             var accent = new IslandAccentPolicy
             {
                 AccentState = 3,

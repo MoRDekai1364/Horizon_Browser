@@ -321,7 +321,7 @@ public partial class FavoritesManagerWindow : Window
             Margin = new Thickness(0, 4, 0, 10),
             Background = new SolidColorBrush(Color.FromRgb(0x1E, 0x22, 0x2D)),
             Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x4A, 0x55, 0x68))
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent)
         };
 
         TextBox tbName = MakeBox(name);

@@ -102,7 +102,7 @@ public partial class MainWindow
         var outerBorder = new Border
         {
             CornerRadius = new CornerRadius(14),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             ClipToBounds = true
         };
@@ -158,7 +158,7 @@ public partial class MainWindow
             var row = new Border
             {
                 Background = new SolidColorBrush(selected ? Color.FromArgb(0x30, 0x22, 0xE5, 0xFF) : Color.FromArgb(0x30, 0x20, 0x20, 0x20)),
-                BorderBrush = new SolidColorBrush(selected ? ClockAccent : Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
                 Margin = new Thickness(0, 0, 0, 6), Padding = new Thickness(10, 8, 10, 8), Cursor = Cursors.Hand
             };
@@ -166,7 +166,7 @@ public partial class MainWindow
             var iconDot = new Border
             {
                 Width = 26, Height = 26, CornerRadius = new CornerRadius(13),
-                BorderBrush = new SolidColorBrush(ClockAccent), BorderThickness = new Thickness(1.3),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1.3),
                 Child = new TextBlock { Text = glyph, FontSize = 12, Foreground = new SolidColorBrush(ClockAccent), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center
             };
@@ -300,7 +300,7 @@ public partial class MainWindow
             {
                 Content = lbl, Width = 36, Height = 22, FontSize = 10, Margin = new Thickness(2,0,2,0), Cursor = Cursors.Hand,
                 Background = new SolidColorBrush(C(0x222222)), Foreground = new SolidColorBrush(C(0x888888)),
-                BorderBrush = new SolidColorBrush(C(0x333333)), BorderThickness = new Thickness(1)
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1)
             };
             var cm = m;
             pb.Click += (s, e) => { hBox.Text = "00"; mBox.Text = cm.ToString("D2"); sBox.Text = "00"; };
@@ -374,7 +374,7 @@ public partial class MainWindow
         var outerBorder = new Border
         {
             CornerRadius = new CornerRadius(14),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             ClipToBounds = true
         };
@@ -394,7 +394,7 @@ public partial class MainWindow
         var catBoxOuter = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(22),
             Margin = new Thickness(0, 0, 0, 12), Padding = new Thickness(4)
         };
@@ -433,7 +433,7 @@ public partial class MainWindow
         Border WrapPill(UIElement el, int col) => new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x55, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, convCyan.R, convCyan.G, convCyan.B)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(18),
             Margin = new Thickness(col == 0 ? 0 : 4, 0, col == 2 ? 0 : 4, 6),
             Child = el
@@ -445,7 +445,7 @@ public partial class MainWindow
         {
             Width = 36, Height = 36, CornerRadius = new CornerRadius(18),
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(convCyan),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand,
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -458,7 +458,7 @@ public partial class MainWindow
             Background = new SolidColorBrush(Color.FromArgb(0xB0, 0x0A, 0x0A, 0x0A)),
             Foreground = new SolidColorBrush(glow),
             CaretBrush = new SolidColorBrush(glow),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0xA0, glow.R, glow.G, glow.B)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1.2),
             FontSize = 22, FontFamily = new FontFamily("Consolas"), FontWeight = FontWeights.Bold,
             Padding = new Thickness(10, 6, 10, 6), TextAlignment = TextAlignment.Right,
@@ -550,7 +550,7 @@ public partial class MainWindow
         var outerBorder = new Border
         {
             CornerRadius = new CornerRadius(14),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             ClipToBounds = true
         };
@@ -593,7 +593,7 @@ public partial class MainWindow
                     panels[j].Visibility = j == ci ? Visibility.Visible : Visibility.Collapsed;
                     tabBtns[j].Foreground = new SolidColorBrush(j == ci ? CalAccent : C(0x888888));
                     tabBtns[j].BorderThickness = j == ci ? new Thickness(0, 0, 0, 2) : new Thickness(0);
-                    tabBtns[j].BorderBrush     = new SolidColorBrush(j == ci ? CalAccent : C(0x000000));
+                    tabBtns[j].BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 }
             };
             tabBar.Children.Add(btn);
@@ -689,7 +689,7 @@ public partial class MainWindow
         {
             Content = "+ Event", FontSize = 10, Height = 24, Padding = new Thickness(8, 0, 8, 0),
             Background = new SolidColorBrush(C(0x1a3454)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(C(0x2e6aa0)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand, Margin = new Thickness(4, 0, 0, 0)
         };
         var monthLbl = new TextBlock
@@ -736,7 +736,7 @@ public partial class MainWindow
                     bool hasEvents = dayEvents.Count > 0;
 
                     cell.Background      = new SolidColorBrush(isToday ? Color.FromArgb(0x33, CalAccent.R, CalAccent.G, CalAccent.B) : Color.FromArgb(0x30, 0x1e, 0x1e, 0x1e));
-                    cell.BorderBrush     = new SolidColorBrush(isToday ? CalAccent : hasEvents ? C(0x336633) : Color.FromArgb(0x40, 0x2a, 0x2a, 0x2a));
+                    cell.BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                     cell.BorderThickness = new Thickness(isToday || hasEvents ? 1 : 0);
                     cell.Cursor          = Cursors.Hand;
 
@@ -806,7 +806,7 @@ public partial class MainWindow
                 var evBorder = new Border
                 {
                     Background = new SolidColorBrush(C(0x1a2a1a)),
-                    BorderBrush = new SolidColorBrush(C(0x2a5a2a)),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4),
                     Padding = new Thickness(8, 6, 8, 6), Margin = new Thickness(0, 0, 0, 6)
                 };
@@ -830,7 +830,7 @@ public partial class MainWindow
                         Content = "\U0001F5D1 Remove", FontSize = 9, Padding = new Thickness(6, 2, 6, 2),
                         HorizontalAlignment = HorizontalAlignment.Right,
                         Background = new SolidColorBrush(C(0x3a1a1a)), Foreground = Brushes.White,
-                        BorderBrush = new SolidColorBrush(C(0x662222)), BorderThickness = new Thickness(1),
+                        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
                         Cursor = Cursors.Hand, Margin = new Thickness(0, 4, 0, 0)
                     };
                     var captureEv = ev;
@@ -868,7 +868,7 @@ public partial class MainWindow
         var titleBox = new TextBox
         {
             Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(C(0x333333)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             Padding = new Thickness(6, 4, 6, 4), Margin = new Thickness(0, 0, 0, 8), FontSize = 12
         };
         root.Children.Add(titleBox);
@@ -878,15 +878,15 @@ public partial class MainWindow
         {
             SelectedDate = defaultDate,
             Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(C(0x333333)), Margin = new Thickness(0, 0, 0, 8)
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), Margin = new Thickness(0, 0, 0, 8)
         };
         root.Children.Add(datePicker);
 
         root.Children.Add(FieldLabel("Time  (HH:mm \u2013 HH:mm)"));
         var timeRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
-        var startBox = new TextBox { Text = "09:00", Width = 60, Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White, BorderBrush = new SolidColorBrush(C(0x333333)), BorderThickness = new Thickness(1), Padding = new Thickness(4), FontFamily = new FontFamily("Consolas") };
+        var startBox = new TextBox { Text = "09:00", Width = 60, Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White, BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1), Padding = new Thickness(4), FontFamily = new FontFamily("Consolas") };
         var sepLbl   = new TextBlock { Text = " \u2013 ", Foreground = new SolidColorBrush(C(0x666666)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
-        var endBox   = new TextBox { Text = "10:00", Width = 60, Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White, BorderBrush = new SolidColorBrush(C(0x333333)), BorderThickness = new Thickness(1), Padding = new Thickness(4), FontFamily = new FontFamily("Consolas") };
+        var endBox   = new TextBox { Text = "10:00", Width = 60, Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White, BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1), Padding = new Thickness(4), FontFamily = new FontFamily("Consolas") };
         timeRow.Children.Add(startBox); timeRow.Children.Add(sepLbl); timeRow.Children.Add(endBox);
         root.Children.Add(timeRow);
 
@@ -894,7 +894,7 @@ public partial class MainWindow
         var locBox = new TextBox
         {
             Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(C(0x333333)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             Padding = new Thickness(6, 4, 6, 4), Margin = new Thickness(0, 0, 0, 12), FontSize = 12
         };
         root.Children.Add(locBox);
@@ -964,7 +964,7 @@ public partial class MainWindow
             {
                 var row = new Border
                 {
-                    Background = new SolidColorBrush(Color.FromArgb(0x30, 0x00, 0x00, 0x00)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x50, 0xFF, 0xFF, 0xFF)),
+                    Background = new SolidColorBrush(Color.FromArgb(0x30, 0x00, 0x00, 0x00)), BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
                     Padding = new Thickness(10, 8, 10, 8), Margin = new Thickness(0, 0, 0, 6)
                 };
@@ -984,14 +984,14 @@ public partial class MainWindow
                 {
                     Content = "\u21BB", Width = 26, Height = 24, FontSize = 13,
                     Background = new SolidColorBrush(C(0x1a3a1a)), Foreground = Brushes.White,
-                    BorderBrush = new SolidColorBrush(C(0x2a5a2a)), BorderThickness = new Thickness(1),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
                     Cursor = Cursors.Hand, Margin = new Thickness(0, 0, 4, 0), ToolTip = "Sync Calendar"
                 };
                 var removeBtn = new Button
                 {
                     Content = "\u2715", Width = 24, Height = 24, FontSize = 11,
                     Background = new SolidColorBrush(C(0x3a1a1a)), Foreground = Brushes.White,
-                    BorderBrush = new SolidColorBrush(C(0x662222)), BorderThickness = new Thickness(1),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
                     Cursor = Cursors.Hand, ToolTip = "Remove account"
                 };
 
@@ -1122,7 +1122,7 @@ public partial class MainWindow
             var dp = new DatePicker
             {
                 SelectedDate = def, Background = new SolidColorBrush(Color.FromArgb(0x50, 0x00, 0x00, 0x00)),
-                Foreground = Brushes.White, BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+                Foreground = Brushes.White, BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1), Padding = new Thickness(6, 4, 6, 4),
                 Margin = new Thickness(0, 0, 0, 8)
             };
@@ -1214,7 +1214,7 @@ public partial class MainWindow
         DatePicker MkPicker(DateTime def) => new DatePicker
         {
             SelectedDate = def, Background = new SolidColorBrush(Color.FromArgb(0x50, 0x00, 0x00, 0x00)),
-            Foreground = Brushes.White, BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            Foreground = Brushes.White, BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1), Padding = new Thickness(6, 4, 6, 4),
             Margin = new Thickness(0, 0, 0, 8)
         };
@@ -1346,7 +1346,7 @@ public partial class MainWindow
         var outerBorder = new Border
         {
             CornerRadius = new CornerRadius(14),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             ClipToBounds = true
         };
@@ -1384,7 +1384,7 @@ public partial class MainWindow
         var fmtBarWrap = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10),
             Margin = new Thickness(0, 0, 0, 8), Padding = new Thickness(2)
         };
@@ -1614,7 +1614,7 @@ public partial class MainWindow
                     Background  = Brushes.Transparent,
                     Foreground  = new SolidColorBrush(isCur ? notesCyan : Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
                     FontWeight  = isCur ? FontWeights.Bold : FontWeights.Normal,
-                    BorderBrush = new SolidColorBrush(isCur ? notesCyan : Colors.Transparent),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = isCur ? new Thickness(0, 0, 0, 2) : new Thickness(0),
                     Cursor = Cursors.Hand
                 };
@@ -1683,7 +1683,7 @@ public partial class MainWindow
             Content = lbl, Width = w, Height = 34, FontSize = 14, ToolTip = tip,
             Margin = new Thickness(3, 3, 0, 3),
             Background  = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0x00, 0x00)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, notesCyan.R, notesCyan.G, notesCyan.B)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand
         };
 
@@ -1694,7 +1694,7 @@ public partial class MainWindow
             ItemsSource = new[] { "Segoe UI", "Consolas", "Arial", "Georgia", "Times New Roman" },
             SelectedIndex = 0, Width = 110, Height = 34, Margin = new Thickness(3, 3, 0, 3),
             Background = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0x00, 0x00)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, notesCyan.R, notesCyan.G, notesCyan.B)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             FontSize = 12
         };
         ApplyDarkComboBoxStyle(fontFamilyBox, notesCyan);
@@ -1703,7 +1703,7 @@ public partial class MainWindow
             ItemsSource = new[] { "10", "11", "12", "13", "14", "16", "18", "20", "24", "28" },
             SelectedIndex = 3, Width = 56, Height = 34, Margin = new Thickness(3, 3, 0, 3),
             Background = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0x00, 0x00)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, notesCyan.R, notesCyan.G, notesCyan.B)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             FontSize = 12
         };
         ApplyDarkComboBoxStyle(fontSizeBox, notesCyan);
@@ -1902,7 +1902,7 @@ public partial class MainWindow
                 {
                     tr.Cells.Add(new TableCell(new Paragraph(new Run("")))
                     {
-                        BorderBrush = new SolidColorBrush(C(0x333333)),
+                        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                         BorderThickness = new Thickness(1),
                         Padding = new Thickness(4, 2, 4, 2)
                     });
@@ -2355,7 +2355,7 @@ public partial class MainWindow
         var header = new Border
         {
             Background      = new SolidColorBrush(C(0x161b22)),
-            BorderBrush     = new SolidColorBrush(C(0x2e6aa0)),
+            BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(0, 0, 0, 1),
             Padding         = new Thickness(12, 10, 12, 10)
         };
@@ -2409,7 +2409,7 @@ public partial class MainWindow
         var footer = new Border
         {
             Background      = new SolidColorBrush(C(0x161b22)),
-            BorderBrush     = new SolidColorBrush(C(0x21262d)),
+            BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(0, 1, 0, 0),
             Padding         = new Thickness(12, 8, 12, 8)
         };
@@ -2680,7 +2680,7 @@ public partial class MainWindow
         {
             CornerRadius = new CornerRadius(18),
             Background = new SolidColorBrush(Color.FromArgb(0xC0, 0x18, 0x18, 0x18)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(8, 6, 8, 6)
         };
@@ -2814,7 +2814,7 @@ public partial class MainWindow
         Content = label, HorizontalContentAlignment = HorizontalAlignment.Left,
         Background  = new SolidColorBrush(active ? C(0x1a3a5a) : C(0x222222)),
         Foreground  = new SolidColorBrush(active ? C(0xaaddff) : C(0xcccccc)),
-        BorderBrush = new SolidColorBrush(active ? C(0x2e6aa0) : C(0x333333)),
+        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
         BorderThickness = new Thickness(1), Padding = new Thickness(10, 7, 10, 7),
         Margin = new Thickness(0, 2, 0, 2), Cursor = Cursors.Hand, FontSize = 12
     };
@@ -2823,14 +2823,14 @@ public partial class MainWindow
     {
         Content = label, Width = width, Height = 32, FontSize = 12,
         Background = new SolidColorBrush(bg), Foreground = Brushes.White,
-        BorderBrush = new SolidColorBrush(border), BorderThickness = new Thickness(1), Cursor = Cursors.Hand
+        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1), Cursor = Cursors.Hand
     };
 
     private static Button NavBtn(string content) => new Button
     {
         Content = content, Width = 28, Height = 24,
         Background = new SolidColorBrush(C(0x222222)), Foreground = Brushes.White,
-        BorderBrush = new SolidColorBrush(C(0x333333)), BorderThickness = new Thickness(1),
+        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
         Cursor = Cursors.Hand, FontSize = 16
     };
 
@@ -2838,7 +2838,7 @@ public partial class MainWindow
     {
         Content = label, Padding = new Thickness(9,4,9,4), Margin = new Thickness(4,4,2,4),
         Background = new SolidColorBrush(bg), Foreground = Brushes.White,
-        BorderBrush = new SolidColorBrush(border), BorderThickness = new Thickness(1),
+        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
         Cursor = Cursors.Hand, FontSize = 11
     };
 
@@ -2846,7 +2846,7 @@ public partial class MainWindow
     {
         Content = label, HorizontalContentAlignment = HorizontalAlignment.Left,
         Background = new SolidColorBrush(bg), Foreground = Brushes.White,
-        BorderBrush = new SolidColorBrush(border), BorderThickness = new Thickness(1),
+        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
         Padding = new Thickness(10,8,10,8), Margin = new Thickness(0,3,0,3), Cursor = Cursors.Hand, FontSize = 12
     };
 
@@ -2854,14 +2854,14 @@ public partial class MainWindow
     {
         Content = label, FontSize = 12, Height = 32, Background = Brushes.Transparent,
         Foreground  = new SolidColorBrush(active ? C(0x88ccff) : C(0x888888)),
-        BorderBrush = new SolidColorBrush(active ? C(0x2e6aa0) : C(0x000000)),
+        BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
         BorderThickness = active ? new Thickness(0,0,0,2) : new Thickness(0), Cursor = Cursors.Hand
     };
 
     private static void TabButtonActive(Button btn, bool active)
     {
         btn.Foreground      = new SolidColorBrush(active ? C(0x88ccff) : C(0x888888));
-        btn.BorderBrush     = new SolidColorBrush(active ? C(0x2e6aa0) : C(0x000000));
+        btn.BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         btn.BorderThickness = active ? new Thickness(0,0,0,2) : new Thickness(0);
     }
 
@@ -2883,7 +2883,7 @@ public partial class MainWindow
         var lbl = new TextBlock { Text = label, Foreground = new SolidColorBrush(C(0x999999)), HorizontalAlignment = HorizontalAlignment.Center, FontSize = 10 };
         var box = new TextBox  { Text = val.ToString("D2"), Width = 44, TextAlignment = TextAlignment.Center,
             Background = new SolidColorBrush(C(0x1e1e1e)), Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(C(0x404040)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             FontSize = 24, FontFamily = new FontFamily("Consolas"), FontWeight = FontWeights.Bold };
         sp.Children.Add(lbl); sp.Children.Add(box);
         return (sp, box);
@@ -2936,7 +2936,7 @@ public partial class MainWindow
                Focusable="False" PopupAnimation="Fade">
             <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
                     MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,2,0,0"
-                    Background="#F01A1A1A" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8">
+                    Background="#F01A1A1A" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8">
                 <ScrollViewer>
                     <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
                 </ScrollViewer>
@@ -2953,7 +2953,7 @@ public partial class MainWindow
         var tbStyle = new Style(typeof(System.Windows.Controls.Primitives.DatePickerTextBox));
         tbStyle.Setters.Add(new Setter(Control.BackgroundProperty,   new SolidColorBrush(C(0x1e1e1e))));
         tbStyle.Setters.Add(new Setter(Control.ForegroundProperty,   new SolidColorBrush(C(0xdddddd))));
-        tbStyle.Setters.Add(new Setter(Control.BorderBrushProperty,  new SolidColorBrush(C(0x333333))));
+        tbStyle.Setters.Add(new Setter(Control.BorderBrushProperty,  new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent)));
         tbStyle.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0)));
         tbStyle.Setters.Add(new Setter(Control.PaddingProperty,      new Thickness(4, 2, 4, 2)));
         dp.Resources[typeof(System.Windows.Controls.Primitives.DatePickerTextBox)] = tbStyle;

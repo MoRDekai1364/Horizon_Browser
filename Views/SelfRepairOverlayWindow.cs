@@ -73,7 +73,7 @@ public sealed class SelfRepairOverlayWindow : Window
             Background = SettingsService.Current.DisableBlurEffects
                 ? new SolidColorBrush(Color.FromArgb(0xF5, 0x12, 0x14, 0x1A))
                 : new SolidColorBrush(Color.FromArgb(0x96, 0x0E, 0x10, 0x16)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x3D, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(24, 22, 24, 20)
         };
@@ -87,7 +87,7 @@ public sealed class SelfRepairOverlayWindow : Window
         var badge = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x28, 0x60, 0xCD, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0x60, 0xCD, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(6),
             Padding = new Thickness(8, 3, 8, 3),
@@ -149,7 +149,7 @@ public sealed class SelfRepairOverlayWindow : Window
             Content = "Skip & Report Crash",
             Background = new SolidColorBrush(Color.FromArgb(0x24, 0xFF, 0xFF, 0xFF)),
             Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xE7, 0xEB)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(12, 6, 12, 6),
             FontSize = 11.5,
@@ -197,6 +197,8 @@ public sealed class SelfRepairOverlayWindow : Window
 
             int corner = 2;
             DwmSetWindowAttribute(hwnd, 33, ref corner, sizeof(int));
+            int dwmBorderNone = unchecked((int)0xFFFFFFFE);
+            DwmSetWindowAttribute(hwnd, 34, ref dwmBorderNone, sizeof(int));
 
             var accent = new AccentPolicy { AccentState = 3 }; // ACCENT_ENABLE_BLURBEHIND
             int size = Marshal.SizeOf(accent);

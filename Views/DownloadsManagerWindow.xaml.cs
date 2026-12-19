@@ -86,6 +86,7 @@ public partial class DownloadsManagerWindow : Window
             : SettingsService.Current.DownloadsPath;
         InitializeComponent();
         FullscreenGlassHelper.Attach(this, GlassBackdropHost);
+        UpdateDefaultSaveUi();  
 
         DownloadsBridge.Updated += OnDownloadsUpdated;
         Closed += (_, _) => DownloadsBridge.Updated -= OnDownloadsUpdated;
@@ -462,6 +463,42 @@ public partial class DownloadsManagerWindow : Window
         catch { }
     }
 
+    private void UpdateDefaultSaveUi()
+    {
+        string folder = SettingsService.Current.DefaultDownloadFolder;
+        bool hasDefault = !string.IsNullOrWhiteSpace(folder);
+        BtnAskEveryTime.Visibility = hasDefault ? Visibility.Visible : Visibility.Collapsed;
+        BtnDefaultSaveFolder.ToolTip = hasDefault
+            ? "Downloads are saved to: " + folder
+            : "Downloads ask where to save every time. Click to choose a default folder.";
+    }
+
+    private void BtnDefaultSaveFolder_Click(object sender, RoutedEventArgs e)
+    {
+        string current = SettingsService.Current.DefaultDownloadFolder;
+        string fallback = Directory.Exists(SettingsService.Current.DownloadsPath)
+            ? SettingsService.Current.DownloadsPath
+            : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var dlg = new Microsoft.Win32.OpenFolderDialog
+        {
+            Title = "Select default download folder",
+            InitialDirectory = Directory.Exists(current) ? current : fallback
+        };
+        if (dlg.ShowDialog(this) == true && !string.IsNullOrWhiteSpace(dlg.FolderName))
+        {
+            SettingsService.Current.DefaultDownloadFolder = dlg.FolderName;
+            SettingsService.Save();
+            UpdateDefaultSaveUi();
+        }
+    }
+
+    private void BtnAskEveryTime_Click(object sender, RoutedEventArgs e)
+    {
+        SettingsService.Current.DefaultDownloadFolder = "";
+        SettingsService.Save();
+        UpdateDefaultSaveUi();
+    }
+
     private void BtnSetDownloadsDir_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new Microsoft.Win32.OpenFolderDialog
@@ -537,7 +574,7 @@ public partial class DownloadsManagerWindow : Window
             Padding = new Thickness(8, 5, 8, 5),
             Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x1E, 0x22, 0x2D)),
             Foreground = System.Windows.Media.Brushes.White,
-            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x4A, 0x55, 0x68))
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent)
         };
         root.Children.Add(tb);
         var btns = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };

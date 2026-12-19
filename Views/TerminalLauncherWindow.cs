@@ -33,7 +33,7 @@ public class TerminalLauncherWindow : Window
         var shell = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF2, 0x10, 0x12, 0x16)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(16),
             Padding = new Thickness(20)
@@ -98,7 +98,7 @@ public class TerminalLauncherWindow : Window
                 FontSize = 10.5,
                 Cursor = Cursors.Hand,
                 Background = new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 Foreground = new SolidColorBrush(Color.FromArgb(0xD5, 0xFF, 0xFF, 0xFF))
             };
@@ -128,7 +128,7 @@ public class TerminalLauncherWindow : Window
             FontFamily = new FontFamily("Consolas, Courier New, monospace"),
             Foreground = new SolidColorBrush(Color.FromRgb(0x69, 0xF0, 0xAE)), // Matrix Green
             Background = new SolidColorBrush(Color.FromArgb(0x70, 0x05, 0x08, 0x0C)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             TextWrapping = TextWrapping.Wrap,
             AcceptsReturn = true,
@@ -166,7 +166,7 @@ public class TerminalLauncherWindow : Window
             FontFamily = new FontFamily("Consolas, monospace"),
             Foreground = Brushes.White,
             Background = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(8, 6, 8, 6)
         };
@@ -191,7 +191,7 @@ public class TerminalLauncherWindow : Window
             FontWeight = FontWeights.Bold,
             Cursor = Cursors.Hand,
             Background = new SolidColorBrush(Color.FromArgb(0x50, 0x4A, 0x9E, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0x4A, 0x9E, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };
@@ -208,7 +208,7 @@ public class TerminalLauncherWindow : Window
             Margin = new Thickness(6, 0, 0, 0),
             Cursor = Cursors.Hand,
             Background = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };

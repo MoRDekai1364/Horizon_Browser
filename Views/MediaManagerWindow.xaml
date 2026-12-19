@@ -25,7 +25,7 @@
                                 <Setter Property="Foreground" Value="{DynamicResource Brush_SoftText}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 <Setter Property="Foreground" Value="{DynamicResource Brush_SoftText}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -47,7 +47,7 @@
                                 <Setter TargetName="Bd" Property="Background" Value="#22FFFFFF"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 <Setter TargetName="Bd" Property="Background" Value="#2AFFFFFF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -70,7 +70,7 @@
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 <Setter TargetName="Bd" Property="BorderThickness" Value="3,0,0,0"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -126,7 +126,7 @@
 
         <!-- Live Wallpapers (Play Once on Tab Open) Panel -->
         <Border x:Name="PnlLiveWallpapers" Grid.Row="1" Visibility="Collapsed"
-                Background="#2E0E0E0E" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="24">
+                Background="#2E0E0E0E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="24">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -136,7 +136,7 @@
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Text="Homepage Live Wallpapers (Play Once)" Foreground="{DynamicResource Brush_Accent}" FontSize="18" FontWeight="Bold"/>
                 <TextBlock Grid.Row="1" Text="Pick a video to play once automatically whenever a homepage tab opens, then stop cleanly on the final frame." Foreground="#B8C4D4" FontSize="12.5" Margin="0,6,0,16" TextWrapping="Wrap"/>
-                <ListBox x:Name="LstLiveWallpapers" Grid.Row="2" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                <ListBox x:Name="LstLiveWallpapers" Grid.Row="2" Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="1"
                          Foreground="{DynamicResource Brush_Text}" FontSize="13" Padding="6"
                          SelectionChanged="LstLiveWallpapers_SelectionChanged"/>
                 <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,16,0,0" VerticalAlignment="Center">
@@ -259,7 +259,7 @@
         <!-- Drop zone -->
         <Border x:Name="DropOverlay" Grid.RowSpan="3" Margin="-24,-20,-24,-16" Panel.ZIndex="100" Visibility="Collapsed"
                 AllowDrop="True" Background="#E6101010"
-                BorderBrush="{DynamicResource Brush_Accent}" BorderThickness="3"
+                BorderBrush="Transparent" BorderThickness="3"
                 DragOver="Overlay_DragOver" DragLeave="Overlay_DragLeave" Drop="Overlay_Drop">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
                 <TextBlock x:Name="TxtDropTitle" Text="Drop files or a folder to add them" Foreground="White" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>

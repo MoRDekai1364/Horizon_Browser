@@ -65,7 +65,7 @@ internal sealed class WebAppOfferBannerWindow : Window
             Background = SettingsService.Current.DisableBlurEffects
                 ? new SolidColorBrush(Color.FromArgb(0xF2, 0x12, 0x12, 0x12))
                 : new SolidColorBrush(Color.FromArgb(0x8C, 0x0E, 0x0E, 0x0E)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(10, 6, 10, 6)
         };
@@ -78,7 +78,7 @@ internal sealed class WebAppOfferBannerWindow : Window
             Height = 22,
             CornerRadius = new CornerRadius(6),
             Background = new SolidColorBrush(Color.FromArgb(0x28, 0x3B, 0x82, 0xF6)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0x60, 0xA5, 0xFA)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Margin = new Thickness(0, 0, 8, 0),
             VerticalAlignment = VerticalAlignment.Center,
@@ -217,6 +217,8 @@ internal sealed class WebAppOfferBannerWindow : Window
 
             int corner = 2; // DWMWCP_ROUND
             DwmSetWindowAttribute(hwnd, 33, ref corner, sizeof(int));
+            int dwmBorderNone = unchecked((int)0xFFFFFFFE);
+            DwmSetWindowAttribute(hwnd, 34, ref dwmBorderNone, sizeof(int));
 
             var accent = new AccentPolicy { AccentState = 3 }; // ACCENT_ENABLE_BLURBEHIND (Ctrl+Tab exact blur)
             int size = Marshal.SizeOf(accent);
@@ -253,9 +255,7 @@ internal sealed class WebAppOfferBannerWindow : Window
             Foreground = accent
                 ? Brushes.White
                 : (subtle ? new SolidColorBrush(Color.FromRgb(0x9C, 0xA3, 0xAF)) : new SolidColorBrush(Color.FromRgb(0xF3, 0xF4, 0xF6))),
-            BorderBrush = accent
-                ? new SolidColorBrush(Color.FromArgb(0x66, 0x93, 0xC5, 0xFD))
-                : (subtle ? Brushes.Transparent : new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF))),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(subtle ? 0 : 1)
         };
 

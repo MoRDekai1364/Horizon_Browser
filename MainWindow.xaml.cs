@@ -338,7 +338,9 @@ public partial class MainWindow : Window
 
 
 
-            string path = System.IO.Path.Combine(SettingsService.Current.DownloadsPath, fileName + ext);
+            string? pickedImagePath = Horizon.Stealth.Controls.BrowserView.ResolveDownloadTarget(fileName + ext, this);
+            if (pickedImagePath == null) return;
+            string path = pickedImagePath;
 
 
 
@@ -346,7 +348,7 @@ public partial class MainWindow : Window
 
 
 
-            while (System.IO.File.Exists(path))
+            while (string.IsNullOrEmpty(path))
 
 
 
@@ -3709,7 +3711,7 @@ public partial class MainWindow : Window
 
 
 
-            BorderBrush = new System.Windows.Media.SolidColorBrush(border),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -3873,7 +3875,7 @@ public partial class MainWindow : Window
 
 
 
-                BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x2e,0x2e,0x2e)),
+                BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -7658,6 +7660,7 @@ public partial class MainWindow : Window
 
 
                 if (_activeDownloadBrowser == newBrowser) _activeDownloadBrowser = null;
+                if (info.Progress >= 1.0) OnDownloadFinished(info.FilePath);
 
 
 
@@ -13182,7 +13185,7 @@ return colors.length > 0 ? colors : null;
             Background = new SolidColorBrush(SettingsService.Current.DisableBlurEffects
                 ? Color.FromArgb(0xF2, 0x12, 0x12, 0x12)
                 : Color.FromArgb(0x8C, 0x0E, 0x0E, 0x0E)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(8),
             Padding = new Thickness(8),
@@ -26152,7 +26155,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-                                    BorderBrush = System.Windows.Media.Brushes.Gray,
+                                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -29038,7 +29041,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -29362,7 +29365,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0xA0, 0x4D, 0xE8, 0xE0)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -29922,7 +29925,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -30158,7 +30161,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-                    BorderBrush = new SolidColorBrush(notifAccent), BorderThickness = new Thickness(1.4),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1.4),
 
 
 
@@ -30374,7 +30377,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xC0, 0x3A, 0x3A)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -32662,7 +32665,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -33066,7 +33069,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0xA0, 0x22, 0xE5, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -33922,7 +33925,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -34211,7 +34214,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            borderFactory.SetValue(Border.BorderBrushProperty, pillBorder);
+            borderFactory.SetValue(Border.BorderBrushProperty, new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent));
 
 
 
@@ -37032,7 +37035,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-        btn.BorderBrush     = new SolidColorBrush(active ? WxPillOpaque : Colors.Transparent);
+        btn.BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -37624,7 +37627,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x1e, 0x2e, 0x44)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -37656,7 +37659,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            BorderBrush = new SolidColorBrush(WxBorder),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -37700,7 +37703,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -37984,7 +37987,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-                    BorderBrush = new SolidColorBrush(WxBorder),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -38356,7 +38359,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-        cityInput.BorderBrush = new SolidColorBrush(WxBorder);
+        cityInput.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -38548,7 +38551,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x1e, 0x2e, 0x44)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -38672,7 +38675,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-        hourlyToggleBtn.BorderBrush = new SolidColorBrush(WxBorder);
+        hourlyToggleBtn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -39024,7 +39027,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-        hourlyScroll.BorderBrush = new SolidColorBrush(WxBorder);
+        hourlyScroll.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -39468,7 +39471,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            cityInput.BorderBrush = new SolidColorBrush(WxBorder);
+            cityInput.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -39476,7 +39479,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            refreshBtn.BorderBrush = new SolidColorBrush(WxButtonBorder);
+            refreshBtn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -39484,11 +39487,11 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            hourlyToggleBtn.BorderBrush = new SolidColorBrush(WxBorder);
+            hourlyToggleBtn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
-            hourlyScroll.BorderBrush = new SolidColorBrush(WxBorder);
+            hourlyScroll.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -39896,7 +39899,7 @@ private sealed class WeatherRetryHandler : DelegatingHandler
 
 
 
-            var cm = new ContextMenu { Background = new SolidColorBrush(WxPanel), BorderBrush = new SolidColorBrush(WxBorder) };
+            var cm = new ContextMenu { Background = new SolidColorBrush(WxPanel), BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent) };
 
 
 
@@ -41444,7 +41447,7 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
 
 
 
-                BorderBrush     = new SolidColorBrush(WxBorder),
+                BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -42816,7 +42819,7 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
 
 
 
-                BorderBrush = isNow ? new SolidColorBrush(WeatherBridge.ThemeAccent) : Brushes.Transparent,
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 
@@ -43264,7 +43267,7 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
 
 
 
-            nb.BorderBrush = new SolidColorBrush(WxBorder);
+            nb.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -43432,7 +43435,7 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
 
 
 
-                cell.BorderBrush = new SolidColorBrush(isTd ? WxPillOpaque : WxBorder);
+                cell.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
 
 
@@ -43728,7 +43731,7 @@ private async Task EnsureWeatherGeoOnceAsync(string city)
 
 
 
-                BorderBrush     = new SolidColorBrush(WxBorder),
+                BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
 
 
 

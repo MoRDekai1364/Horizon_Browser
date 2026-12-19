@@ -399,11 +399,11 @@ public partial class HomePageView
 
             var sp = new StackPanel { Margin = new Thickness(18) };
             sp.Children.Add(new TextBlock { Text = "Site Name", Foreground = Brushes.White, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4) });
-            var txtName = new TextBox { Height = 30, VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(8, 0, 8, 0), Background = new SolidColorBrush(Color.FromRgb(0x22, 0x27, 0x34)), Foreground = Brushes.White, BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x50, 0x66)), Margin = new Thickness(0, 0, 0, 12) };
+            var txtName = new TextBox { Height = 30, VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(8, 0, 8, 0), Background = new SolidColorBrush(Color.FromRgb(0x22, 0x27, 0x34)), Foreground = Brushes.White, BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), Margin = new Thickness(0, 0, 0, 12) };
             sp.Children.Add(txtName);
 
             sp.Children.Add(new TextBlock { Text = "URL (e.g. https://github.com)", Foreground = Brushes.White, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4) });
-            var txtUrl = new TextBox { Height = 30, VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(8, 0, 8, 0), Background = new SolidColorBrush(Color.FromRgb(0x22, 0x27, 0x34)), Foreground = Brushes.White, BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x50, 0x66)), Margin = new Thickness(0, 0, 0, 16) };
+            var txtUrl = new TextBox { Height = 30, VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(8, 0, 8, 0), Background = new SolidColorBrush(Color.FromRgb(0x22, 0x27, 0x34)), Foreground = Brushes.White, BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), Margin = new Thickness(0, 0, 0, 16) };
             sp.Children.Add(txtUrl);
 
             var btns = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
@@ -503,7 +503,7 @@ public partial class HomePageView
                 VerticalAlignment = VerticalAlignment.Top,
                 Margin = new Thickness(0, 12, 18, 0),
                 Background = new SolidColorBrush(spec.SurfaceBg),
-                BorderBrush = new SolidColorBrush(spec.BorderColor),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(spec.CornerRadius),
                 Padding = new Thickness(8, 5, 8, 5)
@@ -558,7 +558,7 @@ public partial class HomePageView
                 VerticalAlignment = VerticalAlignment.Bottom,
                 Margin = new Thickness(16, 0, 16, themeKey == "Win95RetroDesk" ? 42 : 14),
                 Background = new SolidColorBrush(spec.SurfaceBg),
-                BorderBrush = new SolidColorBrush(spec.BorderColor),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(spec.CornerRadius),
                 Padding = new Thickness(12, 6, 12, 6)
@@ -734,7 +734,7 @@ public partial class HomePageView
         {
             btn.Background = new SolidColorBrush(spec.AccentColor);
             btn.Foreground = new SolidColorBrush(spec.AccentFg);
-            btn.BorderBrush = new SolidColorBrush(spec.AccentColor);
+            btn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         }
         else
         {
@@ -742,9 +742,7 @@ public partial class HomePageView
                 ? Color.FromArgb(0x14, 0x00, 0x00, 0x00)
                 : Color.FromArgb(0x1E, 0xFF, 0xFF, 0xFF));
             btn.Foreground = new SolidColorBrush(spec.TextColor);
-            btn.BorderBrush = new SolidColorBrush(spec.IsLight
-                ? Color.FromArgb(0x38, 0x00, 0x00, 0x00)
-                : Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
+            btn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         }
     }
 

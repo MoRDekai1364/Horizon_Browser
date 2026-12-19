@@ -16,7 +16,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
                         <Border x:Name="Box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5"
-                                BorderBrush="#66FFFFFF" Background="Transparent">
+                                BorderBrush="Transparent" Background="Transparent">
                             <Grid>
                                 <Path x:Name="Tick" Data="M 3.5,9 L 7,12.5 L 14,5" Stroke="White" StrokeThickness="2"
                                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
@@ -27,19 +27,19 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Box" Property="BorderBrush" Value="#CCFFFFFF"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Box" Property="BorderBrush" Value="#FF7CC4FF"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Box" Property="Background" Value="#FF3B82F6"/>
-                                <Setter TargetName="Box" Property="BorderBrush" Value="#FF3B82F6"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
                                 <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="{x:Null}">
                                 <Setter TargetName="Box" Property="Background" Value="#FF3B82F6"/>
-                                <Setter TargetName="Box" Property="BorderBrush" Value="#FF3B82F6"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
                                 <Setter TargetName="Dash" Property="Visibility" Value="Visible"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -51,7 +51,7 @@
         <Style x:Key="SrButton" TargetType="Button">
             <Setter Property="Foreground" Value="#F3F4F6"/>
             <Setter Property="Background" Value="#1FFFFFFF"/>
-            <Setter Property="BorderBrush" Value="#2EFFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="16,0"/>
             <Setter Property="Height" Value="34"/>
@@ -76,7 +76,7 @@
                                 <Setter TargetName="Bd" Property="Opacity" Value="0.7"/>
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FF7CC4FF"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Bd" Property="Opacity" Value="0.38"/>
@@ -89,7 +89,7 @@
 
         <Style x:Key="SrPrimaryButton" TargetType="Button" BasedOn="{StaticResource SrButton}">
             <Setter Property="Background" Value="#FF2F6FEB"/>
-            <Setter Property="BorderBrush" Value="#FF5B93F5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Foreground" Value="White"/>
         </Style>
 
@@ -106,7 +106,7 @@
             <Grid x:Name="GlassBackdropHost" IsHitTestVisible="False" ClipToBounds="True"/>
 
             <DockPanel x:Name="RootDock" LastChildFill="True">
-                <Border DockPanel.Dock="Top" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="0,0,0,1"
+                <Border DockPanel.Dock="Top" Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="0,0,0,1"
                         Padding="22,16,14,14" MouseLeftButtonDown="Header_MouseLeftButtonDown">
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -115,7 +115,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <Border Grid.Column="0" Width="38" Height="38" CornerRadius="11"
-                                Background="#2244AAFF" BorderBrush="#5544AAFF" BorderThickness="1" Margin="0,0,14,0">
+                                Background="#2244AAFF" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,14,0">
                             <TextBlock Text="&#x21BA;" FontSize="20" Foreground="#FF7CC4FF"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -137,7 +137,7 @@
                                HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
 
-                <Border DockPanel.Dock="Bottom" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="0,1,0,0"
+                <Border DockPanel.Dock="Bottom" Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="0,1,0,0"
                         Padding="16,12">
                     <Grid>
                         <Button x:Name="BtnDiscard" Content="Discard session" HorizontalAlignment="Left"

@@ -10,7 +10,7 @@
         ResizeMode="NoResize"
         ShowInTaskbar="False">
     <Border Background="#F012151E"
-            BorderBrush="#35FFFFFF"
+            BorderBrush="Transparent"
             BorderThickness="1"
             CornerRadius="16"
             Padding="24"
@@ -34,7 +34,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Width="48" Height="48" CornerRadius="12" Background="#222736" BorderBrush="#33FFFFFF" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Border Width="48" Height="48" CornerRadius="12" Background="#222736" BorderBrush="Transparent" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Top">
                     <Grid>
                         <Image x:Name="ImgIcon" Width="36" Height="36" Stretch="Uniform" Visibility="Collapsed"/>
                         <TextBlock x:Name="TxtIconFallback" Text="🧩" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -56,7 +56,7 @@
                     <TextBlock Text="Permissions Requested:" Foreground="#DDE3F0" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
                     <TextBlock Text="Uncheck to restrict non-essential access" Foreground="#7A9EFF" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
-                <Border Background="#1A1D27" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="10" Padding="12,8">
+                <Border Background="#1A1D27" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10" Padding="12,8">
                     <ScrollViewer MaxHeight="160" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <ItemsControl x:Name="IcnPermissions">
                             <ItemsControl.ItemTemplate>
@@ -103,7 +103,7 @@
 
                 <Button x:Name="BtnCancel" Grid.Column="1" Content="Cancel" Click="BtnCancel_Click"
                         Width="90" Height="34" Margin="0,0,10,0" Cursor="Hand"
-                        Background="#252A38" Foreground="#CCD5E8" BorderBrush="#35FFFFFF" BorderThickness="1">
+                        Background="#252A38" Foreground="#CCD5E8" BorderBrush="Transparent" BorderThickness="1">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="8"/>

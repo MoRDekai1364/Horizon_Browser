@@ -515,6 +515,7 @@ public class SettingsData
     public bool SB_MusicOfftopic { get; set; } = false;
     public string NextDnsId { get; set; } = "";
     public string DownloadsPath { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+    public string DefaultDownloadFolder { get; set; } = "";
 
     public int JanitorSmallFileMb { get; set; } = 0;
     public int JanitorLargeFileGb { get; set; } = 0;

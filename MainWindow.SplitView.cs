@@ -1115,7 +1115,7 @@ public partial class MainWindow : Window
             var border = new Border
             {
                 Background = fill,
-                BorderBrush = accent,
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(3),
                 CornerRadius = new CornerRadius(8),
                 IsHitTestVisible = false
@@ -1188,7 +1188,7 @@ public partial class MainWindow : Window
             Content = new Border
             {
                 Background = fill,
-                BorderBrush = accent,
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(3),
                 CornerRadius = new CornerRadius(8),
                 IsHitTestVisible = false
@@ -1297,7 +1297,7 @@ public partial class MainWindow : Window
             grid.Children.Add(new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(0x18, 0, 0, 0)),
-                BorderBrush = accent,
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(2),
                 CornerRadius = new CornerRadius(8)
             });
@@ -1321,7 +1321,7 @@ public partial class MainWindow : Window
             contentChild = new Border
             {
                 Background = fill,
-                BorderBrush = accent,
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(3),
                 CornerRadius = new CornerRadius(10),
                 IsHitTestVisible = false,
@@ -1724,7 +1724,7 @@ public partial class MainWindow : Window
             _splitGripRestore = () =>
             {
                 pill.Background = idle;
-                pill.BorderBrush = null;
+                pill.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 pill.BorderThickness = new Thickness(0);
             };
             _splitGripDragging = false;
@@ -1745,7 +1745,7 @@ public partial class MainWindow : Window
                     dy < SystemParameters.MinimumVerticalDragDistance * dpi.DpiScaleY) return;
                 _splitGripDragging = true;
                 pill.Background = inverted;
-                pill.BorderBrush = ring;
+                pill.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 pill.BorderThickness = new Thickness(2);
                 CreateDragGhost(_splitGripTab, new Point(cur.X, cur.Y));
             }
@@ -1940,7 +1940,7 @@ public partial class MainWindow : Window
                 Width = Math.Max(4, s.W * tw - 3),
                 Height = Math.Max(4, s.H * th - 3),
                 Background = fieldBrush,
-                BorderBrush = mutedBrush,
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(2),
                 Cursor = fits ? Cursors.Hand : Cursors.Arrow
@@ -1968,7 +1968,7 @@ public partial class MainWindow : Window
             Padding = new Thickness(4),
             CornerRadius = new CornerRadius(6),
             BorderThickness = new Thickness(1.5),
-            BorderBrush = current ? accentBrush : (last ? mutedBrush : Brushes.Transparent),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             Opacity = fits ? 1.0 : 0.35,
             ToolTip = last ? def.Name + " (last used)" : def.Name,
             Child = canvas
@@ -2062,7 +2062,7 @@ public partial class MainWindow : Window
         var root = new Border
         {
             Background = chromeBrush,
-            BorderBrush = fieldBrush,
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(10),
             Padding = new Thickness(6),
@@ -2525,13 +2525,13 @@ public partial class MainWindow : Window
             Margin = new Thickness(0, 0, 14, 14),
             CornerRadius = new CornerRadius(8),
             Background = fieldBrush,
-            BorderBrush = Brushes.Transparent,
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1.5),
             Cursor = Cursors.Hand,
             Child = content
         };
-        card.MouseEnter += (_, _) => card.BorderBrush = accentBrush;
-        card.MouseLeave += (_, _) => card.BorderBrush = Brushes.Transparent;
+        card.MouseEnter += (_, _) => card.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
+        card.MouseLeave += (_, _) => card.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         card.MouseLeftButtonUp += (_, e) =>
         {
             e.Handled = true;

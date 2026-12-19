@@ -15,7 +15,7 @@
         <Style TargetType="Button">
             <Setter Property="Background" Value="#1A2235"/>
             <Setter Property="Foreground" Value="#00D9FF"/>
-            <Setter Property="BorderBrush" Value="#2A3855"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="16,8"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -33,7 +33,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="#25334D"/>
-                                <Setter TargetName="border" Property="BorderBrush" Value="#00D9FF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="#00D9FF"/>
@@ -48,19 +48,19 @@
         <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="#00D9FF"/>
             <Setter Property="Foreground" Value="#0B0F1A"/>
-            <Setter Property="BorderBrush" Value="#00B8D9"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="FontWeight" Value="Bold"/>
         </Style>
 
         <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="#141B2A"/>
             <Setter Property="Foreground" Value="#8EA0BE"/>
-            <Setter Property="BorderBrush" Value="#202C42"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
         </Style>
     </Window.Resources>
 
     <!-- Outer Glass Shell -->
-    <Border Background="#EB0E131F" BorderBrush="#3500D9FF" BorderThickness="1" CornerRadius="12" Margin="10">
+    <Border Background="#EB0E131F" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Margin="10">
         <Border.Effect>
             <DropShadowEffect Color="#000000" BlurRadius="25" ShadowDepth="6" Opacity="0.85"/>
         </Border.Effect>
@@ -80,7 +80,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0" Width="40" Height="40" Background="#1A2338" BorderBrush="#00D9FF" BorderThickness="1" CornerRadius="8" Margin="0,0,14,0">
+                <Border Grid.Column="0" Width="40" Height="40" Background="#1A2338" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Margin="0,0,14,0">
                     <TextBlock Text="&#x21BB;" Foreground="#00D9FF" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
 
@@ -93,7 +93,7 @@
             </Grid>
 
             <!-- Info Badges Bar -->
-            <Border Grid.Row="0" VerticalAlignment="Bottom" Background="#141B2C" BorderBrush="#243048" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,52,0,0">
+            <Border Grid.Row="0" VerticalAlignment="Bottom" Background="#141B2C" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,52,0,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -120,7 +120,7 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- YES Button Card -->
-                        <Border Grid.Column="0" Background="#1A2840" BorderBrush="#00D9FF" BorderThickness="1" CornerRadius="8" Padding="16" MouseLeftButtonDown="CardYes_Click" Cursor="Hand">
+                        <Border Grid.Column="0" Background="#1A2840" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="16" MouseLeftButtonDown="CardYes_Click" Cursor="Hand">
                             <StackPanel HorizontalAlignment="Center">
                                 <TextBlock Text="&#x2713; Yes, Update" FontSize="15" FontWeight="Bold" Foreground="#00D9FF" HorizontalAlignment="Center"/>
                                 <TextBlock Text="View update options" FontSize="11" Foreground="#8EA0BE" HorizontalAlignment="Center" Margin="0,4,0,0"/>
@@ -128,7 +128,7 @@
                         </Border>
 
                         <!-- NO Button Card -->
-                        <Border Grid.Column="2" Background="#161E2E" BorderBrush="#2C3B56" BorderThickness="1" CornerRadius="8" Padding="16" MouseLeftButtonDown="CardNo_Click" Cursor="Hand">
+                        <Border Grid.Column="2" Background="#161E2E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="16" MouseLeftButtonDown="CardNo_Click" Cursor="Hand">
                             <StackPanel HorizontalAlignment="Center">
                                 <TextBlock Text="No, Remind Me Later" FontSize="15" FontWeight="Bold" Foreground="#E0E6F0" HorizontalAlignment="Center"/>
                                 <TextBlock Text="Postpone or skip version" FontSize="11" Foreground="#7888A0" HorizontalAlignment="Center" Margin="0,4,0,0"/>
@@ -142,7 +142,7 @@
                     <TextBlock Text="When would you like to update?" FontSize="14" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,14"/>
 
                     <!-- Option A: Update Now -->
-                    <Border Background="#1A2840" BorderBrush="#00D9FF" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12" MouseLeftButtonDown="BtnUpdateNow_Click" Cursor="Hand">
+                    <Border Background="#1A2840" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12" MouseLeftButtonDown="BtnUpdateNow_Click" Cursor="Hand">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -158,7 +158,7 @@
                     </Border>
 
                     <!-- Option B: Update Later -->
-                    <Border Background="#141C2A" BorderBrush="#2A3852" BorderThickness="1" CornerRadius="8" Padding="14">
+                    <Border Background="#141C2A" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="14">
                         <StackPanel>
                             <TextBlock Text="&#x23F0; Update Later" FontSize="13" FontWeight="Bold" Foreground="#E0E6F0" Margin="0,0,0,6"/>
                             <TextBlock Text="Choose download timing:" FontSize="11" Foreground="#8EA0BE" Margin="0,0,0,8"/>
@@ -180,7 +180,7 @@
                     <TextBlock Text="When would you like to be reminded?" FontSize="14" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,12"/>
                     <TextBlock Text="Select a reminder interval for this update:" FontSize="12" Foreground="#8EA0BE" Margin="0,0,0,12"/>
 
-                    <Border Background="#141C2A" BorderBrush="#2A3852" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                    <Border Background="#141C2A" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
                         <StackPanel>
                             <RadioButton x:Name="RbSnoozeWeek" GroupName="SnoozeOption" IsChecked="True" Foreground="#D0E0F5" FontSize="12" Margin="0,4,0,8">
                                 <TextBlock Text="Try again in 1 week (Default)" Foreground="#D0E0F5"/>

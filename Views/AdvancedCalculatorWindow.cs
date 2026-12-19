@@ -93,7 +93,7 @@ public class AdvancedCalculatorWindow : Window
         var outerBorder = new Border
         {
             CornerRadius = new CornerRadius(14),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             ClipToBounds = true
         };
@@ -133,7 +133,7 @@ public class AdvancedCalculatorWindow : Window
                 Content         = label,
                 Height          = 30, Padding = new Thickness(18, 0, 18, 0),
                 Background      = Brushes.Transparent, Foreground = B(C_Dim),
-                BorderThickness = new Thickness(0, 0, 0, 2), BorderBrush = Brushes.Transparent,
+                BorderThickness = new Thickness(0, 0, 0, 2), BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 FontSize        = 12, FontWeight = FontWeights.SemiBold,
                 Cursor          = Cursors.Hand,
             };
@@ -153,7 +153,7 @@ public class AdvancedCalculatorWindow : Window
             foreach (var (b, i) in new[] { (btnStd, 0), (btnSci, 1), (btnAi, 2) })
             {
                 b.Foreground   = B(i == idx ? C_Accent : C_Dim);
-                b.BorderBrush  = B(i == idx ? C_Accent : Colors.Transparent);
+                b.BorderBrush  = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             }
         }
 
@@ -253,7 +253,7 @@ public class AdvancedCalculatorWindow : Window
             foreach (var disp in new[] { stdDisplay, sciDisplay })
             {
                 disp.Foreground = new SolidColorBrush(C_Accent);
-                disp.BorderBrush = new SolidColorBrush(Color.FromArgb(0x50, C_Accent.R, C_Accent.G, C_Accent.B));
+                disp.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 if (disp.Effect is System.Windows.Media.Effects.DropShadowEffect dse)
                     dse.Color = C_Accent;
             }
@@ -526,7 +526,7 @@ public class AdvancedCalculatorWindow : Window
         {
             Password = SettingsService.Current.ClaudeApiKey,
             Background = B(C_Surface), Foreground = B(C_Text),
-            BorderBrush = B(Color.FromRgb(0x33, 0x33, 0x33)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             FontSize = 11, Padding = new Thickness(5, 3, 5, 3), Height = 28
         };
         keyBox.PasswordChanged += (_, _) =>
@@ -578,7 +578,7 @@ public class AdvancedCalculatorWindow : Window
         var aiInput = new TextBox
         {
             Background = B(C_Surface), Foreground = B(C_Text),
-            BorderBrush = B(Color.FromRgb(0x2A, 0x2A, 0x2A)), BorderThickness = new Thickness(1),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent), BorderThickness = new Thickness(1),
             FontSize = 12, Padding = new Thickness(6, 4, 6, 4), AcceptsReturn = false,
             VerticalContentAlignment = VerticalAlignment.Center, Height = 34
         };
@@ -920,7 +920,7 @@ public class AdvancedCalculatorWindow : Window
             Background      = Brushes.Transparent,
             Foreground      = new SolidColorBrush(C_Accent),
             BorderThickness = new Thickness(0, 0, 0, 1),
-            BorderBrush     = new SolidColorBrush(Color.FromArgb(0x50, C_Accent.R, C_Accent.G, C_Accent.B)),
+            BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             FontSize        = 30, FontWeight = FontWeights.Bold,
             FontFamily      = new FontFamily("Consolas"),
             IsReadOnly      = true, Margin = new Thickness(2, 2, 2, 6),
@@ -940,7 +940,7 @@ public class AdvancedCalculatorWindow : Window
             Background = new SolidColorBrush(bg),
             Foreground = new SolidColorBrush(bg == C_Eq ? Color.FromRgb(0x00, 0x1a, 0x1a) : Color.FromRgb(0xEE, 0xEE, 0xEE)),
             BorderThickness = new Thickness(isOperator ? 1.5 : 1),
-            BorderBrush = new SolidColorBrush(isOperator ? C_Accent : Color.FromArgb(0x50, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             Margin = new Thickness(3), Cursor = Cursors.Hand
         };
         b.Template = CalcRoundedTemplate(20);

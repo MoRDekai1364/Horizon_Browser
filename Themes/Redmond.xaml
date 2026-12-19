@@ -44,18 +44,18 @@
     <SolidColorBrush x:Key="Brush_DangerBg" Color="#FADCDC"/>
 
     <SolidColorBrush x:Key="Brush_TabChipBg" Color="#E6E6E6"/>
-    <SolidColorBrush x:Key="Brush_TabChipBorder" Color="#ADADAD"/>
+    <SolidColorBrush x:Key="Brush_TabChipBorder" Color="Transparent"/>
     <SolidColorBrush x:Key="Brush_TabChipHoverBg" Color="#CCE8FF"/>
     <SolidColorBrush x:Key="Brush_TabChipSelectedBg" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Brush_TabChipSelectedBorder" Color="#0078D4"/>
+    <SolidColorBrush x:Key="Brush_TabChipSelectedBorder" Color="Transparent"/>
     <SolidColorBrush x:Key="Brush_TabChipText" Color="#000000"/>
     <SolidColorBrush x:Key="Brush_TabChipPopupBg" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="Brush_TabBar2ChipBg" Color="#E6E6E6"/>
-    <SolidColorBrush x:Key="Brush_TabBar2ChipBorder" Color="#ADADAD"/>
+    <SolidColorBrush x:Key="Brush_TabBar2ChipBorder" Color="Transparent"/>
 
     <Style TargetType="Button" x:Key="Style_StealthButton">
         <Setter Property="Background" Value="#DDDDDD"/>
-        <Setter Property="BorderBrush" Value="#AAAAAA"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="10,5"/>
         <Setter Property="Margin" Value="2"/>
@@ -71,7 +71,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Background" Value="#CCE8FF"/>
-                            <Setter Property="BorderBrush" Value="#0078D4"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

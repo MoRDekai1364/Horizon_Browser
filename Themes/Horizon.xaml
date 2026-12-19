@@ -25,14 +25,14 @@
     <SolidColorBrush x:Key="Brush_TabStripTextHover" Color="#AAAAAA" po:Freeze="False"/>
 
     <SolidColorBrush x:Key="Brush_TabChipBg" Color="#8C0E0E0E" po:Freeze="False"/>
-    <SolidColorBrush x:Key="Brush_TabChipBorder" Color="#28FFFFFF" po:Freeze="False"/>
+    <SolidColorBrush x:Key="Brush_TabChipBorder" Color="Transparent" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipHoverBg" Color="#B316181F" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipSelectedBg" Color="#C81E2432" po:Freeze="False"/>
-    <SolidColorBrush x:Key="Brush_TabChipSelectedBorder" Color="#55FFFFFF" po:Freeze="False"/>
+    <SolidColorBrush x:Key="Brush_TabChipSelectedBorder" Color="Transparent" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipText" Color="#FFFFFF" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipPopupBg" Color="#1A1A1A" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabBar2ChipBg" Color="#8C0E0E0E" po:Freeze="False"/>
-    <SolidColorBrush x:Key="Brush_TabBar2ChipBorder" Color="#28FFFFFF" po:Freeze="False"/>
+    <SolidColorBrush x:Key="Brush_TabBar2ChipBorder" Color="Transparent" po:Freeze="False"/>
 
     <SolidColorBrush x:Key="Brush_ButtonBorder" Color="#333333" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_ButtonHoverBg" Color="#222222" po:Freeze="False"/>
@@ -69,13 +69,13 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Bd" Background="{TemplateBinding Background}" 
                             CornerRadius="8" 
-                            BorderBrush="{DynamicResource Brush_ButtonBorder}" BorderThickness="1">
+                            BorderBrush="Transparent" BorderThickness="1">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Brush_ButtonHoverBg}"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_ButtonHoverBorder}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                         </Trigger>
                          <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Brush_ButtonPressedBg}"/>
@@ -104,7 +104,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Brush_TabStripBgSelected}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -118,7 +118,7 @@
 
     <Style x:Key="Style_GlassPillButton" TargetType="Button">
         <Setter Property="Background" Value="#7810141C"/>
-        <Setter Property="BorderBrush" Value="#2CFFFFFF"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Foreground" Value="#F3F4F6"/>
         <Setter Property="Padding" Value="8,0"/>
@@ -144,7 +144,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="StateBd" Property="Opacity" Value="1"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="StateBd" Property="Background" Value="#30FFFFFF"/>
@@ -161,25 +161,25 @@
 
     <Style x:Key="Style_GlassPillButtonAccent" TargetType="Button" BasedOn="{StaticResource Style_GlassPillButton}">
         <Setter Property="Background" Value="#3D3B82F6"/>
-        <Setter Property="BorderBrush" Value="#753B82F6"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Foreground" Value="#BFDBFE"/>
     </Style>
 
     <Style x:Key="Style_GlassPillButtonPrimary" TargetType="Button" BasedOn="{StaticResource Style_GlassPillButton}">
         <Setter Property="Background" Value="#FF3B82F6"/>
-        <Setter Property="BorderBrush" Value="#FF60A5FA"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Foreground" Value="White"/>
     </Style>
 
     <Style x:Key="Style_GlassPillButtonWarning" TargetType="Button" BasedOn="{StaticResource Style_GlassPillButton}">
         <Setter Property="Background" Value="#36F59E0B"/>
-        <Setter Property="BorderBrush" Value="#66F59E0B"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Foreground" Value="#FDE68A"/>
     </Style>
 
     <Style x:Key="Style_GlassPillButtonDanger" TargetType="Button" BasedOn="{StaticResource Style_GlassPillButton}">
         <Setter Property="Background" Value="#3AEF4444"/>
-        <Setter Property="BorderBrush" Value="#70EF4444"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Foreground" Value="#FECACA"/>
     </Style>
 
@@ -189,7 +189,7 @@
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="#F3F4F6"/>
         <Setter Property="Background" Value="#7810141C"/>
-        <Setter Property="BorderBrush" Value="#2CFFFFFF"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="6,0"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
@@ -212,7 +212,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="StateBd" Property="Opacity" Value="1"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="StateBd" Property="Background" Value="#30FFFFFF"/>
@@ -229,7 +229,7 @@
 
     <Style x:Key="Style_GlassInput" TargetType="TextBox">
         <Setter Property="Background" Value="#1AFFFFFF"/>
-        <Setter Property="BorderBrush" Value="#2AFFFFFF"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="CaretBrush" Value="#FF3B82F6"/>
@@ -246,7 +246,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#FF3B82F6"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             <Setter TargetName="Bd" Property="Background" Value="#22FFFFFF"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -263,7 +263,7 @@
         <Setter Property="Padding" Value="10,0,28,0"/>
         <Setter Property="Background" Value="#16FFFFFF"/>
         <Setter Property="Foreground" Value="White"/>
-        <Setter Property="BorderBrush" Value="#25FFFFFF"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
@@ -356,7 +356,7 @@
                                   MaxHeight="{TemplateBinding MaxDropDownHeight}">
                                 <Border x:Name="DropDownBorder"
                                         Background="#F012151E"
-                                        BorderBrush="#2EFFFFFF"
+                                        BorderBrush="Transparent"
                                         BorderThickness="1"
                                         CornerRadius="10"
                                         Padding="4"
@@ -427,7 +427,7 @@
                                         Width="18" Height="18"
                                         CornerRadius="5"
                                         Background="#26FFFFFF"
-                                        BorderBrush="#40FFFFFF"
+                                        BorderBrush="Transparent"
                                         BorderThickness="1"
                                         Visibility="Collapsed">
                                     <TextBlock Text="&#x2713;"
@@ -449,7 +449,7 @@
                                     Grid.Column="2"
                                     CornerRadius="5"
                                     Background="#14FFFFFF"
-                                    BorderBrush="#22FFFFFF"
+                                    BorderBrush="Transparent"
                                     BorderThickness="1"
                                     Padding="6,1.5"
                                     Margin="18,0,0,0"
@@ -483,7 +483,7 @@
                                    Focusable="False"
                                    PopupAnimation="Fade">
                                 <Border Background="{DynamicResource Brush_SurfaceCard}"
-                                        BorderBrush="#2EFFFFFF"
+                                        BorderBrush="Transparent"
                                         BorderThickness="1"
                                         CornerRadius="12"
                                         Padding="6"
@@ -527,12 +527,12 @@
                         </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="#1FFFFFFF"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#2CFFFFFF"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             <Setter TargetName="RightArrow" Property="Stroke" Value="#FFFFFFFF"/>
                         </Trigger>
                         <Trigger Property="IsSubmenuOpen" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="#1FFFFFFF"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#2CFFFFFF"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Bd" Property="Opacity" Value="0.42"/>
@@ -549,7 +549,7 @@
         <Setter Property="Grid.IsSharedSizeScope" Value="True"/>
         <Setter Property="HasDropShadow" Value="False"/>
         <Setter Property="Background" Value="{DynamicResource Brush_SurfaceCard}"/>
-        <Setter Property="BorderBrush" Value="#2EFFFFFF"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="6"/>
         <Setter Property="MinWidth" Value="235"/>

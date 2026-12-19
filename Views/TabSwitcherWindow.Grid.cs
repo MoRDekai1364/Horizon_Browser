@@ -1,4 +1,4 @@
-using System;
+     using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -164,6 +164,8 @@ public partial class TabSwitcherWindow
             DwmExtendFrameRaw(hwnd, ref margins);
             int cornerPreference = 2;
             DwmSetWindowAttribute(hwnd, 33, ref cornerPreference, sizeof(int));
+            int dwmBorderNone = unchecked((int)0xFFFFFFFE);
+            DwmSetWindowAttribute(hwnd, 34, ref dwmBorderNone, sizeof(int));
             var accent = new IslandAccentPolicy
             {
                 AccentState = 3,
@@ -409,7 +411,7 @@ public partial class TabSwitcherWindow
             CornerRadius    = new CornerRadius(10),
             Cursor          = Cursors.Hand,
             Background      = new SolidColorBrush(Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF)),
-            BorderBrush     = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
+            BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1.5)
         };
 
@@ -578,7 +580,7 @@ public partial class TabSwitcherWindow
             Height            = 18,
             CornerRadius      = new CornerRadius(5),
             Background        = new SolidColorBrush(Color.FromArgb(0x55, c.R, c.G, c.B)),
-            BorderBrush       = new SolidColorBrush(Color.FromArgb(0x88, c.R, c.G, c.B)),
+            BorderBrush       = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness   = new Thickness(1),
             VerticalAlignment = VerticalAlignment.Center,
             Child = new TextBlock
@@ -645,17 +647,17 @@ public partial class TabSwitcherWindow
             if (isCursor)
             {
                 tile.Background  = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0xCC, 0x66));
-                tile.BorderBrush = new SolidColorBrush(Color.FromArgb(0xAA, 0x00, 0xFF, 0x88));
+                tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             }
             else if (isSelected)
             {
                 tile.Background  = new SolidColorBrush(Color.FromArgb(0x28, 0x33, 0x88, 0xFF));
-                tile.BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0x44, 0xAA, 0xFF));
+                tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             }
             else
             {
                 tile.Background  = new SolidColorBrush(Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF));
-                tile.BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF));
+                tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             }
         }
     }

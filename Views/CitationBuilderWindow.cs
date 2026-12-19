@@ -61,7 +61,7 @@ public class CitationBuilderWindow : Window
         var shellBorder = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF2, 0x12, 0x14, 0x19)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(16),
             Padding = new Thickness(20)
@@ -125,7 +125,7 @@ public class CitationBuilderWindow : Window
                 FontSize = 11.5,
                 Foreground = Brushes.White,
                 Background = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0x00, 0x00)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 Padding = new Thickness(6, 4, 6, 4)
             };
@@ -160,7 +160,7 @@ public class CitationBuilderWindow : Window
                 Cursor = Cursors.Hand,
                 BorderThickness = new Thickness(1),
                 Background = fmt == _activeFormat ? new SolidColorBrush(Color.FromArgb(0x40, 0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF)),
-                BorderBrush = fmt == _activeFormat ? new SolidColorBrush(Color.FromArgb(0x80, 0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 Foreground = Brushes.White
             };
             btnFmt.Click += (s, e) =>
@@ -172,7 +172,7 @@ public class CitationBuilderWindow : Window
                     {
                         bool isSel = b.Content?.ToString() == _activeFormat;
                         b.Background = isSel ? new SolidColorBrush(Color.FromArgb(0x40, 0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF));
-                        b.BorderBrush = isSel ? new SolidColorBrush(Color.FromArgb(0x80, 0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
+                        b.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                     }
                 }
                 UpdateCitationOutput();
@@ -189,7 +189,7 @@ public class CitationBuilderWindow : Window
             FontSize = 12.5,
             Foreground = new SolidColorBrush(Color.FromArgb(0xEE, 0xFF, 0xFF, 0xFF)),
             Background = new SolidColorBrush(Color.FromArgb(0x45, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             TextWrapping = TextWrapping.Wrap,
             AcceptsReturn = true,
@@ -227,7 +227,7 @@ public class CitationBuilderWindow : Window
             FontSize = 11.5,
             Cursor = Cursors.Hand,
             Background = new SolidColorBrush(Color.FromArgb(0x28, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };
@@ -243,7 +243,7 @@ public class CitationBuilderWindow : Window
             FontWeight = FontWeights.Bold,
             Cursor = Cursors.Hand,
             Background = new SolidColorBrush(Color.FromArgb(0x50, 0x4A, 0x9E, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0x4A, 0x9E, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };

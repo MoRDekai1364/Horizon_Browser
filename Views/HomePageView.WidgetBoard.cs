@@ -495,7 +495,7 @@ public partial class HomePageView
             FontWeight = FontWeights.SemiBold,
             Foreground = Brushes.White,
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x4A, 0x9E, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x4A, 0x9E, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand,
             Height = 28,
@@ -523,7 +523,7 @@ public partial class HomePageView
         var shell = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xCC, 0x14, 0x18, 0x22)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(16),
             Margin = new Thickness(6),
@@ -600,7 +600,7 @@ public partial class HomePageView
             FontWeight = FontWeights.SemiBold,
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)),
             Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x00, 0xE5, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(4, 1, 4, 1),
             Visibility = Visibility.Collapsed,
@@ -955,7 +955,7 @@ public partial class HomePageView
             FontWeight = FontWeights.SemiBold,
             Foreground = Brushes.White,
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0xFF, 0x66)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x00, 0xFF, 0x66)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand,
             Padding = new Thickness(10, 4, 10, 4),
@@ -1005,7 +1005,7 @@ public partial class HomePageView
         var ribbonWrap = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x35, 0x10, 0x14, 0x1E)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(8),
             Margin = new Thickness(0, 0, 0, 6),
@@ -1029,7 +1029,7 @@ public partial class HomePageView
                 Cursor = Cursors.Hand,
                 Foreground = Brushes.White,
                 Background = new SolidColorBrush(Color.FromArgb(0x28, 0xFF, 0xFF, 0xFF)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1)
             };
             if (isBold) btn.FontWeight = FontWeights.Bold;
@@ -1165,7 +1165,7 @@ public partial class HomePageView
             Cursor = Cursors.Hand,
             Foreground = new SolidColorBrush(colorPalette[0]),
             Background = new SolidColorBrush(Color.FromArgb(0x28, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1)
         };
         btnColor.MouseEnter += (s, e) => btnColor.Background = new SolidColorBrush(Color.FromArgb(0x55, 0x4A, 0x9E, 0xFF));
@@ -1327,7 +1327,7 @@ public partial class HomePageView
             Foreground = new SolidColorBrush(Color.FromArgb(0xEE, 0xFF, 0xFF, 0xFF)),
             CaretBrush = Brushes.White,
             BorderThickness = new Thickness(1),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             AcceptsReturn = true,
             AcceptsTab = true,
             FontFamily = new FontFamily("Segoe UI"),
@@ -1501,7 +1501,7 @@ public partial class HomePageView
         var displayBorder = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(8),
             Padding = new Thickness(10, 6, 10, 6),
@@ -1693,7 +1693,7 @@ public partial class HomePageView
             FontWeight = FontWeights.SemiBold,
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)),
             Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(6, 4, 6, 4),
             Margin = new Thickness(0, 0, 6, 0)
@@ -1795,7 +1795,7 @@ public partial class HomePageView
         var outBorder = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(8),
             Padding = new Thickness(8, 4, 8, 4)
@@ -1897,7 +1897,7 @@ public partial class HomePageView
             var itemBorder = new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(0x25, 0x00, 0x00, 0x00)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(8),
                 Padding = new Thickness(8, 4, 8, 4),
@@ -2050,7 +2050,7 @@ public partial class HomePageView
         var box = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(8),
             Padding = new Thickness(8, 6, 8, 6),
@@ -2109,7 +2109,7 @@ public partial class HomePageView
             var b = new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(0x20, 0x00, 0x00, 0x00)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(6),
                 Padding = new Thickness(6, 4, 6, 4),

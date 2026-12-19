@@ -79,6 +79,8 @@ public static class CommandBarGlass
                     }
                     int corner = 2;
                     DwmSetWindowAttribute(hwnd, 33, ref corner, sizeof(int));
+                    int dwmBorderNone = unchecked((int)0xFFFFFFFE);
+                    DwmSetWindowAttribute(hwnd, 34, ref dwmBorderNone, sizeof(int));
                 }
                 var accent = new AccentPolicy { AccentState = on ? 3 : 0 };
                 int size = Marshal.SizeOf(accent);

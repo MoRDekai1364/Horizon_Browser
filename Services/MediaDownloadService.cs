@@ -178,7 +178,15 @@ public sealed class MediaDownloadService : IDisposable
             resp.EnsureSuccessStatusCode();
 
             string fileName = ResolveFileName(url, resp, mediaKind);
-            string destPath = DedupePath(Path.Combine(outputDir, fileName));
+            string? pickedDest = null;
+            Application.Current.Dispatcher.Invoke(() => pickedDest = Horizon.Stealth.Controls.BrowserView.ResolveDownloadTarget(fileName));
+            if (pickedDest == null)
+            {
+                Log("[CANCEL] User cancelled the save dialog.");
+                DownloadsBridge.Fail(_downloadId);
+                return false;
+            }
+            string destPath = pickedDest;
             LastResolvedPath = destPath;
             Log($"[OUTPUT] File: {destPath}");
 

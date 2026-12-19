@@ -109,7 +109,7 @@ public sealed class FullscreenGlassCurtain : IDisposable
             var pill = new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(0xB3, 0x1A, 0x1A, 0x1A)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1.5),
                 CornerRadius = new CornerRadius(13),
                 Padding = new Thickness(34, 16, 34, 16),

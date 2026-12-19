@@ -13,7 +13,7 @@
         <Style TargetType="Button">
             <Setter Property="Background" Value="#1A2235"/>
             <Setter Property="Foreground" Value="#00D9FF"/>
-            <Setter Property="BorderBrush" Value="#2A3855"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,6"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -31,7 +31,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="#25334D"/>
-                                <Setter TargetName="border" Property="BorderBrush" Value="#00D9FF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="#00D9FF"/>
@@ -55,7 +55,7 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="#1A1505" BorderBrush="#FFB800" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
+        <Border Grid.Row="0" Background="#1A1505" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -91,7 +91,7 @@
 
             <Grid>
                 <Button x:Name="BtnDontAskAgain" Content="Don't Ask Again" Click="BtnDontAskAgain_Click"
-                        Background="Transparent" BorderBrush="#253550" Foreground="#7E93AE" HorizontalAlignment="Left" Padding="12,6"/>
+                        Background="Transparent" BorderBrush="Transparent" Foreground="#7E93AE" HorizontalAlignment="Left" Padding="12,6"/>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="BtnClose" Content="Close" Click="BtnClose_Click" Padding="20,6"/>

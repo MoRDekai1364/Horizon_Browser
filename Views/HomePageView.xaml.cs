@@ -1929,7 +1929,7 @@ public partial class HomePageView : UserControl
                 Height = 44,
                 CornerRadius = new CornerRadius(12),
                 Background = new SolidColorBrush(Color.FromArgb(0x60, 0x1A, 0x1D, 0x24)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 Margin = new Thickness(0, 0, 0, 8),
                 Cursor = Cursors.Hand,
@@ -2607,7 +2607,7 @@ public partial class HomePageView : UserControl
                 {
 
                     perfCached = true;
-                    CrossfadeWallpaper(BgImageBrush.ImageSource, cachedBmp);
+                    
 
                     BgImageBrush.ImageSource = cachedBmp;
 
@@ -2636,7 +2636,7 @@ public partial class HomePageView : UserControl
 
 
 
-                    CrossfadeWallpaper(BgImageBrush.ImageSource, bmp);
+                    
 
                     BgImageBrush.ImageSource = bmp;
 
@@ -3364,11 +3364,11 @@ public partial class HomePageView : UserControl
 
         SearchBoxBorder.Background = searchBgBrush;
 
-        SearchBoxBorder.BorderBrush = searchBorderBrush;
+        SearchBoxBorder.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         PnlBatteryPill.Background = searchBgBrush;
 
-        PnlBatteryPill.BorderBrush = searchBorderBrush;
+        PnlBatteryPill.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         
 
@@ -3384,7 +3384,7 @@ public partial class HomePageView : UserControl
 
         CmbSearchEngine.Background = new SolidColorBrush(defaultPillBg);
 
-        CmbSearchEngine.BorderBrush = CreateFadingBorderBrush(((SolidColorBrush)defaultPillTextBrush).Color);
+        CmbSearchEngine.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         CmbSearchEngine.Foreground = defaultPillTextBrush;
 
@@ -3440,7 +3440,7 @@ public partial class HomePageView : UserControl
 
         BtnHomeSettingsBg.Background = new SolidColorBrush(bg);
 
-        BtnHomeSettingsBg.BorderBrush = CreateFadingBorderBrush(((SolidColorBrush)text).Color);
+        BtnHomeSettingsBg.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         BtnHomeSettingsBg.BorderThickness = new Thickness(1);
 
@@ -3572,7 +3572,7 @@ public partial class HomePageView : UserControl
 
         b.Foreground = text;
 
-        b.BorderBrush = CreateFadingBorderBrush(((SolidColorBrush)text).Color);
+        b.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         b.BorderThickness = new Thickness(2);
 
@@ -3644,7 +3644,7 @@ public partial class HomePageView : UserControl
 
         CmbSearchEngine.Background = new SolidColorBrush(pillBg);
 
-        CmbSearchEngine.BorderBrush = CreateFadingBorderBrush(((SolidColorBrush)pillTextBrush).Color);
+        CmbSearchEngine.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         CmbSearchEngine.Foreground = pillTextBrush;
 
@@ -3756,11 +3756,11 @@ public partial class HomePageView : UserControl
 
         SearchBoxBorder.Background = searchBgBrush;
 
-        SearchBoxBorder.BorderBrush = searchBorderBrush;
+        SearchBoxBorder.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         PnlBatteryPill.Background = searchBgBrush;
 
-        PnlBatteryPill.BorderBrush = searchBorderBrush;
+        PnlBatteryPill.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         
 
@@ -7113,7 +7113,7 @@ public partial class HomePageView : UserControl
 
         PnlSearchMode.Background = CmbSearchEngine.Background;
 
-        PnlSearchMode.BorderBrush = CmbSearchEngine.BorderBrush;
+        PnlSearchMode.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         Brush text = CmbSearchEngine.Foreground;
 
@@ -7287,7 +7287,7 @@ public partial class HomePageView : UserControl
 
         border.SetValue(Border.BackgroundProperty, new SolidColorBrush(bg));
 
-        border.SetValue(Border.BorderBrushProperty, fadingBorder);
+        border.SetValue(Border.BorderBrushProperty, new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent));
 
         border.SetValue(Border.BorderThicknessProperty, new Thickness(2));
 
@@ -7335,7 +7335,7 @@ public partial class HomePageView : UserControl
         var template = new ControlTemplate(typeof(TextBox));
         var border = new FrameworkElementFactory(typeof(Border));
         border.SetValue(Border.BackgroundProperty, new SolidColorBrush(Color.FromArgb(0x40, 0x00, 0x00, 0x00)));
-        border.SetValue(Border.BorderBrushProperty, new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)));
+        border.SetValue(Border.BorderBrushProperty, new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent));
         border.SetValue(Border.BorderThicknessProperty, new Thickness(1));
         border.SetValue(Border.CornerRadiusProperty, new CornerRadius(10));
 
@@ -7383,7 +7383,7 @@ public partial class HomePageView : UserControl
         {
             CornerRadius    = new CornerRadius(16),
             Background      = new SolidColorBrush(Color.FromArgb(0xEB, 0x16, 0x18, 0x1F)),
-            BorderBrush     = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Child           = sp,
         };

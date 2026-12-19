@@ -72,7 +72,7 @@
 
                             <ContentPresenter x:Name="GroupHeaderHost" Grid.Row="0" HorizontalAlignment="Center"/>
 
-                            <Border x:Name="GroupCard" Grid.Row="1" HorizontalAlignment="Center" CornerRadius="18" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1"
+                            <Border x:Name="GroupCard" Grid.Row="1" HorizontalAlignment="Center" CornerRadius="18" Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="1"
 
                                     Padding="8" services:HomeGlass.Exclude="True" MouseLeftButtonUp="FolderCard_Click" MouseRightButtonUp="FolderCard_MouseRightButtonUp">
 
@@ -178,7 +178,7 @@
 
             <Setter Property="Background" Value="{DynamicResource SharedSearchBgBrush}"/>
 
-            <Setter Property="BorderBrush" Value="{DynamicResource SharedSearchBorderBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
 
             <Setter Property="BorderThickness" Value="1"/>
 
@@ -308,7 +308,7 @@
 
                                         </Border>
 
-                                        <Border x:Name="SubMenuBg" BorderBrush="{DynamicResource SharedSearchBorderBrush}" BorderThickness="1" CornerRadius="24" Padding="4">
+                                        <Border x:Name="SubMenuBg" BorderBrush="Transparent" BorderThickness="1" CornerRadius="24" Padding="4">
 
                                             <Border.OpacityMask>
 
@@ -398,7 +398,7 @@
 
             <Setter Property="Foreground" Value="White"/>
 
-            <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
 
             <Setter Property="BorderThickness" Value="1"/>
 
@@ -460,7 +460,7 @@
 
             <Setter Property="Foreground" Value="White"/>
 
-            <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
 
             <Setter Property="BorderThickness" Value="1"/>
 
@@ -916,7 +916,7 @@
 
                                    Width="180">
 
-                                <Border Background="#E01C1C1C" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                <Border Background="#E01C1C1C" BorderBrush="Transparent" BorderThickness="1"
 
                                         CornerRadius="12" Padding="4" MaxHeight="240">
 
@@ -998,7 +998,7 @@
 
 
 
-                <Border x:Name="PnlVpnAdBlock" Tag="VpnAdBlock" Background="#4D141822" CornerRadius="13" BorderBrush="#35FFFFFF" BorderThickness="1"
+                <Border x:Name="PnlVpnAdBlock" Tag="VpnAdBlock" Background="#4D141822" CornerRadius="13" BorderBrush="Transparent" BorderThickness="1"
 
                         Cursor="Hand" Visibility="Collapsed" Margin="0,0,8,0" Padding="14,0,14,0" Height="26" VerticalAlignment="Center"
 
@@ -1036,7 +1036,7 @@
 
                         ClipToBounds="True" Cursor="Hand"
 
-                        Background="#4D141822" CornerRadius="13" BorderBrush="#35FFFFFF" BorderThickness="1"
+                        Background="#4D141822" CornerRadius="13" BorderBrush="Transparent" BorderThickness="1"
 
                         MouseLeftButtonUp="PnlBatteryPill_Click"
 
@@ -1106,7 +1106,7 @@
 
                     <Border x:Name="BtnChangeWallpaperBg" Background="#4D141822" CornerRadius="13"
 
-                            BorderBrush="#35FFFFFF" BorderThickness="1" Height="26" VerticalAlignment="Center">
+                            BorderBrush="Transparent" BorderThickness="1" Height="26" VerticalAlignment="Center">
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="14,0,14,0">
 
@@ -1150,7 +1150,7 @@
 
                     <Border x:Name="BtnHomeSettingsBg" Background="#4D141822" CornerRadius="13"
 
-                            BorderBrush="#35FFFFFF" BorderThickness="1" Height="26" Width="36" VerticalAlignment="Center">
+                            BorderBrush="Transparent" BorderThickness="1" Height="26" Width="36" VerticalAlignment="Center">
 
                         <TextBlock x:Name="BtnHomeSettingsIcon" Text="&#x2699;" FontSize="14" Foreground="White"
 
@@ -1196,7 +1196,7 @@
 
                     <Border x:Name="BtnBottomWidgetsBg" Background="#4D141822" CornerRadius="13"
 
-                            BorderBrush="#35FFFFFF" BorderThickness="1" Height="26" VerticalAlignment="Center">
+                            BorderBrush="Transparent" BorderThickness="1" Height="26" VerticalAlignment="Center">
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="14,0,14,0">
 
@@ -1240,7 +1240,7 @@
 
                     <Border x:Name="BtnBottomUtilitiesBg" Background="#4D141822" CornerRadius="13"
 
-                            BorderBrush="#35FFFFFF" BorderThickness="1" Height="26" VerticalAlignment="Center">
+                            BorderBrush="Transparent" BorderThickness="1" Height="26" VerticalAlignment="Center">
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="14,0,14,0">
 
@@ -1623,7 +1623,7 @@
 
                         <Border x:Name="PnlSearchMode" Margin="0,0,10,0" CornerRadius="18"
 
-                                BorderThickness="0" Background="#CC000000" BorderBrush="#33FFFFFF" VerticalAlignment="Center">
+                                BorderThickness="0" Background="#CC000000" BorderBrush="Transparent" VerticalAlignment="Center">
 
                             <StackPanel x:Name="PnlSearchModeStack" Orientation="Vertical">
 
@@ -1671,7 +1671,7 @@
 
                     <Border x:Name="SearchBoxBorder" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True"
 
-                            Background="{DynamicResource SharedSearchBgBrush}" CornerRadius="24" MaxWidth="900" MinHeight="48" BorderBrush="{DynamicResource SharedSearchBorderBrush}" BorderThickness="0">
+                            Background="{DynamicResource SharedSearchBgBrush}" CornerRadius="24" MaxWidth="900" MinHeight="48" BorderBrush="Transparent" BorderThickness="0">
 
                         <Grid>
 
@@ -1892,7 +1892,7 @@
 
                                     <Grid HorizontalAlignment="Center" Width="77" Height="77">
 
-                                        <Border Width="77" Height="77" CornerRadius="19" Background="{DynamicResource HomeAccentBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" ClipToBounds="True">
+                                        <Border Width="77" Height="77" CornerRadius="19" Background="{DynamicResource HomeAccentBrush}" BorderBrush="Transparent" BorderThickness="1" ClipToBounds="True">
 
                                             <Grid>
 
@@ -2021,7 +2021,7 @@
 
                                     <Grid HorizontalAlignment="Center" Width="77" Height="77">
 
-                                        <Border Width="77" Height="77" CornerRadius="19" Background="{DynamicResource HomeAccentBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" ClipToBounds="True">
+                                        <Border Width="77" Height="77" CornerRadius="19" Background="{DynamicResource HomeAccentBrush}" BorderBrush="Transparent" BorderThickness="1" ClipToBounds="True">
 
                                             <Grid>
 
@@ -2093,7 +2093,7 @@
 
                     <!-- Top Telemetry HUD -->
 
-                    <Border Grid.Row="0" Background="#11161F" BorderBrush="#00FF66" BorderThickness="1" CornerRadius="4" Padding="14,8" Margin="0,0,0,24">
+                    <Border Grid.Row="0" Background="#11161F" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4" Padding="14,8" Margin="0,0,0,24">
 
                         <Grid>
 
@@ -2133,7 +2133,7 @@
 
                     <!-- Center Command Line Search Prompt -->
 
-                    <Border Grid.Row="1" Background="#0C1017" BorderBrush="#00FF66" BorderThickness="1.5" CornerRadius="4" Padding="16,12" Margin="0,0,0,24">
+                    <Border Grid.Row="1" Background="#0C1017" BorderBrush="Transparent" BorderThickness="1.5" CornerRadius="4" Padding="16,12" Margin="0,0,0,24">
 
                         <Grid>
 
@@ -2167,7 +2167,7 @@
 
                                 <Button Grid.Column="2" Content="[EXECUTE]" Click="BtnCyberSearch_Click"
 
-                                        Background="#111B24" Foreground="#00FF66" BorderBrush="#00FF66" BorderThickness="1"
+                                        Background="#111B24" Foreground="#00FF66" BorderBrush="Transparent" BorderThickness="1"
 
                                         FontFamily="Consolas" FontSize="13" FontWeight="Bold" Padding="10,4" Cursor="Hand"/>
 
@@ -2185,7 +2185,7 @@
 
                     <!-- Hex Quick-Key Shortcuts -->
 
-                    <Border Grid.Row="2" Background="#0C1017" BorderBrush="#1C2736" BorderThickness="1" CornerRadius="4" Padding="16">
+                    <Border Grid.Row="2" Background="#0C1017" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4" Padding="16">
 
                         <Grid>
 
@@ -2241,7 +2241,7 @@
 
                         <!-- Search Tile Banner -->
 
-                        <Border Grid.Row="0" Background="#E6101622" BorderBrush="#3300F0FF" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,16">
+                        <Border Grid.Row="0" Background="#E6101622" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,16">
 
                             <Grid>
 
@@ -2299,7 +2299,7 @@
 
                             <!-- Weather Bento Card -->
 
-                            <Border Grid.Column="0" Height="140" Background="#E60D1E36" BorderBrush="#264488FF" BorderThickness="1" CornerRadius="12" Padding="18,14">
+                            <Border Grid.Column="0" Height="140" Background="#E60D1E36" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="18,14">
 
                                 <Grid>
 
@@ -2349,7 +2349,7 @@
 
                             <!-- Live Media Waveform Bento Card -->
 
-                            <Border Grid.Column="2" Height="140" Background="#E6251230" BorderBrush="#26BB44FF" BorderThickness="1" CornerRadius="12" Padding="18,14">
+                            <Border Grid.Column="2" Height="140" Background="#E6251230" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="18,14">
 
                                 <Grid>
 
@@ -2399,7 +2399,7 @@
 
                         <!-- Row 2: Chromatic Live Bento Shortcuts -->
 
-                        <Border Grid.Row="2" Background="#E60D1117" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="12" Padding="18">
+                        <Border Grid.Row="2" Background="#E60D1117" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="18">
 
                             <StackPanel>
 
@@ -2445,7 +2445,7 @@
 
                     <Border Grid.Column="0" VerticalAlignment="Top" Margin="20,30,14,0"
 
-                            CornerRadius="24" Background="#CC000000" BorderBrush="#33FFFFFF" BorderThickness="1.5"
+                            CornerRadius="24" Background="#CC000000" BorderBrush="Transparent" BorderThickness="1.5"
 
                             Padding="22,16">
 
@@ -2455,7 +2455,7 @@
 
                             <TextBlock x:Name="TxtRustWeather" Text="&#x26C5; N/A" FontSize="26" Foreground="#CCC" HorizontalAlignment="Left" Margin="2,6,0,0"/>
 
-                            <Border Background="#1A00F0FF" BorderBrush="#3300F0FF" BorderThickness="1" CornerRadius="8" Padding="8,4" Margin="0,12,0,0">
+                            <Border Background="#1A00F0FF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="8,4" Margin="0,12,0,0">
 
                                 <TextBlock Text="&#x2699; RUST ENGINE (ZERO JITTER)" FontSize="10" FontWeight="Bold" Foreground="#00F0FF" HorizontalAlignment="Center"/>
 
@@ -2485,7 +2485,7 @@
 
                         <Border Grid.Row="0" Margin="0,0,0,16" CornerRadius="28" Height="58"
 
-                                Background="#CC000000" BorderBrush="#33FFFFFF" BorderThickness="1.5"
+                                Background="#CC000000" BorderBrush="Transparent" BorderThickness="1.5"
 
                                 Width="540" HorizontalAlignment="Center">
 
@@ -2513,7 +2513,7 @@
 
                         <!-- Favorites Grid Island (Native Rust 2D Layout Solver) -->
 
-                        <Border Grid.Row="1" CornerRadius="28" Background="#CC000000" BorderBrush="#33FFFFFF" BorderThickness="1.5"
+                        <Border Grid.Row="1" CornerRadius="28" Background="#CC000000" BorderBrush="Transparent" BorderThickness="1.5"
 
                                 Padding="16" HorizontalAlignment="Center">
 
@@ -2563,7 +2563,7 @@
 
                     <!-- Top Arcade Marquee -->
 
-                    <Border Grid.Row="0" Background="#120824" BorderBrush="#FF007F" BorderThickness="2" CornerRadius="6" Padding="16,8" Margin="0,0,0,20">
+                    <Border Grid.Row="0" Background="#120824" BorderBrush="Transparent" BorderThickness="2" CornerRadius="6" Padding="16,8" Margin="0,0,0,20">
 
                         <Grid>
 
@@ -2607,7 +2607,7 @@
 
                         <!-- Cassette Tape Player -->
 
-                        <Border Grid.Column="0" Background="#150C2A" BorderBrush="#00F3FF" BorderThickness="2" CornerRadius="8" Padding="14">
+                        <Border Grid.Column="0" Background="#150C2A" BorderBrush="Transparent" BorderThickness="2" CornerRadius="8" Padding="14">
 
                             <StackPanel>
 
@@ -2615,7 +2615,7 @@
 
                                 <!-- Cassette visual box -->
 
-                                <Border Height="110" Background="#0C0617" BorderBrush="#FF007F" BorderThickness="1.5" CornerRadius="6" Padding="10">
+                                <Border Height="110" Background="#0C0617" BorderBrush="Transparent" BorderThickness="1.5" CornerRadius="6" Padding="10">
 
                                     <Grid>
 
@@ -2629,11 +2629,11 @@
 
                                         </Grid.ColumnDefinitions>
 
-                                        <Border Grid.Column="0" Width="40" Height="40" BorderBrush="#00F3FF" BorderThickness="2" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="0" Width="40" Height="40" BorderBrush="Transparent" BorderThickness="2" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
                                         <TextBlock Grid.Column="1" Text="TAPE A" Foreground="#FFE600" FontFamily="Consolas" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
 
-                                        <Border Grid.Column="2" Width="40" Height="40" BorderBrush="#00F3FF" BorderThickness="2" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="2" Width="40" Height="40" BorderBrush="Transparent" BorderThickness="2" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
                                     </Grid>
 
@@ -2675,7 +2675,7 @@
 
                             <!-- Arcade Search Bar -->
 
-                            <Border Grid.Row="0" Background="#150C2A" BorderBrush="#FF007F" BorderThickness="2" CornerRadius="8" Padding="16,10" Margin="0,0,0,16">
+                            <Border Grid.Row="0" Background="#150C2A" BorderBrush="Transparent" BorderThickness="2" CornerRadius="8" Padding="16,10" Margin="0,0,0,16">
 
                                 <Grid>
 
@@ -2703,7 +2703,7 @@
 
                             <!-- Floppy Disk Array -->
 
-                            <Border Grid.Row="1" Background="#100820" BorderBrush="#221240" BorderThickness="1.5" CornerRadius="8" Padding="16">
+                            <Border Grid.Row="1" Background="#100820" BorderBrush="Transparent" BorderThickness="1.5" CornerRadius="8" Padding="16">
 
                                 <StackPanel>
 
@@ -2757,7 +2757,7 @@
 
                         <!-- Masthead -->
 
-                        <Border Grid.Row="0" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1" Padding="0,0,0,16" Margin="0,0,0,24">
+                        <Border Grid.Row="0" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="0,0,0,16" Margin="0,0,0,24">
 
                             <Grid>
 
@@ -2793,7 +2793,7 @@
 
                         <!-- Elegant Single-Line Search -->
 
-                        <Border Grid.Row="2" BorderBrush="#66FFFFFF" BorderThickness="0,0,0,1" Padding="0,6,0,10" Margin="0,0,0,32">
+                        <Border Grid.Row="2" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="0,6,0,10" Margin="0,0,0,32">
 
                             <Grid>
 
@@ -2929,7 +2929,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                             <!-- Subspace Transceiver Search -->
 
-                            <Border Grid.Row="0" Background="#111122" BorderBrush="#FF9900" BorderThickness="2" CornerRadius="8" Padding="16,8" Margin="0,0,0,14">
+                            <Border Grid.Row="0" Background="#111122" BorderBrush="Transparent" BorderThickness="2" CornerRadius="8" Padding="16,8" Margin="0,0,0,14">
 
                                 <Grid>
 
@@ -3032,7 +3032,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                     <!-- Milky Frosted Glass Search Pill + Circular '+' Quick-Add Button -->
                     <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,34">
-                        <Border Width="480" Height="52" Background="#CCFFFFFF" BorderBrush="#99FFFFFF" BorderThickness="1.2" CornerRadius="26" Padding="20,0">
+                        <Border Width="480" Height="52" Background="#CCFFFFFF" BorderBrush="Transparent" BorderThickness="1.2" CornerRadius="26" Padding="20,0">
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Color="#405545" Opacity="0.16"/>
                             </Border.Effect>
@@ -3049,7 +3049,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
                         <Button Width="52" Height="52" Margin="14,0,0,0" Cursor="Hand" Click="BtnZenQuickAdd_Click" ToolTip="Add Favorite">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
-                                    <Border x:Name="Bd" Background="#CCFFFFFF" BorderBrush="#99FFFFFF" BorderThickness="1.2" CornerRadius="26">
+                                    <Border x:Name="Bd" Background="#CCFFFFFF" BorderBrush="Transparent" BorderThickness="1.2" CornerRadius="26">
                                         <Border.Effect>
                                             <DropShadowEffect BlurRadius="22" ShadowDepth="5" Direction="270" Color="#405545" Opacity="0.16"/>
                                         </Border.Effect>
@@ -3088,9 +3088,9 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="480"
 
-                            Background="#C0C0C0" BorderBrush="#FFFFFF" BorderThickness="2,2,0,0">
+                            Background="#C0C0C0" BorderBrush="Transparent" BorderThickness="2,2,0,0">
 
-                        <Border BorderBrush="#808080" BorderThickness="0,0,2,2">
+                        <Border BorderBrush="Transparent" BorderThickness="0,0,2,2">
 
                             <StackPanel>
 
@@ -3104,7 +3104,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                                         <Button Content="&#x2715;" Width="16" Height="16" HorizontalAlignment="Right" FontSize="9" FontWeight="Bold"
 
-                                                Background="#C0C0C0" BorderBrush="#FFFFFF" BorderThickness="1,1,0,0"/>
+                                                Background="#C0C0C0" BorderBrush="Transparent" BorderThickness="1,1,0,0"/>
 
                                     </Grid>
 
@@ -3118,9 +3118,9 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                                     <TextBlock Text="Type the web page or search query you wish to locate:" Foreground="#000000" FontFamily="MS Sans Serif, Tahoma" FontSize="12" Margin="0,0,0,8"/>
 
-                                    <Border Background="#FFFFFF" BorderBrush="#808080" BorderThickness="2,2,0,0" Height="28">
+                                    <Border Background="#FFFFFF" BorderBrush="Transparent" BorderThickness="2,2,0,0" Height="28">
 
-                                        <Border BorderBrush="#DFDFDF" BorderThickness="0,0,1,1">
+                                        <Border BorderBrush="Transparent" BorderThickness="0,0,1,1">
 
                                             <TextBox x:Name="TxtWin95Search" Background="Transparent" Foreground="#000000" CaretBrush="#000000"
 
@@ -3134,13 +3134,13 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                                         <Button Content="Find Now!" Click="BtnWin95Search_Click" Width="84" Height="24"
 
-                                                Background="#C0C0C0" BorderBrush="#FFFFFF" BorderThickness="2,2,0,0"
+                                                Background="#C0C0C0" BorderBrush="Transparent" BorderThickness="2,2,0,0"
 
                                                 FontFamily="MS Sans Serif, Tahoma" FontSize="11" FontWeight="Bold" Cursor="Hand" Margin="0,0,8,0"/>
 
                                         <Button Content="Cancel" Width="70" Height="24"
 
-                                                Background="#C0C0C0" BorderBrush="#FFFFFF" BorderThickness="2,2,0,0"
+                                                Background="#C0C0C0" BorderBrush="Transparent" BorderThickness="2,2,0,0"
 
                                                 FontFamily="MS Sans Serif, Tahoma" FontSize="11"/>
 
@@ -3170,9 +3170,9 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                     <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#C0C0C0"
 
-                            BorderBrush="#808080" BorderThickness="1,1,0,0" Padding="8,4">
+                            BorderBrush="Transparent" BorderThickness="1,1,0,0" Padding="8,4">
 
-                        <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1">
+                        <Border BorderBrush="Transparent" BorderThickness="0,0,1,1">
 
                             <StackPanel Orientation="Horizontal">
 
@@ -3219,7 +3219,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                     <!-- Top Medieval RTS Resource Bar -->
                     <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Top"
-                            Background="#EC1C150F" BorderBrush="#C8A24A" BorderThickness="1.5"
+                            Background="#EC1C150F" BorderBrush="Transparent" BorderThickness="1.5"
                             CornerRadius="4" Padding="14,7" Margin="0,0,0,18">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="14" ShadowDepth="3" Direction="270" Color="#000000" Opacity="0.65"/>
@@ -3254,7 +3254,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
                             </TextBlock.Effect>
                         </TextBlock>
 
-                        <Border Background="#EB1E160F" BorderBrush="#D4AF4A" BorderThickness="2" CornerRadius="5" Padding="6">
+                        <Border Background="#EB1E160F" BorderBrush="Transparent" BorderThickness="2" CornerRadius="5" Padding="6">
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="22" ShadowDepth="5" Direction="270" Color="#000000" Opacity="0.72"/>
                             </Border.Effect>
@@ -3271,7 +3271,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
                                          VerticalContentAlignment="Center" Height="34"
                                          KeyDown="ImperialSearch_KeyDown"/>
                                 <Button Grid.Column="2" Content="MARCH" Click="BtnImperialSearch_Click"
-                                        Background="#7A1C1C" Foreground="#F5E2B0" BorderBrush="#C8A24A" BorderThickness="1.5"
+                                        Background="#7A1C1C" Foreground="#F5E2B0" BorderBrush="Transparent" BorderThickness="1.5"
                                         FontFamily="Georgia" FontSize="12" FontWeight="Bold" Padding="16,0" Height="34"
                                         Cursor="Hand"/>
                             </Grid>
@@ -3286,12 +3286,12 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
                     <!-- Ornate Gold-Framed Isometric Diamond Minimap (Bottom-Right Corner) -->
                     <Border Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                             Width="206" Height="132" Margin="0,0,0,6"
-                            Background="#EC1A130C" BorderBrush="#C8A24A" BorderThickness="2" CornerRadius="4" Padding="6"
+                            Background="#EC1A130C" BorderBrush="Transparent" BorderThickness="2" CornerRadius="4" Padding="6"
                             ToolTip="Imperial Realm Map">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Color="#000000" Opacity="0.75"/>
                         </Border.Effect>
-                        <Border BorderBrush="#66C8A24A" BorderThickness="1" Background="#120E09">
+                        <Border BorderBrush="Transparent" BorderThickness="1" Background="#120E09">
                             <Canvas x:Name="CanvasImperialMinimap" Width="190" Height="116" ClipToBounds="True">
                                 <!-- Isometric diamond landmass -->
                                 <Polygon Points="95,6 184,58 95,110 6,58" Fill="#2D5A27" Stroke="#C8A24A" StrokeThickness="1.2"/>
@@ -3365,7 +3365,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
                     <!-- Frosted Midnight Glass Search Capsule -->
                     <Border Grid.Row="1" HorizontalAlignment="Center" Width="560" Height="50"
-                            Background="#B80B1224" BorderBrush="#66D4AF37" BorderThickness="1.2" CornerRadius="25" Padding="18,0,8,0" Margin="0,0,0,28">
+                            Background="#B80B1224" BorderBrush="Transparent" BorderThickness="1.2" CornerRadius="25" Padding="18,0,8,0" Margin="0,0,0,28">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Color="#000000" Opacity="0.45"/>
                         </Border.Effect>
@@ -3450,7 +3450,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
 
 
-        <Border x:Name="DropIndicatorBorder" BorderBrush="#44AAFF" BorderThickness="2" Background="#1A44AAFF"
+        <Border x:Name="DropIndicatorBorder" BorderBrush="Transparent" BorderThickness="2" Background="#1A44AAFF"
 
                 CornerRadius="16" Visibility="Collapsed" IsHitTestVisible="False"
 
@@ -3462,7 +3462,7 @@ PRESSURE: NOMINAL" Foreground="#FFF" FontSize="13" FontWeight="Bold"/>
 
               AllowDrop="True" DragOver="EditModeOverlay_DragOver" Drop="EditModeOverlay_Drop">
 
-            <Border VerticalAlignment="Top" Background="#E0141414" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1" Padding="20,12">
+            <Border VerticalAlignment="Top" Background="#E0141414" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="20,12">
 
                 <Grid>
 

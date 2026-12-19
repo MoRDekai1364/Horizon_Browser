@@ -121,7 +121,7 @@ public partial class StackElementWizardWindow : Window
 
     private void SetCardSelected(Border card, bool selected)
     {
-        card.SetResourceReference(Border.BorderBrushProperty, selected ? "Brush_Accent" : "Brush_ButtonBorder");
+        card.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         card.BorderThickness = new Thickness(selected ? 2 : 1);
     }
 

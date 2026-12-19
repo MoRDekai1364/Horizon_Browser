@@ -130,6 +130,253 @@ public partial class MainWindow
         }
     }
 
+    private Window? _downloadToast;
+    private System.Windows.Threading.DispatcherTimer? _downloadToastTimer;
+    private Action? _downloadToastDetach;
+
+    private void OnDownloadFinished(string filePath)
+    {
+        PulseDynamicIsland();
+        ShowDownloadCompleteToast(filePath);
+    }
+
+    private void PulseDynamicIsland()
+    {
+        if (DynamicIslandScale == null || DynamicIslandPopup == null || !DynamicIslandPopup.IsOpen) return;
+        var pulse = new DoubleAnimationUsingKeyFrames
+        {
+            Duration = TimeSpan.FromMilliseconds(460),
+            FillBehavior = FillBehavior.Stop
+        };
+        pulse.KeyFrames.Add(new EasingDoubleKeyFrame(1.0, KeyTime.FromPercent(0)));
+        pulse.KeyFrames.Add(new EasingDoubleKeyFrame(1.08, KeyTime.FromPercent(0.4), new CubicEase { EasingMode = EasingMode.EaseOut }));
+        pulse.KeyFrames.Add(new EasingDoubleKeyFrame(1.0, KeyTime.FromPercent(1.0), new CubicEase { EasingMode = EasingMode.EaseInOut }));
+        DynamicIslandScale.BeginAnimation(ScaleTransform.ScaleXProperty, pulse);
+        DynamicIslandScale.BeginAnimation(ScaleTransform.ScaleYProperty, pulse);
+    }
+
+    private void CloseDownloadToast(bool animate)
+    {
+        _downloadToastTimer?.Stop();
+        _downloadToastTimer = null;
+        Window? win = _downloadToast;
+        Action? detach = _downloadToastDetach;
+        _downloadToast = null;
+        _downloadToastDetach = null;
+        if (win == null) return;
+        DisposeBannerWindow(win, detach, animate);
+    }
+
+    private void ShowDownloadCompleteToast(string filePath)
+    {
+        if (!IsVisible || _isFullscreen || WindowState == WindowState.Minimized) return;
+        if (string.IsNullOrEmpty(filePath) || !System.IO.File.Exists(filePath)) return;
+        CloseDownloadToast(false);
+        string fileName = System.IO.Path.GetFileName(filePath);
+
+        Border MakeButton(string text, bool primary, Action action)
+        {
+            Color rest = primary ? Color.FromRgb(0x3B, 0x82, 0xF6) : Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF);
+            Color hover = primary ? Color.FromRgb(0x25, 0x63, 0xEB) : Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF);
+            var label = new TextBlock
+            {
+                Text = text,
+                FontSize = 12,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = primary ? Brushes.White : new SolidColorBrush(Color.FromRgb(0xD1, 0xD5, 0xDB)),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            var button = new Border
+            {
+                CornerRadius = new CornerRadius(7),
+                Padding = new Thickness(12, 5, 12, 5),
+                Margin = new Thickness(8, 0, 0, 0),
+                Background = new SolidColorBrush(rest),
+                Cursor = System.Windows.Input.Cursors.Hand,
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = label
+            };
+            button.MouseEnter += (_, _) => button.Background = new SolidColorBrush(hover);
+            button.MouseLeave += (_, _) => button.Background = new SolidColorBrush(rest);
+            button.MouseLeftButtonUp += (_, e) =>
+            {
+                e.Handled = true;
+                action();
+            };
+            return button;
+        }
+
+        void OpenFile()
+        {
+            CloseDownloadToast(true);
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(filePath) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                LogService.Write("DL", $"Open downloaded file failed: {ex.Message}");
+            }
+        }
+
+        void ShowInFolder()
+        {
+            CloseDownloadToast(true);
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "/select,\"" + filePath + "\"") { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                LogService.Write("DL", $"Show in folder failed: {ex.Message}");
+            }
+        }
+
+        var checkGlyph = new TextBlock
+        {
+            Text = "\uE73E",
+            FontFamily = new FontFamily("Segoe MDL2 Assets"),
+            FontSize = 11,
+            Foreground = new SolidColorBrush(Color.FromRgb(0x34, 0xD3, 0x99)),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var icon = new Border
+        {
+            Width = 22,
+            Height = 22,
+            CornerRadius = new CornerRadius(6),
+            Background = new SolidColorBrush(Color.FromArgb(0x26, 0x34, 0xD3, 0x99)),
+            Margin = new Thickness(0, 0, 9, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = checkGlyph
+        };
+        var title = new TextBlock
+        {
+            Text = "Download complete",
+            Foreground = new SolidColorBrush(Color.FromRgb(0xEF, 0xF6, 0xFF)),
+            FontSize = 12.5,
+            FontWeight = FontWeights.SemiBold
+        };
+        var name = new TextBlock
+        {
+            Text = fileName,
+            Foreground = new SolidColorBrush(Color.FromRgb(0x9C, 0xA3, 0xAF)),
+            FontSize = 11,
+            MaxWidth = 260,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            ToolTip = filePath
+        };
+        var textStack = new StackPanel
+        {
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(0, 0, 12, 0)
+        };
+        textStack.Children.Add(title);
+        textStack.Children.Add(name);
+
+        var closeGlyph = new TextBlock
+        {
+            Text = "\uE711",
+            FontFamily = new FontFamily("Segoe MDL2 Assets"),
+            FontSize = 10,
+            Foreground = new SolidColorBrush(Color.FromRgb(0x9C, 0xA3, 0xAF)),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var closeButton = new Border
+        {
+            Width = 24,
+            Height = 24,
+            CornerRadius = new CornerRadius(6),
+            Margin = new Thickness(8, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Background = Brushes.Transparent,
+            Cursor = System.Windows.Input.Cursors.Hand,
+            ToolTip = "Dismiss",
+            Child = closeGlyph
+        };
+        closeButton.MouseEnter += (_, _) => closeButton.Background = new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF));
+        closeButton.MouseLeave += (_, _) => closeButton.Background = Brushes.Transparent;
+        closeButton.MouseLeftButtonUp += (_, e) =>
+        {
+            e.Handled = true;
+            CloseDownloadToast(true);
+        };
+
+        var row = new StackPanel { Orientation = Orientation.Horizontal };
+        row.Children.Add(icon);
+        row.Children.Add(textStack);
+        row.Children.Add(MakeButton("Open", true, OpenFile));
+        row.Children.Add(MakeButton("Show in folder", false, ShowInFolder));
+        row.Children.Add(closeButton);
+
+        var root = new Border
+        {
+            Padding = new Thickness(14, 7, 8, 7),
+            Child = row
+        };
+        Window win = CreateBannerShell(root);
+        root.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        Size size = root.DesiredSize;
+        Point target = ComputeBannerOrigin(size, false);
+        if (_bannerWindow is { } bannerCard) target = new Point(target.X, bannerCard.Top + bannerCard.Height + 8);
+        win.SizeToContent = SizeToContent.Manual;
+        win.Width = size.Width;
+        win.Height = 1;
+        win.Left = target.X;
+        win.Top = target.Y;
+        root.Opacity = 0;
+        _downloadToast = win;
+
+        void Reposition()
+        {
+            if (_downloadToast != win) return;
+            Point origin = ComputeBannerOrigin(new Size(win.Width, win.Height), false);
+            double top = _bannerWindow is { } card ? card.Top + card.Height + 8 : origin.Y;
+            win.Left = origin.X;
+            win.Top = top;
+        }
+
+        EventHandler onLocation = (_, _) => Reposition();
+        SizeChangedEventHandler onSize = (_, _) => Reposition();
+        LocationChanged += onLocation;
+        SizeChanged += onSize;
+        _downloadToastDetach = () =>
+        {
+            LocationChanged -= onLocation;
+            SizeChanged -= onSize;
+        };
+
+        win.Show();
+        var ease = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.3 };
+        var grow = new DoubleAnimation(1, size.Height, TimeSpan.FromMilliseconds(360)) { EasingFunction = ease };
+        grow.Completed += (_, _) =>
+        {
+            if (_downloadToast != win) return;
+            win.BeginAnimation(FrameworkElement.HeightProperty, null);
+            win.Height = size.Height;
+            Reposition();
+        };
+        win.BeginAnimation(FrameworkElement.HeightProperty, grow);
+        root.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220))
+        {
+            BeginTime = TimeSpan.FromMilliseconds(60)
+        });
+
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(6) };
+        timer.Tick += (_, _) => CloseDownloadToast(true);
+        root.MouseEnter += (_, _) => timer.Stop();
+        root.MouseLeave += (_, _) =>
+        {
+            timer.Stop();
+            timer.Start();
+        };
+        _downloadToastTimer = timer;
+        timer.Start();
+    }
+
     private Window CreateBannerShell(Border root)
     {
         var win = new Window
@@ -478,6 +725,8 @@ public partial class MainWindow
             DwmExtendFrameRaw(hwnd, ref margins);
             int cornerPreference = 2;
             DwmSetWindowAttribute(hwnd, 33, ref cornerPreference, sizeof(int));
+            int dwmBorderNone = unchecked((int)0xFFFFFFFE);
+            DwmSetWindowAttribute(hwnd, 34, ref dwmBorderNone, sizeof(int));
             var accent = new IslandAccentPolicy
             {
                 AccentState = 3,

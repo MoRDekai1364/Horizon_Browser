@@ -74,7 +74,7 @@ public sealed class FolderCardView : StackPanel
                 Height = Tile,
                 CornerRadius = new CornerRadius(12),
                 Background = new SolidColorBrush(Color.FromArgb(0x0D, 0xFF, 0xFF, 0xFF)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 Child = new TextBlock
                 {
@@ -131,7 +131,7 @@ public sealed class FolderCardView : StackPanel
         {
             CornerRadius = new CornerRadius(18),
             Background = new SolidColorBrush(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(8),
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -244,7 +244,7 @@ public sealed class FolderCardView : StackPanel
             Width = size,
             Height = size,
             CornerRadius = new CornerRadius(radius),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             ClipToBounds = true,
             IsHitTestVisible = interactive,
@@ -437,7 +437,7 @@ public sealed class StartMenuView : UserControl
             VerticalAlignment = VerticalAlignment.Center,
             BorderThickness = new Thickness(1),
             Background = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             Margin = new Thickness(12, 0, 12, 0),
             ToolTip = "Filter"
         };

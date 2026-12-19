@@ -315,7 +315,7 @@ public sealed class OpenFolderView : UserControl
             Width = _activeTile,
             Height = _activeTile,
             CornerRadius = new CornerRadius(_activeTile < 60 ? 14 : 16),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             HorizontalAlignment = HorizontalAlignment.Center,
             ClipToBounds = true,

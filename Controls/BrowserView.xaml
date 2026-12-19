@@ -7,7 +7,7 @@
         <Style x:Key="BannerPillButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#22FFFFFF"/>
             <Setter Property="Foreground" Value="#F3F4F6"/>
-            <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,5"/>
             <Setter Property="FontSize" Value="12"/>
@@ -25,7 +25,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#36FFFFFF"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#18FFFFFF"/>
@@ -41,7 +41,7 @@
 
         <Style x:Key="BannerAccentButtonStyle" TargetType="Button" BasedOn="{StaticResource BannerPillButtonStyle}">
             <Setter Property="Background" Value="#FF3B82F6"/>
-            <Setter Property="BorderBrush" Value="#6693C5FD"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -79,7 +79,7 @@
 
         <!-- Modern Anti-Automation / Site Fallback Bar (Ctrl+Tab smoked-glass palette) -->
         <Border x:Name="ScriptWarningBar" Grid.Row="0" Visibility="Collapsed"
-                Background="#E60E0E0E" BorderBrush="#33F59E0B" BorderThickness="0,0,0,1">
+                Background="#E60E0E0E" BorderBrush="Transparent" BorderThickness="0,0,0,1">
             <DockPanel Margin="14,7">
                 <Button x:Name="DismissWarningBtn" DockPanel.Dock="Right"
                         Content="&#x2715;" Margin="6,0,0,0" Padding="8,4"
@@ -89,9 +89,9 @@
                         Style="{StaticResource BannerPillButtonStyle}"/>
                 <Button x:Name="DisableScriptBtn" DockPanel.Dock="Right"
                         Content="&#x26A1; Bypass Protections (Safe Mode)" Margin="8,0,0,0"
-                        Style="{StaticResource BannerAccentButtonStyle}" Background="#FFD97706" BorderBrush="#66FBBF24"/>
+                        Style="{StaticResource BannerAccentButtonStyle}" Background="#FFD97706" BorderBrush="Transparent"/>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="22" Height="22" CornerRadius="6" Background="#26F59E0B" BorderBrush="#4DF59E0B" BorderThickness="1" Margin="0,0,9,0">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="#26F59E0B" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
                         <TextBlock Text="&#x26A0;" FontSize="11.5" Foreground="#FBBF24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock x:Name="ScriptWarningText" VerticalAlignment="Center"
@@ -103,16 +103,16 @@
 
         <!-- Modern Save Password Bar (Ctrl+Tab smoked-glass palette) -->
         <Border x:Name="SavePasswordBar" Grid.Row="1" Visibility="Collapsed"
-                Background="#E60E0E0E" BorderBrush="#3310B981" BorderThickness="0,0,0,1">
+                Background="#E60E0E0E" BorderBrush="Transparent" BorderThickness="0,0,0,1">
             <DockPanel Margin="14,7">
                 <Button x:Name="SavePassDismissBtn" DockPanel.Dock="Right"
                         Content="&#x2715;" Margin="6,0,0,0" Padding="8,4"
                         Style="{StaticResource BannerPillButtonStyle}" Background="Transparent" BorderThickness="0" Foreground="#9CA3AF"/>
                 <Button x:Name="SavePassSaveBtn" DockPanel.Dock="Right"
                         Content="Save to Vault" Margin="8,0,0,0"
-                        Style="{StaticResource BannerAccentButtonStyle}" Background="#FF059669" BorderBrush="#6634D399"/>
+                        Style="{StaticResource BannerAccentButtonStyle}" Background="#FF059669" BorderBrush="Transparent"/>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="22" Height="22" CornerRadius="6" Background="#2610B981" BorderBrush="#4D10B981" BorderThickness="1" Margin="0,0,9,0">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="#2610B981" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
                         <TextBlock Text="&#x1F511;" FontSize="11.5" Foreground="#34D399" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock x:Name="SavePasswordText" VerticalAlignment="Center"
@@ -123,7 +123,7 @@
         </Border>
 
         <Border x:Name="CardBar" Grid.Row="2" Visibility="Collapsed"
-                Background="#E60E0E0E" BorderBrush="#334F46E5" BorderThickness="0,0,0,1">
+                Background="#E60E0E0E" BorderBrush="Transparent" BorderThickness="0,0,0,1">
             <DockPanel Margin="14,7">
                 <Button x:Name="CardBarDismissBtn" DockPanel.Dock="Right"
                         Content="&#x2715;" Margin="6,0,0,0" Padding="8,4"
@@ -136,9 +136,9 @@
                         Style="{StaticResource BannerPillButtonStyle}"/>    
                 <Button x:Name="CardBarPrimaryBtn" DockPanel.Dock="Right"
                         Content="Fill card..." Margin="8,0,0,0"
-                        Style="{StaticResource BannerAccentButtonStyle}" Background="#FF4F46E5" BorderBrush="#66818CF8"/>
+                        Style="{StaticResource BannerAccentButtonStyle}" Background="#FF4F46E5" BorderBrush="Transparent"/>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="22" Height="22" CornerRadius="6" Background="#264F46E5" BorderBrush="#4D818CF8" BorderThickness="1" Margin="0,0,9,0">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="#264F46E5" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
                         <TextBlock Text="&#x1F4B3;" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock x:Name="CardBarText" VerticalAlignment="Center"
@@ -149,7 +149,7 @@
 
         <!-- Modern Extension Install Bar (Ctrl+Tab smoked-glass palette) -->
         <Border x:Name="ExtensionInstallBar" Grid.Row="2" Visibility="Collapsed"
-                Background="#E60E0E0E" BorderBrush="#333B82F6" BorderThickness="0,0,0,1">
+                Background="#E60E0E0E" BorderBrush="Transparent" BorderThickness="0,0,0,1">
             <DockPanel Margin="14,7">
                 <Button x:Name="InstallExtDismissBtn" DockPanel.Dock="Right"
                         Content="&#x2715;" Margin="6,0,0,0" Padding="8,4"
@@ -158,7 +158,7 @@
                         Content="Install Extension" Margin="8,0,0,0"
                         Style="{StaticResource BannerAccentButtonStyle}"/>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="22" Height="22" CornerRadius="6" Background="#263B82F6" BorderBrush="#4D3B82F6" BorderThickness="1" Margin="0,0,9,0">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="#263B82F6" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
                         <TextBlock Text="&#x1F9E9;" FontSize="11.5" Foreground="#60A5FA" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock x:Name="ExtensionInstallText" VerticalAlignment="Center"
@@ -174,13 +174,13 @@
         <!-- Isolated Crashed Tab Overlay (prevents dead WebView2 HWND from stalling Split View or UI) -->
         <Border x:Name="CrashIsolationOverlay" Grid.Row="3" Visibility="Collapsed" Background="#FF0F1117">
             <Border Width="440" VerticalAlignment="Center" HorizontalAlignment="Center"
-                    Background="#F4171B26" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="14" Padding="26,24">
+                    Background="#F4171B26" BorderBrush="Transparent" BorderThickness="1" CornerRadius="14" Padding="26,24">
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Color="#000000" Opacity="0.6"/>
                 </Border.Effect>
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                        <Border Width="36" Height="36" CornerRadius="9" Background="#26EF4444" BorderBrush="#4DEF4444" BorderThickness="1" Margin="0,0,12,0">
+                        <Border Width="36" Height="36" CornerRadius="9" Background="#26EF4444" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,12,0">
                             <TextBlock Text="&#x26A0;" FontSize="17" Foreground="#F87171" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center">

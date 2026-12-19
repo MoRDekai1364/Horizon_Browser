@@ -26,7 +26,7 @@
             <DockPanel x:Name="RootDock">
                 <!-- Top Header Bar -->
                 <Border DockPanel.Dock="Top" Background="{DynamicResource Brush_SurfaceChrome}"
-                        BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="0,0,0,1"
+                        BorderBrush="Transparent" BorderThickness="0,0,0,1"
                         CornerRadius="8,8,0,0"
                         Padding="18,12,18,12">
                     <Grid>
@@ -36,7 +36,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Background="#2000CC66" BorderBrush="#5500CC66" BorderThickness="1"
+                            <Border Background="#2000CC66" BorderBrush="Transparent" BorderThickness="1"
                                     CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
                                 <TextBlock x:Name="TxtCtrlTabLabel" Text="CTRL + TAB"
                                            Foreground="#33FF88" FontFamily="Segoe UI"
@@ -45,7 +45,7 @@
                             </Border>
                             <Button x:Name="BtnModeToggle" Content="Grid" Click="BtnModeToggle_Click" MouseRightButtonUp="BtnModeToggle_RightClick"
                                     Foreground="{DynamicResource Brush_SoftText}" Background="{DynamicResource Brush_SurfaceChrome}"
-                                    BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" BorderThickness="1"
+                                    BorderBrush="Transparent" BorderThickness="1"
                                     FontFamily="Segoe UI" FontSize="11" Padding="9,3"
                                     Margin="0,0,6,0" Cursor="Hand" VerticalAlignment="Center"
                                     ToolTip="Switch to grid layout (Ctrl+G)">
@@ -68,7 +68,7 @@
                                 Content="&#x2715;" Click="BtnSwitcherClose_Click"
                                 Visibility="Collapsed"
                                 Foreground="{DynamicResource Brush_SoftText}" Background="{DynamicResource Brush_SurfaceChrome}"
-                                BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" BorderThickness="1"
+                                BorderBrush="Transparent" BorderThickness="1"
                                 FontSize="11" Padding="8,3"
                                 Cursor="Hand" VerticalAlignment="Center"
                                 ToolTip="Close (Esc)">
@@ -83,7 +83,7 @@
 
                 <!-- Bottom Hint Bar -->
                 <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush_SurfaceChrome}"
-                        BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="0,1,0,0"
+                        BorderBrush="Transparent" BorderThickness="0,1,0,0"
                         CornerRadius="0,0,8,8"
                         Padding="16,8">
                     <TextBlock x:Name="TxtHintBar"
@@ -110,7 +110,7 @@
 
                         <!-- Search pill -->
                         <Border Grid.Row="0" Background="{DynamicResource Brush_SurfaceField}"
-                                BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" BorderThickness="1"
+                                BorderBrush="Transparent" BorderThickness="1"
                                 CornerRadius="16" Margin="10,10,10,6"
                                 Padding="8,4">
                             <Grid>
@@ -152,14 +152,14 @@
                         <Border Grid.Row="2" x:Name="MultiActionBar"
                                 Visibility="Collapsed"
                                 Background="{DynamicResource Brush_SurfaceChrome}"
-                                BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="0,1,0,0"
+                                BorderBrush="Transparent" BorderThickness="0,1,0,0"
                                 Padding="8,7">
                             <StackPanel Orientation="Horizontal">
                                 <Button x:Name="BtnCloseSelected"
                                         Content="&#x2715;  Close selected"
                                         Click="BtnCloseSelected_Click"
                                         Foreground="#FF7777" Background="#33FF4444"
-                                        BorderBrush="#66FF4444" BorderThickness="1"
+                                        BorderBrush="Transparent" BorderThickness="1"
                                         FontFamily="Segoe UI" FontSize="11"
                                         Padding="10,4" Margin="0,0,6,0" Cursor="Hand">
                                     <Button.Resources>
@@ -172,7 +172,7 @@
                                         Content="&#x22A0;  Close others"
                                         Click="BtnCloseOthers_Click"
                                         Foreground="#CCCCCC" Background="#20FFFFFF"
-                                        BorderBrush="#33FFFFFF" BorderThickness="1"
+                                        BorderBrush="Transparent" BorderThickness="1"
                                         FontFamily="Segoe UI" FontSize="11"
                                         Padding="10,4" Cursor="Hand">
                                     <Button.Resources>
@@ -190,7 +190,7 @@
 
                     <!-- Right: preview -->
                     <Grid Grid.Column="2" Background="#0C000000" Margin="14">
-                        <Border CornerRadius="12" BorderBrush="#22FFFFFF" BorderThickness="1"
+                        <Border CornerRadius="12" BorderBrush="Transparent" BorderThickness="1"
                                 Background="#14000000" ClipToBounds="True">
                             <Grid>
                                 <Image x:Name="PreviewImage"
@@ -216,7 +216,7 @@
 
         <!-- Crisp outer border aligned to the 8px rounded card -->
         <Border x:Name="SwitcherCardBorder" CornerRadius="8"
-                BorderBrush="#33FFFFFF" BorderThickness="1"
+                BorderBrush="Transparent" BorderThickness="1"
                 IsHitTestVisible="False"/>
     </Grid>
 </Window>

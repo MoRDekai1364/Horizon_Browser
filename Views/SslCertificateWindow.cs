@@ -57,7 +57,7 @@ public class SslCertificateWindow : Window
         var shell = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF2, 0x12, 0x14, 0x19)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(16),
             Padding = new Thickness(22)
@@ -119,7 +119,7 @@ public class SslCertificateWindow : Window
         _badgeGrade = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x28, 0x69, 0xF0, 0xAE)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x70, 0x69, 0xF0, 0xAE)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(12),
             Padding = new Thickness(10, 4, 10, 4),
@@ -164,7 +164,7 @@ public class SslCertificateWindow : Window
             FontWeight = FontWeights.Bold,
             Cursor = Cursors.Hand,
             Background = new SolidColorBrush(Color.FromArgb(0x50, 0x4A, 0x9E, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0x4A, 0x9E, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };
@@ -208,7 +208,7 @@ public class SslCertificateWindow : Window
             if (daysRemaining <= 0)
             {
                 _badgeGrade.Background = new SolidColorBrush(Color.FromArgb(0x28, 0xFF, 0x52, 0x52));
-                _badgeGrade.BorderBrush = new SolidColorBrush(Color.FromArgb(0x70, 0xFF, 0x52, 0x52));
+                _badgeGrade.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 _txtGrade.Text = "\u26A0 EXPIRED";
                 _txtGrade.Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x52, 0x52));
             }
@@ -252,7 +252,7 @@ public class SslCertificateWindow : Window
         var sectionBorder = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x25, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(10),
             Padding = new Thickness(14),

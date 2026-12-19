@@ -104,7 +104,7 @@ public class TextMinerWindow : Window
         var shell = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF2, 0x12, 0x14, 0x19)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(16),
             Padding = new Thickness(22)
@@ -160,7 +160,7 @@ public class TextMinerWindow : Window
             var b = new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(0x25, 0x00, 0x00, 0x00)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(10),
                 Padding = new Thickness(10, 8, 10, 8),
@@ -186,7 +186,7 @@ public class TextMinerWindow : Window
         var chartBorder = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x20, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(12),
             Padding = new Thickness(14),
@@ -304,7 +304,7 @@ public class TextMinerWindow : Window
             FontWeight = FontWeights.Bold,
             Cursor = Cursors.Hand,
             Background = new SolidColorBrush(Color.FromArgb(0x50, 0x4A, 0x9E, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0x4A, 0x9E, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };

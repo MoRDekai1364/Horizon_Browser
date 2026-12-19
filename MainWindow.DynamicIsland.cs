@@ -300,7 +300,7 @@ public partial class MainWindow : Window
         {
             if (chip == null) return;
             chip.Background = active ? new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0xE5, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x15, 0xFF, 0xFF, 0xFF));
-            chip.BorderBrush = active ? new SolidColorBrush(Color.FromArgb(0x80, 0x00, 0xE5, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF));
+            chip.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             if (chip.Child is TextBlock tb)
                 tb.Foreground = active ? new SolidColorBrush(Color.FromRgb(0x00, 0xE5, 0xFF)) : new SolidColorBrush(Color.FromRgb(0x8E, 0x92, 0x97));
         }

@@ -1483,7 +1483,7 @@ public partial class FluxSidebar : UserControl
             Height                   = 28,
             Background               = new SolidColorBrush(Color.FromRgb(0x1a, 0x1a, 0x1a)),
             Foreground               = Brushes.White,
-            BorderBrush              = new SolidColorBrush(Color.FromRgb(0x44, 0x66, 0xcc)),
+            BorderBrush              = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness          = new Thickness(1),
             Padding                  = new Thickness(6, 4, 6, 4),
             FontSize                 = 12,
@@ -1576,7 +1576,7 @@ public partial class FluxSidebar : UserControl
         {
             BtnExtInstall.Background  = new SolidColorBrush(Color.FromArgb(0x35, 0x4F, 0x46, 0xE5));
             BtnExtInstall.Foreground  = new SolidColorBrush(Color.FromRgb(0x93, 0xC5, 0xFD));
-            BtnExtInstall.BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x63, 0x66, 0xF1));
+            BtnExtInstall.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             BtnExtInstall.BorderThickness = new Thickness(1);
         }
 
@@ -1584,7 +1584,7 @@ public partial class FluxSidebar : UserControl
         {
             BtnExtInstallUrl.Background  = new SolidColorBrush(Color.FromArgb(0x35, 0x93, 0x33, 0xEA));
             BtnExtInstallUrl.Foreground  = new SolidColorBrush(Color.FromRgb(0xD8, 0xB4, 0xFE));
-            BtnExtInstallUrl.BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0xA8, 0x55, 0xF7));
+            BtnExtInstallUrl.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             BtnExtInstallUrl.BorderThickness = new Thickness(1);
         }
     }
@@ -1596,14 +1596,14 @@ public partial class FluxSidebar : UserControl
         {
             btn.Background = new SolidColorBrush(activeBg);
             btn.Foreground = new SolidColorBrush(activeFg);
-            btn.BorderBrush = new SolidColorBrush(activeBorder);
+            btn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             btn.BorderThickness = new Thickness(1);
         }
         else
         {
             btn.Background = new SolidColorBrush(Color.FromArgb(0x22, 0x22, 0x28, 0x38));
             btn.Foreground = new SolidColorBrush(Color.FromRgb(0x99, 0xA5, 0xC0));
-            btn.BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0x3B, 0x47, 0x60));
+            btn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
             btn.BorderThickness = new Thickness(1);
         }
     }
@@ -1803,11 +1803,11 @@ public partial class FluxSidebar : UserControl
     {
         b.Background  = new SolidColorBrush(on ? Color.FromArgb(0x40, 0x3D, 0x68, 0xFF) : Color.FromRgb(0x22, 0x22, 0x22));
         b.Foreground  = new SolidColorBrush(on ? Color.FromRgb(0x7A, 0x9E, 0xFF) : Color.FromRgb(0x77, 0x77, 0x77));
-        b.BorderBrush = new SolidColorBrush(on ? Color.FromRgb(0x3D, 0x68, 0xFF) : Color.FromRgb(0x33, 0x33, 0x33));
+        b.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
     }
 
     private static void SetCardBorder(Border card, bool on)
-        => card.BorderBrush = new SolidColorBrush(on ? Color.FromArgb(0x44, 0x3D, 0x68, 0xFF) : Color.FromRgb(0x22, 0x22, 0x22));
+        => card.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
     private static ControlTemplate RoundedTemplate(int r = 4)
     {
@@ -2168,7 +2168,7 @@ public partial class FluxSidebar : UserControl
             FontWeight = isActive ? FontWeights.Bold : FontWeights.Normal,
             Background = new SolidColorBrush(isActive ? Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x78, 0x10, 0x14, 0x1C)),
             Foreground = new SolidColorBrush(isActive ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0xE5, 0xE7, 0xEB)),
-            BorderBrush = new SolidColorBrush(isActive ? Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x2C, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand
         };
@@ -2465,7 +2465,7 @@ public partial class FluxSidebar : UserControl
                 Background      = System.Windows.Media.Brushes.White,
                 Foreground      = System.Windows.Media.Brushes.Black,
                 BorderThickness = new Thickness(1),
-                BorderBrush     = new SolidColorBrush(Color.FromRgb(0xDD, 0xDD, 0xDD)),
+                BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 Cursor          = Cursors.Hand,
             };
             btn.Click += (_, _) =>
@@ -4478,7 +4478,7 @@ public partial class FluxSidebar : UserControl
     private static void SetSortBtnActive(Button btn, bool active)
     {
         btn.Background      = new SolidColorBrush(active ? Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x78, 0x10, 0x14, 0x1C));
-        btn.BorderBrush     = new SolidColorBrush(active ? Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x2C, 0xFF, 0xFF, 0xFF));
+        btn.BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         btn.Foreground      = new SolidColorBrush(active ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0xE5, 0xE7, 0xEB));
         btn.BorderThickness = new Thickness(1);
     }
@@ -4639,9 +4639,9 @@ public partial class FluxSidebar : UserControl
         if (PnlSidebarUtilities != null) PnlSidebarUtilities.Visibility = Visibility.Collapsed;
 
         BtnSidebarPanesTab.Background     = new SolidColorBrush(Color.FromArgb(0x28, 0x3B, 0x82, 0xF6));
-        BtnSidebarPanesTab.BorderBrush    = new SolidColorBrush(Color.FromArgb(0x55, 0x3B, 0x82, 0xF6));
+        BtnSidebarPanesTab.BorderBrush    = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         BtnSidebarUtilitiesTab.Background  = new SolidColorBrush(Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF));
-        BtnSidebarUtilitiesTab.BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF));
+        BtnSidebarUtilitiesTab.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
     }
 
     private void BtnSidebarUtilitiesTab_Click(object sender, MouseButtonEventArgs e)
@@ -4650,9 +4650,9 @@ public partial class FluxSidebar : UserControl
         if (PnlSidebarUtilities != null) PnlSidebarUtilities.Visibility = Visibility.Visible;
 
         BtnSidebarUtilitiesTab.Background  = new SolidColorBrush(Color.FromArgb(0x28, 0x3B, 0x82, 0xF6));
-        BtnSidebarUtilitiesTab.BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0x3B, 0x82, 0xF6));
+        BtnSidebarUtilitiesTab.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         BtnSidebarPanesTab.Background      = new SolidColorBrush(Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF));
-        BtnSidebarPanesTab.BorderBrush     = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF));
+        BtnSidebarPanesTab.BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
 
         LoadSidebarUtilities();
     }
@@ -4717,7 +4717,7 @@ public partial class FluxSidebar : UserControl
                     bool isSel = child == btn;
                     child.Background  = new SolidColorBrush(isSel ? Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x78, 0x10, 0x14, 0x1C));
                     child.Foreground  = new SolidColorBrush(isSel ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0xE5, 0xE7, 0xEB));
-                    child.BorderBrush = new SolidColorBrush(isSel ? Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x2C, 0xFF, 0xFF, 0xFF));
+                    child.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 }
             }
 
@@ -4751,7 +4751,7 @@ public partial class FluxSidebar : UserControl
         var cm = new ContextMenu
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF0, 0x12, 0x15, 0x1E)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };

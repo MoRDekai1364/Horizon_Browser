@@ -102,7 +102,7 @@ public sealed class UtilitiesBigMenuView : UserControl
         var searchBorder = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x14, 0x18, 0x22)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(16),
             Height = 34,
@@ -165,7 +165,7 @@ public sealed class UtilitiesBigMenuView : UserControl
             VerticalAlignment = VerticalAlignment.Center,
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x14, 0x18, 0x22)),
             Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF))
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent)
         };
         _cmbSort.Items.Add(new ComboBoxItem { Content = "Category", IsSelected = true });
         _cmbSort.Items.Add(new ComboBoxItem { Content = "Name" });
@@ -211,7 +211,7 @@ public sealed class UtilitiesBigMenuView : UserControl
         {
             CornerRadius = new CornerRadius(14),
             Background = isSelected ? new SolidColorBrush(Color.FromArgb(0x55, 0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = isSelected ? new SolidColorBrush(Color.FromRgb(0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(12, 6, 12, 6),
             Margin = new Thickness(0, 0, 8, 0),
@@ -237,7 +237,7 @@ public sealed class UtilitiesBigMenuView : UserControl
                 {
                     bool active = b.Tag as string == catKey;
                     b.Background = active ? new SolidColorBrush(Color.FromArgb(0x55, 0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF));
-                    b.BorderBrush = active ? new SolidColorBrush(Color.FromRgb(0x4A, 0x9E, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
+                    b.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                     tb.FontWeight = active ? FontWeights.Bold : FontWeights.Normal;
                     tb.Foreground = active ? Brushes.White : new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF));
                 }
@@ -293,7 +293,7 @@ public sealed class UtilitiesBigMenuView : UserControl
         var card = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xDD, 0x14, 0x18, 0x22)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(12),
             Margin = new Thickness(0, 0, 0, 12),
@@ -306,12 +306,12 @@ public sealed class UtilitiesBigMenuView : UserControl
         card.MouseEnter += (s, e) =>
         {
             card.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0x1C, 0x22, 0x30));
-            card.BorderBrush = new SolidColorBrush(Color.FromRgb(0x4A, 0x9E, 0xFF));
+            card.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         };
         card.MouseLeave += (s, e) =>
         {
             card.Background = new SolidColorBrush(Color.FromArgb(0xDD, 0x14, 0x18, 0x22));
-            card.BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
+            card.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
         };
 
         var cardGrid = new Grid();
@@ -332,7 +332,7 @@ public sealed class UtilitiesBigMenuView : UserControl
             Height = 32,
             CornerRadius = new CornerRadius(8),
             Background = new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = ParseColorBrush(item.AccentColor),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Margin = new Thickness(0, 0, 8, 0)
         };
@@ -428,7 +428,7 @@ public sealed class UtilitiesBigMenuView : UserControl
             FontWeight = FontWeights.SemiBold,
             Foreground = Brushes.White,
             Background = new SolidColorBrush(Color.FromArgb(0x40, 0x4A, 0x9E, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x4A, 0x9E, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand,
             Height = 26,
@@ -449,7 +449,7 @@ public sealed class UtilitiesBigMenuView : UserControl
             FontSize = 10,
             Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
             Background = new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand,
             Height = 26,
@@ -514,7 +514,7 @@ public sealed class UtilitiesBigMenuView : UserControl
         var cm = new ContextMenu
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF0, 0x12, 0x15, 0x1E)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Foreground = Brushes.White
         };

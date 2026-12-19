@@ -32,7 +32,7 @@
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 <Setter TargetName="Bd" Property="BorderThickness" Value="3,0,0,0"/>
                                 <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
                             </Trigger>
@@ -59,7 +59,7 @@
                                 <Setter Property="Foreground" Value="{DynamicResource Brush_SoftText}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                 <Setter Property="Foreground" Value="{DynamicResource Brush_SoftText}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -71,7 +71,7 @@
         <Style x:Key="FavRowStyle" TargetType="ListBoxItem">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush_SidebarTileStroke}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Margin" Value="0,2"/>
             <Setter Property="Padding" Value="12,9"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -93,10 +93,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#666666"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Neon}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -116,7 +116,7 @@
             <Button.Template>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0,0,0,12"
-                            BorderBrush="#26FFFFFF" BorderThickness="1,0,0,1">
+                            BorderBrush="Transparent" BorderThickness="1,0,0,1">
                         <Path x:Name="XIcon" Data="M 0,0 L 12,12 M 12,0 L 0,12"
                               Stroke="{TemplateBinding Foreground}" StrokeThickness="1.8"
                               StrokeStartLineCap="Round" StrokeEndLineCap="Round"
@@ -126,7 +126,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="#E81123"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#E81123"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             <Setter Property="Foreground" Value="White"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
@@ -168,7 +168,7 @@
 
             <!-- Search Pill -->
             <Border Grid.Column="2" MaxWidth="440" HorizontalAlignment="Left" MinWidth="240" Width="360" Height="36"
-                    Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="18" Padding="14,0">
+                    Background="#14FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="18" Padding="14,0">
                 <Grid VerticalAlignment="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -198,7 +198,7 @@
 
         <!-- Contextual Multi-Select Bar -->
         <Border x:Name="PnlBulkBar" Grid.Row="1" Visibility="Collapsed"
-                Background="#243B82F6" BorderBrush="#5560A5FA" BorderThickness="1" CornerRadius="10"
+                Background="#243B82F6" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10"
                 Padding="14,8" Margin="0,0,0,12">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -219,7 +219,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Left Rail -->
-            <Border Grid.Column="0" Background="#2E0E0E0E" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="12">
+            <Border Grid.Column="0" Background="#2E0E0E0E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="12">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -284,7 +284,7 @@
             </Border>
 
             <!-- Main List -->
-            <Border Grid.Column="2" Background="#2E0E0E0E" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="10">
+            <Border Grid.Column="2" Background="#2E0E0E0E" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="10">
                 <Grid>
                     <ListBox x:Name="LstFavorites" Background="Transparent" BorderThickness="0"
                              SelectionMode="Extended"

@@ -19,17 +19,17 @@
             <Setter Property="Margin" Value="0,0,0,10"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Background" Value="{DynamicResource Brush_SurfaceField}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush_SurfaceFieldStroke}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
             <Setter Property="CaretBrush" Value="{DynamicResource Brush_Text}"/>
         </Style>
     </Window.Resources>
 
-    <Border BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="1">
+    <Border BorderBrush="Transparent" BorderThickness="1">
         <DockPanel>
             <Border DockPanel.Dock="Top" Height="44" Padding="18,0"
                     Background="{DynamicResource Brush_SurfaceChrome}"
-                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderBrush="Transparent"
                     BorderThickness="0,0,0,1"
                     MouseLeftButtonDown="Header_MouseLeftButtonDown">
                 <TextBlock x:Name="TxtTitle" Text="Card" FontSize="14" FontWeight="SemiBold"
@@ -38,7 +38,7 @@
 
             <Border DockPanel.Dock="Bottom" Padding="18,12"
                     Background="{DynamicResource Brush_SurfaceChrome}"
-                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderBrush="Transparent"
                     BorderThickness="0,1,0,0">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="Cancel" Width="82" Height="30"

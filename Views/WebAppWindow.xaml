@@ -84,7 +84,7 @@
             <Setter Property="Margin" Value="0,0,7,0"/>
             <Setter Property="Background" Value="#22FFFFFF"/>
             <Setter Property="Foreground" Value="#F3F4F6"/>
-            <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize" Value="11.5"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -101,7 +101,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#38FFFFFF"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#55FFFFFF"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#18FFFFFF"/>
@@ -114,7 +114,7 @@
 
         <Style x:Key="OfferAccentButton" TargetType="Button" BasedOn="{StaticResource OfferButton}">
             <Setter Property="Background" Value="#FF3B82F6"/>
-            <Setter Property="BorderBrush" Value="#6693C5FD"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -147,14 +147,14 @@
 
         <Border x:Name="OfferBar" Grid.Row="0" Visibility="Collapsed"
                 HorizontalAlignment="Left" Margin="0,0,260,0"
-                Background="#F4141824" BorderBrush="#4060CDFF" BorderThickness="0,0,1,1"
+                Background="#F4141824" BorderBrush="Transparent" BorderThickness="0,0,1,1"
                 CornerRadius="0,0,10,0">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="14" ShadowDepth="2" Direction="270" Color="#000000" Opacity="0.45"/>
             </Border.Effect>
             <DockPanel Margin="12,7">
                 <Border DockPanel.Dock="Left" Width="22" Height="22" CornerRadius="6"
-                        Background="#263B82F6" BorderBrush="#4D60A5FA" BorderThickness="1"
+                        Background="#263B82F6" BorderBrush="Transparent" BorderThickness="1"
                         Margin="0,0,9,0" VerticalAlignment="Center">
                     <TextBlock Text="&#x2197;" FontSize="12" FontWeight="Bold" Foreground="#60A5FA"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>

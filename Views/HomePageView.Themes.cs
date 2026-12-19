@@ -193,7 +193,7 @@ public partial class HomePageView : UserControl
                 {
                     Background = new SolidColorBrush(Color.FromRgb(0x0C, 0x10, 0x17)),
                     Foreground = new SolidColorBrush(Color.FromRgb(0x00, 0xFF, 0x66)),
-                    BorderBrush = new SolidColorBrush(Color.FromRgb(0x00, 0x55, 0x22)),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1),
                     Padding = new Thickness(12, 6, 12, 6),
                     Margin = new Thickness(0, 0, 10, 10),
@@ -394,7 +394,7 @@ public partial class HomePageView : UserControl
                     Height = 77,
                     CornerRadius = new CornerRadius(19),
                     Background = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
-                    BorderBrush = new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF)),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1),
                     HorizontalAlignment = HorizontalAlignment.Center
                 };
@@ -479,7 +479,7 @@ public partial class HomePageView : UserControl
                 var b = new Border
                 {
                     Background = new SolidColorBrush(Color.FromRgb(0x1A, 0x14, 0x08)),
-                    BorderBrush = new SolidColorBrush(Color.FromRgb(0xFF, 0xB0, 0x00)),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(2),
                     Padding = new Thickness(12, 6, 12, 6),
@@ -685,7 +685,7 @@ public partial class HomePageView : UserControl
                 var stone = new Border
                 {
                     Background = new SolidColorBrush(Color.FromArgb(0xC8, 0xFF, 0xFF, 0xFF)),
-                    BorderBrush = new SolidColorBrush(Color.FromArgb(0x99, 0xFF, 0xFF, 0xFF)),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(22),
                     Padding = new Thickness(16, 9, 18, 9),
@@ -777,7 +777,7 @@ public partial class HomePageView : UserControl
                     Width = 38,
                     Height = 38,
                     Background = new SolidColorBrush(Color.FromRgb(0x00, 0x00, 0x80)),
-                    BorderBrush = Brushes.White,
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1),
                     HorizontalAlignment = HorizontalAlignment.Center
                 };
@@ -897,7 +897,7 @@ public partial class HomePageView : UserControl
                         Color.FromRgb(0x2B, 0x21, 0x17),
                         Color.FromRgb(0x1B, 0x14, 0x0E),
                         90),
-                    BorderBrush = new SolidColorBrush(Color.FromRgb(0xC8, 0xA2, 0x4A)),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1.5),
                     Padding = new Thickness(10, 8, 10, 8),
                     Cursor = Cursors.Hand,
@@ -1216,7 +1216,7 @@ public partial class HomePageView : UserControl
                     Margin = new Thickness(8),
                     CornerRadius = new CornerRadius(14),
                     Background = new SolidColorBrush(Color.FromArgb(0xB8, 0x0C, 0x15, 0x2B)),
-                    BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0xD4, 0xAF, 0x37)),
+                    BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                     BorderThickness = new Thickness(1),
                     Padding = new Thickness(10, 8, 10, 8),
                     Cursor = Cursors.Hand,

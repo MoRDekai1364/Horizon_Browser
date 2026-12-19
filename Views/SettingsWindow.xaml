@@ -10,7 +10,7 @@
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Loaded="SettingsWindow_Loaded" PreviewKeyDown="SettingsWindow_PreviewKeyDown"
         Background="{DynamicResource Brush_DeepBackground}"
-        WindowStyle="None" BorderBrush="{DynamicResource Brush_Accent}" BorderThickness="1">
+        WindowStyle="None" BorderBrush="Transparent" BorderThickness="1">
 
     <Window.Resources>
         <ResourceDictionary>
@@ -21,7 +21,7 @@
             <Style TargetType="ToolTip">
                 <Setter Property="Background" Value="#222"/>
                 <Setter Property="Foreground" Value="#DDD"/>
-                <Setter Property="BorderBrush" Value="#444"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
                 <Setter Property="BorderThickness" Value="1"/>
             </Style>
             <Style x:Key="Style_SettingsCaptionButton" TargetType="Button">
@@ -106,7 +106,7 @@
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="TxtSettingsTitle" Grid.Column="0" Text="CONFIGURATION //" Margin="28,0,0,0" Foreground="{DynamicResource Brush_Accent}" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
             <Grid Grid.Column="1" Margin="24,0,24,0" VerticalAlignment="Center" MaxWidth="320" Height="30">
-                <Border Background="#22FFFFFF" BorderBrush="{DynamicResource Brush_Accent}" BorderThickness="1" CornerRadius="15"/>
+                <Border Background="#22FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15"/>
                 <TextBox x:Name="TxtSettingsSearch" 
                          VerticalContentAlignment="Center" Padding="14,0,14,0"
                          Background="Transparent" BorderThickness="0"
@@ -131,7 +131,7 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="TabItem">
-                                <Border x:Name="TabBorder" Background="#16FFFFFF" BorderBrush="#25FFFFFF" BorderThickness="1" CornerRadius="8"
+                                <Border x:Name="TabBorder" Background="#16FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8"
                                         Padding="12,6" Margin="0,0,6,0">
                                     <ContentPresenter x:Name="TabHeaderContent" ContentSource="Header"
                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -143,7 +143,7 @@
                                     </Trigger>
                                     <Trigger Property="IsSelected" Value="True">
                                         <Setter TargetName="TabBorder" Property="Background" Value="#283B82F6"/>
-                                        <Setter TargetName="TabBorder" Property="BorderBrush" Value="#553B82F6"/>
+                                        <Setter TargetName="TabBorder" Property="BorderBrush" Value="Transparent"/>
                                         <Setter TargetName="TabHeaderContent" Property="TextElement.Foreground" Value="White"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
@@ -216,6 +216,23 @@
                                   ToolTip="The Google account used by default on google.com pages."/>
                         <TextBlock x:Name="TblDefaultGoogleAccountHint" Text="No Google accounts detected. Visit google.com while logged in to populate this list."
                                    Foreground="#999" FontSize="10" Margin="0,0,0,10" TextWrapping="Wrap" Visibility="Collapsed"/>
+
+                        <TextBlock Text="Downloads" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,15,0,5"/>
+                        <TextBlock Text="Default download folder" Foreground="{StaticResource Brush_Text}"/>
+                        <TextBox x:Name="TxtDefaultDownloadFolder" Style="{StaticResource Style_GlassInput}" Height="30" Margin="0,5,0,5" IsReadOnly="True"
+                                 local:SearchIndex.Label="Default Download Folder" local:SearchIndex.Description="Folder where downloads are saved without asking. Empty means a save dialog opens for every download."
+                                 ToolTip="Empty means a save dialog opens for every download."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <Button x:Name="BtnChooseDownloadFolder" Content="Choose folder&#x2026;"
+                                    Style="{StaticResource Style_GlassPillButton}" Height="28" Padding="10,3" Margin="0,0,8,0"
+                                    local:SearchIndex.Label="Choose Download Folder" local:SearchIndex.Description="Pick the folder downloads are saved to without asking."
+                                    Click="BtnChooseDownloadFolder_Click"/>
+                            <Button x:Name="BtnClearDownloadFolder" Content="Ask every time"
+                                    Style="{StaticResource Style_GlassPillButton}" Height="28" Padding="10,3"
+                                    local:SearchIndex.Label="Ask Where To Save Downloads" local:SearchIndex.Description="Clear the default folder so every download asks where to save."
+                                    Click="BtnClearDownloadFolder_Click"/>
+                        </StackPanel>
+                        <TextBlock Text="When no folder is set, Horizon asks where to save each download." Foreground="#999" FontSize="10" Margin="0,0,0,10" TextWrapping="Wrap"/>
 
                         <TextBlock Text="Startup" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,15,0,5"/>
                         <CheckBox x:Name="ChkSessionRestore" Content="Ask to Restore Session" 
@@ -350,7 +367,7 @@
                                    Foreground="#888" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,10"/>
 
                         <TextBlock Text="VPN Servers" Foreground="{StaticResource Brush_Text}" FontWeight="Bold" Margin="0,5,0,4"/>
-                        <ListBox x:Name="LstVpnProfiles" Height="110" Background="#1A1A1A" BorderBrush="#333" Margin="0,0,0,8"
+                        <ListBox x:Name="LstVpnProfiles" Height="110" Background="#1A1A1A" BorderBrush="Transparent" Margin="0,0,0,8"
                                  local:SearchIndex.Label="VPN Servers" local:SearchIndex.Description="Your saved VPN servers. Select one to edit it."
                                  SelectionChanged="LstVpnProfiles_SelectionChanged"/>
 
@@ -728,7 +745,7 @@
                         </ComboBox>
 
                         <TextBlock Text="Installed Web Apps" Foreground="{StaticResource Brush_Text}" FontWeight="SemiBold" Margin="0,18,0,6"/>
-                        <ListBox x:Name="LstWebApps" Height="150" Background="#101010" BorderBrush="#2a2a2a" BorderThickness="1"
+                        <ListBox x:Name="LstWebApps" Height="150" Background="#101010" BorderBrush="Transparent" BorderThickness="1"
                                  Foreground="{StaticResource Brush_Text}" SelectionChanged="LstWebApps_SelectionChanged">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
@@ -807,10 +824,10 @@
                         <StackPanel x:Name="PanelInstalledExtensions"/>
 
                         <Border x:Name="BannerSettingsRestart" Background="#8C0E0E0E"
-                                BorderBrush="#4D10B981" BorderThickness="1" CornerRadius="8"
+                                BorderBrush="Transparent" BorderThickness="1" CornerRadius="8"
                                 Padding="12,8" Margin="0,10,0,0" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Border Width="20" Height="20" CornerRadius="5" Background="#2610B981" BorderBrush="#4D10B981" BorderThickness="1" Margin="0,0,8,0">
+                                <Border Width="20" Height="20" CornerRadius="5" Background="#2610B981" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,8,0">
                                     <TextBlock Text="&#x26A1;" FontSize="11" Foreground="#34D399" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                                 <TextBlock Text="Changes will take effect after restarting Horizon."
@@ -1068,7 +1085,7 @@
                         </ComboBox>
 
                         <TextBlock Text="DEBUGGING" Foreground="{StaticResource Brush_Accent}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
-                        <Border Background="#22FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
+                        <Border Background="#22FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                     <TextBlock Text="Dedicated Browser Debug Mode" Foreground="{StaticResource Brush_Text}" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
@@ -1400,7 +1417,7 @@
                                 <ItemsControl ItemsSource="{Binding Rows}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="#161616" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="4" Padding="14" Margin="0,0,0,10">
+                                            <Border Background="#161616" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4" Padding="14" Margin="0,0,0,10">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="*"/>

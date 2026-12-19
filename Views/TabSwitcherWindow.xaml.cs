@@ -376,7 +376,7 @@ public partial class TabSwitcherWindow : Window
                 Tag             = rowIndex,
                 Cursor          = Cursors.Hand,
                 Background      = Brushes.Transparent,
-                BorderBrush     = Brushes.Transparent,
+                BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius    = new CornerRadius(8),
                 Margin          = new Thickness(4, 2, 4, 2),
@@ -408,7 +408,7 @@ public partial class TabSwitcherWindow : Window
                 if (!isCursor && !isSelected)
                 {
                     row.Background  = new SolidColorBrush(Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF));
-                    row.BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF));
+                    row.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 }
                 closeBtn.Opacity = 1.0;
             };
@@ -419,7 +419,7 @@ public partial class TabSwitcherWindow : Window
                 if (!isCursor && !isSelected)
                 {
                     row.Background  = Brushes.Transparent;
-                    row.BorderBrush = Brushes.Transparent;
+                    row.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 }
                 closeBtn.Opacity = 0.0;
             };
@@ -516,7 +516,7 @@ public partial class TabSwitcherWindow : Window
                 Height            = 24,
                 CornerRadius      = new CornerRadius(6),
                 Background        = new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF)),
-                BorderBrush       = new SolidColorBrush(Color.FromArgb(0x28, 0xFF, 0xFF, 0xFF)),
+                BorderBrush       = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness   = new Thickness(1),
                 VerticalAlignment = VerticalAlignment.Center,
                 ClipToBounds      = true
@@ -566,7 +566,7 @@ public partial class TabSwitcherWindow : Window
                 };
                 Color monoBg = monogramColors[hash % monogramColors.Length];
                 iconContainer.Background = new SolidColorBrush(Color.FromArgb(0x55, monoBg.R, monoBg.G, monoBg.B));
-                iconContainer.BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, monoBg.R, monoBg.G, monoBg.B));
+                iconContainer.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 iconContainer.Child = new TextBlock
                 {
                     Text                = initial,
@@ -679,19 +679,19 @@ public partial class TabSwitcherWindow : Window
             if (isCursor)
             {
                 row.Background  = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0xCC, 0x66));
-                row.BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0x00, 0xFF, 0x88));
+                row.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 row.BorderThickness = new Thickness(1);
             }
             else if (isSelected)
             {
                 row.Background  = new SolidColorBrush(Color.FromArgb(0x28, 0x33, 0x88, 0xFF));
-                row.BorderBrush = new SolidColorBrush(Color.FromArgb(0x50, 0x44, 0xAA, 0xFF));
+                row.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 row.BorderThickness = new Thickness(1);
             }
             else
             {
                 row.Background  = Brushes.Transparent;
-                row.BorderBrush = Brushes.Transparent;
+                row.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 row.BorderThickness = new Thickness(1);
             }
 
@@ -926,7 +926,7 @@ public partial class TabSwitcherWindow : Window
         PlacementTarget = target,
         Placement       = System.Windows.Controls.Primitives.PlacementMode.MousePoint,
         Background      = new SolidColorBrush(Color.FromRgb(0x18, 0x18, 0x18)),
-        BorderBrush     = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+        BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
         BorderThickness = new Thickness(1),
         Padding         = new Thickness(4, 4, 4, 4)
     };

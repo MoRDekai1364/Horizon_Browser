@@ -13,7 +13,7 @@
         <Style TargetType="Button">
             <Setter Property="Background" Value="#1A2235"/>
             <Setter Property="Foreground" Value="#00D9FF"/>
-            <Setter Property="BorderBrush" Value="#2A3855"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,6"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -31,7 +31,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="#25334D"/>
-                                <Setter TargetName="border" Property="BorderBrush" Value="#00D9FF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="#00D9FF"/>
@@ -67,7 +67,7 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <!-- Backup Card -->
-                <Border Background="#141B2D" BorderBrush="#202C45" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
+                <Border Background="#141B2D" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,16">
                     <StackPanel>
                         <TextBlock Text="Create New Backup" FontSize="14" FontWeight="Bold" Foreground="#EAF6FF"/>
                         <TextBlock Text="Generates a full snapshot of your current settings, password vault, and history."
@@ -89,14 +89,14 @@
                 </Border>
 
                 <!-- Restore Card -->
-                <Border Background="#141B2D" BorderBrush="#202C45" BorderThickness="1" CornerRadius="6" Padding="16">
+                <Border Background="#141B2D" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="16">
                     <StackPanel>
                         <TextBlock Text="Restore from Backup" FontSize="14" FontWeight="Bold" Foreground="#EAF6FF"/>
                         <TextBlock Text="Select a previously created backup snapshot or choose a folder."
                                    FontSize="11" Foreground="#7E93AE" Margin="0,2,0,12"/>
 
                         <TextBlock Text="Available Local Backups:" FontSize="11" FontWeight="SemiBold" Foreground="#8FA3BF" Margin="0,0,0,4"/>
-                        <ListBox x:Name="ListBackups" Height="100" Background="#0E1424" BorderBrush="#25334D"
+                        <ListBox x:Name="ListBackups" Height="100" Background="#0E1424" BorderBrush="Transparent"
                                  Foreground="#EAF6FF" FontSize="11" SelectionMode="Single"
                                  SelectionChanged="ListBackups_SelectionChanged">
                             <ListBox.ItemTemplate>
@@ -123,7 +123,7 @@
                 </Border>
 
                 <!-- Detected Existing Installations Card -->
-                <Border x:Name="BorderDetectedInstallations" Background="#141B2D" BorderBrush="#FFB800" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,16,0,0" Visibility="Collapsed">
+                <Border x:Name="BorderDetectedInstallations" Background="#141B2D" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,16,0,0" Visibility="Collapsed">
                     <StackPanel>
                         <Grid>
                             <Grid.ColumnDefinitions>

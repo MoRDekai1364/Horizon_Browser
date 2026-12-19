@@ -176,7 +176,7 @@ public static class ImageActionService
             Content = new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(0xEB, 0x12, 0x14, 0x19)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x35, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(12),
                 Padding = new Thickness(18, 12, 18, 12),

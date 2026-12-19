@@ -43,7 +43,7 @@ public class DoiResolverWindow : Window
         var shell = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF2, 0x12, 0x14, 0x19)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(16),
             Padding = new Thickness(22)
@@ -105,7 +105,7 @@ public class DoiResolverWindow : Window
             FontSize = 12.5,
             Foreground = Brushes.White,
             Background = new SolidColorBrush(Color.FromArgb(0x35, 0x00, 0x00, 0x00)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(8, 6, 8, 6),
             FontFamily = new FontFamily("Consolas, Segoe UI")
@@ -127,7 +127,7 @@ public class DoiResolverWindow : Window
                 Padding = new Thickness(12, 0, 12, 0),
                 Cursor = Cursors.Hand,
                 Background = new SolidColorBrush(Color.FromArgb(0x25, 0x00, 0x00, 0x00)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 HorizontalContentAlignment = HorizontalAlignment.Stretch
             };
@@ -147,7 +147,7 @@ public class DoiResolverWindow : Window
                 CornerRadius = new CornerRadius(10),
                 Padding = new Thickness(8, 3, 8, 3),
                 Background = new SolidColorBrush(Color.FromArgb(0x28, 0x4A, 0x9E, 0xFF)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x60, 0x4A, 0x9E, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 VerticalAlignment = VerticalAlignment.Center
             };

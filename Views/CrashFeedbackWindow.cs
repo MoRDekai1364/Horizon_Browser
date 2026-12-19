@@ -200,7 +200,7 @@ public sealed class CrashFeedbackWindow : Window
         var header = new Border
         {
             Background = new SolidColorBrush(Color.FromArgb(0xF4, 0x16, 0x12, 0x18)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x4D, 0xEF, 0x44, 0x44)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(0, 0, 0, 1),
             Padding = new Thickness(16, 12, 16, 12)
         };
@@ -216,7 +216,7 @@ public sealed class CrashFeedbackWindow : Window
             Content = "Restart Horizon",
             Background = new SolidColorBrush(Color.FromRgb(0x3B, 0x82, 0xF6)),
             Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x66, 0x93, 0xC5, 0xFD)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(12, 6, 12, 6),
             Margin = new Thickness(8, 0, 0, 0),
@@ -230,7 +230,7 @@ public sealed class CrashFeedbackWindow : Window
             Content = "Close",
             Background = new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
             Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xE7, 0xEB)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(12, 6, 12, 6),
             Margin = new Thickness(8, 0, 0, 0),
@@ -281,7 +281,7 @@ public sealed class CrashFeedbackWindow : Window
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center,
             Background = new SolidColorBrush(Color.FromArgb(0xF0, 0x15, 0x18, 0x22)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(14),
             Padding = new Thickness(28, 24, 28, 24)
@@ -314,7 +314,7 @@ public sealed class CrashFeedbackWindow : Window
             Content = "No, Restart Horizon",
             Background = new SolidColorBrush(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF)),
             Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xE7, 0xEB)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(14, 8, 14, 8),
             Margin = new Thickness(0, 0, 10, 0),
@@ -328,7 +328,7 @@ public sealed class CrashFeedbackWindow : Window
             Content = "Yes, Gather Debug Data & Report",
             Background = new SolidColorBrush(Color.FromRgb(0x3B, 0x82, 0xF6)),
             Foreground = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x66, 0x93, 0xC5, 0xFD)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(16, 8, 16, 8),
             FontWeight = FontWeights.SemiBold,

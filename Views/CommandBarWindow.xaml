@@ -16,7 +16,7 @@
             <Grid>
                 <DockPanel LastChildFill="True">
                     <!-- Top Search Input Bar -->
-                    <Border DockPanel.Dock="Top" Height="56" Padding="18,0,18,0" MouseLeftButtonDown="DragArea_MouseLeftButtonDown" Background="{DynamicResource Brush_SurfaceChrome}" BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="0,0,0,1" CornerRadius="8,8,0,0">
+                    <Border DockPanel.Dock="Top" Height="56" Padding="18,0,18,0" MouseLeftButtonDown="DragArea_MouseLeftButtonDown" Background="{DynamicResource Brush_SurfaceChrome}" BorderBrush="Transparent" BorderThickness="0,0,0,1" CornerRadius="8,8,0,0">
                         <Grid VerticalAlignment="Center">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -51,7 +51,7 @@
 
                             <!-- + New Shortcut Button -->
                             <Border x:Name="BtnNewShortcut" Grid.Column="3" Height="26" CornerRadius="13"
-                                    Background="{DynamicResource Brush_SurfaceField}" BorderBrush="{DynamicResource Brush_Accent}" BorderThickness="1"
+                                    Background="{DynamicResource Brush_SurfaceField}" BorderBrush="Transparent" BorderThickness="1"
                                     Padding="10,0" Cursor="Hand" MouseLeftButtonUp="BtnNewShortcut_Click"
                                     ToolTip="Create Custom Shortcut or Script">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -62,7 +62,7 @@
 
                             <!-- Manage Shortcuts Button -->
                             <Border x:Name="BtnManage" Grid.Column="4" Height="26" CornerRadius="13"
-                                    Background="{DynamicResource Brush_SurfaceField}" BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" BorderThickness="1"
+                                    Background="{DynamicResource Brush_SurfaceField}" BorderBrush="Transparent" BorderThickness="1"
                                     Padding="10,0" Margin="6,0,0,0" Cursor="Hand" MouseLeftButtonUp="BtnManage_Click"
                                     ToolTip="Edit, disable or delete shortcuts">
                                 <TextBlock Text="Manage" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Brush_SoftText}" VerticalAlignment="Center"/>
@@ -71,7 +71,7 @@
                     </Border>
 
                     <!-- Bottom Status Bar -->
-                    <Border DockPanel.Dock="Bottom" Height="34" MouseLeftButtonDown="DragArea_MouseLeftButtonDown" Background="{DynamicResource Brush_SurfaceChrome}" BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="0,1,0,0" CornerRadius="0,0,8,8" Padding="18,0">
+                    <Border DockPanel.Dock="Bottom" Height="34" MouseLeftButtonDown="DragArea_MouseLeftButtonDown" Background="{DynamicResource Brush_SurfaceChrome}" BorderBrush="Transparent" BorderThickness="0,1,0,0" CornerRadius="0,0,8,8" Padding="18,0">
                         <Grid VerticalAlignment="Center">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -126,11 +126,11 @@
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
                                                         <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource Brush_SurfaceChrome}"/>
-                                                        <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{DynamicResource Brush_SurfaceFieldStroke}"/>
+                                                        <Setter TargetName="ItemBorder" Property="BorderBrush" Value="Transparent"/>
                                                     </Trigger>
                                                     <Trigger Property="IsSelected" Value="True">
                                                         <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource Brush_SurfaceField}"/>
-                                                        <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                                        <Setter TargetName="ItemBorder" Property="BorderBrush" Value="Transparent"/>
                                                     </Trigger>
                                                 </ControlTemplate.Triggers>
                                             </ControlTemplate>
@@ -151,7 +151,7 @@
 
                                         <!-- Icon Container (Favicon / Real Icon with Emoji Fallback) -->
                                         <Border Grid.Column="0" Width="28" Height="28" CornerRadius="7"
-                                                Background="{DynamicResource Brush_SurfaceChrome}" BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" BorderThickness="1"
+                                                Background="{DynamicResource Brush_SurfaceChrome}" BorderBrush="Transparent" BorderThickness="1"
                                                 HorizontalAlignment="Left" VerticalAlignment="Center" ClipToBounds="True">
                                             <Grid>
                                                 <Image Source="{Binding IconImage}" Width="18" Height="18" Stretch="Uniform"
@@ -174,7 +174,7 @@
 
                                         <!-- Live Tab Preview Thumbnail (when available) -->
                                         <Border Grid.Column="2" Width="48" Height="28" CornerRadius="5" Margin="0,0,10,0"
-                                                Background="#18000000" BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" BorderThickness="1"
+                                                Background="#18000000" BorderBrush="Transparent" BorderThickness="1"
                                                 ClipToBounds="True" VerticalAlignment="Center"
                                                 Visibility="{Binding HasThumbnail}">
                                             <Image Source="{Binding ThumbnailImage}" Stretch="UniformToFill"
@@ -203,7 +203,7 @@
                         </ListBox>
 
                         <!-- Inline Custom Shortcut / Script Creator Drawer -->
-                        <Border x:Name="PnlNewShortcut" Background="{DynamicResource Brush_SurfaceCard}" BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="0,1,0,0"
+                        <Border x:Name="PnlNewShortcut" Background="{DynamicResource Brush_SurfaceCard}" BorderBrush="Transparent" BorderThickness="0,1,0,0"
                                 Padding="20,16" Visibility="Collapsed">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
@@ -229,11 +229,11 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" Margin="0,0,8,0">
                                             <TextBlock Text="Icon" FontSize="11" Foreground="{DynamicResource Brush_MutedText}" Margin="0,0,0,4"/>
-                                            <TextBox x:Name="TxtNewIcon" Text="&#x26A1;" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" Foreground="{DynamicResource Brush_Text}" Height="30" FontSize="14" HorizontalContentAlignment="Center"/>
+                                            <TextBox x:Name="TxtNewIcon" Text="&#x26A1;" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="Transparent" Foreground="{DynamicResource Brush_Text}" Height="30" FontSize="14" HorizontalContentAlignment="Center"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1">
                                             <TextBlock Text="Title" FontSize="11" Foreground="{DynamicResource Brush_MutedText}" Margin="0,0,0,4"/>
-                                            <TextBox x:Name="TxtNewTitle" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" Foreground="{DynamicResource Brush_Text}" Height="30" FontSize="12.5" Padding="8,4"/>
+                                            <TextBox x:Name="TxtNewTitle" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="Transparent" Foreground="{DynamicResource Brush_Text}" Height="30" FontSize="12.5" Padding="8,4"/>
                                         </StackPanel>
                                     </Grid>
 
@@ -253,14 +253,14 @@
                                         </StackPanel>
                                         <StackPanel Grid.Column="1">
                                             <TextBlock Text="Hotkey (start with Ctrl, e.g. Ctrl+Shift+K)" FontSize="11" Foreground="{DynamicResource Brush_MutedText}" Margin="0,0,0,4"/>
-                                            <TextBox x:Name="TxtNewHotkey" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" Foreground="{DynamicResource Brush_Text}" Height="30" FontSize="12.5" Padding="8,4"/>
+                                            <TextBox x:Name="TxtNewHotkey" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="Transparent" Foreground="{DynamicResource Brush_Text}" Height="30" FontSize="12.5" Padding="8,4"/>
                                         </StackPanel>
                                     </Grid>
 
                                     <!-- Payload / Script Editor -->
                                     <StackPanel x:Name="PnlNewPayload" Margin="0,0,0,14">
                                         <TextBlock x:Name="LblNewPayload" Text="JavaScript Code (Executes on current active tab):" FontSize="11" Foreground="{DynamicResource Brush_MutedText}" Margin="0,0,0,4"/>
-                                        <TextBox x:Name="TxtNewPayload" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}" Foreground="{DynamicResource Brush_Text}"
+                                        <TextBox x:Name="TxtNewPayload" Background="{DynamicResource Brush_SurfaceField}" BorderBrush="Transparent" Foreground="{DynamicResource Brush_Text}"
                                                  FontFamily="Consolas" FontSize="12" Height="100" TextWrapping="Wrap" AcceptsReturn="True"
                                                  VerticalScrollBarVisibility="Auto" Padding="10"/>
                                     </StackPanel>
@@ -287,7 +287,7 @@
                         </Border>
 
                         <!-- Manage Shortcuts Panel -->
-                        <Border x:Name="PnlManage" Background="{DynamicResource Brush_SurfaceCard}" BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}" BorderThickness="0,1,0,0"
+                        <Border x:Name="PnlManage" Background="{DynamicResource Brush_SurfaceCard}" BorderBrush="Transparent" BorderThickness="0,1,0,0"
                                 Padding="20,16" Visibility="Collapsed">
                             <DockPanel>
                                 <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
@@ -357,7 +357,7 @@
         </Grid>
 
         <Border x:Name="CardOuterBorder" CornerRadius="8"
-                BorderBrush="#33FFFFFF" BorderThickness="1"
+                BorderBrush="Transparent" BorderThickness="1"
                 IsHitTestVisible="False"/>
     </Grid>
 </Window>

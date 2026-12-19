@@ -50,7 +50,7 @@ public partial class ExistingInstallationDialog : Window
         var card = new Border
         {
             Background = new SolidColorBrush(Color.FromRgb(0x14, 0x1C, 0x2B)),
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x25, 0x35, 0x50)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(6),
             Padding = new Thickness(16),
@@ -140,9 +140,7 @@ public partial class ExistingInstallationDialog : Window
             Background = available
                 ? new SolidColorBrush(Color.FromArgb(0x30, 0x00, 0xD9, 0xFF))
                 : new SolidColorBrush(Color.FromArgb(0x18, 0x7E, 0x93, 0xAE)),
-            BorderBrush = available
-                ? new SolidColorBrush(Color.FromRgb(0x00, 0xD9, 0xFF))
-                : new SolidColorBrush(Color.FromRgb(0x30, 0x40, 0x58)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(3),
             Padding = new Thickness(6, 2, 6, 2),

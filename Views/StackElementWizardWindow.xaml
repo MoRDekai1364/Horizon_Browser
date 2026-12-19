@@ -4,7 +4,7 @@
         Title="Add Element" Width="520" Height="560" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource Brush_DeepBackground}"
-        WindowStyle="None" BorderBrush="{DynamicResource Brush_Accent}" BorderThickness="1"
+        WindowStyle="None" BorderBrush="Transparent" BorderThickness="1"
         PreviewKeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
@@ -12,7 +12,7 @@
             <Setter Property="Background" Value="#1E1E1E"/>
             <Setter Property="Foreground" Value="{DynamicResource Brush_Text}"/>
             <Setter Property="CaretBrush" Value="{DynamicResource Brush_Text}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush_ButtonBorder}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Padding" Value="6,4"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -25,7 +25,7 @@
         <Style x:Key="WizardCard" TargetType="Border">
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush_ButtonBorder}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Background" Value="#1A1A1A"/>
             <Setter Property="Padding" Value="14,12"/>
             <Setter Property="Margin" Value="0,0,0,10"/>
@@ -46,7 +46,7 @@
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Brush_TabStripBgSelected}"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

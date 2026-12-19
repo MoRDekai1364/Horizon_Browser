@@ -8,7 +8,7 @@
         <Style x:Key="ModernDialogButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#1EFFFFFF"/>
             <Setter Property="Foreground" Value="#E8ECF4"/>
-            <Setter Property="BorderBrush" Value="#2AFFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="14,7"/>
             <Setter Property="FontSize" Value="12.5"/>
@@ -26,7 +26,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#30FFFFFF"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#48FFFFFF"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#16FFFFFF"/>
@@ -42,7 +42,7 @@
 
         <Style x:Key="PrimaryDialogButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernDialogButtonStyle}">
             <Setter Property="Background" Value="#FF3B82F6"/>
-            <Setter Property="BorderBrush" Value="#6693C5FD"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -70,7 +70,7 @@
         </Style>
     </Window.Resources>
 
-    <Border Margin="16" Background="#F4151821" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="14"
+    <Border Margin="16" Background="#F4151821" BorderBrush="Transparent" BorderThickness="1" CornerRadius="14"
             MouseLeftButtonDown="Header_MouseLeftButtonDown">
         <Border.Effect>
             <DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Color="#000000" Opacity="0.65"/>
@@ -89,7 +89,7 @@
                         Style="{StaticResource ModernDialogButtonStyle}" Background="Transparent" BorderThickness="0"
                         Foreground="#9CA3AF" Click="BtnCancel_Click" ToolTip="Close"/>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="32" Height="32" CornerRadius="8" Background="#263B82F6" BorderBrush="#4D3B82F6" BorderThickness="1" Margin="0,0,10,0">
+                    <Border Width="32" Height="32" CornerRadius="8" Background="#263B82F6" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,10,0">
                         <TextBlock Text="&#x1F6E1;" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#60A5FA"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center">
@@ -106,7 +106,7 @@
                            Foreground="#CBD5E1" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,14"/>
 
                 <!-- Option 1: Safe Mode / Bypass Protections -->
-                <Border Background="#18FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1" CornerRadius="10" Padding="14,11" Margin="0,0,0,10">
+                <Border Background="#18FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10" Padding="14,11" Margin="0,0,0,10">
                     <DockPanel>
                         <Button x:Name="BtnSafeMode" DockPanel.Dock="Right" Content="Enable Safe Mode"
                                 Style="{StaticResource ModernDialogButtonStyle}" Margin="12,0,0,0"
@@ -120,7 +120,7 @@
                 </Border>
 
                 <!-- Option 2: Browser Session Sync -->
-                <Border Background="#18FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1" CornerRadius="10" Padding="14,12">
+                <Border Background="#18FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10" Padding="14,12">
                     <StackPanel>
                         <TextBlock Text="2. Sync Authenticated Session" Foreground="#F1F5F9" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
                         <TextBlock x:Name="TxtStep1" Text="&#x2022; Sign in to the site in your external browser, or import an exported cookies.json file."

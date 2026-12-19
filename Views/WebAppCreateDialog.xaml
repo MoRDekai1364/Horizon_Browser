@@ -27,7 +27,7 @@
                             </Grid.ColumnDefinitions>
                             <Border x:Name="Box" Grid.Column="0" Width="16" Height="16" CornerRadius="3"
                                     Margin="0,1,8,0" VerticalAlignment="Top"
-                                    Background="#22FFFFFF" BorderBrush="#CCFFFFFF" BorderThickness="1.2">
+                                    Background="#22FFFFFF" BorderBrush="Transparent" BorderThickness="1.2">
                                 <Path x:Name="CheckMark" Data="M 3,8 L 6.5,11.5 L 13,4.5"
                                       Stroke="#FF0B1018" StrokeThickness="2"
                                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
@@ -41,11 +41,11 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Box" Property="Background" Value="{DynamicResource Brush_Accent}"/>
-                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
                                 <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Box" Property="BorderBrush" Value="White"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -56,12 +56,12 @@
 
     <Border CornerRadius="10"
             Background="{DynamicResource Brush_SurfaceCard}"
-            BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+            BorderBrush="Transparent"
             BorderThickness="1">
         <DockPanel>
             <Border DockPanel.Dock="Top" Height="44" Padding="18,0"
                     Background="{DynamicResource Brush_SurfaceChrome}"
-                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderBrush="Transparent"
                     BorderThickness="0,0,0,1" CornerRadius="10,10,0,0"
                     MouseLeftButtonDown="Header_MouseLeftButtonDown">
                 <Grid>
@@ -78,7 +78,7 @@
 
             <Border DockPanel.Dock="Bottom" Padding="18,12"
                     Background="{DynamicResource Brush_SurfaceChrome}"
-                    BorderBrush="{DynamicResource Brush_SurfaceChromeStroke}"
+                    BorderBrush="Transparent"
                     BorderThickness="0,1,0,0" CornerRadius="0,0,10,10">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="Cancel" Width="82" Height="30"
@@ -93,7 +93,7 @@
                            Foreground="{DynamicResource Brush_SoftText}"/>
                 <TextBox x:Name="TxtName" Height="30" VerticalContentAlignment="Center" MaxLength="40" Padding="8,0"
                          Background="{DynamicResource Brush_SurfaceField}"
-                         BorderBrush="{DynamicResource Brush_SurfaceFieldStroke}"
+                         BorderBrush="Transparent"
                          Foreground="{DynamicResource Brush_Text}"
                          CaretBrush="{DynamicResource Brush_Text}"/>
 

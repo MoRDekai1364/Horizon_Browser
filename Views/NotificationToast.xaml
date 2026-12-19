@@ -6,7 +6,7 @@
         ShowInTaskbar="False" ResizeMode="NoResize"
         Width="320" SizeToContent="Height">
     <Border Margin="6" Background="#EE131313" CornerRadius="8"
-            BorderBrush="#404040" BorderThickness="1">
+            BorderBrush="Transparent" BorderThickness="1">
         <Border.Effect>
             <DropShadowEffect Color="Black" Opacity="0.6" BlurRadius="14"
                               ShadowDepth="3" Direction="270"/>

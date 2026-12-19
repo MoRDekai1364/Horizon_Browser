@@ -447,13 +447,13 @@ public partial class MainWindow
             Margin = new Thickness(3),
             CornerRadius = new CornerRadius(8),
             Background = fieldBrush,
-            BorderBrush = Brushes.Transparent,
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand,
             Child = content
         };
-        tile.MouseEnter += (_, _) => { if (!_isSharing) tile.BorderBrush = accentBrush; };
-        tile.MouseLeave += (_, _) => { if (!_isSharing) tile.BorderBrush = Brushes.Transparent; };
+        tile.MouseEnter += (_, _) => { if (!_isSharing) tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent); };
+        tile.MouseLeave += (_, _) => { if (!_isSharing) tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent); };
         tile.MouseLeftButtonUp += async (_, e) =>
         {
             e.Handled = true;
@@ -613,7 +613,7 @@ public partial class MainWindow
                 UrlOverlaySetClipboard(url);
                 status.Text = "Link copied";
                 caption.Text = "Copied!";
-                tile.BorderBrush = accentBrush;
+                tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 await Task.Delay(650);
                 if (ReferenceEquals(_urlOverlayWindow, win)) CloseUrlOverlay();
             }));
@@ -622,7 +622,7 @@ public partial class MainWindow
             {
                 status.Text = "Shortening...";
                 caption.Text = "Working...";
-                tile.BorderBrush = accentBrush;
+                tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 var (shortUrl, error) = await ShortenUrlAsync(url);
                 if (!ReferenceEquals(_urlOverlayWindow, win)) return;
                 if (shortUrl == null)
@@ -645,7 +645,7 @@ public partial class MainWindow
 
                 // Stay calm & provide instant visual state change ("stay calm, change color")
                 tile.Background = accentBrush;
-                tile.BorderBrush = accentBrush;
+                tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 icon.Foreground = Brushes.White;
                 caption.Foreground = Brushes.White;
                 caption.Text = "Sharing...";
@@ -758,7 +758,7 @@ public partial class MainWindow
                 tiles.Children.Add(BuildUrlOverlayTile("\uE77F", "Insert link", textBrush, mutedBrush, fieldBrush, accentBrush, (tile, _, _) =>
                 {
                     inlineRow.Visibility = Visibility.Visible;
-                    tile.BorderBrush = accentBrush;
+                    tile.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                     win?.Activate();
                     linkBox.Focus();
                     linkBox.CaretIndex = linkBox.Text.Length;
@@ -770,7 +770,7 @@ public partial class MainWindow
         var root = new Border
         {
             Background = chromeBrush,
-            BorderBrush = fieldBrush,
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(10),
             Padding = new Thickness(6),

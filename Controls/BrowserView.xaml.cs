@@ -247,11 +247,14 @@ public partial class BrowserView : UserControl
         if (!suggestedName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
             suggestedName += ".pdf";
 
-        string savePath = System.IO.Path.Combine(SettingsService.Current.DownloadsPath, suggestedName);
-        int n = 1;
-        while (System.IO.File.Exists(savePath))
-            savePath = System.IO.Path.Combine(SettingsService.Current.DownloadsPath,
-                System.IO.Path.GetFileNameWithoutExtension(suggestedName) + $" ({n++}).pdf");
+        string? pickedPath = ResolveDownloadTarget(suggestedName);
+        if (pickedPath == null)
+        {
+            e.Cancel = true;
+            e.Handled = true;
+            return;
+        }
+        string savePath = pickedPath;
 
         if (_pdfOpenPreference == "external")
         {
@@ -321,6 +324,168 @@ public partial class BrowserView : UserControl
                 });
             }
         };
+    }
+
+    public static string BuildUniqueDownloadPath(string folder, string fileName)
+    {
+        string candidate = System.IO.Path.Combine(folder, fileName);
+        string stem = System.IO.Path.GetFileNameWithoutExtension(fileName);
+        string ext = System.IO.Path.GetExtension(fileName);
+        int counter = 1;
+        while (System.IO.File.Exists(candidate))
+            candidate = System.IO.Path.Combine(folder, stem + $" ({counter++})" + ext);
+        return candidate;
+    }
+
+    public static string? ResolveDownloadTarget(string suggestedName, System.Windows.Window? owner = null)
+    {
+        string safeName = suggestedName ?? "";
+        foreach (char invalid in System.IO.Path.GetInvalidFileNameChars())
+            safeName = safeName.Replace(invalid, '_');
+        if (string.IsNullOrWhiteSpace(safeName)) safeName = "download";
+        string defaultFolder = SettingsService.Current.DefaultDownloadFolder;
+        if (!string.IsNullOrWhiteSpace(defaultFolder))
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(defaultFolder);
+                return BuildUniqueDownloadPath(defaultFolder, safeName);
+            }
+            catch (Exception ex)
+            {
+                LogService.Write("DL", $"Default download folder unusable: {ex.Message}");
+            }
+        }
+        string initialDir = SettingsService.Current.DownloadsPath;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = safeName,
+            Title = "Save download",
+            OverwritePrompt = true,
+            CheckPathExists = true,
+            InitialDirectory = System.IO.Directory.Exists(initialDir) ? initialDir : ""
+        };
+        string extension = System.IO.Path.GetExtension(safeName);
+        if (!string.IsNullOrEmpty(extension))
+        {
+            dialog.DefaultExt = extension;
+            dialog.Filter = $"{extension.TrimStart('.').ToUpperInvariant()} file (*{extension})|*{extension}|All files (*.*)|*.*";
+        }
+        else
+        {
+            dialog.Filter = "All files (*.*)|*.*";
+        }
+        owner ??= System.Windows.Application.Current?.MainWindow;
+        bool? accepted = owner != null ? dialog.ShowDialog(owner) : dialog.ShowDialog();
+        return accepted == true ? dialog.FileName : null;
+    }
+
+    public static string BuildUniqueDownloadPath(string folder, string fileName)
+    {
+        string candidate = System.IO.Path.Combine(folder, fileName);
+        string stem = System.IO.Path.GetFileNameWithoutExtension(fileName);
+        string ext = System.IO.Path.GetExtension(fileName);
+        int counter = 1;
+        while (System.IO.File.Exists(candidate))
+            candidate = System.IO.Path.Combine(folder, stem + $" ({counter++})" + ext);
+        return candidate;
+    }
+
+    public static string? ResolveDownloadTarget(string suggestedName, System.Windows.Window? owner = null)
+    {
+        string safeName = suggestedName ?? "";
+        foreach (char invalid in System.IO.Path.GetInvalidFileNameChars())
+            safeName = safeName.Replace(invalid, '_');
+        if (string.IsNullOrWhiteSpace(safeName)) safeName = "download";
+        string defaultFolder = SettingsService.Current.DefaultDownloadFolder;
+        if (!string.IsNullOrWhiteSpace(defaultFolder))
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(defaultFolder);
+                return BuildUniqueDownloadPath(defaultFolder, safeName);
+            }
+            catch (Exception ex)
+            {
+                LogService.Write("DL", $"Default download folder unusable: {ex.Message}");
+            }
+        }
+        string initialDir = SettingsService.Current.DownloadsPath;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = safeName,
+            Title = "Save download",
+            OverwritePrompt = true,
+            CheckPathExists = true,
+            InitialDirectory = System.IO.Directory.Exists(initialDir) ? initialDir : ""
+        };
+        string extension = System.IO.Path.GetExtension(safeName);
+        if (!string.IsNullOrEmpty(extension))
+        {
+            dialog.DefaultExt = extension;
+            dialog.Filter = $"{extension.TrimStart('.').ToUpperInvariant()} file (*{extension})|*{extension}|All files (*.*)|*.*";
+        }
+        else
+        {
+            dialog.Filter = "All files (*.*)|*.*";
+        }
+        owner ??= System.Windows.Application.Current?.MainWindow;
+        bool? accepted = owner != null ? dialog.ShowDialog(owner) : dialog.ShowDialog();
+        return accepted == true ? dialog.FileName : null;
+    }
+
+    public static string BuildUniqueDownloadPath(string folder, string fileName)
+    {
+        string candidate = System.IO.Path.Combine(folder, fileName);
+        string stem = System.IO.Path.GetFileNameWithoutExtension(fileName);
+        string ext = System.IO.Path.GetExtension(fileName);
+        int counter = 1;
+        while (System.IO.File.Exists(candidate))
+            candidate = System.IO.Path.Combine(folder, stem + $" ({counter++})" + ext);
+        return candidate;
+    }
+
+    public static string? ResolveDownloadTarget(string suggestedName, System.Windows.Window? owner = null)
+    {
+        string safeName = suggestedName ?? "";
+        foreach (char invalid in System.IO.Path.GetInvalidFileNameChars())
+            safeName = safeName.Replace(invalid, '_');
+        if (string.IsNullOrWhiteSpace(safeName)) safeName = "download";
+        string defaultFolder = SettingsService.Current.DefaultDownloadFolder;
+        if (!string.IsNullOrWhiteSpace(defaultFolder))
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(defaultFolder);
+                return BuildUniqueDownloadPath(defaultFolder, safeName);
+            }
+            catch (Exception ex)
+            {
+                LogService.Write("DL", $"Default download folder unusable: {ex.Message}");
+            }
+        }
+        string initialDir = SettingsService.Current.DownloadsPath;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = safeName,
+            Title = "Save download",
+            OverwritePrompt = true,
+            CheckPathExists = true,
+            InitialDirectory = System.IO.Directory.Exists(initialDir) ? initialDir : ""
+        };
+        string extension = System.IO.Path.GetExtension(safeName);
+        if (!string.IsNullOrEmpty(extension))
+        {
+            dialog.DefaultExt = extension;
+            dialog.Filter = $"{extension.TrimStart('.').ToUpperInvariant()} file (*{extension})|*{extension}|All files (*.*)|*.*";
+        }
+        else
+        {
+            dialog.Filter = "All files (*.*)|*.*";
+        }
+        owner ??= System.Windows.Application.Current?.MainWindow;
+        bool? accepted = owner != null ? dialog.ShowDialog(owner) : dialog.ShowDialog();
+        return accepted == true ? dialog.FileName : null;
     }
 
     private void CoreWebView2_DownloadStarting(object? sender, CoreWebView2DownloadStartingEventArgs e)
@@ -465,18 +630,20 @@ public partial class BrowserView : UserControl
         }
 
         // ── Normal download progress wiring ──────────────────────────────────
-        if (string.IsNullOrEmpty(e.ResultFilePath))
+        string requestedName = string.Empty;
+        try { requestedName = System.IO.Path.GetFileName(e.ResultFilePath); } catch { }
+        if (string.IsNullOrEmpty(requestedName))
         {
-            string fname = string.Empty;
-            try { fname = System.IO.Path.GetFileName(new Uri(uri).AbsolutePath); } catch { }
-            if (string.IsNullOrEmpty(fname)) fname = "download";
-            string dest = System.IO.Path.Combine(SettingsService.Current.DownloadsPath, fname);
-            int n2 = 1;
-            while (System.IO.File.Exists(dest))
-                dest = System.IO.Path.Combine(SettingsService.Current.DownloadsPath,
-                    System.IO.Path.GetFileNameWithoutExtension(fname) + $" ({n2++})" + System.IO.Path.GetExtension(fname));
-            e.ResultFilePath = dest;
+            try { requestedName = System.IO.Path.GetFileName(new Uri(uri).AbsolutePath); } catch { }
         }
+        if (string.IsNullOrEmpty(requestedName)) requestedName = "download";
+        string? chosenPath = ResolveDownloadTarget(requestedName);
+        if (chosenPath == null)
+        {
+            e.Cancel = true;
+            return;
+        }
+        e.ResultFilePath = chosenPath;
         _activeDownloadOp = op;
         _dlPaused = false;
         double _dlSpeed = 0; int _dlEta = 0;
@@ -510,7 +677,7 @@ public partial class BrowserView : UserControl
                 _dlPaused = false;
                 FluxJanitorService.NotifyDownloadCompleted();
                 Dispatcher.Invoke(() => DownloadProgressChanged?.Invoke(this,
-                    new DownloadInfo(1.0, op.ResultFilePath, true, 0, 0, _dlUri)));
+                    new DownloadInfo(op.State == CoreWebView2DownloadState.Completed ? 1.0 : 0.0, op.ResultFilePath, true, 0, 0, _dlUri)));
             }
         };
     }
@@ -2464,9 +2631,11 @@ public partial class BrowserView : UserControl
                             name = name.Replace(ch, '_');
                         if (string.IsNullOrWhiteSpace(name)) name = "document";
 
-                        string pdfPath = System.IO.Path.Combine(SettingsService.Current.DownloadsPath, name + ".pdf");
+                        string? pickedPdfPath = ResolveDownloadTarget(name + ".pdf");
+                        if (pickedPdfPath == null) return;
+                        string pdfPath = pickedPdfPath;
                         int n = 1;
-                        while (System.IO.File.Exists(pdfPath))
+                        while (string.IsNullOrEmpty(pdfPath))
                             pdfPath = System.IO.Path.Combine(SettingsService.Current.DownloadsPath, $"{name} ({n++}).pdf");
 
                         try
@@ -2957,6 +3126,7 @@ public partial class BrowserView : UserControl
         }
 
         bool ok = await service.DownloadDirectFileAsync(uri, mediaKind, OnProgress);
+        if (!ok && string.IsNullOrEmpty(service.LastResolvedPath)) return null;
 
         string finalPath = service.LastResolvedPath ?? "";
         Dispatcher.Invoke(() => DownloadProgressChanged?.Invoke(this,

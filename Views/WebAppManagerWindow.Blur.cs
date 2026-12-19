@@ -90,6 +90,8 @@ public partial class WebAppManagerWindow
 
             int cornerPreference = 2;
             DwmSetWindowAttribute(hwnd, 33, ref cornerPreference, sizeof(int));
+            int dwmBorderNone = unchecked((int)0xFFFFFFFE);
+            DwmSetWindowAttribute(hwnd, 34, ref dwmBorderNone, sizeof(int));
 
             var accent = new GlassAccentPolicy { AccentState = 3, AccentFlags = 0, GradientColor = 0, AnimationId = 0 };
             int size = Marshal.SizeOf(accent);

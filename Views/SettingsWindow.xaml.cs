@@ -794,6 +794,26 @@ private void BtnFeedback_Click(object sender, RoutedEventArgs e)
     FeedbackWindow.ShowSingleton(this);
 }
 
+private void BtnChooseDownloadFolder_Click(object sender, RoutedEventArgs e)
+{
+    string current = TxtDefaultDownloadFolder.Text;
+    string fallback = Directory.Exists(SettingsService.Current.DownloadsPath)
+        ? SettingsService.Current.DownloadsPath
+        : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    var dlg = new OpenFolderDialog
+    {
+        Title = "Select default download folder",
+        InitialDirectory = Directory.Exists(current) ? current : fallback
+    };
+    if (dlg.ShowDialog(this) == true && !string.IsNullOrWhiteSpace(dlg.FolderName))
+        TxtDefaultDownloadFolder.Text = dlg.FolderName;
+}
+
+private void BtnClearDownloadFolder_Click(object sender, RoutedEventArgs e)
+{
+    TxtDefaultDownloadFolder.Text = "";
+}
+
 private void BtnResetHome_Click(object sender, RoutedEventArgs e)
 {
     TxtHome.Text = "horizon://home";
@@ -1152,6 +1172,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         ChkMediaWidgetAutoShowOnMinimize.Unchecked += ChkMediaWidgetAutoShowOnMinimize_Changed;
         ChkSilentUpdateCheck.IsChecked     = s.SilentUpdateCheckEnabled;
         ChkAutoDownloadUpdates.IsChecked   = s.AutoDownloadUpdatesEnabled;
+        TxtDefaultDownloadFolder.Text      = s.DefaultDownloadFolder ?? "";
 
         string currentFreq = s.UpdateCheckFrequency ?? "Weekly";
         foreach (ComboBoxItem item in CboUpdateFrequency.Items)
@@ -1456,6 +1477,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         s.MediaWidgetAutoShowMinimized  = ChkMediaWidgetAutoShowMinimized.IsChecked  == true;
         s.SilentUpdateCheckEnabled    = ChkSilentUpdateCheck.IsChecked   == true;
         s.AutoDownloadUpdatesEnabled  = ChkAutoDownloadUpdates.IsChecked == true;
+        s.DefaultDownloadFolder       = TxtDefaultDownloadFolder.Text.Trim();
         if (CboUpdateFrequency.SelectedItem is ComboBoxItem freqItem && freqItem.Tag != null)
         {
             s.UpdateCheckFrequency = freqItem.Tag.ToString() ?? "Weekly";
@@ -2099,7 +2121,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
             var card = new Border
             {
                 Background      = new SolidColorBrush(Color.FromRgb(0x14, 0x14, 0x14)),
-                BorderBrush     = ExtBorderBrush(ext.Enabled),
+                BorderBrush     = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 CornerRadius    = new CornerRadius(6),
                 Margin          = new Thickness(0, 0, 0, 8),
@@ -2171,7 +2193,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
                 }
                 ExtensionService.SetEnabled(captExt.Id, ns);
                 toggleBtn.Content       = ns ? "ON" : "OFF";
-                captCard.BorderBrush    = ExtBorderBrush(ns);
+                captCard.BorderBrush    = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                 ApplyToggleStyle(toggleBtn, ns);
                 BannerSettingsRestart.Visibility = Visibility.Visible;
             };
@@ -2184,7 +2206,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
                 Background = new SolidColorBrush(Color.FromRgb(0x1A, 0x00, 0x00)),
                 Foreground = new SolidColorBrush(Color.FromRgb(0x88, 0x22, 0x22)),
                 BorderThickness = new Thickness(1),
-                BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x11, 0x11)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 ToolTip = isBundled ? "Bundled extensions cannot be fully removed — they will be disabled instead." : "Permanently uninstall this extension.",
             };
             uninstBtn.Click += (_, _) =>
@@ -2294,7 +2316,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
             Margin = new Thickness(0, 4, 0, 0),
             Background = new SolidColorBrush(Color.FromRgb(0x22, 0x22, 0x22)),
             Foreground = new SolidColorBrush(Color.FromRgb(0xCC, 0xCC, 0xCC)),
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Cursor = Cursors.Hand,
         };
@@ -2379,7 +2401,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
     {
         btn.Background  = new SolidColorBrush(on ? Color.FromRgb(0x00, 0x33, 0x00) : Color.FromRgb(0x22, 0x22, 0x22));
         btn.Foreground  = new SolidColorBrush(on ? Color.FromRgb(0x00, 0xFF, 0x00) : Color.FromRgb(0x55, 0x55, 0x55));
-        btn.BorderBrush = new SolidColorBrush(on ? Color.FromRgb(0x00, 0x88, 0x00) : Color.FromRgb(0x33, 0x33, 0x33));
+        btn.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
     }
 
     // ── All other handlers unchanged from original ────────────────────────────

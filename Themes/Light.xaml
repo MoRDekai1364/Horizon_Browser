@@ -24,14 +24,14 @@
     <SolidColorBrush x:Key="Brush_TabStripTextHover" Color="#555555" po:Freeze="False"/>
 
     <SolidColorBrush x:Key="Brush_TabChipBg" Color="#E4E4E4" po:Freeze="False"/>
-    <SolidColorBrush x:Key="Brush_TabChipBorder" Color="#CFCFCF" po:Freeze="False"/>
+    <SolidColorBrush x:Key="Brush_TabChipBorder" Color="Transparent" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipHoverBg" Color="#D6D6D6" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipSelectedBg" Color="#FFFFFF" po:Freeze="False"/>
-    <SolidColorBrush x:Key="Brush_TabChipSelectedBorder" Color="#9A9A9A" po:Freeze="False"/>
+    <SolidColorBrush x:Key="Brush_TabChipSelectedBorder" Color="Transparent" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipText" Color="#1A1A1A" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabChipPopupBg" Color="#FFFFFF" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_TabBar2ChipBg" Color="#E4E4E4" po:Freeze="False"/>
-    <SolidColorBrush x:Key="Brush_TabBar2ChipBorder" Color="#CFCFCF" po:Freeze="False"/>
+    <SolidColorBrush x:Key="Brush_TabBar2ChipBorder" Color="Transparent" po:Freeze="False"/>
 
     <SolidColorBrush x:Key="Brush_ButtonBorder" Color="#000000" po:Freeze="False"/>
     <SolidColorBrush x:Key="Brush_ButtonHoverBg" Color="#F2F2F2" po:Freeze="False"/>
@@ -68,13 +68,13 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Bd" Background="{TemplateBinding Background}"
                             CornerRadius="8"
-                            BorderBrush="#767676" BorderThickness="1">
+                            BorderBrush="Transparent" BorderThickness="1">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="#E8E8E8"/>
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="#999999"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                         </Trigger>
                          <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="#DCDCDC"/>
@@ -104,7 +104,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush_Accent}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Brush_TabStripBgSelected}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -124,7 +124,7 @@
         <Setter Property="Padding" Value="10,0,24,0"/>
         <Setter Property="Background" Value="#F0F0F0"/>
         <Setter Property="Foreground" Value="#1A1A1A"/>
-        <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="ItemContainerStyle">
             <Setter.Value>

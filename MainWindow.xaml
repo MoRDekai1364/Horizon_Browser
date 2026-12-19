@@ -62,7 +62,7 @@
             <Style TargetType="ToolTip">
                 <Setter Property="Background" Value="#222"/>
                 <Setter Property="Foreground" Value="#DDD"/>
-                <Setter Property="BorderBrush" Value="#444"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
                 <Setter Property="BorderThickness" Value="1"/>
             </Style>
 
@@ -268,7 +268,7 @@
 
 
 
-    <Border BorderBrush="#222" BorderThickness="1">
+    <Border BorderBrush="Transparent" BorderThickness="1">
 
         <Grid>
 
@@ -799,7 +799,7 @@
 
                                                         Margin="1.9,0" Width="{Binding TabWidth}" MinHeight="47" MaxHeight="47"
 
-                                                        BorderBrush="{DynamicResource Brush_TabChipBorder}" BorderThickness="1"
+                                                        BorderBrush="Transparent" BorderThickness="1"
 
                                                         VerticalAlignment="Center"/>
 
@@ -811,7 +811,7 @@
 
                                                         CornerRadius="8" Margin="1.9,0" Width="{Binding TabWidth}" MinHeight="47" MaxHeight="47"
 
-                                                        BorderBrush="#00000000" BorderThickness="1"
+                                                        BorderBrush="Transparent" BorderThickness="1"
 
                                                         VerticalAlignment="Center">
 
@@ -978,7 +978,7 @@
 
                                                                 Background="{DynamicResource Brush_TabChipPopupBg}" CornerRadius="4"
 
-                                                                BorderBrush="#444" BorderThickness="1"
+                                                                BorderBrush="Transparent" BorderThickness="1"
 
                                                                 Padding="6,3" Margin="4,0,22,0"
 
@@ -1304,7 +1304,7 @@
 
                                                                    AllowsTransparency="True">
 
-                                                                <Border Background="#2A2A2D" BorderBrush="#555" BorderThickness="1"
+                                                                <Border Background="#2A2A2D" BorderBrush="Transparent" BorderThickness="1"
 
                                                                         CornerRadius="7" Padding="8,6">
 
@@ -1584,7 +1584,7 @@
 
                                                     <Setter TargetName="BaseBorder" Property="Background" Value="{DynamicResource Brush_TabChipSelectedBg}"/>
 
-                                                    <Setter TargetName="BaseBorder" Property="BorderBrush" Value="{DynamicResource Brush_TabChipSelectedBorder}"/>
+                                                    <Setter TargetName="BaseBorder" Property="BorderBrush" Value="Transparent"/>
 
                                                 </Trigger>
 
@@ -1594,7 +1594,7 @@
 
                                                     <Setter TargetName="BaseBorder" Property="Background" Value="#1A3A5C"/>
 
-                                                    <Setter TargetName="BaseBorder" Property="BorderBrush" Value="#2E6AA0"/>
+                                                    <Setter TargetName="BaseBorder" Property="BorderBrush" Value="Transparent"/>
 
                                                 </DataTrigger>
 
@@ -2094,7 +2094,7 @@
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="Bd" Property="Background" Value="#443B82F6"/>
-                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#AA93C5FD"/>
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -2113,7 +2113,7 @@
 
                                 Width="146" Height="42"
 
-                                Background="{DynamicResource Brush_OmniboxBg}" BorderBrush="{DynamicResource Brush_ButtonBorder}" BorderThickness="1"
+                                Background="{DynamicResource Brush_OmniboxBg}" BorderBrush="Transparent" BorderThickness="1"
 
                                 CornerRadius="6" Margin="0,0,4,0" Cursor="Hand"
 
@@ -2818,7 +2818,7 @@
 
                                     <Grid>
 
-                                        <Border x:Name="TabBorder" Background="{DynamicResource Brush_TabBar2ChipBg}" CornerRadius="7" Margin="1.9,2" Width="{Binding TabWidth}" Height="42" BorderBrush="{DynamicResource Brush_TabBar2ChipBorder}" BorderThickness="1"
+                                        <Border x:Name="TabBorder" Background="{DynamicResource Brush_TabBar2ChipBg}" CornerRadius="7" Margin="1.9,2" Width="{Binding TabWidth}" Height="42" BorderBrush="Transparent" BorderThickness="1"
 
                                                 AllowDrop="True"
 
@@ -2948,7 +2948,7 @@
 
                                                         Background="#1A1A1A" CornerRadius="3"
 
-                                                        BorderBrush="#444" BorderThickness="1"
+                                                        BorderBrush="Transparent" BorderThickness="1"
 
                                                         Padding="5,1" VerticalAlignment="Center">
 
@@ -3008,7 +3008,7 @@
 
                                                IsOpen="False">
 
-                                            <Border Background="#2A2A2D" BorderBrush="#555" BorderThickness="1"
+                                            <Border Background="#2A2A2D" BorderBrush="Transparent" BorderThickness="1"
 
                                                     CornerRadius="7" Padding="8,6" MinWidth="200">
 
@@ -3228,9 +3228,9 @@
 
                                             </Trigger.ExitActions>
 
-                                            <Setter TargetName="TabBorder" Property="BorderBrush" Value="#4A8FD4"/>
+                                            <Setter TargetName="TabBorder" Property="BorderBrush" Value="Transparent"/>
 
-                                            <Setter TargetName="TabBorder" Property="BorderThickness" Value="1,1,1,3"/>
+                                            <Setter TargetName="TabBorder" Property="BorderThickness" Value="1"/>
 
                                         </Trigger>
 
@@ -3240,7 +3240,7 @@
 
                                             <Setter TargetName="TabBorder" Property="Background" Value="#1A3A5C"/>
 
-                                            <Setter TargetName="TabBorder" Property="BorderBrush" Value="#2E6AA0"/>
+                                            <Setter TargetName="TabBorder" Property="BorderBrush" Value="Transparent"/>
 
                                         </DataTrigger>
 
@@ -3391,7 +3391,7 @@
 
                     Background="#1A1A1A" Foreground="#888"
 
-                    BorderBrush="#333" BorderThickness="1,1,0,0"
+                    BorderBrush="Transparent" BorderThickness="1,1,0,0"
 
                     Cursor="Hand" Panel.ZIndex="2"
 
@@ -3452,7 +3452,7 @@
                         </Button.RenderTransform>
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
-                                <Border x:Name="Bd" BorderBrush="#35FFFFFF" BorderThickness="1"
+                                <Border x:Name="Bd" BorderBrush="Transparent" BorderThickness="1"
                                         CornerRadius="10" Background="#D912151E">
                                     <Border.Effect>
                                         <DropShadowEffect Color="Black" BlurRadius="12" ShadowDepth="2" Opacity="0.45"/>
@@ -3471,13 +3471,13 @@
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter TargetName="Bd" Property="Background" Value="#E61E293B"/>
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#663B82F6"/>
+                                        <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                         <Setter TargetName="ArrowPath" Property="Stroke" Value="#93C5FD"/>
                                         <Setter TargetName="ArrowPath" Property="Opacity" Value="1"/>
                                     </Trigger>
                                     <Trigger Property="IsPressed" Value="True">
                                         <Setter TargetName="Bd" Property="Background" Value="#CC283B82"/>
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#8860A5FA"/>
+                                        <Setter TargetName="Bd" Property="BorderBrush" Value="Transparent"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -3514,7 +3514,7 @@
                 <Grid x:Name="SidebarWallpaperGlass" IsHitTestVisible="False" Visibility="Collapsed" ClipToBounds="True">
 
                     <Border x:Name="SidebarWallpaperGlassBlur" Margin="-48"/>
-                    <Border x:Name="SidebarOverlayTint" Visibility="Collapsed" Background="#8C0E0E0E" BorderBrush="#26FFFFFF" BorderThickness="1,0,0,0"/>
+                    <Border x:Name="SidebarOverlayTint" Visibility="Collapsed" Background="#8C0E0E0E" BorderBrush="Transparent" BorderThickness="1,0,0,0"/>
 
                 </Grid>
 
@@ -3551,7 +3551,7 @@
                         </Rectangle.Effect>
 
                     </Rectangle>
-                    <Border x:Name="SidebarSiteCommandTint" Background="#8C0E0E0E" BorderBrush="#26FFFFFF" BorderThickness="1,0,0,0"/>
+                    <Border x:Name="SidebarSiteCommandTint" Background="#8C0E0E0E" BorderBrush="Transparent" BorderThickness="1,0,0,0"/>
 
                 </Grid>
 
@@ -3587,7 +3587,7 @@
                                 Background="Transparent" Foreground="#9CA3AF" BorderThickness="0"
                                 Padding="8,4" Margin="6,0,0,0" FontSize="12" Cursor="Hand"/>
                         <Button DockPanel.Dock="Right" Content="Restore Session" Click="BtnRestoreSession_Click"
-                                Background="#FF3B82F6" Foreground="#FFFFFF" BorderBrush="#6693C5FD" BorderThickness="1"
+                                Background="#FF3B82F6" Foreground="#FFFFFF" BorderBrush="Transparent" BorderThickness="1"
                                 FontWeight="SemiBold" FontSize="12" Padding="12,5" Margin="8,0,0,0" Cursor="Hand">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
@@ -3604,7 +3604,7 @@
                             </Button.Template>
                         </Button>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="22" Height="22" CornerRadius="6" Background="#263B82F6" BorderBrush="#4D3B82F6" BorderThickness="1" Margin="0,0,9,0">
+                            <Border Width="22" Height="22" CornerRadius="6" Background="#263B82F6" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
                                 <TextBlock Text="&#x1F5C3;" FontSize="11.5" Foreground="#60A5FA" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock Text="Restore previous session?" Foreground="#EFF6FF" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -3622,7 +3622,7 @@
                                 Background="Transparent" Foreground="#9CA3AF" BorderThickness="0"
                                 Padding="8,4" Margin="6,0,0,0" FontSize="12" Cursor="Hand"/>
                         <Button DockPanel.Dock="Right" Content="Download Image" Click="BtnDownloadImage_Click"
-                                Background="#FF059669" Foreground="#FFFFFF" BorderBrush="#6634D399" BorderThickness="1"
+                                Background="#FF059669" Foreground="#FFFFFF" BorderBrush="Transparent" BorderThickness="1"
                                 FontWeight="SemiBold" FontSize="12" Padding="12,5" Margin="8,0,0,0" Cursor="Hand">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
@@ -3639,7 +3639,7 @@
                             </Button.Template>
                         </Button>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="22" Height="22" CornerRadius="6" Background="#2610B981" BorderBrush="#4D10B981" BorderThickness="1" Margin="0,0,9,0">
+                            <Border Width="22" Height="22" CornerRadius="6" Background="#2610B981" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
                                 <TextBlock Text="&#x1F5BC;" FontSize="11.5" Foreground="#34D399" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock Text="Standalone image detected" Foreground="#ECFDF5" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -3657,7 +3657,7 @@
 
             <Popup x:Name="WidgetContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint">
 
-                <Border Background="#1e1e1e" BorderBrush="#333" BorderThickness="1" CornerRadius="6" Padding="10">
+                <Border Background="#1e1e1e" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="10">
 
                     <Border.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.6"/></Border.Effect>
 
@@ -3723,7 +3723,7 @@
 
                                     Width="28" Height="22" Margin="0,0,4,0"
 
-                                    Background="#252525" Foreground="#aaa" BorderBrush="#444" BorderThickness="1"
+                                    Background="#252525" Foreground="#aaa" BorderBrush="Transparent" BorderThickness="1"
 
                                     ToolTip="Move selected widget up in cycle order"/>
 
@@ -3731,7 +3731,7 @@
 
                                     Width="28" Height="22"
 
-                                    Background="#252525" Foreground="#aaa" BorderBrush="#444" BorderThickness="1"
+                                    Background="#252525" Foreground="#aaa" BorderBrush="Transparent" BorderThickness="1"
 
                                     ToolTip="Move selected widget down in cycle order"/>
 
@@ -3753,7 +3753,7 @@
 
                             <TextBox x:Name="TxtWeatherCity" Grid.Column="1"
 
-                                     Background="#141414" Foreground="#ccc" BorderBrush="#444" BorderThickness="1"
+                                     Background="#141414" Foreground="#ccc" BorderBrush="Transparent" BorderThickness="1"
 
                                      Padding="4,2" FontSize="12" KeyDown="TxtWeatherCity_KeyDown"
 
@@ -3813,7 +3813,7 @@
 
             <Popup x:Name="MultiTabContextPopup" StaysOpen="False" AllowsTransparency="True" Placement="MousePoint" PopupAnimation="Fade">
 
-                <Border Background="{DynamicResource Brush_SurfaceCard}" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="6" Margin="14">
+                <Border Background="{DynamicResource Brush_SurfaceCard}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="6" Margin="14">
 
                     <Border.Effect><DropShadowEffect Color="Black" BlurRadius="22" Direction="270" ShadowDepth="6" Opacity="0.68"/></Border.Effect>
 
@@ -3865,7 +3865,7 @@
 
                    Placement="Bottom" PlacementTarget="{Binding ElementName=HeaderWidgetBorder}">
 
-                <Border Background="#1e1e1e" BorderBrush="#333" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                <Border Background="#1e1e1e" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="12,10">
 
                     <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.7"/></Border.Effect>
 
@@ -3891,7 +3891,7 @@
 
                                     Width="34" Height="28" FontSize="14" Background="#2a2a2a"
 
-                                    Foreground="#ddd" BorderThickness="1" BorderBrush="#444"
+                                    Foreground="#ddd" BorderThickness="1" BorderBrush="Transparent"
 
                                     Cursor="Hand" Margin="2,0" ToolTip="Back 10s">
 
@@ -3903,7 +3903,7 @@
 
                                     Width="34" Height="28" FontSize="14" Background="#2a2a2a"
 
-                                    Foreground="#ddd" BorderThickness="1" BorderBrush="#444"
+                                    Foreground="#ddd" BorderThickness="1" BorderBrush="Transparent"
 
                                     Cursor="Hand" Margin="2,0">
 
@@ -3915,7 +3915,7 @@
 
                                     Width="34" Height="28" FontSize="14" Background="#2a2a2a"
 
-                                    Foreground="#ddd" BorderThickness="1" BorderBrush="#444"
+                                    Foreground="#ddd" BorderThickness="1" BorderBrush="Transparent"
 
                                     Cursor="Hand" Margin="2,0" ToolTip="Forward 10s">
 
@@ -3927,7 +3927,7 @@
 
                                     Width="34" Height="28" FontSize="14" Background="#2a2a2a"
 
-                                    Foreground="#ddd" BorderThickness="1" BorderBrush="#444"
+                                    Foreground="#ddd" BorderThickness="1" BorderBrush="Transparent"
 
                                     Cursor="Hand" Margin="2,0">
 
@@ -3943,7 +3943,7 @@
 
                                 Background="#252525" Foreground="#aaa"
 
-                                BorderThickness="1" BorderBrush="#333" Cursor="Hand" FontSize="11">
+                                BorderThickness="1" BorderBrush="Transparent" Cursor="Hand" FontSize="11">
 
                             <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="5"/></Style></Button.Resources>
 
@@ -3963,7 +3963,7 @@
 
                    Placement="Bottom" PlacementTarget="{Binding ElementName=HeaderWidgetBorder}">
 
-                <Border Background="#1e1e1e" BorderBrush="#2a5a8a" BorderThickness="1" CornerRadius="8" Padding="14,12">
+                <Border Background="#1e1e1e" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="14,12">
 
                     <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.7"/></Border.Effect>
 
@@ -4006,13 +4006,6 @@
                         BorderThickness="1.5"
                         IsHitTestVisible="False"
                         Opacity="0.0">
-                    <Border.BorderBrush>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#00E5FF" Offset="0.0"/>
-                            <GradientStop Color="#A855F7" Offset="0.5"/>
-                            <GradientStop Color="#00E5FF" Offset="1.0"/>
-                        </LinearGradientBrush>
-                    </Border.BorderBrush>
                     <Border.Effect>
                         <DropShadowEffect x:Name="AudioGlowShadow" BlurRadius="22" ShadowDepth="0" Color="#00E5FF" Opacity="0.85"/>
                     </Border.Effect>
@@ -4033,13 +4026,6 @@
                         PreviewMouseMove="DynamicIsland_PreviewMouseMove"
                         PreviewMouseLeftButtonUp="DynamicIsland_PreviewMouseLeftButtonUp"
                         Cursor="Arrow">
-                    <Border.BorderBrush>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Color="#70FFFFFF" Offset="0.0"/>
-                            <GradientStop Color="#28FFFFFF" Offset="0.4"/>
-                            <GradientStop Color="#10FFFFFF" Offset="1.0"/>
-                        </LinearGradientBrush>
-                    </Border.BorderBrush>
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Color="#C8121620" Offset="0.0"/>
@@ -4105,19 +4091,19 @@
 
                                 <!-- Mode Chips Stack -->
                                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border x:Name="ChipAmbient" CornerRadius="11" Background="#2800E5FF" BorderBrush="#8000E5FF" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Ambient">
+                                    <Border x:Name="ChipAmbient" CornerRadius="11" Background="#2800E5FF" BorderBrush="Transparent" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Ambient">
                                         <TextBlock Text="+ Ambient" FontSize="9.5" FontWeight="SemiBold" Foreground="#00E5FF" VerticalAlignment="Center"/>
                                     </Border>
-                                    <Border x:Name="ChipTimer" CornerRadius="11" Background="#15FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Timer">
+                                    <Border x:Name="ChipTimer" CornerRadius="11" Background="#15FFFFFF" BorderBrush="Transparent" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Timer">
                                         <TextBlock Text="&#x23F1; Timer" FontSize="9.5" FontWeight="SemiBold" Foreground="#8E9297" VerticalAlignment="Center"/>
                                     </Border>
-                                    <Border x:Name="ChipMedia" CornerRadius="11" Background="#15FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Media">
+                                    <Border x:Name="ChipMedia" CornerRadius="11" Background="#15FFFFFF" BorderBrush="Transparent" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Media">
                                         <TextBlock Text="&#x266B; Media" FontSize="9.5" FontWeight="SemiBold" Foreground="#8E9297" VerticalAlignment="Center"/>
                                     </Border>
-                                    <Border x:Name="ChipNotes" CornerRadius="11" Background="#15FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Notes">
+                                    <Border x:Name="ChipNotes" CornerRadius="11" Background="#15FFFFFF" BorderBrush="Transparent" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Notes">
                                         <TextBlock Text="&#x1F4DD; Notes" FontSize="9.5" FontWeight="SemiBold" Foreground="#8E9297" VerticalAlignment="Center"/>
                                     </Border>
-                                    <Border x:Name="ChipDownload" CornerRadius="11" Background="#15FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Download">
+                                    <Border x:Name="ChipDownload" CornerRadius="11" Background="#15FFFFFF" BorderBrush="Transparent" BorderThickness="1" Padding="8,2" Margin="0,0,5,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandChip_Click" Tag="Download">
                                         <TextBlock Text="&#x2193; Down" FontSize="9.5" FontWeight="SemiBold" Foreground="#8E9297" VerticalAlignment="Center"/>
                                     </Border>
                                 </StackPanel>
@@ -4127,7 +4113,7 @@
                                     <Border x:Name="BtnIslandMute" Width="22" Height="22" CornerRadius="11" Background="#15FFFFFF" Cursor="Hand" Margin="0,0,5,0" MouseLeftButtonUp="BtnIslandMute_Click" ToolTip="Mute / Unmute" Visibility="Collapsed">
                                         <TextBlock x:Name="TxtIslandMute" Text="&#x1F50A;" FontSize="9.5" Foreground="#CCC" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
-                                    <Border x:Name="BtnIslandRevealHeaderFull" Height="22" CornerRadius="11" Background="#22FFFFFF" BorderBrush="#35FFFFFF" BorderThickness="1" Padding="8,0" Cursor="Hand" Margin="0,0,4,0" MouseLeftButtonUp="BtnIslandRevealHeader_Click" ToolTip="Reveal Header">
+                                    <Border x:Name="BtnIslandRevealHeaderFull" Height="22" CornerRadius="11" Background="#22FFFFFF" BorderBrush="Transparent" BorderThickness="1" Padding="8,0" Cursor="Hand" Margin="0,0,4,0" MouseLeftButtonUp="BtnIslandRevealHeader_Click" ToolTip="Reveal Header">
                                         <TextBlock Text="&#x25BC; Header" FontSize="9.5" FontWeight="SemiBold" Foreground="#FFF" VerticalAlignment="Center"/>
                                     </Border>
                                     <Border x:Name="BtnIslandCollapse" Width="20" Height="22" CornerRadius="11" Background="Transparent" Cursor="Hand" MouseLeftButtonUp="BtnIslandCollapse_Click" ToolTip="Collapse">
@@ -4153,7 +4139,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <!-- Favicon container -->
-                                        <Border Grid.Column="0" Width="26" Height="26" CornerRadius="6" Background="#18FFFFFF" BorderBrush="#25FFFFFF" BorderThickness="1" Margin="0,0,8,0" ClipToBounds="True">
+                                        <Border Grid.Column="0" Width="26" Height="26" CornerRadius="6" Background="#18FFFFFF" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,8,0" ClipToBounds="True">
                                             <Grid>
                                                 <Image x:Name="IslandTabFaviconImage" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
                                                 <TextBlock x:Name="IslandTabFaviconFallback" Text="&#x1F310;" FontSize="12" Foreground="#38BDF8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -4172,7 +4158,7 @@
                                     <!-- Right: Active Status Badges (Timer &amp; Notes with glowing indicator dots) -->
                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                         <!-- Timer Badge -->
-                                        <Border x:Name="BtnIslandBadgeTimer" Height="26" CornerRadius="13" Background="#252DD4BF" BorderBrush="#502DD4BF" BorderThickness="1" Padding="9,0" Cursor="Hand" Margin="0,0,6,0" MouseLeftButtonUp="BtnIslandOpenTimerWindow_Click" ToolTip="Timer / Stopwatch">
+                                        <Border x:Name="BtnIslandBadgeTimer" Height="26" CornerRadius="13" Background="#252DD4BF" BorderBrush="Transparent" BorderThickness="1" Padding="9,0" Cursor="Hand" Margin="0,0,6,0" MouseLeftButtonUp="BtnIslandOpenTimerWindow_Click" ToolTip="Timer / Stopwatch">
                                             <Grid>
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                     <TextBlock Text="&#x23F1;" FontSize="10.5" Foreground="#2DD4BF" Margin="0,0,4,0" VerticalAlignment="Center"/>
@@ -4184,7 +4170,7 @@
                                         </Border>
 
                                         <!-- Notes Badge -->
-                                        <Border x:Name="BtnIslandBadgeNotes" Height="26" CornerRadius="13" Background="#28F59E0B" BorderBrush="#50F59E0B" BorderThickness="1" Padding="9,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandOpenNotesWindow_Click" ToolTip="Quick Notes">
+                                        <Border x:Name="BtnIslandBadgeNotes" Height="26" CornerRadius="13" Background="#28F59E0B" BorderBrush="Transparent" BorderThickness="1" Padding="9,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandOpenNotesWindow_Click" ToolTip="Quick Notes">
                                             <Grid>
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                     <TextBlock Text="&#x1F4DD;" FontSize="10.5" Foreground="#F59E0B" Margin="0,0,4,0" VerticalAlignment="Center"/>
@@ -4210,7 +4196,7 @@
                                         <ProgressBar x:Name="IslandExpTimerProgress" Height="3" Maximum="100" Value="100" Foreground="#00E5FF" Background="#20FFFFFF" BorderThickness="0" Margin="0,3,0,0"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border x:Name="BtnIslandExpTimerToggle" Height="24" CornerRadius="12" Background="#3000E5FF" BorderBrush="#8000E5FF" BorderThickness="1" Padding="9,0" Cursor="Hand" Margin="0,0,4,0" MouseLeftButtonUp="BtnIslandTimerToggle_Click">
+                                        <Border x:Name="BtnIslandExpTimerToggle" Height="24" CornerRadius="12" Background="#3000E5FF" BorderBrush="Transparent" BorderThickness="1" Padding="9,0" Cursor="Hand" Margin="0,0,4,0" MouseLeftButtonUp="BtnIslandTimerToggle_Click">
                                             <TextBlock x:Name="TxtIslandExpTimerToggle" Text="&#x25B6; Start" FontSize="10" FontWeight="SemiBold" Foreground="#00E5FF" VerticalAlignment="Center"/>
                                         </Border>
                                         <Border Height="24" Width="24" CornerRadius="12" Background="#1FFFFFFF" Cursor="Hand" Margin="0,0,4,0" MouseLeftButtonUp="BtnIslandTimerReset_Click" ToolTip="Reset">
@@ -4229,7 +4215,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Width="28" Height="28" CornerRadius="6" Background="#222530" BorderBrush="#30FFFFFF" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <Border Grid.Column="0" Width="28" Height="28" CornerRadius="6" Background="#222530" BorderBrush="Transparent" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0">
                                         <StackPanel x:Name="IslandWaveform" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                                             <Rectangle x:Name="WaveBar1" Width="2.5" Height="8" Fill="#00E5FF" RadiusX="1" RadiusY="1" Margin="0.75,0"/>
                                             <Rectangle x:Name="WaveBar2" Width="2.5" Height="14" Fill="#00E5FF" RadiusX="1" RadiusY="1" Margin="0.75,0"/>
@@ -4263,7 +4249,7 @@
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
                                         <TextBlock x:Name="IslandExpNotesSnippet" Text="Quick Notes" Foreground="#F5F5F5" FontSize="11.5" TextTrimming="CharacterEllipsis" MaxHeight="30"/>
                                     </StackPanel>
-                                    <Border Grid.Column="1" Height="24" CornerRadius="12" Background="#30FFD54F" BorderBrush="#80FFD54F" BorderThickness="1" Padding="9,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandOpenNotesWindow_Click">
+                                    <Border Grid.Column="1" Height="24" CornerRadius="12" Background="#30FFD54F" BorderBrush="Transparent" BorderThickness="1" Padding="9,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandOpenNotesWindow_Click">
                                         <TextBlock Text="&#x270E; Open Notes" FontSize="10" FontWeight="SemiBold" Foreground="#FFD54F" VerticalAlignment="Center"/>
                                     </Border>
                                 </Grid>
@@ -4278,7 +4264,7 @@
                                         <TextBlock x:Name="IslandExpDownloadInfo" Text="Downloading..." Foreground="White" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                                         <ProgressBar x:Name="IslandExpDownloadProgress" Height="3" Maximum="100" Value="60" Foreground="#00E5FF" Background="#20FFFFFF" BorderThickness="0" Margin="0,3,0,0"/>
                                     </StackPanel>
-                                    <Border Grid.Column="1" Height="24" CornerRadius="12" Background="#3000E5FF" BorderBrush="#8000E5FF" BorderThickness="1" Padding="9,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandOpenDownloads_Click">
+                                    <Border Grid.Column="1" Height="24" CornerRadius="12" Background="#3000E5FF" BorderBrush="Transparent" BorderThickness="1" Padding="9,0" Cursor="Hand" MouseLeftButtonUp="BtnIslandOpenDownloads_Click">
                                         <TextBlock Text="&#x2B07; Downloads" FontSize="10" FontWeight="SemiBold" Foreground="#00E5FF" VerticalAlignment="Center"/>
                                     </Border>
                                 </Grid>

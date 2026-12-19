@@ -160,7 +160,7 @@ public partial class Omnibox : UserControl
                 {
                     bool active = bTag == tag;
                     b.Background = active ? new SolidColorBrush(Color.FromArgb(0x30, 0x00, 0xE5, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF));
-                    b.BorderBrush = active ? new SolidColorBrush(Color.FromArgb(0x80, 0x00, 0xE5, 0xFF)) : new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF));
+                    b.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
                     if (b.Child is TextBlock tb)
                         tb.Foreground = active ? new SolidColorBrush(Color.FromRgb(0x00, 0xE5, 0xFF)) : new SolidColorBrush(Color.FromRgb(0xCC, 0xCC, 0xCC));
                 }
@@ -217,7 +217,7 @@ public partial class Omnibox : UserControl
             {
                 CornerRadius = new CornerRadius(6),
                 Background = new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF)),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(0x30, 0xFF, 0xFF, 0xFF)),
+                BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
                 BorderThickness = new Thickness(1),
                 Padding = new Thickness(7, 2, 7, 2),
                 Margin = new Thickness(0, 0, 4, 4),
@@ -232,7 +232,7 @@ public partial class Omnibox : UserControl
         {
             CornerRadius = new CornerRadius(6),
             Background = new SolidColorBrush(Color.FromArgb(0x15, 0xFF, 0xFF, 0xFF)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(7, 2, 7, 2),
             Margin = new Thickness(0, 0, 4, 4),
