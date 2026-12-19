@@ -429,7 +429,7 @@ public partial class MainWindow : Window
         e.Handled = true;
         try
         {
-            CurrentBrowser?.MainWebView?.CoreWebView2?.OpenDefaultDownloadDialog();
+            OpenDownloadsManager();
         }
         catch { }
     }

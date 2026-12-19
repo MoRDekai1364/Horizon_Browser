@@ -380,114 +380,7 @@ public partial class BrowserView : UserControl
         return accepted == true ? dialog.FileName : null;
     }
 
-    public static string BuildUniqueDownloadPath(string folder, string fileName)
-    {
-        string candidate = System.IO.Path.Combine(folder, fileName);
-        string stem = System.IO.Path.GetFileNameWithoutExtension(fileName);
-        string ext = System.IO.Path.GetExtension(fileName);
-        int counter = 1;
-        while (System.IO.File.Exists(candidate))
-            candidate = System.IO.Path.Combine(folder, stem + $" ({counter++})" + ext);
-        return candidate;
-    }
-
-    public static string? ResolveDownloadTarget(string suggestedName, System.Windows.Window? owner = null)
-    {
-        string safeName = suggestedName ?? "";
-        foreach (char invalid in System.IO.Path.GetInvalidFileNameChars())
-            safeName = safeName.Replace(invalid, '_');
-        if (string.IsNullOrWhiteSpace(safeName)) safeName = "download";
-        string defaultFolder = SettingsService.Current.DefaultDownloadFolder;
-        if (!string.IsNullOrWhiteSpace(defaultFolder))
-        {
-            try
-            {
-                System.IO.Directory.CreateDirectory(defaultFolder);
-                return BuildUniqueDownloadPath(defaultFolder, safeName);
-            }
-            catch (Exception ex)
-            {
-                LogService.Write("DL", $"Default download folder unusable: {ex.Message}");
-            }
-        }
-        string initialDir = SettingsService.Current.DownloadsPath;
-        var dialog = new Microsoft.Win32.SaveFileDialog
-        {
-            FileName = safeName,
-            Title = "Save download",
-            OverwritePrompt = true,
-            CheckPathExists = true,
-            InitialDirectory = System.IO.Directory.Exists(initialDir) ? initialDir : ""
-        };
-        string extension = System.IO.Path.GetExtension(safeName);
-        if (!string.IsNullOrEmpty(extension))
-        {
-            dialog.DefaultExt = extension;
-            dialog.Filter = $"{extension.TrimStart('.').ToUpperInvariant()} file (*{extension})|*{extension}|All files (*.*)|*.*";
-        }
-        else
-        {
-            dialog.Filter = "All files (*.*)|*.*";
-        }
-        owner ??= System.Windows.Application.Current?.MainWindow;
-        bool? accepted = owner != null ? dialog.ShowDialog(owner) : dialog.ShowDialog();
-        return accepted == true ? dialog.FileName : null;
-    }
-
-    public static string BuildUniqueDownloadPath(string folder, string fileName)
-    {
-        string candidate = System.IO.Path.Combine(folder, fileName);
-        string stem = System.IO.Path.GetFileNameWithoutExtension(fileName);
-        string ext = System.IO.Path.GetExtension(fileName);
-        int counter = 1;
-        while (System.IO.File.Exists(candidate))
-            candidate = System.IO.Path.Combine(folder, stem + $" ({counter++})" + ext);
-        return candidate;
-    }
-
-    public static string? ResolveDownloadTarget(string suggestedName, System.Windows.Window? owner = null)
-    {
-        string safeName = suggestedName ?? "";
-        foreach (char invalid in System.IO.Path.GetInvalidFileNameChars())
-            safeName = safeName.Replace(invalid, '_');
-        if (string.IsNullOrWhiteSpace(safeName)) safeName = "download";
-        string defaultFolder = SettingsService.Current.DefaultDownloadFolder;
-        if (!string.IsNullOrWhiteSpace(defaultFolder))
-        {
-            try
-            {
-                System.IO.Directory.CreateDirectory(defaultFolder);
-                return BuildUniqueDownloadPath(defaultFolder, safeName);
-            }
-            catch (Exception ex)
-            {
-                LogService.Write("DL", $"Default download folder unusable: {ex.Message}");
-            }
-        }
-        string initialDir = SettingsService.Current.DownloadsPath;
-        var dialog = new Microsoft.Win32.SaveFileDialog
-        {
-            FileName = safeName,
-            Title = "Save download",
-            OverwritePrompt = true,
-            CheckPathExists = true,
-            InitialDirectory = System.IO.Directory.Exists(initialDir) ? initialDir : ""
-        };
-        string extension = System.IO.Path.GetExtension(safeName);
-        if (!string.IsNullOrEmpty(extension))
-        {
-            dialog.DefaultExt = extension;
-            dialog.Filter = $"{extension.TrimStart('.').ToUpperInvariant()} file (*{extension})|*{extension}|All files (*.*)|*.*";
-        }
-        else
-        {
-            dialog.Filter = "All files (*.*)|*.*";
-        }
-        owner ??= System.Windows.Application.Current?.MainWindow;
-        bool? accepted = owner != null ? dialog.ShowDialog(owner) : dialog.ShowDialog();
-        return accepted == true ? dialog.FileName : null;
-    }
-
+    
     private void CoreWebView2_DownloadStarting(object? sender, CoreWebView2DownloadStartingEventArgs e)
     {
         var op  = e.DownloadOperation;
@@ -644,6 +537,7 @@ public partial class BrowserView : UserControl
             return;
         }
         e.ResultFilePath = chosenPath;
+        e.Handled = !SettingsService.Current.ShowNativeDownloadPopup;
         _activeDownloadOp = op;
         _dlPaused = false;
         double _dlSpeed = 0; int _dlEta = 0;

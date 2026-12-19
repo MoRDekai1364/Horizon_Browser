@@ -137,7 +137,7 @@ public partial class MainWindow
     private void OnDownloadFinished(string filePath)
     {
         PulseDynamicIsland();
-        ShowDownloadCompleteToast(filePath);
+        if (SettingsService.Current.ShowNativeDownloadPopup) ShowDownloadCompleteToast(filePath);
     }
 
     private void PulseDynamicIsland()

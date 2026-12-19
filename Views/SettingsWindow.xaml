@@ -233,6 +233,10 @@
                                     Click="BtnClearDownloadFolder_Click"/>
                         </StackPanel>
                         <TextBlock Text="When no folder is set, Horizon asks where to save each download." Foreground="#999" FontSize="10" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <CheckBox x:Name="ChkNativeDownloadPopup" Content="Show the browser's native downloads popup"
+                                  local:SearchIndex.Label="Native Downloads Popup" local:SearchIndex.Description="Shows the built-in downloads flyout. When off, download progress and notifications appear in the pill under the header."
+                                  Foreground="{StaticResource Brush_Text}" Margin="0,0,0,10"
+                                  ToolTip="When off, download progress and notifications appear in the pill under the header."/>
 
                         <TextBlock Text="Startup" Foreground="{StaticResource Brush_Accent}" FontWeight="Bold" Margin="0,15,0,5"/>
                         <CheckBox x:Name="ChkSessionRestore" Content="Ask to Restore Session" 

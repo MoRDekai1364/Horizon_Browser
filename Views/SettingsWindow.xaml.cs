@@ -1173,6 +1173,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         ChkSilentUpdateCheck.IsChecked     = s.SilentUpdateCheckEnabled;
         ChkAutoDownloadUpdates.IsChecked   = s.AutoDownloadUpdatesEnabled;
         TxtDefaultDownloadFolder.Text      = s.DefaultDownloadFolder ?? "";
+        ChkNativeDownloadPopup.IsChecked   = s.ShowNativeDownloadPopup;
 
         string currentFreq = s.UpdateCheckFrequency ?? "Weekly";
         foreach (ComboBoxItem item in CboUpdateFrequency.Items)
@@ -1478,6 +1479,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
         s.SilentUpdateCheckEnabled    = ChkSilentUpdateCheck.IsChecked   == true;
         s.AutoDownloadUpdatesEnabled  = ChkAutoDownloadUpdates.IsChecked == true;
         s.DefaultDownloadFolder       = TxtDefaultDownloadFolder.Text.Trim();
+        s.ShowNativeDownloadPopup     = ChkNativeDownloadPopup.IsChecked == true;
         if (CboUpdateFrequency.SelectedItem is ComboBoxItem freqItem && freqItem.Tag != null)
         {
             s.UpdateCheckFrequency = freqItem.Tag.ToString() ?? "Weekly";

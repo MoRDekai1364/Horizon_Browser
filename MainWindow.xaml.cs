@@ -7741,6 +7741,7 @@ public partial class MainWindow : Window
 
 
             RightSidebar.NotifyDownloadProgress(info);
+            OnDownloadPillUpdate(newBrowser, info);
 
 
 
@@ -10968,7 +10969,7 @@ return colors.length > 0 ? colors : null;
 
 
 
-            CurrentBrowser?.MainWebView?.CoreWebView2?.OpenDefaultDownloadDialog();
+            OpenDownloadsManager();
 
 
 
