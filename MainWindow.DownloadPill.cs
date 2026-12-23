@@ -57,6 +57,9 @@ public partial class MainWindow
     private string _pillCurrentPath = "";
     private TaskCompletionSource<bool>? _pillPrompt;
     private string _pillPromptName = "";
+    private Action? _pillSaveRestore;
+    private Action? _pillSaveCancel;
+    private string _pillSaveName = "";
     private Action? _pillRestore;
     private bool _pillMinimized;
     private DateTime _pillHoldUntil = DateTime.MinValue;
@@ -78,11 +81,112 @@ public partial class MainWindow
 
     private void RegisterPillCrxHandlers()
     {
+        StartPillOutsideWatcher();
+        RegisterPillCrxHandlersCore();
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "GetAsyncKeyState")]
+    private static extern short PillAsyncKey(int vKey);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "GetCursorPos")]
+    private static extern bool PillCursor(out PillCursorPoint point);
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct PillCursorPoint
+    {
+        public int X;
+        public int Y;
+    }
+
+    private System.Windows.Threading.DispatcherTimer? _pillOutsideTimer;
+    private bool _pillMouseWasDown;
+
+    private void StartPillOutsideWatcher()
+    {
+        if (_pillOutsideTimer != null) return;
+        _pillOutsideTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(60) };
+        _pillOutsideTimer.Tick += (_, _) => PillOutsideTick();
+        _pillOutsideTimer.Start();
+    }
+
+    private readonly List<Window> _pillFsHidden = new();
+
+    private void SyncPillFullscreen()
+    {
+        if (_isFullscreen)
+        {
+            foreach (Window? w in new[] { _pillWindow, _pillHandleWindow })
+            {
+                if (w == null || !w.IsVisible || _pillFsHidden.Contains(w)) continue;
+                w.Hide();
+                _pillFsHidden.Add(w);
+            }
+            return;
+        }
+        if (_pillFsHidden.Count == 0) return;
+        foreach (Window w in _pillFsHidden.ToArray())
+        {
+            try { w.Show(); }
+            catch (InvalidOperationException) { }
+        }
+        _pillFsHidden.Clear();
+    }
+
+    private void PillOutsideTick()
+    {
+        try
+        {
+            SyncPillFullscreen();
+            if (_isFullscreen || _fsBusy)
+            {
+                _pillMouseWasDown = (PillAsyncKey(0x01) & 0x8000) != 0;
+                return;
+            }
+            PillOutsideTickCore();
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("PILL", $"Watcher failed: {ex.Message}");
+        }
+    }
+
+    private void PillOutsideTickCore()
+    {
+        bool down = (PillAsyncKey(0x01) & 0x8000) != 0;
+        bool pressed = down && !_pillMouseWasDown;
+        _pillMouseWasDown = down;
+        if (!pressed || _pillMinimized) return;
+        if (_pillMode != PillMode.Download && _pillMode != PillMode.Prompt) return;
+        Window? win = _downloadToast;
+        if (win == null || !win.IsVisible) return;
+        if (!PillCursor(out PillCursorPoint p)) return;
+        double scaleX = 1.0, scaleY = 1.0;
+        PresentationSource? source = PresentationSource.FromVisual(win);
+        if (source?.CompositionTarget != null)
+        {
+            scaleX = source.CompositionTarget.TransformFromDevice.M11;
+            scaleY = source.CompositionTarget.TransformFromDevice.M22;
+        }
+        double x = p.X * scaleX;
+        double y = p.Y * scaleY;
+        if (x >= win.Left && x <= win.Left + win.ActualWidth && y >= win.Top && y <= win.Top + win.ActualHeight) return;
+        MinimizePill();
+    }
+
+    private void RegisterPillCrxHandlersCore()
+    {
         Controls.BrowserView.CrxPromptHandler = name => Dispatcher.Invoke(() => ShowPillInstallPrompt(name));
         Controls.BrowserView.CrxNoticeHandler = (headline, ok, detail) => Dispatcher.Invoke(() => ShowPillNotice(headline, ok, detail));
+        Horizon.Stealth.Views.SaveAsWindow.PillMinimizer = (name, restore, cancel) => Dispatcher.Invoke(() => ShowPillSaveAs(name, restore, cancel));
     }
 
     private void OnDownloadPillUpdate(Controls.BrowserView browser, Controls.BrowserView.DownloadInfo info)
+    {
+        try { OnDownloadPillUpdateCore(browser, info); }
+        catch (Exception ex) { LogService.Write("PILL", $"Update failed: {ex.Message}"); }
+    }
+
+    private void OnDownloadPillUpdateCore(Controls.BrowserView browser, Controls.BrowserView.DownloadInfo info)
     {
         if (SettingsService.Current.ShowNativeDownloadPopup) return;
         if (!_pillDownloads.TryGetValue(browser, out PillDownload? state))
@@ -263,6 +367,7 @@ public partial class MainWindow
                 System.Windows.MessageBoxImage.Question) == System.Windows.MessageBoxResult.Yes;
             return Task.FromResult(accepted);
         }
+        _pillSaveRestore?.Invoke();
         _pillPrompt?.TrySetResult(false);
         PillMinimizeReset();
         var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -296,7 +401,66 @@ public partial class MainWindow
         view.CancelButton.ToolTip = "Not now";
     }
 
+    private Action? ShowPillSaveAs(string name, Action restore, Action cancel)
+    {
+        if (!PillCanShow()) return null;
+        _pillPrompt?.TrySetResult(false);
+        PillMinimizeReset();
+        _pillPrompt = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pillSaveRestore = restore;
+        _pillSaveCancel = cancel;
+        _pillSaveName = name;
+        RenderSavePill();
+        return () => Dispatcher.Invoke(DismissPillSave);
+    }
+
+    private void RenderSavePill()
+    {
+        _pillMode = PillMode.Prompt;
+        _pillRestore = RenderSavePill;
+        _pillCurrentPath = "";
+        if (_pillMinimized)
+        {
+            UpdatePillHandle("\uE74E", PillBlue, "");
+            return;
+        }
+        if (!PillCanShow()) return;
+        PillView view = EnsurePill();
+        _downloadToastTimer?.Stop();
+        ApplyPillStyle(view, "\uE74E", PillBlue, PillBlueBg);
+        view.Title.Text = "Choose where to save";
+        view.Title.ToolTip = null;
+        view.Sub.Text = _pillSaveName;
+        view.Sub.ToolTip = _pillSaveName;
+        view.BarTrack.Visibility = Visibility.Hidden;
+        view.OpenLabel.Text = "Choose";
+        SetPillButtons(view, true, false, true, false, false);
+        view.CancelButton.ToolTip = "Cancel download";
+    }
+
+    private void DismissPillSave()
+    {
+        _pillSaveRestore = null;
+        _pillSaveCancel = null;
+        _pillPrompt = null;
+        _pillMinimized = false;
+        _pillRestore = null;
+        ClosePillHandle(false);
+        CloseDownloadToast(true);
+    }
+
     private void ResolvePillPrompt(bool install)
+    {
+        if (_pillSaveRestore != null)
+        {
+            Action? act = install ? _pillSaveRestore : _pillSaveCancel;
+            act?.Invoke();
+            return;
+        }
+        ResolvePillPromptCore(install);
+    }
+
+    private void ResolvePillPromptCore(bool install)
     {
         TaskCompletionSource<bool>? completion = _pillPrompt;
         _pillPrompt = null;
@@ -493,7 +657,8 @@ public partial class MainWindow
             Text = glyph,
             FontFamily = new FontFamily("Segoe MDL2 Assets"),
             FontSize = 11,
-            Foreground = new SolidColorBrush(Color.FromRgb(0xD1, 0xD5, 0xDB)),
+            Foreground = Brushes.White,
+            FontWeight = FontWeights.Bold,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -510,8 +675,9 @@ public partial class MainWindow
             ToolTip = tip,
             Child = text
         };
-        button.MouseEnter += (_, _) => button.Background = new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF));
-        button.MouseLeave += (_, _) => button.Background = Brushes.Transparent;
+        button.Background = new SolidColorBrush(Color.FromArgb(0x66, 0x00, 0x00, 0x00));
+        button.MouseEnter += (_, _) => button.Background = new SolidColorBrush(Color.FromArgb(0x99, 0x00, 0x00, 0x00));
+        button.MouseLeave += (_, _) => button.Background = new SolidColorBrush(Color.FromArgb(0x66, 0x00, 0x00, 0x00));
         button.MouseLeftButtonUp += (_, e) =>
         {
             e.Handled = true;
@@ -590,10 +756,14 @@ public partial class MainWindow
         view.Sub = new TextBlock
         {
             Text = "0%",
-            Foreground = new SolidColorBrush(Color.FromRgb(0x9C, 0xA3, 0xAF)),
+            Foreground = Brushes.Black,
             FontSize = 11,
             TextTrimming = TextTrimming.CharacterEllipsis
         };
+        view.Title.FontWeight = FontWeights.Bold;
+        view.Title.Foreground = Brushes.White;
+        view.Sub.FontWeight = FontWeights.SemiBold;
+        view.Sub.Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xE7, 0xEB));
         var textStack = new StackPanel
         {
             VerticalAlignment = VerticalAlignment.Center,

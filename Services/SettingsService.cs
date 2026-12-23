@@ -517,6 +517,7 @@ public class SettingsData
     public string DownloadsPath { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
     public string DefaultDownloadFolder { get; set; } = "";
     public bool ShowNativeDownloadPopup { get; set; } = false;
+    public bool UseNativeSaveDialog { get; set; } = false;
 
     public int JanitorSmallFileMb { get; set; } = 0;
     public int JanitorLargeFileGb { get; set; } = 0;

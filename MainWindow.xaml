@@ -3604,10 +3604,12 @@
                             </Button.Template>
                         </Button>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="22" Height="22" CornerRadius="6" Background="#263B82F6" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
-                                <TextBlock Text="&#x1F5C3;" FontSize="11.5" Foreground="#60A5FA" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border Width="22" Height="22" CornerRadius="6" Background="#99000000" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,9,0">
+                                <TextBlock Text="&#x1F5C3;" FontSize="11.5" FontWeight="Bold" Foreground="#93C5FD" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Text="Restore previous session?" Foreground="#EFF6FF" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Border Background="#99000000" CornerRadius="8" Padding="10,4" VerticalAlignment="Center">
+                                <TextBlock Text="Restore previous session?" Foreground="#FFFFFF" FontSize="12.5" FontWeight="Bold"/>
+                            </Border>
                         </StackPanel>
                     </DockPanel>
                 </Border>
@@ -3619,7 +3621,7 @@
                         Padding="14,7">
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="&#x2715;" Click="BtnDismissImageOverlay_Click"
-                                Background="Transparent" Foreground="#9CA3AF" BorderThickness="0"
+                                Background="#66000000" Foreground="#FFFFFF" BorderThickness="0" FontWeight="Bold"
                                 Padding="8,4" Margin="6,0,0,0" FontSize="12" Cursor="Hand"/>
                         <Button DockPanel.Dock="Right" Content="Download Image" Click="BtnDownloadImage_Click"
                                 Background="#FF059669" Foreground="#FFFFFF" BorderBrush="Transparent" BorderThickness="1"

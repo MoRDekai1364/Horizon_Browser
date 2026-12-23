@@ -173,6 +173,16 @@ public partial class BrowserView : UserControl
 
     // Chrome headers needed to download CRX files from Google's servers.
     // Without these, Google rejects the request with a redirect to an error page.
+    public static Func<string, Task<bool>>? CrxPromptHandler;
+    public static Action<string, bool, string>? CrxNoticeHandler;
+
+    private static void CrxNotice(string headline, bool ok, string detail, string fallbackTitle)
+    {
+        if (CrxNoticeHandler != null) CrxNoticeHandler(headline, ok, detail);
+        else System.Windows.MessageBox.Show(detail, fallbackTitle, System.Windows.MessageBoxButton.OK,
+            ok ? System.Windows.MessageBoxImage.Information : System.Windows.MessageBoxImage.Warning);
+    }
+
     private static readonly System.Net.Http.HttpClient _crxHttp = new()
     {
         Timeout = TimeSpan.FromSeconds(60),
@@ -247,7 +257,7 @@ public partial class BrowserView : UserControl
         if (!suggestedName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
             suggestedName += ".pdf";
 
-        string? pickedPath = ResolveDownloadTarget(suggestedName);
+        string? pickedPath = TakeSaveTarget(suggestedName);
         if (pickedPath == null)
         {
             e.Cancel = true;
@@ -337,7 +347,7 @@ public partial class BrowserView : UserControl
         return candidate;
     }
 
-    public static string? ResolveDownloadTarget(string suggestedName, System.Windows.Window? owner = null)
+    public static string? ResolveDownloadTarget(string suggestedName, System.Windows.Window? owner = null, bool forceNative = false)
     {
         string safeName = suggestedName ?? "";
         foreach (char invalid in System.IO.Path.GetInvalidFileNameChars())
@@ -357,6 +367,12 @@ public partial class BrowserView : UserControl
             }
         }
         string initialDir = SettingsService.Current.DownloadsPath;
+        if (!SettingsService.Current.UseNativeSaveDialog && !forceNative)
+        {
+            string startDir = System.IO.Directory.Exists(initialDir) ? initialDir : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            var picked = Horizon.Stealth.Views.SaveAsWindow.PickModal(owner ?? System.Windows.Application.Current?.MainWindow, startDir, safeName);
+            if (!picked.UseNative) return picked.Path;
+        }
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
             FileName = safeName,
@@ -381,7 +397,76 @@ public partial class BrowserView : UserControl
     }
 
     
+    private string? _savePreset;
+    private bool _savePresetSet;
+
+    private string? TakeSaveTarget(string name)
+    {
+        return _savePresetSet ? _savePreset : ResolveDownloadTarget(name);
+    }
+
+    private bool TryDeferSaveAs(object? sender, CoreWebView2DownloadStartingEventArgs e)
+    {
+        if (_savePresetSet) return false;
+        if (SettingsService.Current.UseNativeSaveDialog) return false;
+        if (!string.IsNullOrWhiteSpace(SettingsService.Current.DefaultDownloadFolder)) return false;
+        var op = e.DownloadOperation;
+        string uri = op.Uri ?? "";
+        if (uri.Contains("clients2.google.com") || uri.Contains("/service/update2/crx") ||
+            uri.EndsWith(".crx", StringComparison.OrdinalIgnoreCase)) return false;
+        string name = "";
+        try { name = System.IO.Path.GetFileName(e.ResultFilePath); } catch { }
+        if (string.IsNullOrEmpty(name))
+        {
+            try { name = System.IO.Path.GetFileName(new Uri(uri).AbsolutePath); } catch { }
+        }
+        if (string.IsNullOrWhiteSpace(name)) name = "download";
+        foreach (char invalid in System.IO.Path.GetInvalidFileNameChars())
+            name = name.Replace(invalid, '_');
+        if ((IsPdfUri(uri) || IsPdfMime(op)) && !name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+            name += ".pdf";
+        string initialDir = SettingsService.Current.DownloadsPath;
+        string startDir = System.IO.Directory.Exists(initialDir) ? initialDir : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var deferral = e.GetDeferral();
+        RunSaveAs(sender, e, deferral, name, startDir);
+        return true;
+    }
+
+    private async void RunSaveAs(object? sender, CoreWebView2DownloadStartingEventArgs e, Microsoft.Web.WebView2.Core.CoreWebView2Deferral deferral, string name, string startDir)
+    {
+        try
+        {
+            var owner = System.Windows.Application.Current?.MainWindow;
+            var result = await Horizon.Stealth.Views.SaveAsWindow.PickAsync(owner, startDir, name);
+            string? path = result.UseNative ? ResolveDownloadTarget(name, owner, true) : result.Path;
+            if (path == null)
+            {
+                e.Cancel = true;
+                return;
+            }
+            _savePreset = path;
+            _savePresetSet = true;
+            try { CoreWebView2_DownloadStartingCore(sender, e); }
+            finally { _savePreset = null; _savePresetSet = false; }
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("DL", $"Save As flow failed: {ex.Message}");
+            e.Cancel = true;
+        }
+        finally
+        {
+            deferral.Complete();
+        }
+    }
+
     private void CoreWebView2_DownloadStarting(object? sender, CoreWebView2DownloadStartingEventArgs e)
+    {
+        if (TryDeferSaveAs(sender, e)) return;
+        CoreWebView2_DownloadStartingCore(sender, e);
+    }
+
+    private void CoreWebView2_DownloadStartingCore(object? sender, CoreWebView2DownloadStartingEventArgs e)
     {
         var op  = e.DownloadOperation;
         var uri = op.Uri ?? "";
@@ -464,7 +549,9 @@ public partial class BrowserView : UserControl
                         DownloadProgressChanged?.Invoke(this, new DownloadInfo(1.0, savePath, true, 0, 0, downloadUrl));
                         LogService.Write("DL", $"CRX saved: {savePath}");
 
-                        var promptResult = System.Windows.MessageBox.Show(
+                        var promptResult = CrxPromptHandler != null
+                            ? (await CrxPromptHandler(pageTitle) ? System.Windows.MessageBoxResult.Yes : System.Windows.MessageBoxResult.No)
+                            : System.Windows.MessageBox.Show(
                             $"Extension downloaded:\n{pageTitle}\n\nWould you like to install and activate it into Horizon Browser now?",
                             "Install Extension",
                             System.Windows.MessageBoxButton.YesNo,
@@ -484,11 +571,7 @@ public partial class BrowserView : UserControl
                                         if (ext != null && !ext.IsEnabled)
                                             await ext.EnableAsync(true);
                                     }
-                                    System.Windows.MessageBox.Show(
-                                        $"Extension '{record.Name}' is now installed and active!",
-                                        "Extension Installed",
-                                        System.Windows.MessageBoxButton.OK,
-                                        System.Windows.MessageBoxImage.Information);
+                                    CrxNotice("Extension installed", true, $"'{record.Name}' is now installed and active.", "Extension Installed"); 
                                 }
                                 catch (Exception loadEx)
                                 {
@@ -504,11 +587,7 @@ public partial class BrowserView : UserControl
                     Dispatcher.Invoke(() =>
                     {
                         DownloadProgressChanged?.Invoke(this, new DownloadInfo(1.0, savePath, true, 0, 0, downloadUrl));
-                        System.Windows.MessageBox.Show(
-                            $"CRX download failed:\n{ex.Message}",
-                            "Download Error",
-                            System.Windows.MessageBoxButton.OK,
-                            System.Windows.MessageBoxImage.Warning);
+                        CrxNotice("Extension download failed", false, ex.Message, "Download Error");
                     });
                 }
             });
@@ -530,7 +609,7 @@ public partial class BrowserView : UserControl
             try { requestedName = System.IO.Path.GetFileName(new Uri(uri).AbsolutePath); } catch { }
         }
         if (string.IsNullOrEmpty(requestedName)) requestedName = "download";
-        string? chosenPath = ResolveDownloadTarget(requestedName);
+        string? chosenPath = TakeSaveTarget(requestedName);
         if (chosenPath == null)
         {
             e.Cancel = true;
@@ -564,6 +643,9 @@ public partial class BrowserView : UserControl
 
         op.StateChanged += (s, args) =>
         {
+            if (op.State == CoreWebView2DownloadState.Interrupted &&
+                (_dlPaused || op.InterruptReason == CoreWebView2DownloadInterruptReason.UserPaused))
+                return;
             if (op.State == CoreWebView2DownloadState.Completed ||
                 op.State == CoreWebView2DownloadState.Interrupted)
             {

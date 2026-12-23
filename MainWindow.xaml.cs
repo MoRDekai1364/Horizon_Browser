@@ -4640,6 +4640,7 @@ public partial class MainWindow : Window
 
 
         InitializeComponent();
+        RegisterPillCrxHandlers();
         Services.BottomEdgeGuard.Attach(this);
 
 

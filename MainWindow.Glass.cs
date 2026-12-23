@@ -96,9 +96,20 @@ public partial class MainWindow
         else ResizeBannerCard();
     }
 
+    private Point _lastBannerPx;
+
     private Point ComputeBannerOrigin(Size size, bool handle)
     {
-        Point px = ViewContainer.PointToScreen(new Point(0, 0));
+        Point px;
+        try
+        {
+            px = ViewContainer.PointToScreen(new Point(0, 0));
+            _lastBannerPx = px;
+        }
+        catch (InvalidOperationException)
+        {
+            px = _lastBannerPx;
+        }
         var src = PresentationSource.FromVisual(this);
         Point dip = src?.CompositionTarget != null ? src.CompositionTarget.TransformFromDevice.Transform(px) : px;
         double x = dip.X + Math.Max(0, (ViewContainer.ActualWidth - size.Width) / 2.0);
@@ -393,7 +404,7 @@ public partial class MainWindow
             Content = root
         };
         ApplyGlassBackdrop(win, root, 0, 0, 8);
-        if (!SettingsService.Current.DisableBlurEffects) root.Background = Brushes.Transparent;
+        if (!SettingsService.Current.DisableBlurEffects) root.Background = new SolidColorBrush(Color.FromArgb(0x26, 0x00, 0x00, 0x00));
         win.SourceInitialized += (_, _) =>
         {
             try
@@ -410,14 +421,15 @@ public partial class MainWindow
         return win;
     }
 
-    private Border BuildBannerMinimizeButton()
+    private Border BuildBannerMinimizeButton(Action? onClick = null)
     {
         var glyph = new TextBlock
         {
             Text = "\uE70E",
             FontFamily = new FontFamily("Segoe MDL2 Assets"),
             FontSize = 10,
-            Foreground = new SolidColorBrush(Color.FromRgb(0x9C, 0xA3, 0xAF)),
+            Foreground = Brushes.White,
+            FontWeight = FontWeights.Bold,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -428,7 +440,7 @@ public partial class MainWindow
             CornerRadius = new CornerRadius(6),
             Margin = new Thickness(0, 0, 8, 0),
             VerticalAlignment = VerticalAlignment.Center,
-            Background = Brushes.Transparent,
+            Background = new SolidColorBrush(Color.FromArgb(0x66, 0x00, 0x00, 0x00)),
             Cursor = System.Windows.Input.Cursors.Hand,
             ToolTip = "Minimize",
             Child = glyph
@@ -438,7 +450,7 @@ public partial class MainWindow
         button.MouseLeftButtonUp += (_, e) =>
         {
             e.Handled = true;
-            MinimizeBanner();
+            if (onClick != null) onClick(); else MinimizeBanner();
         };
         return button;
     }

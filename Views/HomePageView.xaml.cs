@@ -1826,13 +1826,14 @@ public partial class HomePageView : UserControl
 
 
 
-    private static System.Windows.Media.Effects.DropShadowEffect MakeOutline(Color textColor)
+    private static System.Windows.Media.Effects.DropShadowEffect? MakeOutline(Color textColor)
 
     {
 
         RgbToHsl(textColor, out _, out _, out double lum);
 
-        Color outlineColor = lum > 0.55 ? Colors.Black : Colors.White;
+        if (lum <= 0.55) return null;
+        Color outlineColor = Colors.Black;
 
 
 
@@ -1846,11 +1847,11 @@ public partial class HomePageView : UserControl
 
             ShadowDepth = 0,
 
-            BlurRadius = 6,
+            BlurRadius = lum > 0.55 ? 4 : 3,
 
-            Opacity = 0.95,
+            Opacity = lum > 0.55 ? 0.85 : 0.45,
 
-            RenderingBias = RenderingBias.Performance
+            RenderingBias = RenderingBias.Quality
 
         };
 
@@ -2636,7 +2637,7 @@ public partial class HomePageView : UserControl
 
 
 
-                    
+                        
 
                     BgImageBrush.ImageSource = bmp;
 
@@ -3634,7 +3635,7 @@ public partial class HomePageView : UserControl
 
         double pillLum = darkWallpaperForContrast ? 0.46 : 0.68;
 
-        Color pillHueColor = HslToRgb(hue, pillSat, pillLum);
+        Color pillHueColor = HslToRgb(hue, Math.Min(pillSat * 1.495, 1.0), pillLum);
 
         byte pillAlpha = TintService.Apply(darkWallpaperForContrast ? (byte)0x8C : (byte)0x99);
 
@@ -3742,6 +3743,7 @@ public partial class HomePageView : UserControl
 
 
 
+        LogService.Write("HOME", $"adaptive dark={darkWallpaper} avg={avg} base={baseColor} primary={accentPrimary} secondary={accentSecondary} subtle={accentSubtle}");
         byte bgAlpha = TintService.Apply(0xD9);
 
         Color searchBg = darkWallpaper ? Color.FromArgb(bgAlpha, 0x1A, 0x1A, 0x1A) : Color.FromArgb(bgAlpha, 0xFF, 0xFF, 0xFF);
