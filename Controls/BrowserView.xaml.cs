@@ -2404,6 +2404,33 @@ public partial class BrowserView : UserControl
                 ];
 
                 // Try to click one element from CONSENT_SELECTORS
+                const unlockScrollAfterConsent = () => {
+                    [document.documentElement, document.body].forEach(el => {
+                        if (!el) return;
+                        const cs = window.getComputedStyle(el);
+                        if (cs.overflowY === 'hidden' || cs.overflowY === 'clip' || cs.overflow === 'hidden' || cs.overflow === 'clip') {
+                            el.style.setProperty('overflow-y', 'auto', 'important');
+                            el.style.setProperty('overflow', 'auto', 'important');
+                        }
+                        if (cs.position === 'fixed') {
+                            el.style.setProperty('position', 'static', 'important');
+                        }
+                    });
+                    const ot = document.getElementById('onetrust-consent-sdk');
+                    if (ot && ot.classList.contains('show-banner')) {
+                        ot.classList.remove('show-banner');
+                    }
+                    document.querySelectorAll('.onetrust-pc-dark-filter, .ot-fade-in').forEach(el => {
+                        el.style.setProperty('display', 'none', 'important');
+                    });
+                };
+
+                const scheduleScrollUnlock = () => {
+                    unlockScrollAfterConsent();
+                    setTimeout(unlockScrollAfterConsent, 250);
+                    setTimeout(unlockScrollAfterConsent, 1000);
+                };
+
                 const trySelectorsOnRoot = (root) => {
                     for (const sel of CONSENT_SELECTORS) {
                         try {
@@ -2412,6 +2439,7 @@ public partial class BrowserView : UserControl
                                 el.click();
                                 console.log('[Horizon] Consent dismissed via selector:', sel);
                                 window.__horizonConsentDismissed = true;
+                                scheduleScrollUnlock();
                                 return true;
                             }
                         } catch(e) {}
@@ -2419,7 +2447,6 @@ public partial class BrowserView : UserControl
                     return false;
                 };
 
-                // Keyword match scoped strictly to consent/cookie dialog containers (never full-DOM layout thrashing)
                 const CONSENT_CONTAINERS = '[id*=""consent"" i], [class*=""consent"" i], [id*=""cookie"" i], [class*=""cookie"" i], [id*=""gdpr"" i], [class*=""gdpr"" i], [aria-modal=""true""], dialog[open]';
                 const tryKeywordsOnRoot = (root) => {
                     const containers = root.querySelectorAll ? root.querySelectorAll(CONSENT_CONTAINERS) : [];
@@ -2434,6 +2461,7 @@ public partial class BrowserView : UserControl
                                 el.click();
                                 console.log('[Horizon] Consent dismissed via keyword:', text);
                                 window.__horizonConsentDismissed = true;
+                                scheduleScrollUnlock();
                                 return true;
                             }
                         }

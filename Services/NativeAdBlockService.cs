@@ -124,12 +124,87 @@ public static class NativeAdBlockService
   } catch (e) {}
 })();";
 
+    private const string YouTubeAdShieldScript = @"(function(){
+  if (window.__hzYtShieldInit || window.__horizonScriptDisabled) return;
+  if (!/(^|\.)youtube\.com$/i.test(location.hostname)) return;
+  window.__hzYtShieldInit = true;
+  try {
+    var prune = function(o) {
+      if (!o || typeof o !== 'object') return o;
+      if (o.adPlacements) o.adPlacements = [];
+      if (o.playerAds) o.playerAds = [];
+      if (o.adSlots) o.adSlots = [];
+      if (o.playerResponse && typeof o.playerResponse === 'object') {
+        if (o.playerResponse.adPlacements) o.playerResponse.adPlacements = [];
+        if (o.playerResponse.playerAds) o.playerResponse.playerAds = [];
+        if (o.playerResponse.adSlots) o.playerResponse.adSlots = [];
+      }
+      return o;
+    };
+    var origParse = JSON.parse;
+    JSON.parse = function() {
+      var res = origParse.apply(this, arguments);
+      return prune(res);
+    };
+    var origRespJson = Response.prototype.json;
+    Response.prototype.json = function() {
+      return origRespJson.apply(this, arguments).then(prune);
+    };
+    var initialDesc = Object.getOwnPropertyDescriptor(window, 'ytInitialPlayerResponse');
+    if (!initialDesc || initialDesc.configurable) {
+      var cachedInitial = prune(window.ytInitialPlayerResponse);
+      Object.defineProperty(window, 'ytInitialPlayerResponse', {
+        configurable: true,
+        get: function() { return cachedInitial; },
+        set: function(v) { cachedInitial = prune(v); }
+      });
+    }
+    var wasAd = false;
+    var prevMuted = false;
+    setInterval(function() {
+      if (window.__horizonScriptDisabled) return;
+      var player = document.querySelector('.html5-video-player');
+      var isAd = !!(player && (player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting')));
+      var skipBtns = document.querySelectorAll('.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-ad-skip-button-slot button, button[id^=""skip-button""]');
+      for (var i = 0; i < skipBtns.length; i++) {
+        var b = skipBtns[i];
+        if (b && b.offsetParent !== null) {
+          try { b.click(); } catch (e) {}
+        }
+      }
+      var v = document.querySelector('video');
+      if (isAd && v) {
+        if (!wasAd) {
+          prevMuted = v.muted;
+          wasAd = true;
+        }
+        try {
+          v.muted = true;
+          if (isFinite(v.duration) && v.duration > 0 && v.currentTime < v.duration - 0.1) {
+            v.currentTime = v.duration;
+          } else {
+            v.playbackRate = 16;
+          }
+          if (v.paused) v.play().catch(function(){});
+        } catch (e) {}
+      } else if (wasAd && v) {
+        wasAd = false;
+        try {
+          v.muted = prevMuted;
+          v.playbackRate = 1;
+          if (v.paused) v.play().catch(function(){});
+        } catch (e) {}
+      }
+    }, 250);
+  } catch (e) {}
+})();";
+
     public static long TotalBlockedCount => Interlocked.Read(ref _totalBlocked);
 
     public static void Attach(CoreWebView2 core)
     {
         if (core == null) return;
-        if (!_hookedCores.TryAdd(core, new object())) return;
+        if (!_hookedCores.TryAdd(core, new object())) return;   
 
         EnsureHostsListLoaded();
 
@@ -147,7 +222,8 @@ public static class NativeAdBlockService
         core.WebResourceRequested += OnWebResourceRequested;
 
         _ = core.AddScriptToExecuteOnDocumentCreatedAsync(CosmeticAdBlockScript);
-    }
+        _ = core.AddScriptToExecuteOnDocumentCreatedAsync(YouTubeAdShieldScript);
+    }   
 
     private static void OnWebResourceRequested(object? sender, CoreWebView2WebResourceRequestedEventArgs e)
     {
