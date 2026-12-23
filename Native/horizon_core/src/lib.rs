@@ -16,10 +16,10 @@ pub struct SystemMemoryInfo {
     pub memory_load_pct: u32,
 }
 
-/// Returns the native engine version (110 = v1.1.0 Aegis & Layout Core).
+/// Returns the native engine version (120 = v1.2.0 Aegis, Layout & Brave Adblock Core).
 #[no_mangle]
 pub extern "C" fn horizon_core_version() -> i32 {
-    110
+    120
 }
 
 /// Fast native sRGB luminance conversion.
@@ -671,4 +671,271 @@ pub extern "C" fn horizon_compute_homepage_layout(
         };
     }
     count as u32
+}
+
+// ============================================================================
+// BRAVE ADBLOCK-RUST NATIVE ENGINE (v0.13)
+// ============================================================================
+
+use std::collections::HashSet;
+use std::ffi::CString;
+use std::sync::{OnceLock, RwLock};
+use adblock::Engine as BraveAdblockEngine;
+use adblock::lists::{FilterSet, ParseOptions};
+use adblock::request::Request as BraveRequest;
+use adblock::resources::Resource as BraveResource;
+
+static ADBLOCK_ENGINE: OnceLock<RwLock<Option<BraveAdblockEngine>>> = OnceLock::new();
+
+fn adblock_store() -> &'static RwLock<Option<BraveAdblockEngine>> {
+    ADBLOCK_ENGINE.get_or_init(|| RwLock::new(None))
+}
+
+fn cstr_to_str<'a>(ptr: *const c_char) -> Option<&'a str> {
+    if ptr.is_null() {
+        return None;
+    }
+    unsafe { CStr::from_ptr(ptr) }.to_str().ok()
+}
+
+fn string_to_c_ptr(s: String) -> *mut c_char {
+    match CString::new(s) {
+        Ok(cs) => cs.into_raw(),
+        Err(_) => std::ptr::null_mut(),
+    }
+}
+
+fn apply_resources_json(engine: &mut BraveAdblockEngine, resources_json: Option<&str>) {
+    if let Some(json) = resources_json {
+        if !json.trim().is_empty() {
+            if let Ok(resources) = serde_json::from_str::<Vec<BraveResource>>(json) {
+                engine.use_resources(resources);
+            }
+        }
+    }
+}
+
+/// Frees any UTF-8 string returned by `horizon_adblock_*` functions.
+#[no_mangle]
+pub extern "C" fn horizon_adblock_free_string(ptr: *mut c_char) {
+    if !ptr.is_null() {
+        unsafe {
+            let _ = CString::from_raw(ptr);
+        }
+    }
+}
+
+/// Returns true if the native Brave adblock engine is initialized and ready.
+#[no_mangle]
+pub extern "C" fn horizon_adblock_is_ready() -> bool {
+    adblock_store()
+        .read()
+        .map(|g| g.is_some())
+        .unwrap_or(false)
+}
+
+/// Builds a fresh Brave adblock Engine from combined filter list text and optional resources JSON.
+/// If `out_dat_path` is non-empty, writes the serialized binary `.dat` snapshot to disk.
+#[no_mangle]
+pub extern "C" fn horizon_adblock_init_from_lists(
+    lists_utf8: *const c_char,
+    resources_json_utf8: *const c_char,
+    out_dat_path_utf8: *const c_char,
+) -> bool {
+    let Some(lists_text) = cstr_to_str(lists_utf8) else {
+        return false;
+    };
+    if lists_text.is_empty() {
+        return false;
+    }
+
+    let mut filter_set = FilterSet::new(false);
+    filter_set.add_filter_list(lists_text.to_string(), ParseOptions::default());
+
+    let mut engine = BraveAdblockEngine::new_with_filter_set(filter_set);
+
+    if let Some(dat_path) = cstr_to_str(out_dat_path_utf8) {
+        if !dat_path.is_empty() {
+            let bytes = engine.serialize();
+            let _ = std::fs::write(dat_path, bytes);
+        }
+    }
+
+    apply_resources_json(&mut engine, cstr_to_str(resources_json_utf8));
+
+    if let Ok(mut guard) = adblock_store().write() {
+        *guard = Some(engine);
+        return true;
+    }
+    false
+}
+
+/// Fast cold-start loader: deserializes a cached `.dat` binary snapshot and attaches scriptlet/redirect resources.
+#[no_mangle]
+pub extern "C" fn horizon_adblock_load_dat(
+    dat_path_utf8: *const c_char,
+    resources_json_utf8: *const c_char,
+) -> bool {
+    let Some(dat_path) = cstr_to_str(dat_path_utf8) else {
+        return false;
+    };
+    let Ok(bytes) = std::fs::read(dat_path) else {
+        return false;
+    };
+    if bytes.is_empty() {
+        return false;
+    }
+
+    let mut engine = BraveAdblockEngine::default();
+    if engine.deserialize(&bytes).is_err() {
+        return false;
+    }
+
+    apply_resources_json(&mut engine, cstr_to_str(resources_json_utf8));
+
+    if let Ok(mut guard) = adblock_store().write() {
+        *guard = Some(engine);
+        return true;
+    }
+    false
+}
+
+/// Evaluates a network request against the Brave engine.
+/// Returns NULL on the fast path (not blocked, no redirect, no rewritten URL).
+/// Returns a JSON-serialized BlockerResult when an action is required (caller must free via `horizon_adblock_free_string`).
+#[no_mangle]
+pub extern "C" fn horizon_adblock_check_network(
+    url_utf8: *const c_char,
+    source_url_utf8: *const c_char,
+    request_type_utf8: *const c_char,
+    method_utf8: *const c_char,
+) -> *mut c_char {
+    let (Some(url), Some(source_url), Some(req_type)) = (
+        cstr_to_str(url_utf8),
+        cstr_to_str(source_url_utf8),
+        cstr_to_str(request_type_utf8),
+    ) else {
+        return std::ptr::null_mut();
+    };
+
+    let method = cstr_to_str(method_utf8)
+        .filter(|s| !s.is_empty())
+        .unwrap_or("GET");
+
+    let Ok(req) = BraveRequest::new(url, source_url, req_type, method) else {
+        return std::ptr::null_mut();
+    };
+
+    let Ok(guard) = adblock_store().read() else {
+        return std::ptr::null_mut();
+    };
+    let Some(engine) = guard.as_ref() else {
+        return std::ptr::null_mut();
+    };
+
+    let result = engine.check_network_request(&req);
+    let should_block = result.should_block();
+    if !should_block && result.redirect.is_none() && result.rewritten_url.is_none() {
+        return std::ptr::null_mut();
+    }
+
+    let payload = serde_json::json!({
+        "matched": should_block,
+        "redirect": result.redirect,
+        "rewritten_url": result.rewritten_url,
+        "exception": result.exception
+    });
+    string_to_c_ptr(payload.to_string())
+}
+
+#[no_mangle]
+pub extern "C" fn horizon_adblock_get_csp(
+    url_utf8: *const c_char,
+    source_url_utf8: *const c_char,
+    request_type_utf8: *const c_char,
+) -> *mut c_char {
+    let (Some(url), Some(source_url), Some(req_type)) = (
+        cstr_to_str(url_utf8),
+        cstr_to_str(source_url_utf8),
+        cstr_to_str(request_type_utf8),
+    ) else {
+        return std::ptr::null_mut();
+    };
+
+    let Ok(req) = BraveRequest::new(url, source_url, req_type, "GET") else {
+        return std::ptr::null_mut();
+    };
+
+    let Ok(guard) = adblock_store().read() else {
+        return std::ptr::null_mut();
+    };
+    let Some(engine) = guard.as_ref() else {
+        return std::ptr::null_mut();
+    };
+
+    match engine.get_csp_directives(&req) {
+        Some(csp) if !csp.is_empty() => string_to_c_ptr(csp),
+        _ => std::ptr::null_mut(),
+    }
+}
+
+/// Returns JSON-serialized UrlSpecificResources (hide_selectors, procedural_actions, exceptions, injected_script, generichide).
+#[no_mangle]
+pub extern "C" fn horizon_adblock_url_cosmetic_resources(url_utf8: *const c_char) -> *mut c_char {
+    let Some(url) = cstr_to_str(url_utf8) else {
+        return std::ptr::null_mut();
+    };
+
+    let Ok(guard) = adblock_store().read() else {
+        return std::ptr::null_mut();
+    };
+    let Some(engine) = guard.as_ref() else {
+        return std::ptr::null_mut();
+    };
+
+    let res = engine.url_cosmetic_resources(url);
+    match serde_json::to_string(&res) {
+        Ok(json) => string_to_c_ptr(json),
+        Err(_) => std::ptr::null_mut(),
+    }
+}
+
+/// Evaluates newly observed DOM classes and IDs against generic cosmetic rules.
+/// Returns a JSON array of CSS selectors to hide, or NULL if none match.
+#[no_mangle]
+pub extern "C" fn horizon_adblock_hidden_class_id_selectors(
+    classes_json_utf8: *const c_char,
+    ids_json_utf8: *const c_char,
+    exceptions_json_utf8: *const c_char,
+) -> *mut c_char {
+    let classes: Vec<String> = cstr_to_str(classes_json_utf8)
+        .and_then(|s| serde_json::from_str(s).ok())
+        .unwrap_or_default();
+    let ids: Vec<String> = cstr_to_str(ids_json_utf8)
+        .and_then(|s| serde_json::from_str(s).ok())
+        .unwrap_or_default();
+    let exceptions: HashSet<String> = cstr_to_str(exceptions_json_utf8)
+        .and_then(|s| serde_json::from_str(s).ok())
+        .unwrap_or_default();
+
+    if classes.is_empty() && ids.is_empty() {
+        return std::ptr::null_mut();
+    }
+
+    let Ok(guard) = adblock_store().read() else {
+        return std::ptr::null_mut();
+    };
+    let Some(engine) = guard.as_ref() else {
+        return std::ptr::null_mut();
+    };
+
+    let selectors = engine.hidden_class_id_selectors(&classes, &ids, &exceptions);
+    if selectors.is_empty() {
+        return std::ptr::null_mut();
+    }
+
+    match serde_json::to_string(&selectors) {
+        Ok(json) => string_to_c_ptr(json),
+        Err(_) => std::ptr::null_mut(),
+    }
 }

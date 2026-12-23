@@ -452,4 +452,115 @@ public static class HorizonCore
         }
         return results;
     }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Brave Adblock-Rust Native Engine Bridge
+    // ─────────────────────────────────────────────────────────────────────────
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_free_string")]
+    private static extern void NativeAdBlockFreeString(IntPtr ptr);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_is_ready")]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private static extern bool NativeAdBlockIsReady();
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_init_from_lists")]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private static extern bool NativeAdBlockInitFromLists(
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string lists,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string? resourcesJson,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string? outDatPath);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_load_dat")]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private static extern bool NativeAdBlockLoadDat(
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string datPath,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string? resourcesJson);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_check_network")]
+    private static extern IntPtr NativeAdBlockCheckNetwork(
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string url,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string sourceUrl,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string requestType,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string method);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_get_csp")]
+    private static extern IntPtr NativeAdBlockGetCsp(
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string url,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string sourceUrl,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string requestType);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_url_cosmetic_resources")]
+    private static extern IntPtr NativeAdBlockUrlCosmeticResources(
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string url);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, EntryPoint = "horizon_adblock_hidden_class_id_selectors")]
+    private static extern IntPtr NativeAdBlockHiddenClassIdSelectors(
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string classesJson,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string idsJson,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string exceptionsJson);
+
+    private static string? TakeOwnedUtf8String(IntPtr ptr)
+    {
+        if (ptr == IntPtr.Zero) return null;
+        try
+        {
+            return Marshal.PtrToStringUTF8(ptr);
+        }
+        finally
+        {
+            NativeAdBlockFreeString(ptr);
+        }
+    }
+
+    public static bool IsAdBlockEngineReady
+    {
+        get
+        {
+            if (!_isAvailable) return false;
+            try { return NativeAdBlockIsReady(); } catch { return false; }
+        }
+    }
+
+    public static bool InitAdBlockFromLists(string combinedLists, string? resourcesJson, string? outDatPath)
+    {
+        if (!_isAvailable || string.IsNullOrEmpty(combinedLists)) return false;
+        try { return NativeAdBlockInitFromLists(combinedLists, resourcesJson ?? "", outDatPath ?? ""); }
+        catch { return false; }
+    }
+
+    public static bool LoadAdBlockDat(string datPath, string? resourcesJson)
+    {
+        if (!_isAvailable || string.IsNullOrEmpty(datPath) || !File.Exists(datPath)) return false;
+        try { return NativeAdBlockLoadDat(datPath, resourcesJson ?? ""); }
+        catch { return false; }
+    }
+
+    public static string? CheckAdBlockNetworkJson(string url, string sourceUrl, string requestType, string method = "GET")
+    {
+        if (!_isAvailable || string.IsNullOrEmpty(url)) return null;
+        try { return TakeOwnedUtf8String(NativeAdBlockCheckNetwork(url, sourceUrl ?? "", requestType ?? "other", string.IsNullOrEmpty(method) ? "GET" : method)); }
+        catch { return null; }
+    }
+
+    public static string? GetAdBlockCsp(string url, string sourceUrl, string requestType)
+    {
+        if (!_isAvailable || string.IsNullOrEmpty(url)) return null;
+        try { return TakeOwnedUtf8String(NativeAdBlockGetCsp(url, sourceUrl ?? "", requestType ?? "document")); }
+        catch { return null; }
+    }
+
+    public static string? GetAdBlockCosmeticResourcesJson(string url)
+    {
+        if (!_isAvailable || string.IsNullOrEmpty(url)) return null;
+        try { return TakeOwnedUtf8String(NativeAdBlockUrlCosmeticResources(url)); }
+        catch { return null; }
+    }
+
+    public static string? GetAdBlockHiddenClassIdSelectorsJson(string classesJson, string idsJson, string exceptionsJson)
+    {
+        if (!_isAvailable) return null;
+        try { return TakeOwnedUtf8String(NativeAdBlockHiddenClassIdSelectors(classesJson, idsJson, exceptionsJson)); }
+        catch { return null; }
+    }
 }

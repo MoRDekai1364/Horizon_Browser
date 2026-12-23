@@ -2,10 +2,16 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
+using System.Linq;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Horizon.Stealth.Core;
 using Microsoft.Web.WebView2.Core;
 
 namespace Horizon.Stealth.Services;
@@ -19,10 +25,50 @@ public static class NativeAdBlockService
 {
     private static readonly ConditionalWeakTable<CoreWebView2, object> _hookedCores = new();
     private static readonly ConcurrentDictionary<CoreWebView2, string> _topHosts = new();
+    private static readonly ConcurrentDictionary<CoreWebView2, string> _topUrls = new();
     private static long _totalBlocked;
     private static int _hostsSyncStarted;
+    private static int _braveSyncRunning;
+    private static volatile string _activeConfigKey = "";
 
     private static readonly string HostsCachePath = Path.Combine(ConfigService.UserDataRoot, "adblock_hosts.txt");
+    private static readonly string BraveCacheDir = Path.Combine(ConfigService.UserDataRoot, "adblock_brave");
+    private static readonly string BraveDatPath = Path.Combine(BraveCacheDir, "engine.dat");
+    private static readonly string BraveResourcesPath = Path.Combine(BraveCacheDir, "resources.json");
+    private static readonly string BraveMetaPath = Path.Combine(BraveCacheDir, "sync_meta.txt");
+
+    private const string BraveResourcesZipUrl = "https://codeload.github.com/brave/adblock-resources/zip/refs/heads/master";
+
+    private static readonly string[] BraveAdsLists =
+    {
+        "https://easylist.to/easylist/easylist.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/quick-fixes.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/resource-abuse.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/unbreak.txt",
+        "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-unbreak.txt",
+        "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt"
+    };
+
+    private static readonly string[] BravePrivacyLists =
+    {
+        "https://easylist.to/easylist/easyprivacy.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+        "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0&mimetype=plaintext"
+    };
+
+    private static readonly string[] BraveAnnoyanceLists =
+    {
+        "https://secure.fanboy.co.nz/fanboy-annoyance.txt",
+        "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-cookie-notices.txt"
+    };
+
+    private static readonly string[] BraveSocialLists =
+    {
+        "https://easylist.to/easylist/fanboy-social.txt",
+        "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-social.txt"
+    };
 
     private static readonly HashSet<string> _adDomains = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -201,12 +247,234 @@ public static class NativeAdBlockService
 
     public static long TotalBlockedCount => Interlocked.Read(ref _totalBlocked);
 
+    private const string BraveCosmeticBootstrapScript = @"(function(){
+  if (window.__hzBraveBootstrapInit || window.__horizonScriptDisabled) return;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  window.__hzBraveBootstrapInit = true;
+  try {
+    var syncBridge = window.chrome && window.chrome.webview && window.chrome.webview.hostObjects && window.chrome.webview.hostObjects.sync && window.chrome.webview.hostObjects.sync.hzAdblock;
+    if (!syncBridge) return;
+    var raw = syncBridge.GetPagePayload(location.href);
+    if (!raw) return;
+    var payload = JSON.parse(raw);
+    if (!payload) return;
+
+    var appendHead = function(node) {
+      var target = document.head || document.documentElement;
+      if (target) target.appendChild(node);
+      else document.addEventListener('DOMContentLoaded', function() { (document.head || document.documentElement).appendChild(node); }, { once: true });
+    };
+
+    if (payload.csp) {
+      var meta = document.createElement('meta');
+      meta.httpEquiv = 'Content-Security-Policy';
+      meta.content = payload.csp;
+      appendHead(meta);
+    }
+
+    var cosmetic = payload.cosmetic;
+    if (!cosmetic) return;
+
+    if (cosmetic.hide_selectors && cosmetic.hide_selectors.length > 0) {
+      var st = document.createElement('style');
+      st.id = 'hz-brave-cosmetic';
+      st.textContent = cosmetic.hide_selectors.join(',') + '{display:none !important;}';
+      appendHead(st);
+    }
+
+    if (cosmetic.injected_script && cosmetic.injected_script.length > 0) {
+      try {
+        (new Function(cosmetic.injected_script))();
+      } catch (e) {}
+    }
+
+    var procedural = cosmetic.procedural_actions || [];
+    var applyProcedural = function() {
+      for (var i = 0; i < procedural.length; i++) {
+        try {
+          var rule = typeof procedural[i] === 'string' ? JSON.parse(procedural[i]) : procedural[i];
+          if (!rule || !rule.selector || !rule.selector.length) continue;
+          var nodes = [];
+          for (var s = 0; s < rule.selector.length; s++) {
+            var op = rule.selector[s];
+            if (op.type === 'css-selector') {
+              nodes = s === 0 ? Array.from(document.querySelectorAll(op.arg)) : nodes.filter(function(n) { return n.matches && n.matches(op.arg); });
+            } else if (op.type === 'has-text') {
+              var re = op.arg.startsWith('/') && op.arg.lastIndexOf('/') > 0
+                ? new RegExp(op.arg.slice(1, op.arg.lastIndexOf('/')), op.arg.slice(op.arg.lastIndexOf('/') + 1))
+                : null;
+              nodes = nodes.filter(function(n) {
+                var txt = n.textContent || '';
+                return re ? re.test(txt) : txt.indexOf(op.arg) !== -1;
+              });
+            } else if (op.type === 'upward') {
+              var nextNodes = [];
+              var lvl = parseInt(op.arg, 10);
+              for (var k = 0; k < nodes.length; k++) {
+                var cur = nodes[k];
+                if (!isNaN(lvl)) {
+                  for (var step = 0; step < lvl && cur; step++) cur = cur.parentElement;
+                } else if (cur && cur.closest) {
+                  cur = cur.closest(op.arg);
+                }
+                if (cur && nextNodes.indexOf(cur) === -1) nextNodes.push(cur);
+              }
+              nodes = nextNodes;
+            }
+          }
+          var act = rule.action;
+          for (var j = 0; j < nodes.length; j++) {
+            var el = nodes[j];
+            if (!act) {
+              el.style.setProperty('display', 'none', 'important');
+            } else if (act.type === 'remove') {
+              el.remove();
+            } else if (act.type === 'style' && act.arg) {
+              el.style.cssText += ';' + act.arg;
+            } else if (act.type === 'remove-attr' && act.arg) {
+              el.removeAttribute(act.arg);
+            } else if (act.type === 'remove-class' && act.arg) {
+              el.classList.remove(act.arg);
+            }
+          }
+        } catch (e) {}
+      }
+    };
+
+    var asyncBridge = window.chrome && window.chrome.webview && window.chrome.webview.hostObjects && window.chrome.webview.hostObjects.hzAdblock;
+    var seenClasses = new Set();
+    var seenIds = new Set();
+    var pendingClasses = [];
+    var pendingIds = [];
+    var exceptionsJson = JSON.stringify(cosmetic.exceptions || []);
+    var dynStyle = null;
+    var flushTimer = null;
+
+    var collectNode = function(node) {
+      if (!node || node.nodeType !== 1) return;
+      if (node.id && !seenIds.has(node.id)) {
+        seenIds.add(node.id);
+        pendingIds.push(node.id);
+      }
+      if (node.classList && node.classList.length) {
+        for (var i = 0; i < node.classList.length; i++) {
+          var c = node.classList[i];
+          if (c && !seenClasses.has(c)) {
+            seenClasses.add(c);
+            pendingClasses.push(c);
+          }
+        }
+      }
+    };
+
+    var flushGeneric = function() {
+      flushTimer = null;
+      if (procedural.length > 0) applyProcedural();
+      if (cosmetic.generichide || !asyncBridge) return;
+      if (pendingClasses.length === 0 && pendingIds.length === 0) return;
+      var cls = pendingClasses.splice(0, 250);
+      var ids = pendingIds.splice(0, 250);
+      asyncBridge.GetHiddenSelectors(JSON.stringify(cls), JSON.stringify(ids), exceptionsJson).then(function(selRaw) {
+        if (!selRaw) return;
+        var sels = JSON.parse(selRaw);
+        if (!sels || !sels.length) return;
+        if (!dynStyle) {
+          dynStyle = document.createElement('style');
+          dynStyle.id = 'hz-brave-dynamic';
+          appendHead(dynStyle);
+        }
+        dynStyle.textContent += sels.join(',') + '{display:none !important;}';
+      }).catch(function(){});
+    };
+
+    var scheduleFlush = function() {
+      if (flushTimer) return;
+      flushTimer = setTimeout(flushGeneric, 150);
+    };
+
+    var startDomObserver = function() {
+      if (procedural.length > 0) applyProcedural();
+      if (!cosmetic.generichide) {
+        var all = document.querySelectorAll('[id],[class]');
+        for (var i = 0; i < all.length && i < 2000; i++) collectNode(all[i]);
+        scheduleFlush();
+      }
+      if (document.documentElement && (procedural.length > 0 || !cosmetic.generichide)) {
+        var mo = new MutationObserver(function(muts) {
+          var touched = false;
+          for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              var n = added[j];
+              if (n.nodeType !== 1) continue;
+              touched = true;
+              if (!cosmetic.generichide) {
+                collectNode(n);
+                if (n.querySelectorAll) {
+                  var kids = n.querySelectorAll('[id],[class]');
+                  for (var k = 0; k < kids.length && k < 200; k++) collectNode(kids[k]);
+                }
+              }
+            }
+          }
+          if (touched) scheduleFlush();
+        });
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startDomObserver, { once: true });
+    } else {
+      startDomObserver();
+    }
+  } catch (e) {}
+})();";
+
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [ComVisible(true)]
+    public class AdBlockHostBridge
+    {
+        public string GetPagePayload(string url)
+        {
+            if (string.IsNullOrEmpty(url)) return "";
+            if (!SettingsService.Current.AdGuardEnabled) return "";
+            if (!HorizonCore.IsAdBlockEngineReady) return "";
+
+            string? cosmeticJson = HorizonCore.GetAdBlockCosmeticResourcesJson(url);
+            string? csp = HorizonCore.GetAdBlockCsp(url, url, "document");
+            if (string.IsNullOrEmpty(cosmeticJson) && string.IsNullOrEmpty(csp)) return "";
+
+            var sb = new StringBuilder(256);
+            sb.Append('{');
+            sb.Append("\"cosmetic\":");
+            sb.Append(string.IsNullOrEmpty(cosmeticJson) ? "null" : cosmeticJson);
+            sb.Append(",\"csp\":");
+            sb.Append(string.IsNullOrEmpty(csp) ? "null" : JsonSerializer.Serialize(csp));
+            sb.Append('}');
+            return sb.ToString();
+        }
+
+        public string GetHiddenSelectors(string classesJson, string idsJson, string exceptionsJson)
+        {
+            if (!SettingsService.Current.AdGuardEnabled) return "";
+            if (!HorizonCore.IsAdBlockEngineReady) return "";
+            return HorizonCore.GetAdBlockHiddenClassIdSelectorsJson(classesJson, idsJson, exceptionsJson) ?? "";
+        }
+    }
+
+    public static void ReloadEngine()
+    {
+        EnsureBraveEngineLoaded(forceRebuild: true);
+    }
+
     public static void Attach(CoreWebView2 core)
     {
         if (core == null) return;
         if (!_hookedCores.TryAdd(core, new object())) return;   
 
         EnsureHostsListLoaded();
+        EnsureBraveEngineLoaded(forceRebuild: false);
 
         foreach (var ctx in SubresourceContexts)
         {
@@ -215,15 +483,100 @@ public static class NativeAdBlockService
 
         core.NavigationStarting += (s, e) =>
         {
-            if (s is CoreWebView2 c && Uri.TryCreate(e.Uri, UriKind.Absolute, out var navUri))
+            if (s is not CoreWebView2 c) return;
+            if (Uri.TryCreate(e.Uri, UriKind.Absolute, out var navUri))
+            {
                 _topHosts[c] = navUri.Host;
+                _topUrls[c] = e.Uri;
+            }
+
+            if (SettingsService.Current.AdGuardEnabled &&
+                HorizonCore.IsAdBlockEngineReady &&
+                (e.Uri.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                 e.Uri.StartsWith("https://", StringComparison.OrdinalIgnoreCase)))
+            {
+                string? resJson = HorizonCore.CheckAdBlockNetworkJson(e.Uri, e.Uri, "document", "GET");
+                if (!string.IsNullOrEmpty(resJson))
+                {
+                    try
+                    {
+                        using var doc = JsonDocument.Parse(resJson);
+                        if (doc.RootElement.TryGetProperty("rewritten_url", out var rwProp) &&
+                            rwProp.ValueKind == JsonValueKind.String)
+                        {
+                            string? rewritten = rwProp.GetString();
+                            if (!string.IsNullOrEmpty(rewritten) &&
+                                !string.Equals(rewritten, e.Uri, StringComparison.Ordinal))
+                            {
+                                e.Cancel = true;
+                                Interlocked.Increment(ref _totalBlocked);
+                                c.Navigate(rewritten);
+                            }
+                        }
+                    }
+                    catch { }
+                }
+            }
         };
 
         core.WebResourceRequested += OnWebResourceRequested;
 
+        try
+        {
+            core.Settings.AreHostObjectsAllowed = true;
+            core.AddHostObjectToScript("hzAdblock", new AdBlockHostBridge());
+        }
+        catch (Exception ex)
+        {
+            LogService.Debug("adblock", () => $"Host object attach skipped: {ex.Message}");
+        }
+
+        _ = core.AddScriptToExecuteOnDocumentCreatedAsync(BraveCosmeticBootstrapScript);
+
         _ = core.AddScriptToExecuteOnDocumentCreatedAsync(CosmeticAdBlockScript);
         _ = core.AddScriptToExecuteOnDocumentCreatedAsync(YouTubeAdShieldScript);
     }   
+
+    private static string MapResourceType(CoreWebView2WebResourceContext ctx) => ctx switch
+    {
+        CoreWebView2WebResourceContext.Script => "script",
+        CoreWebView2WebResourceContext.Image => "image",
+        CoreWebView2WebResourceContext.Stylesheet => "stylesheet",
+        CoreWebView2WebResourceContext.XmlHttpRequest => "xmlhttprequest",
+        CoreWebView2WebResourceContext.Fetch => "fetch",
+        CoreWebView2WebResourceContext.Media => "media",
+        CoreWebView2WebResourceContext.Font => "font",
+        CoreWebView2WebResourceContext.Ping => "ping",
+        CoreWebView2WebResourceContext.Document => "subdocument",
+        _ => "other"
+    };
+
+    private static CoreWebView2WebResourceResponse? TryCreateRedirectResponse(CoreWebView2 core, string dataUri)
+    {
+        try
+        {
+            int commaIdx = dataUri.IndexOf(',');
+            if (commaIdx < 5) return null;
+            string meta = dataUri.Substring(5, commaIdx - 5);
+            string payload = dataUri.Substring(commaIdx + 1);
+            bool isBase64 = meta.EndsWith(";base64", StringComparison.OrdinalIgnoreCase);
+            string mime = meta.Split(';')[0];
+            if (string.IsNullOrWhiteSpace(mime)) mime = "text/plain";
+            byte[] bytes = isBase64
+                ? Convert.FromBase64String(payload)
+                : Encoding.UTF8.GetBytes(Uri.UnescapeDataString(payload));
+            var stream = new MemoryStream(bytes);
+            return core.Environment.CreateWebResourceResponse(
+                stream,
+                200,
+                "OK",
+                $"Content-Type: {mime}\r\nAccess-Control-Allow-Origin: *");
+        }
+        catch
+        {
+            return null;
+        }
+    }
 
     private static void OnWebResourceRequested(object? sender, CoreWebView2WebResourceRequestedEventArgs e)
     {
@@ -240,6 +593,63 @@ public static class NativeAdBlockService
             rawUri.StartsWith("blob:", StringComparison.OrdinalIgnoreCase) ||
             rawUri.StartsWith("about:", StringComparison.OrdinalIgnoreCase))
             return;
+
+        if (HorizonCore.IsAdBlockEngineReady)
+        {
+            _topUrls.TryGetValue(core, out string? sourceUrl);
+            string reqType = MapResourceType(e.ResourceContext);
+            string method = e.Request?.Method ?? "GET";
+            string? resJson = HorizonCore.CheckAdBlockNetworkJson(rawUri, sourceUrl ?? rawUri, reqType, method);
+            if (string.IsNullOrEmpty(resJson)) return;
+
+            try
+            {
+                using var doc = JsonDocument.Parse(resJson);
+                var root = doc.RootElement;
+
+                if (root.TryGetProperty("redirect", out var redirProp) &&
+                    redirProp.ValueKind == JsonValueKind.String)
+                {
+                    string? dataUri = redirProp.GetString();
+                    if (!string.IsNullOrEmpty(dataUri) &&
+                        dataUri.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var redirResp = TryCreateRedirectResponse(core, dataUri);
+                        if (redirResp != null)
+                        {
+                            e.Response = redirResp;
+                            Interlocked.Increment(ref _totalBlocked);
+                            return;
+                        }
+                    }
+                }
+
+                if (root.TryGetProperty("rewritten_url", out var rwProp) &&
+                    rwProp.ValueKind == JsonValueKind.String)
+                {
+                    string? rewritten = rwProp.GetString();
+                    if (!string.IsNullOrEmpty(rewritten) &&
+                        !string.Equals(rewritten, rawUri, StringComparison.Ordinal))
+                    {
+                        e.Response = core.Environment.CreateWebResourceResponse(
+                            null,
+                            307,
+                            "Temporary Redirect",
+                            $"Location: {rewritten}");
+                        Interlocked.Increment(ref _totalBlocked);
+                        return;
+                    }
+                }
+
+                if (root.TryGetProperty("matched", out var matchProp) && matchProp.GetBoolean())
+                {
+                    e.Response = core.Environment.CreateWebResourceResponse(null, 204, "No Content", "");
+                    Interlocked.Increment(ref _totalBlocked);
+                }
+            }
+            catch { }
+            return;
+        }
 
         if (!Uri.TryCreate(rawUri, UriKind.Absolute, out var uri)) return;
         string host = uri.Host;
@@ -275,6 +685,191 @@ public static class NativeAdBlockService
             Interlocked.Increment(ref _totalBlocked);
         }
         catch { }
+    }
+
+    private static string BuildConfigKey()
+    {
+        var s = SettingsService.Current;
+        return $"{s.AdGuard_BlockAds}|{s.AdGuard_BlockTrackers}|{s.AdGuard_BlockAnnoyances}|{s.AdGuard_SocialWidgets}";
+    }
+
+    private static void EnsureBraveEngineLoaded(bool forceRebuild)
+    {
+        if (!HorizonCore.IsAvailable) return;
+
+        string targetKey = BuildConfigKey();
+        if (!forceRebuild && HorizonCore.IsAdBlockEngineReady && _activeConfigKey == targetKey)
+            return;
+
+        if (Interlocked.Exchange(ref _braveSyncRunning, 1) == 1) return;
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                Directory.CreateDirectory(BraveCacheDir);
+                string? resourcesJson = File.Exists(BraveResourcesPath)
+                    ? await File.ReadAllTextAsync(BraveResourcesPath).ConfigureAwait(false)
+                    : null;
+
+                string cachedKey = File.Exists(BraveMetaPath)
+                    ? (await File.ReadAllTextAsync(BraveMetaPath).ConfigureAwait(false)).Trim()
+                    : "";
+
+                bool datFresh = !forceRebuild &&
+                                File.Exists(BraveDatPath) &&
+                                cachedKey == targetKey &&
+                                (DateTime.UtcNow - File.GetLastWriteTimeUtc(BraveDatPath)).TotalDays < 3.0;
+
+                if (!HorizonCore.IsAdBlockEngineReady && File.Exists(BraveDatPath))
+                {
+                    if (HorizonCore.LoadAdBlockDat(BraveDatPath, resourcesJson))
+                    {
+                        _activeConfigKey = cachedKey;
+                        LogService.Write("ADBLOCK", "Loaded Brave adblock-rust engine from cached engine.dat.");
+                    }
+                }
+
+                if (datFresh && HorizonCore.IsAdBlockEngineReady && !string.IsNullOrEmpty(resourcesJson))
+                    return;
+
+                using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(25) };
+                http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "HorizonBrowser/1.0");
+
+                bool resourcesStale = string.IsNullOrEmpty(resourcesJson) ||
+                                      !File.Exists(BraveResourcesPath) ||
+                                      (DateTime.UtcNow - File.GetLastWriteTimeUtc(BraveResourcesPath)).TotalDays >= 3.0;
+                if (resourcesStale)
+                {
+                    string? assembled = await DownloadAndAssembleBraveResourcesAsync(http).ConfigureAwait(false);
+                    if (!string.IsNullOrEmpty(assembled))
+                    {
+                        resourcesJson = assembled;
+                        await File.WriteAllTextAsync(BraveResourcesPath, resourcesJson).ConfigureAwait(false);
+                    }
+                }
+
+                var urls = new List<string>();
+                var s = SettingsService.Current;
+                if (s.AdGuard_BlockAds) urls.AddRange(BraveAdsLists);
+                if (s.AdGuard_BlockTrackers) urls.AddRange(BravePrivacyLists);
+                if (s.AdGuard_BlockAnnoyances) urls.AddRange(BraveAnnoyanceLists);
+                if (s.AdGuard_SocialWidgets) urls.AddRange(BraveSocialLists);
+
+                if (urls.Count == 0)
+                    urls.AddRange(BraveAdsLists);
+
+                var downloadTasks = urls.Select(async u =>
+                {
+                    try { return await http.GetStringAsync(u).ConfigureAwait(false); }
+                    catch { return string.Empty; }
+                }).ToArray();
+
+                string[] listContents = await Task.WhenAll(downloadTasks).ConfigureAwait(false);
+                var combined = new StringBuilder(1024 * 1024);
+                int fetchedCount = 0;
+                foreach (var content in listContents)
+                {
+                    if (string.IsNullOrWhiteSpace(content)) continue;
+                    combined.AppendLine(content);
+                    fetchedCount++;
+                }
+
+                if (fetchedCount > 0 && HorizonCore.InitAdBlockFromLists(combined.ToString(), resourcesJson, BraveDatPath))
+                {
+                    _activeConfigKey = targetKey;
+                    await File.WriteAllTextAsync(BraveMetaPath, targetKey).ConfigureAwait(false);
+                    LogService.Write("ADBLOCK", $"Compiled Brave adblock-rust engine from {fetchedCount}/{urls.Count} filter lists.");
+                }
+            }
+            catch (Exception ex)
+            {
+                LogService.Write("ADBLOCK", $"Brave engine sync failed (fallback active): {ex.Message}");
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _braveSyncRunning, 0);
+            }
+        });
+    }
+
+    private static async Task<string?> DownloadAndAssembleBraveResourcesAsync(HttpClient http)
+    {
+        try
+        {
+            byte[] zipBytes = await http.GetByteArrayAsync(BraveResourcesZipUrl).ConfigureAwait(false);
+            using var ms = new MemoryStream(zipBytes);
+            using var archive = new ZipArchive(ms, ZipArchiveMode.Read);
+
+            var metaEntry = archive.Entries.FirstOrDefault(e =>
+                e.FullName.EndsWith("/resources/metadata.json", StringComparison.OrdinalIgnoreCase) ||
+                e.FullName.EndsWith("metadata.json", StringComparison.OrdinalIgnoreCase));
+            if (metaEntry == null) return null;
+
+            string basePrefix = metaEntry.FullName.Substring(0, metaEntry.FullName.Length - "metadata.json".Length);
+            string metaText;
+            using (var sr = new StreamReader(metaEntry.Open(), Encoding.UTF8))
+                metaText = await sr.ReadToEndAsync().ConfigureAwait(false);
+
+            using var doc = JsonDocument.Parse(metaText);
+            if (doc.RootElement.ValueKind != JsonValueKind.Array) return null;
+
+            var entryMap = archive.Entries.ToDictionary(e => e.FullName.Replace('\\', '/'), e => e, StringComparer.OrdinalIgnoreCase);
+            var outList = new List<Dictionary<string, object>>();
+
+            foreach (var item in doc.RootElement.EnumerateArray())
+            {
+                string? name = item.TryGetProperty("name", out var nProp) ? nProp.GetString() : null;
+                string? relPath = item.TryGetProperty("resourcePath", out var pProp) ? pProp.GetString() : null;
+                if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(relPath)) continue;
+
+                string normalized = (basePrefix + relPath.TrimStart('/')).Replace('\\', '/');
+                if (!entryMap.TryGetValue(normalized, out var resEntry)) continue;
+
+                byte[] fileBytes;
+                using (var es = resEntry.Open())
+                using (var buf = new MemoryStream())
+                {
+                    await es.CopyToAsync(buf).ConfigureAwait(false);
+                    fileBytes = buf.ToArray();
+                }
+
+                string contentType = item.TryGetProperty("contentType", out var ctProp)
+                    ? (ctProp.GetString() ?? "text/plain")
+                    : "text/plain";
+
+                var aliases = new List<string>();
+                if (item.TryGetProperty("aliases", out var aProp) && aProp.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var a in aProp.EnumerateArray())
+                    {
+                        var sv = a.GetString();
+                        if (!string.IsNullOrEmpty(sv)) aliases.Add(sv);
+                    }
+                }
+
+                object kindObj = string.Equals(contentType, "template", StringComparison.OrdinalIgnoreCase)
+                    ? "template"
+                    : new Dictionary<string, string> { ["mime"] = contentType };
+
+                outList.Add(new Dictionary<string, object>
+                {
+                    ["name"] = name,
+                    ["aliases"] = aliases,
+                    ["kind"] = kindObj,
+                    ["content"] = Convert.ToBase64String(fileBytes)
+                });
+            }
+
+            if (outList.Count == 0) return null;
+            LogService.Write("ADBLOCK", $"Assembled {outList.Count} Brave scriptlet/redirect resources.");
+            return JsonSerializer.Serialize(outList);
+        }
+        catch (Exception ex)
+        {
+            LogService.Debug("adblock", () => $"Brave resources assembly skipped: {ex.Message}");
+            return null;
+        }
     }
 
     private static bool IsExplicitAdUrl(string rawUri, Uri uri)
