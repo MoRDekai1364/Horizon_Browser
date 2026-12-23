@@ -1,4 +1,22 @@
 version 2.8.0
++ added safe saving for settings, bookmarks and history, so a crash during a save no longer wipes them
++ added automatic backups (daily and on a new build, last 7 kept), skipped when settings, bookmarks or history are damaged
++ added backups as restore points in the recovery window, shown when data fails to load
++ added separate data folders for additional installations, with options to share the daily driver's data, copy it once or start empty
++ kept Web Apps, backups and tab sleep rules with their installation's data, and separated dev Web Apps from daily ones
++ added "open in another installation" to Web App windows
++ added a download pill under the header with progress and notifications, with an option to use the native downloads popup instead
++ added a downloads folder window with file browsing
++ added a Save As window and a default download folder setting (when empty, every download asks where to save)
++ added "Search Image with Google" to the right-click menu
++ added routing of links to the installed Web App they belong to
++ added proximity glow and grow effects for sidebar controls and scrollbars
++ smoother tab switching: homepage tabs wait for their wallpaper and fade in
++ removed accent borders from settings, manager windows, dialogs and homepage themes
++ improved Web App shortcut creation
++ fixed full-screen and maximized window behavior at the bottom edge of the screen
++ bugfixes and stability improvements to the updater, backup restore and weather widget
++ self-repair now closes only its own installation, asking it to close before forcing it
 + fixed web links opening in the wrong installation: only the installation where "Set as default" was pressed now owns the default browser registration, other installations no longer overwrite it at startup, and each installation now uses its own activation channel
 + fixed a clicked link not opening when Horizon is already running: the link is now forwarded to the running window and opens in a new tab
 + fixed the sidebar closing by itself when the cursor reaches the far right edge of the window while it is open

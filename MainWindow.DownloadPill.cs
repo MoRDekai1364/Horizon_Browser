@@ -142,6 +142,7 @@ public partial class MainWindow
                 _pillMouseWasDown = (PillAsyncKey(0x01) & 0x8000) != 0;
                 return;
             }
+            FlushQueuedDonePill();
             PillOutsideTickCore();
         }
         catch (Exception ex)
@@ -189,10 +190,12 @@ public partial class MainWindow
     private void OnDownloadPillUpdateCore(Controls.BrowserView browser, Controls.BrowserView.DownloadInfo info)
     {
         if (SettingsService.Current.ShowNativeDownloadPopup) return;
+        bool isNew = false;
         if (!_pillDownloads.TryGetValue(browser, out PillDownload? state))
         {
             state = new PillDownload();
             _pillDownloads[browser] = state;
+            isNew = true;
         }
         if (!string.IsNullOrEmpty(info.FilePath)) state.Path = info.FilePath;
         if (!info.IsComplete)
@@ -202,7 +205,9 @@ public partial class MainWindow
             state.EtaSecs = info.EtaSecs;
             _pillBrowser = browser;
             if (_pillPrompt != null || DateTime.UtcNow < _pillHoldUntil) return;
+            if (isNew) PillMinimizeReset();
             RenderActivePill(browser, state);
+            if (isNew) PillNudge();
             return;
         }
         _pillDownloads.Remove(browser);
@@ -217,7 +222,37 @@ public partial class MainWindow
             DismissPillForAttention();
             return;
         }
-        RenderDonePill(state.Path, info.Progress >= 1.0);
+        _pillQueuedDone = (state.Path, info.Progress >= 1.0);
+        FlushQueuedDonePill();
+    }
+
+    private (string Path, bool Ok)? _pillQueuedDone;
+
+    private void FlushQueuedDonePill()
+    {
+        if (_pillQueuedDone is not { } done || _pillPrompt != null || !PillCanShow()) return;
+        _pillQueuedDone = null;
+        PillMinimizeReset();
+        if (_pillDownloads.Count > 0) _pillHoldUntil = DateTime.UtcNow.AddSeconds(3);
+        RenderDonePill(done.Path, done.Ok);
+        PillNudge();
+    }
+
+    private void PillNudge()
+    {
+        if (_downloadToast?.Content is not FrameworkElement root) return;
+        var scale = new ScaleTransform(1, 1);
+        root.RenderTransformOrigin = new Point(0.5, 0.5);
+        root.RenderTransform = scale;
+        var pulse = new DoubleAnimation(1.0, 0.92, TimeSpan.FromMilliseconds(170))
+        {
+            BeginTime = TimeSpan.FromMilliseconds(380),
+            AutoReverse = true,
+            RepeatBehavior = new RepeatBehavior(2),
+            FillBehavior = FillBehavior.Stop
+        };
+        scale.BeginAnimation(ScaleTransform.ScaleXProperty, pulse);
+        scale.BeginAnimation(ScaleTransform.ScaleYProperty, pulse);
     }
 
     private void DismissPillForAttention()

@@ -622,6 +622,7 @@ public partial class BrowserView : UserControl
         double _dlSpeed = 0; int _dlEta = 0;
         long _dlLastBytes = 0; var _dlLastTime = DateTime.UtcNow;
         string _dlUri = op.Uri ?? "";
+        DownloadProgressChanged?.Invoke(this, new DownloadInfo(0.0, chosenPath, false, 0, 0, _dlUri));
 
         op.BytesReceivedChanged += (s, args) =>
         {
@@ -3304,8 +3305,13 @@ public partial class BrowserView : UserControl
     /// Builds a search URL for the given query using the same engine as Navigate().
     /// Swap out the return value here if a SearchEngine setting is added to SettingsService.
     /// </summary>
-    private static string BuildSearchUrl(string query) =>
-        $"https://www.google.com/search?q={Uri.EscapeDataString(query)}";
+    private static string BuildSearchUrl(string query)
+    {
+        string template = SettingsService.Current.SearchEngineUrl;
+        if (string.IsNullOrWhiteSpace(template) || !template.Contains("{query}"))
+            template = "https://alohafind.com/search/?q={query}";
+        return template.Replace("{query}", Uri.EscapeDataString(query));
+    }
 
     public const string HomeSentinel = "horizon://home";
     public string? ContainerId { get; set; }
@@ -3386,7 +3392,7 @@ public partial class BrowserView : UserControl
             if (!url.Contains(" ") && (url.Contains(".") || url.StartsWith("localhost", StringComparison.OrdinalIgnoreCase)))
                 url = "https://" + url;
             else
-                url = $"https://www.google.com/search?q={Uri.EscapeDataString(url)}";
+                url = BuildSearchUrl(url);
         }
 
         if (MainWebView == null || _recoveringBrowserProcess)

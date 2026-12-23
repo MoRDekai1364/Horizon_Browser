@@ -1,4 +1,4 @@
-using System;
+    using System;
 using System.IO;
 using System.IO.Pipes;
 using System.Threading;
@@ -272,7 +272,17 @@ public static class BackgroundKeepAliveService
                     await server.WaitForConnectionAsync(token);
                     using var reader = new StreamReader(server);
                     var cmd = await reader.ReadLineAsync(token);
-                    if (cmd == "ACTIVATE")
+                    if (cmd == "QUIT")
+                    {
+                        // Web App hosts can own this pipe too; they must stay open.
+                        if (!WebAppHostService.IsHostProcess)
+                        {
+                            LogService.Write("SELFREPAIR", "Close request received; shutting down.");
+                            CloseMainKeepWebApps();   // real close, so the session is saved
+                            ForceShutdown();
+                        }
+                    }
+                    else if (cmd == "ACTIVATE")
                     {
                         ShowFromTray();
                     }

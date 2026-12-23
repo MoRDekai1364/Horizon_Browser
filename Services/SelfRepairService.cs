@@ -1,4 +1,4 @@
-using System;
+    using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -373,27 +373,76 @@ public static class SelfRepairService
     private static int CleanupOrphanedProcesses(Action<string> log)
     {
         int killed = 0;
-        int myPid = Environment.ProcessId;
+        var others = new List<Process>();
+
+        void Note(string msg)
+        {
+            log(msg);
+            LogService.Write("SELFREPAIR", msg);
+        }
+
         try
         {
-            foreach (var p in Process.GetProcessesByName("Horizon.Browser"))
+            string myExe = Environment.ProcessPath ?? "";
+            if (string.IsNullOrEmpty(myExe))
+            {
+                Note("Process cleanup skipped: own executable path is unknown.");
+                return 0;
+            }
+
+            // Only instances of this exact executable. Other installs and staged Web App hosts stay open.
+            foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(myExe)))
+            {
+                bool sameExe = false;
+                try
+                {
+                    sameExe = p.Id != Environment.ProcessId &&
+                              string.Equals(p.MainModule?.FileName, myExe, StringComparison.OrdinalIgnoreCase);
+                }
+                catch (Exception ex) { Note($"Left PID={p.Id} alone: could not read its path ({ex.Message})."); }
+
+                if (sameExe) others.Add(p);
+                else p.Dispose();
+            }
+
+            if (others.Count == 0) return 0;
+
+            // Ask first: the pipe reaches tray-hidden instances, CloseMainWindow covers visible ones.
+            bool asked = BackgroundKeepAliveService.TryActivateExistingInstance("QUIT");
+            Note($"Asked {others.Count} instance(s) to close (pipe request sent: {asked}).");
+            foreach (var p in others)
+            {
+                try { p.CloseMainWindow(); }
+                catch { }
+            }
+
+            var timer = Stopwatch.StartNew();
+            foreach (var p in others)
             {
                 try
                 {
-                    if (p.Id == myPid) continue;
-                    // Give dying instance a tiny grace moment, then terminate if stuck
-                    if (!p.WaitForExit(350))
+                    int remainingMs = (int)Math.Max(0, 8000 - timer.ElapsedMilliseconds);
+                    if (p.WaitForExit(remainingMs))
                     {
-                        p.Kill(entireProcessTree: true);
-                        killed++;
-                        log($"Terminated stuck Horizon.Browser process tree (PID={p.Id}).");
+                        Note($"PID={p.Id} closed on its own.");
+                        continue;
                     }
+
+                    // Not the whole tree: this repair process is a child of the crashed instance.
+                    // WebView2 child processes exit by themselves once their host is gone.
+                    p.Kill();
+                    p.WaitForExit(2000);
+                    killed++;
+                    Note($"Terminated unresponsive instance (PID={p.Id}).");
                 }
-                catch { }
-                finally { p.Dispose(); }
+                catch (Exception ex) { Note($"Could not close PID={p.Id}: {ex.Message}"); }
             }
         }
-        catch { }
+        catch (Exception ex) { Note($"Process cleanup failed: {ex.Message}"); }
+        finally
+        {
+            foreach (var p in others) p.Dispose();
+        }
         return killed;
     }
 

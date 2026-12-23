@@ -539,6 +539,8 @@ public partial class HomePageView
                 if (cmbEngine.SelectedItem is string sel)
                 {
                     SettingsService.Current.SearchEngine = sel;
+                    var entry = SettingsService.BuiltInSearchEngines.FirstOrDefault(x => x.Name == sel);
+                    if (entry != null) SettingsService.Current.SearchEngineUrl = entry.Url;
                     SettingsService.Save();
                 }
             };

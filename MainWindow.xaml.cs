@@ -1,4 +1,4 @@
-    using System.IO;
+using System.IO;
 
 
 
@@ -25047,6 +25047,11 @@ return colors.length > 0 ? colors : null;
                     }
                 };
 
+                newBrowser.DownloadProgressChanged += (s, info) => Dispatcher.Invoke(() =>
+                {
+                    RightSidebar.NotifyDownloadProgress(info);
+                    OnDownloadPillUpdate(newBrowser, info);
+                });
                 int idx = ViewContainer.Children.IndexOf(oldBrowser);
                 if (idx >= 0)
                 {
