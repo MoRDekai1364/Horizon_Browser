@@ -533,6 +533,7 @@ public class SettingsData
     public bool AdGuard_BlockTrackers   { get; set; } = true;
     public bool AdGuard_BlockAnnoyances { get; set; } = true;
     public bool AdGuard_SocialWidgets   { get; set; } = false;
+    public bool AdGuard_StrictMode      { get; set; } = true;
 
     public bool HideSponsoredResults    { get; set; } = true;
 

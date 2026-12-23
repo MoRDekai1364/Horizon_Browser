@@ -2122,10 +2122,154 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
     ///   \u2514\u2500\u2500 expandable settings panel with extension-specific options
     /// Called from LoadState() and after any uninstall action.
     /// </summary>
+    private static bool IsAdBlockerExtension(ExtensionRecord ext)
+    {
+        string combined = $"{ext.Id} {ext.Name} {ext.Description}".ToLowerInvariant();
+        return combined.Contains("adguard") ||
+               combined.Contains("ublock") ||
+               combined.Contains("adblock") ||
+               combined.Contains("ad blocker") ||
+               combined.Contains("ghostery") ||
+               combined.Contains("privacy badger");
+    }
+
+    private Border BuildNativeShieldsCard()
+    {
+        var s = SettingsService.Current;
+        var card = new Border
+        {
+            Background      = new SolidColorBrush(Color.FromRgb(0x14, 0x14, 0x14)),
+            BorderBrush     = new SolidColorBrush(Colors.Transparent),
+            BorderThickness = new Thickness(1),
+            CornerRadius    = new CornerRadius(6),
+            Margin          = new Thickness(0, 0, 0, 8),
+            Padding         = new Thickness(0),
+        };
+
+        var outer = new StackPanel();
+        var header = new Grid { Margin = new Thickness(12, 9, 12, 9) };
+        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        header.RowDefinitions.Add(new RowDefinition());
+        header.RowDefinitions.Add(new RowDefinition());
+
+        var iconTb = new TextBlock { Text = "\U0001F6E1", FontSize = 18, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
+        Grid.SetColumn(iconTb, 0); Grid.SetRowSpan(iconTb, 2);
+
+        var nameTb = new TextBlock
+        {
+            Text = "Horizon Shields (Native Ad Blocker)",
+            FontSize = 12, FontWeight = FontWeights.SemiBold,
+            Foreground = Brushes.WhiteSmoke,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+        };
+        Grid.SetColumn(nameTb, 1); Grid.SetRow(nameTb, 0);
+
+        string engineStatus = Horizon.Stealth.Core.HorizonCore.IsAdBlockEngineReady
+            ? $"Native Rust Engine  ·  {NativeAdBlockService.TotalBlockedCount:N0} blocked this session"
+            : "Native Rust Engine  ·  Syncing filter lists...";
+        var verTb = new TextBlock
+        {
+            Text = engineStatus,
+            FontSize = 9, Margin = new Thickness(0, 2, 0, 0),
+            Foreground = new SolidColorBrush(Color.FromRgb(0x33, 0x55, 0x33)),
+        };
+        Grid.SetColumn(verTb, 1); Grid.SetRow(verTb, 1);
+
+        var toggleBtn = new Button
+        {
+            Content = s.AdGuardEnabled ? "ON" : "OFF",
+            Width = 48, Height = 24, FontSize = 9, FontWeight = FontWeights.Bold,
+            Cursor = Cursors.Hand, BorderThickness = new Thickness(1),
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        ApplyToggleStyle(toggleBtn, s.AdGuardEnabled);
+        Grid.SetColumn(toggleBtn, 2); Grid.SetRowSpan(toggleBtn, 2);
+
+        toggleBtn.Click += (_, _) =>
+        {
+            bool ns = !SettingsService.Current.AdGuardEnabled;
+            if (ns)
+            {
+                var activeBlockers = ExtensionService.All.Where(e => e.Enabled && IsAdBlockerExtension(e)).ToList();
+                if (activeBlockers.Count > 0)
+                {
+                    string names = string.Join(", ", activeBlockers.Select(e => e.Name));
+                    var res = MessageBox.Show(
+                        this,
+                        $"External ad blocker extension detected ({names}). Running two ad blockers at once can cause conflicts.\n\nDisable {names} and use Horizon Shields instead?",
+                        "Ad Blocker Conflict Detected",
+                        MessageBoxButton.YesNoCancel,
+                        MessageBoxImage.Question);
+                    if (res == MessageBoxResult.Cancel) return;
+                    if (res == MessageBoxResult.Yes)
+                    {
+                        foreach (var b in activeBlockers) ExtensionService.SetEnabled(b.Id, false);
+                        BannerSettingsRestart.Visibility = Visibility.Visible;
+                    }
+                }
+            }
+
+            SettingsService.Current.AdGuardEnabled = ns;
+            SettingsService.Save();
+            if (ns) NativeAdBlockService.ReloadEngine();
+            BuildInstalledExtensionsList();
+        };
+
+        header.Children.Add(iconTb);
+        header.Children.Add(nameTb);
+        header.Children.Add(verTb);
+        header.Children.Add(toggleBtn);
+        outer.Children.Add(header);
+
+        outer.Children.Add(new TextBlock
+        {
+            Text = "Built-in Brave adblock-rust engine with EasyList, EasyPrivacy, uBlock Origin, and Brave scriptlet/redirect rules.",
+            Foreground = new SolidColorBrush(Color.FromRgb(0x55, 0x55, 0x55)),
+            FontSize = 10, TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(12, 0, 12, 8),
+        });
+
+        outer.Children.Add(new System.Windows.Shapes.Rectangle
+        {
+            Height = 1,
+            Fill   = new SolidColorBrush(Color.FromRgb(0x22, 0x22, 0x22)),
+        });
+
+        var panelBorder = new Border
+        {
+            Background = new SolidColorBrush(Color.FromRgb(0x0E, 0x0E, 0x0E)),
+            Padding    = new Thickness(12, 8, 12, 10),
+        };
+        var panel = new StackPanel();
+        panelBorder.Child = panel;
+
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Filter Lists",
+            Foreground = new SolidColorBrush(Color.FromRgb(0x33, 0x55, 0x33)),
+            FontSize = 9, FontWeight = FontWeights.Bold,
+            Margin = new Thickness(0, 0, 0, 6),
+        });
+
+        panel.Children.Add(SettingsRow("Block Ads",        "Removes banner, video, YouTube, and pop-up ads.",       "AdGuard_BlockAds",        s.AdGuard_BlockAds,        v => { SettingsService.Current.AdGuard_BlockAds        = v; NativeAdBlockService.ReloadEngine(); }));
+        panel.Children.Add(SettingsRow("Block Trackers",   "Prevents cross-site tracking scripts and analytics.",   "AdGuard_BlockTrackers",   s.AdGuard_BlockTrackers,   v => { SettingsService.Current.AdGuard_BlockTrackers   = v; NativeAdBlockService.ReloadEngine(); }));
+        panel.Children.Add(SettingsRow("Block Annoyances", "Hides cookie banners and newsletter pop-ups.",          "AdGuard_BlockAnnoyances", s.AdGuard_BlockAnnoyances, v => { SettingsService.Current.AdGuard_BlockAnnoyances = v; NativeAdBlockService.ReloadEngine(); }));
+        panel.Children.Add(SettingsRow("Social Widgets",   "Removes embedded social share/like buttons.",           "AdGuard_SocialWidgets",   s.AdGuard_SocialWidgets,   v => { SettingsService.Current.AdGuard_SocialWidgets   = v; NativeAdBlockService.ReloadEngine(); }));
+        panel.Children.Add(SettingsRow("Strict Mode (Max Blocking)", "Adds AdGuard Tracking & HaGeZi telemetry lists and hard-blocks tracker redirects. Turn off if a site breaks.", "AdGuard_StrictMode", s.AdGuard_StrictMode, v => { SettingsService.Current.AdGuard_StrictMode = v; NativeAdBlockService.ReloadEngine(); }));
+        panel.Children.Add(SettingsNote("Changes rebuild the native filter engine automatically in the background. No restart required."));
+
+        outer.Children.Add(panelBorder);
+        card.Child = outer;
+        return card;
+    }
+
     private void BuildInstalledExtensionsList()
     {
         if (PanelInstalledExtensions == null) return;
         PanelInstalledExtensions.Children.Clear();
+        PanelInstalledExtensions.Children.Add(BuildNativeShieldsCard());
 
         var extensions = ExtensionService.All;
 
@@ -2221,10 +2365,22 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
                     }
                 }
                 ExtensionService.SetEnabled(captExt.Id, ns);
-                toggleBtn.Content       = ns ? "ON" : "OFF";
-                captCard.BorderBrush    = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Transparent);
-                ApplyToggleStyle(toggleBtn, ns);
+                if (ns && IsAdBlockerExtension(captExt) && SettingsService.Current.AdGuardEnabled)
+                {
+                    var res = MessageBox.Show(
+                        this,
+                        $"You enabled \"{captExt.Name}\". Running an ad blocker extension alongside Horizon's built-in Native Ad Blocker can cause conflicts.\n\nDisable Horizon Shields (Native Ad Blocker) now?",
+                        "Ad Blocker Detected",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Question);
+                    if (res == MessageBoxResult.Yes)
+                    {
+                        SettingsService.Current.AdGuardEnabled = false;
+                        SettingsService.Save();
+                    }
+                }
                 BannerSettingsRestart.Visibility = Visibility.Visible;
+                BuildInstalledExtensionsList();
             };
 
             var uninstBtn = new Button
@@ -2315,12 +2471,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
 
         if (id == "adguard")
         {
-            panel.Children.Add(SettingsNote("AdGuard runs automatically when enabled. Configure filter lists and custom rules inside the AdGuard popup (click its icon in the browser toolbar)."));
-            panel.Children.Add(SettingsRow("Block Ads",       "Removes banner, video, and pop-up ads.",            "AdGuard_BlockAds",       SettingsService.Current.AdGuard_BlockAds,       v => SettingsService.Current.AdGuard_BlockAds       = v));
-            panel.Children.Add(SettingsRow("Block Trackers",  "Prevents cross-site tracking scripts.",             "AdGuard_BlockTrackers",  SettingsService.Current.AdGuard_BlockTrackers,  v => SettingsService.Current.AdGuard_BlockTrackers  = v));
-            panel.Children.Add(SettingsRow("Block Annoyances","Hides cookie banners and newsletter pop-ups.",      "AdGuard_BlockAnnoyances",SettingsService.Current.AdGuard_BlockAnnoyances, v => SettingsService.Current.AdGuard_BlockAnnoyances = v));
-            panel.Children.Add(SettingsRow("Social Widgets",  "Removes embedded social share/like buttons.",       "AdGuard_SocialWidgets",  SettingsService.Current.AdGuard_SocialWidgets,  v => SettingsService.Current.AdGuard_SocialWidgets  = v));
-            panel.Children.Add(SettingsNote("Filter list changes take effect immediately. Restart not required."));
+            panel.Children.Add(SettingsNote("AdGuard runs as a standard browser extension when enabled. Configure its rules inside the AdGuard popup. Enabling AdGuard will offer to disable Horizon's built-in Native Ad Blocker."));
             return panelBorder;
         }
 

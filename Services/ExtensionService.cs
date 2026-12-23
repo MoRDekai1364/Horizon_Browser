@@ -465,7 +465,7 @@ public static class ExtensionService
                 Icon        = meta.Icon ?? "\U0001F9E9",
                 IconPath    = iconPath,
                 Source      = ExtensionSource.Bundled,
-                Enabled     = true,
+                Enabled     = !id.Contains("adguard", StringComparison.OrdinalIgnoreCase),
                 InstalledAt = DateTime.Now,
             });
         }

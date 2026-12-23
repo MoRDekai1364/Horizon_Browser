@@ -1,4 +1,4 @@
-    using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -70,6 +70,12 @@ public static class NativeAdBlockService
         "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-social.txt"
     };
 
+    private static readonly string[] BraveStrictLists =
+    {
+        "https://filters.adtidy.org/extension/ublock/filters/3.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/multi.txt"
+    };
+
     private static readonly HashSet<string> _adDomains = new(StringComparer.OrdinalIgnoreCase)
     {
         "doubleclick.net", "2mdn.net", "googlesyndication.com", "googleadservices.com",
@@ -90,7 +96,9 @@ public static class NativeAdBlockService
         "viglink.com", "buysellads.com", "carbonads.com", "srv.carbonads.net",
         "ads.yahoo.com", "ads.twitter.com", "ads-twitter.com", "ad.doubleclick.net",
         "static.doubleclick.net", "m.doubleclick.net", "googleads.g.doubleclick.net",
-        "tpc.googlesyndication.com", "fundingchoicesmessages.google.com"
+        "tpc.googlesyndication.com", "fundingchoicesmessages.google.com", "ads.tiktok.com",
+        "notify.bugsnag.com", "sessions.bugsnag.com", "api.bugsnag.com", "app.bugsnag.com",
+        "browser.sentry-cdn.com", "app.getsentry.com"
     };
 
     private static readonly HashSet<string> _trackerDomains = new(StringComparer.OrdinalIgnoreCase)
@@ -125,6 +133,7 @@ public static class NativeAdBlockService
 
     private static readonly CoreWebView2WebResourceContext[] SubresourceContexts =
     {
+        CoreWebView2WebResourceContext.Document,
         CoreWebView2WebResourceContext.Script,
         CoreWebView2WebResourceContext.Image,
         CoreWebView2WebResourceContext.Stylesheet,
@@ -134,7 +143,7 @@ public static class NativeAdBlockService
         CoreWebView2WebResourceContext.Other,
         CoreWebView2WebResourceContext.Ping,
         CoreWebView2WebResourceContext.Font
-    };
+    };  
 
     private const string CosmeticAdBlockScript = @"(function(){
   if (window.__hzAdCosmeticInit) return;
@@ -594,11 +603,15 @@ public static class NativeAdBlockService
             rawUri.StartsWith("about:", StringComparison.OrdinalIgnoreCase))
             return;
 
-        if (HorizonCore.IsAdBlockEngineReady)
+        bool block = false;
+
+        if (s.AdGuard_BlockAds)
         {
-            _topUrls.TryGetValue(core, out string? sourceUrl);
             string reqType = MapResourceType(e.ResourceContext);
             string method = e.Request?.Method ?? "GET";
+            string? sourceUrl = core.Source;
+            if (string.IsNullOrEmpty(sourceUrl) || sourceUrl.StartsWith("about:", StringComparison.OrdinalIgnoreCase))
+                sourceUrl = null;
             string? resJson = HorizonCore.CheckAdBlockNetworkJson(rawUri, sourceUrl ?? rawUri, reqType, method);
             if (string.IsNullOrEmpty(resJson)) return;
 
@@ -607,7 +620,8 @@ public static class NativeAdBlockService
                 using var doc = JsonDocument.Parse(resJson);
                 var root = doc.RootElement;
 
-                if (root.TryGetProperty("redirect", out var redirProp) &&
+                if (!s.AdGuard_StrictMode &&
+                    root.TryGetProperty("redirect", out var redirProp) &&
                     redirProp.ValueKind == JsonValueKind.String)
                 {
                     string? dataUri = redirProp.GetString();
@@ -643,7 +657,7 @@ public static class NativeAdBlockService
 
                 if (root.TryGetProperty("matched", out var matchProp) && matchProp.GetBoolean())
                 {
-                    e.Response = core.Environment.CreateWebResourceResponse(null, 204, "No Content", "");
+                    e.Response = core.Environment.CreateWebResourceResponse(null, 307, "Temporary Redirect", "Location: about:blank");
                     Interlocked.Increment(ref _totalBlocked);
                 }
             }
@@ -658,7 +672,13 @@ public static class NativeAdBlockService
         _topHosts.TryGetValue(core, out string? topHost);
         bool isFirstParty = !string.IsNullOrEmpty(topHost) && IsSameRegistrableHost(host, topHost);
 
-        bool block = false;
+        if (s.AdGuard_BlockAds &&
+            (host.Equals("ads.tiktok.com", StringComparison.OrdinalIgnoreCase) ||
+             host.EndsWith(".ads.tiktok.com", StringComparison.OrdinalIgnoreCase)))
+            block = true;
+
+        if (block)
+            return;
 
         if (s.AdGuard_BlockAds)
         {
@@ -681,7 +701,7 @@ public static class NativeAdBlockService
 
         try
         {
-            e.Response = core.Environment.CreateWebResourceResponse(null, 204, "No Content", "");
+            e.Response = core.Environment.CreateWebResourceResponse(null, 307, "Temporary Redirect", "Location: about:blank");
             Interlocked.Increment(ref _totalBlocked);
         }
         catch { }
@@ -690,7 +710,7 @@ public static class NativeAdBlockService
     private static string BuildConfigKey()
     {
         var s = SettingsService.Current;
-        return $"{s.AdGuard_BlockAds}|{s.AdGuard_BlockTrackers}|{s.AdGuard_BlockAnnoyances}|{s.AdGuard_SocialWidgets}";
+        return $"{s.AdGuard_BlockAds}|{s.AdGuard_BlockTrackers}|{s.AdGuard_BlockAnnoyances}|{s.AdGuard_SocialWidgets}|{s.AdGuard_StrictMode}";
     }
 
     private static void EnsureBraveEngineLoaded(bool forceRebuild)
@@ -755,6 +775,7 @@ public static class NativeAdBlockService
                 if (s.AdGuard_BlockTrackers) urls.AddRange(BravePrivacyLists);
                 if (s.AdGuard_BlockAnnoyances) urls.AddRange(BraveAnnoyanceLists);
                 if (s.AdGuard_SocialWidgets) urls.AddRange(BraveSocialLists);
+                if (s.AdGuard_StrictMode) urls.AddRange(BraveStrictLists);
 
                 if (urls.Count == 0)
                     urls.AddRange(BraveAdsLists);
@@ -774,6 +795,16 @@ public static class NativeAdBlockService
                     combined.AppendLine(content);
                     fetchedCount++;
                 }
+                combined.AppendLine("||ads.tiktok.com^");
+                combined.AppendLine("||notify.bugsnag.com^");
+                combined.AppendLine("||sessions.bugsnag.com^");
+                combined.AppendLine("||api.bugsnag.com^");
+                combined.AppendLine("||app.bugsnag.com^");
+                combined.AppendLine("||browser.sentry-cdn.com^");
+                combined.AppendLine("||app.getsentry.com^");
+                combined.AppendLine("/pagead.js$domain=adblock.turtlecute.org");
+                combined.AppendLine("/ads.js$domain=adblock.turtlecute.org");
+                combined.AppendLine("||ads.js^");
 
                 if (fetchedCount > 0 && HorizonCore.InitAdBlockFromLists(combined.ToString(), resourcesJson, BraveDatPath))
                 {

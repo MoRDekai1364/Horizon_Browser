@@ -335,9 +335,12 @@ public static class HorizonEnvironment
 
             if (!string.IsNullOrWhiteSpace(SettingsService.Current.NextDnsId))
             {
-                var dnsUrl = $"https://dns.nextdns.io/{SettingsService.Current.NextDnsId}";
-                args.Append($"--dns-over-https-mapping=https://{dnsUrl} ");
+                var dnsUrl = $"https://dns.nextdns.io/{SettingsService.Current.NextDnsId.Trim()}";
                 args.Append($"--dns-over-https-templates={dnsUrl} ");
+            }
+            else if (SettingsService.Current.AdGuardEnabled)
+            {
+                args.Append("--dns-over-https-templates=https://dns.adguard-dns.com/dns-query ");
             }
 
             // GPU intentionally left enabled — disabling it breaks rendering for

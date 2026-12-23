@@ -1280,7 +1280,6 @@ public partial class BrowserView : UserControl
                     var rec = ExtensionService.Find(folderName);
                     if (rec != null && !rec.Enabled) continue;
                     if (folderName.Contains("consent") && !SettingsService.Current.ConsentOMaticEnabled) continue;
-                    if (folderName.Contains("adguard") && !SettingsService.Current.AdGuardEnabled) continue;
                     if (folderName == "kjchkpkjpiloipaonppkmepcbhcncedo") continue;
                     if (ExtensionService.ModifiesShortcuts(extDir, folderName, rec?.Name, rec?.Description) &&
                         ExtensionService.GetShortcutPermission(folderName) == false) continue;
@@ -1507,8 +1506,6 @@ public partial class BrowserView : UserControl
             }
 
             if (folderName.Contains("consent") && !SettingsService.Current.ConsentOMaticEnabled)
-            { LogService.Write("EXT", $"Skipped (disabled): {folderName}"); continue; }
-            if (folderName.Contains("adguard") && !SettingsService.Current.AdGuardEnabled)
             { LogService.Write("EXT", $"Skipped (disabled): {folderName}"); continue; }
             if (folderName == "kjchkpkjpiloipaonppkmepcbhcncedo")
             { LogService.Write("EXT", $"Skipped (crash suspect): {folderName}"); continue; }
