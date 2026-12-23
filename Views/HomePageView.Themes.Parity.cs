@@ -41,7 +41,7 @@ public partial class HomePageView
     private readonly HashSet<TextBox> _hookedThemeSearchBoxes = new();
     private readonly Dictionary<string, (Grid Overlay, TextBlock Clock, TextBlock Weather, TextBlock Media, Button PlayBtn, TextBlock Telemetry, Button AdGuardBtn, Button FavTab, Button BkmTab)> _themeOverlays = new();
 
-    private static readonly string[] ThemeSearchEngines = { "Google", "DuckDuckGo", "Bing", "Brave", "Ecosia", "AlohaFind" };
+    private static readonly string[] ThemeSearchEngines = { "Google", "DuckDuckGo", "Bing", "Brave", "Ecosia", "Startpage" };
 
     private static ThemeStyleSpec GetThemeStyleSpec(string theme) => theme switch
     {

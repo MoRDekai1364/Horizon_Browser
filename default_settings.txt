@@ -82,12 +82,12 @@ StartOnSystemStartup=false
 HomePage=horizon://home
 
 # [S02.02] Default search engine name
-#   type: string | values: AlohaFind|DuckDuckGo|Google|Bing|Brave|Ecosia | default: AlohaFind
-SearchEngine=AlohaFind
+#   type: string | values: Startpage|DuckDuckGo|Google|Bing|Brave|Ecosia | default: Startpage
+SearchEngine=Startpage
 
 # [S02.03] Search URL, must match SearchEngine
-#   type: string | values: URL containing {query} | default: https://alohafind.com/search/?q={query}
-SearchEngineUrl=https://alohafind.com/search/?q={query}
+#   type: string | values: URL containing {query} | default: https://www.startpage.com/sp/search?query={query}
+SearchEngineUrl=https://www.startpage.com/sp/search?query={query}
 
 # [S02.04] Horizon = dark, Light = light, Redmond = classic
 #   type: string | values: Horizon|Light|Redmond | default: Horizon

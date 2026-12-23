@@ -92,9 +92,12 @@ public static class SettingsService
         {
             data.AppLanguage = "en";
         }
-        if (string.Equals(data.SearchEngine, "AlohFind", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(data.SearchEngine, "AlohFind", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(data.SearchEngine, "AlohaFind", StringComparison.OrdinalIgnoreCase) ||
+            (data.SearchEngineUrl?.Contains("alohafind.com", StringComparison.OrdinalIgnoreCase) ?? false))
         {
-            data.SearchEngine = "AlohaFind";
+            data.SearchEngine = "Startpage";
+            data.SearchEngineUrl = "https://www.startpage.com/sp/search?query={query}";
         }
 
         if (data.ConfigVersion > CurrentConfigVersion) return;
@@ -158,7 +161,7 @@ public static class SettingsService
     // never fall out of sync. Mirrors the ComboBoxItems in SettingsWindow.xaml (CboSearch).
     public static readonly List<SearchEngineEntry> BuiltInSearchEngines = new()
     {
-        new SearchEngineEntry { Name = "AlohaFind",   Url = "https://alohafind.com/search/?q={query}",   BuiltIn = true },
+        new SearchEngineEntry { Name = "Startpage",   Url = "https://www.startpage.com/sp/search?query={query}",   BuiltIn = true },
         new SearchEngineEntry { Name = "DuckDuckGo",  Url = "https://duckduckgo.com/?q={query}",         BuiltIn = true },
         new SearchEngineEntry { Name = "Google",      Url = "https://www.google.com/search?q={query}",  BuiltIn = true },
         new SearchEngineEntry { Name = "Bing",        Url = "https://www.bing.com/search?q={query}",    BuiltIn = true },
@@ -351,8 +354,8 @@ public class SettingsData
     public List<LayoutSet> SavedLayoutSets { get; set; } = new();
     public string ActiveLayoutSetId { get; set; } = "";
     public string HomePage         { get; set; } = "horizon://home";
-    public string SearchEngine     { get; set; } = "AlohaFind";
-    public string SearchEngineUrl  { get; set; } = "https://alohafind.com/search/?q={query}";
+    public string SearchEngine     { get; set; } = "Startpage";
+    public string SearchEngineUrl  { get; set; } = "https://www.startpage.com/sp/search?query={query}";
     public List<SearchEngineEntry> CustomSearchEngines { get; set; } = new();
 
     public List<PinItem> PinnedUrls { get; set; } = new();

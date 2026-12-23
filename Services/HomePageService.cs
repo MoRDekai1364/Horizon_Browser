@@ -11,7 +11,7 @@ public static class HomePageService
     {
         string searchUrl = SettingsService.Current.SearchEngineUrl;
         if (string.IsNullOrWhiteSpace(searchUrl))
-            searchUrl = "https://alohafind.com/search/?q={query}";
+            searchUrl = "https://www.startpage.com/sp/search?query={query}";
 
         // Split on {query} so we can emit: prefix + encodeURIComponent(q) + suffix
         var parts = searchUrl.Split(new[] { "{query}" }, 2, StringSplitOptions.None);

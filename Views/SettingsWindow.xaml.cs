@@ -1451,7 +1451,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
             else
             {
                 s.SearchEngineUrl = tag;
-                s.SearchEngine    = si.Content.ToString() ?? "AlohaFind";
+                s.SearchEngine    = si.Content.ToString() ?? "Startpage";
             }
         }
         s.Theme = GetComboTag(CboTheme);

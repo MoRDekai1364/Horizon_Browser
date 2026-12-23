@@ -194,7 +194,7 @@
                                   local:SearchIndex.Label="Search Engine" local:SearchIndex.Description="The search provider used when entering non-URL text in the address bar."
                                   SelectionChanged="CboSearch_SelectionChanged"
                                   ToolTip="The search provider used when entering non-URL text in the address bar.">
-                            <ComboBoxItem Content="AlohaFind"    Tag="https://alohafind.com/search/?q={query}"/>
+                            <ComboBoxItem Content="Startpage"    Tag="https://www.startpage.com/sp/search?query={query}"/>
                             <ComboBoxItem Content="DuckDuckGo"  Tag="https://duckduckgo.com/?q={query}"/>
                             <ComboBoxItem Content="Google"      Tag="https://www.google.com/search?q={query}"/>
                             <ComboBoxItem Content="Bing"        Tag="https://www.bing.com/search?q={query}"/>

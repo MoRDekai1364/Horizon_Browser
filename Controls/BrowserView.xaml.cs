@@ -3309,7 +3309,7 @@ public partial class BrowserView : UserControl
     {
         string template = SettingsService.Current.SearchEngineUrl;
         if (string.IsNullOrWhiteSpace(template) || !template.Contains("{query}"))
-            template = "https://alohafind.com/search/?q={query}";
+            template = "https://www.startpage.com/sp/search?query={query}";
         return template.Replace("{query}", Uri.EscapeDataString(query));
     }
 

@@ -7415,7 +7415,7 @@ public partial class MainWindow : Window
 
 
 
-    if (string.IsNullOrEmpty(targetUrl)) targetUrl = "https://alohafind.com";
+    if (string.IsNullOrEmpty(targetUrl)) targetUrl = "https://www.startpage.com";
 
 
 

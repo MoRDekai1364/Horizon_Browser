@@ -392,7 +392,7 @@ public partial class CommandBarWindow : Window
         string template = SettingsService.Current.SearchEngineUrl;
         if (string.IsNullOrWhiteSpace(template) || !template.Contains("{query}"))
         {
-            template = "https://www.google.com/search?q={query}";
+            template = "https://www.startpage.com/sp/search?query={query}";
         }
         return template.Replace("{query}", Uri.EscapeDataString(q));
     }
