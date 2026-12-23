@@ -127,19 +127,15 @@ public static class SettingsService
         {
             if (!Directory.Exists(_folder)) Directory.CreateDirectory(_folder);
 
-            if (File.Exists(_path))
+            var data = SafeFile.Load(_path, text => CompatJson.Deserialize<SettingsData>(text, () => DefaultSettingsService.Apply(new SettingsData())));
+            if (data != null)
             {
-                var data = ReadFile(_path) ?? ReadFile(_path + ".bak");
-                if (data == null)
-                {
-                    PreserveCorrupt();
-                    data = DefaultSettingsService.Apply(new SettingsData());
-                }
                 Current = data;
             }
             else
             {
-                Save(); 
+                Current = DefaultSettingsService.Apply(new SettingsData());
+                if (!File.Exists(_path)) Save();
             }
         }
         catch (Exception ex)
@@ -307,10 +303,7 @@ public static class SettingsService
         {
             var options = new JsonSerializerOptions { WriteIndented = true };
             var json = JsonSerializer.Serialize(Current, options);
-            string tmp = _path + ".tmp";
-            File.WriteAllText(tmp, json);
-            if (File.Exists(_path)) File.Copy(_path, _path + ".bak", true);
-            File.Move(tmp, _path, true);
+            SafeFile.WriteJson(_path, json);
         }
         catch (Exception ex)
         {

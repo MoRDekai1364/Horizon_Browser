@@ -157,14 +157,23 @@ public partial class MainWindow : Window
         }
 
         // 2. Restore Bookmarks
-        string srcBookmarks = File.Exists(Path.Combine(sourceDir, "bookmarks.json"))
-            ? Path.Combine(sourceDir, "bookmarks.json")
-            : Path.Combine(sourceDir, "HorizonData", "bookmarks.json");
+        string srcBookmarks = File.Exists(Path.Combine(sourceDir, "HorizonData", "bookmarks.json"))
+            ? Path.Combine(sourceDir, "HorizonData", "bookmarks.json")
+            : Path.Combine(sourceDir, "bookmarks.json");
         if (File.Exists(srcBookmarks))
         {
             SafeCopy(srcBookmarks, Path.Combine(targetDir, "bookmarks.json"));
             SafeCopy(srcBookmarks, Path.Combine(localTargetData, "bookmarks.json"));
             SafeCopy(srcBookmarks, Path.Combine(appDataTarget, "bookmarks.json"));
+        }
+
+        string srcHistory = File.Exists(Path.Combine(sourceDir, "HorizonData", "history.json"))
+            ? Path.Combine(sourceDir, "HorizonData", "history.json")
+            : Path.Combine(sourceDir, "history.json");
+        if (File.Exists(srcHistory))
+        {
+            SafeCopy(srcHistory, Path.Combine(localTargetData, "history.json"));
+            SafeCopy(srcHistory, Path.Combine(appDataTarget, "history.json"));
         }
 
         // 3. Restore Cookies

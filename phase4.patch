@@ -1,0 +1,305 @@
+diff --git a/MainWindow.xaml.cs b/MainWindow.xaml.cs
+index 625f7b0..aadd381 100644
+--- a/MainWindow.xaml.cs
++++ b/MainWindow.xaml.cs
+@@ -5088,105 +5088,40 @@ public partial class MainWindow : Window
+ 
+ 
+     private async void CheckExistingInstallationsWarning()
+-
+-
+-
+     {
+-
+-
+-
+         try
+-
+-
+-
+         {
+-
+-
+-
+             await Task.Delay(2000);
+ 
+-
+-
+             var detected = ConfigService.IsDevMode
+                 ? new System.Collections.Generic.List<HorizonInstallationInfo>()
+                 : await Task.Run(() => InstallationDiscoveryService.DiscoverInstallations());
+ 
++            var backups = await Task.Run(() => BackupService.GetAvailableBackups()
++                .Where(b => b.Name != "pre_restore_snapshot")
++                .ToList());
+ 
++            bool recovery = BackupService.RecoveryNeeded;
++            if (!recovery && SettingsService.Current.DismissedAllInstallationPrompts) return;
+ 
+-            if (detected.Count == 0) return;
+-
+-
+-
+-            if (SettingsService.Current.DismissedAllInstallationPrompts) return;
+-
+-            var unprompted = detected.Where(d =>
+-
+-
+-
+-            {
+-
+-
+-
+-                string normD = InstallationDiscoveryService.NormalizePath(d.Path);
+-
+-
+-
+-                return !SettingsService.Current.DismissedInstallationPaths.Any(p =>
+-
+-
+-
+-                    string.Equals(InstallationDiscoveryService.NormalizePath(p), normD, StringComparison.OrdinalIgnoreCase));
+-
+-
+-
+-            }).ToList();
+-
+-
+-
+-            if (unprompted.Count > 0)
+-
+-
+-
+-            {
+-
+-
+-
+-                var dlg = new ExistingInstallationDialog(unprompted) { Owner = this };
+-
+-
+-
+-                dlg.ShowDialog();
+-
+-
+-
+-            }
+-
++            var shown = recovery
++                ? detected
++                : detected.Where(d => !SettingsService.Current.DismissedInstallationPaths.Any(p =>
++                    string.Equals(
++                        InstallationDiscoveryService.NormalizePath(p),
++                        InstallationDiscoveryService.NormalizePath(d.Path),
++                        StringComparison.OrdinalIgnoreCase))).ToList();
+ 
++            if (shown.Count == 0 && backups.Count == 0) return;
+ 
++            new ExistingInstallationDialog(shown, backups) { Owner = this }.ShowDialog();
+         }
+-
+-
+-
+         catch (Exception ex)
+-
+-
+-
+         {
+-
+-
+-
+             LogService.RecordCrash(ex, "MainWindow.CheckExistingInstallationsWarning");
+-
+-
+-
+         }
+-
+-
+-
+     }
+ 
+-
+-
+     private void UpdateCurrentTabInfo(string title, string url)
+ 
+ 
+diff --git a/Services/BackupService.cs b/Services/BackupService.cs
+index 78e23e1..e33debf 100644
+--- a/Services/BackupService.cs
++++ b/Services/BackupService.cs
+@@ -36,6 +36,8 @@ public static class BackupService
+         "Cache", "Code Cache", "GPUCache", "ShaderCache", "GrShaderCache", "Crashpad"
+     };
+ 
++    public static bool RecoveryNeeded { get; set; }
++
+     public static List<BackupInfo> GetAvailableBackups()
+     {
+         var list = new List<BackupInfo>();
+diff --git a/Tools/Horizon.Updater/MainWindow.xaml.cs b/Tools/Horizon.Updater/MainWindow.xaml.cs
+index 9cd9789..5b7e5f5 100644
+--- a/Tools/Horizon.Updater/MainWindow.xaml.cs
++++ b/Tools/Horizon.Updater/MainWindow.xaml.cs
+@@ -157,9 +157,9 @@ public partial class MainWindow : Window
+         }
+ 
+         // 2. Restore Bookmarks
+-        string srcBookmarks = File.Exists(Path.Combine(sourceDir, "bookmarks.json"))
+-            ? Path.Combine(sourceDir, "bookmarks.json")
+-            : Path.Combine(sourceDir, "HorizonData", "bookmarks.json");
++        string srcBookmarks = File.Exists(Path.Combine(sourceDir, "HorizonData", "bookmarks.json"))
++            ? Path.Combine(sourceDir, "HorizonData", "bookmarks.json")
++            : Path.Combine(sourceDir, "bookmarks.json");
+         if (File.Exists(srcBookmarks))
+         {
+             SafeCopy(srcBookmarks, Path.Combine(targetDir, "bookmarks.json"));
+@@ -167,6 +167,15 @@ public partial class MainWindow : Window
+             SafeCopy(srcBookmarks, Path.Combine(appDataTarget, "bookmarks.json"));
+         }
+ 
++        string srcHistory = File.Exists(Path.Combine(sourceDir, "HorizonData", "history.json"))
++            ? Path.Combine(sourceDir, "HorizonData", "history.json")
++            : Path.Combine(sourceDir, "history.json");
++        if (File.Exists(srcHistory))
++        {
++            SafeCopy(srcHistory, Path.Combine(localTargetData, "history.json"));
++            SafeCopy(srcHistory, Path.Combine(appDataTarget, "history.json"));
++        }
++
+         // 3. Restore Cookies
+         string srcCookies = File.Exists(Path.Combine(sourceDir, "cookies.json"))
+             ? Path.Combine(sourceDir, "cookies.json")
+diff --git a/Views/ExistingInstallationDialog.xaml b/Views/ExistingInstallationDialog.xaml
+index 1f1d7cf..fceae70 100644
+--- a/Views/ExistingInstallationDialog.xaml
++++ b/Views/ExistingInstallationDialog.xaml
+@@ -65,10 +65,10 @@
+                 <TextBlock Grid.Column="0" Text="&#x26A0;&#xFE0F;" FontSize="32" VerticalAlignment="Center" Margin="0,0,16,0"/>
+ 
+                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
+-                    <TextBlock Text="Existing Horizon Installation Detected"
++                    <TextBlock x:Name="TxtHeader" Text="Existing Horizon Installation Detected"
+                                FontSize="16" FontWeight="Bold"
+                                Foreground="#FFB800"/>
+-                    <TextBlock Text="Multiple installations found on this computer. Running separate instances may lead to data fragmentation or profile desynchronization. You can migrate your passwords, bookmarks, cookies, and profile data below."
++                    <TextBlock x:Name="TxtSubHeader" Text="Multiple installations found on this computer. Running separate instances may lead to data fragmentation or profile desynchronization. You can migrate your passwords, bookmarks, cookies, and profile data below."
+                                FontSize="11" Foreground="#C9D1D9" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                 </StackPanel>
+             </Grid>
+diff --git a/Views/ExistingInstallationDialog.xaml.cs b/Views/ExistingInstallationDialog.xaml.cs
+index 8f09c9f..8e6775c 100644
+--- a/Views/ExistingInstallationDialog.xaml.cs
++++ b/Views/ExistingInstallationDialog.xaml.cs
+@@ -13,11 +13,19 @@ public partial class ExistingInstallationDialog : Window
+ {
+     private readonly List<HorizonInstallationInfo> _installations;
+     private bool _isRestoring;
++    private readonly List<BackupInfo> _backups;
+ 
+-    public ExistingInstallationDialog(List<HorizonInstallationInfo>? installations = null)
++    public ExistingInstallationDialog(List<HorizonInstallationInfo>? installations = null, List<BackupInfo>? backups = null)
+     {
+         InitializeComponent();
+         _installations = installations ?? InstallationDiscoveryService.DiscoverInstallations();
++        _backups = backups ?? new List<BackupInfo>();
++        if (_backups.Count > 0)
++        {
++            Title = "Horizon Data Recovery";
++            TxtHeader.Text = BackupService.RecoveryNeeded ? "Some data failed to load" : "Restore points available";
++            TxtSubHeader.Text = "Restore from a backup or from another installation.";
++        }
+         PopulateCards();
+     }
+ 
+@@ -25,7 +33,12 @@ public partial class ExistingInstallationDialog : Window
+     {
+         PanelInstallations.Children.Clear();
+ 
+-        if (_installations.Count == 0)
++        foreach (var backup in _backups)
++        {
++            PanelInstallations.Children.Add(CreateBackupCard(backup));
++        }
++
++        if (_installations.Count == 0 && _backups.Count == 0)
+         {
+             var emptyText = new TextBlock
+             {
+@@ -45,6 +58,78 @@ public partial class ExistingInstallationDialog : Window
+         }
+     }
+ 
++    private Border CreateBackupCard(BackupInfo backup)
++    {
++        var row = new DockPanel();
++
++        var button = new Button { Content = "Restore", VerticalAlignment = VerticalAlignment.Center };
++        button.Click += async (s, e) => await PerformBackupRestoreAsync(backup);
++        DockPanel.SetDock(button, Dock.Right);
++        row.Children.Add(button);
++
++        row.Children.Add(new TextBlock
++        {
++            Text = $"{backup.CreatedAt:yyyy-MM-dd HH:mm}  •  {backup.FormattedSize}\n{backup.Name}",
++            ToolTip = backup.Path,
++            FontSize = 12,
++            Foreground = new SolidColorBrush(Color.FromRgb(0xEA, 0xF6, 0xFF))
++        });
++
++        return new Border
++        {
++            Background = new SolidColorBrush(Color.FromRgb(0x14, 0x1C, 0x2B)),
++            CornerRadius = new CornerRadius(6),
++            Padding = new Thickness(16, 10, 16, 10),
++            Margin = new Thickness(0, 0, 0, 8),
++            Child = row
++        };
++    }
++
++    private async Task PerformBackupRestoreAsync(BackupInfo backup)
++    {
++        if (_isRestoring) return;
++
++        var confirm = MessageBox.Show(
++            $"Restore data from the backup of {backup.CreatedAt:yyyy-MM-dd HH:mm}?\n\nHorizon will restart.",
++            "Confirm Restore",
++            MessageBoxButton.YesNo,
++            MessageBoxImage.Question);
++
++        if (confirm != MessageBoxResult.Yes) return;
++
++        LogService.Write("RECOVERY", $"Restore requested from: {backup.Path}");
++
++        if (BackupService.LaunchExternalRestore(backup.Path)) return;
++
++        _isRestoring = true;
++        PanelProgress.Visibility = Visibility.Visible;
++        PanelInstallations.IsEnabled = false;
++        BtnClose.IsEnabled = false;
++        BtnDontAskAgain.IsEnabled = false;
++
++        var progress = new Progress<(string step, int percent)>(r =>
++        {
++            TxtProgressStatus.Text = r.step;
++            ProgressBarRestore.Value = r.percent;
++        });
++
++        try
++        {
++            await BackupService.RestoreBackupAsync(backup.Path, progress);
++            _isRestoring = false;
++            App.Restart();
++        }
++        catch (Exception ex)
++        {
++            LogService.RecordCrash(ex, "ExistingInstallationDialog.PerformBackupRestoreAsync");
++            _isRestoring = false;
++            PanelInstallations.IsEnabled = true;
++            BtnClose.IsEnabled = true;
++            BtnDontAskAgain.IsEnabled = true;
++            MessageBox.Show("Restore failed. Check the logs.", "Restore Failed", MessageBoxButton.OK, MessageBoxImage.Error);
++        }
++    }
++
+     private Border CreateCard(HorizonInstallationInfo inst)
+     {
+         var card = new Border

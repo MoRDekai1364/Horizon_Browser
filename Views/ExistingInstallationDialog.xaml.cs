@@ -13,11 +13,19 @@ public partial class ExistingInstallationDialog : Window
 {
     private readonly List<HorizonInstallationInfo> _installations;
     private bool _isRestoring;
+    private readonly List<BackupInfo> _backups;
 
-    public ExistingInstallationDialog(List<HorizonInstallationInfo>? installations = null)
+    public ExistingInstallationDialog(List<HorizonInstallationInfo>? installations = null, List<BackupInfo>? backups = null)
     {
         InitializeComponent();
         _installations = installations ?? InstallationDiscoveryService.DiscoverInstallations();
+        _backups = backups ?? new List<BackupInfo>();
+        if (_backups.Count > 0)
+        {
+            Title = "Horizon Data Recovery";
+            TxtHeader.Text = BackupService.RecoveryNeeded ? "Some data failed to load" : "Restore points available";
+            TxtSubHeader.Text = "Restore from a backup or from another installation.";
+        }
         PopulateCards();
     }
 
@@ -25,7 +33,12 @@ public partial class ExistingInstallationDialog : Window
     {
         PanelInstallations.Children.Clear();
 
-        if (_installations.Count == 0)
+        foreach (var backup in _backups)
+        {
+            PanelInstallations.Children.Add(CreateBackupCard(backup));
+        }
+
+        if (_installations.Count == 0 && _backups.Count == 0)
         {
             var emptyText = new TextBlock
             {
@@ -42,6 +55,78 @@ public partial class ExistingInstallationDialog : Window
         foreach (var inst in _installations)
         {
             PanelInstallations.Children.Add(CreateCard(inst));
+        }
+    }
+
+    private Border CreateBackupCard(BackupInfo backup)
+    {
+        var row = new DockPanel();
+
+        var button = new Button { Content = "Restore", VerticalAlignment = VerticalAlignment.Center };
+        button.Click += async (s, e) => await PerformBackupRestoreAsync(backup);
+        DockPanel.SetDock(button, Dock.Right);
+        row.Children.Add(button);
+
+        row.Children.Add(new TextBlock
+        {
+            Text = $"{backup.CreatedAt:yyyy-MM-dd HH:mm}  •  {backup.FormattedSize}\n{backup.Name}",
+            ToolTip = backup.Path,
+            FontSize = 12,
+            Foreground = new SolidColorBrush(Color.FromRgb(0xEA, 0xF6, 0xFF))
+        });
+
+        return new Border
+        {
+            Background = new SolidColorBrush(Color.FromRgb(0x14, 0x1C, 0x2B)),
+            CornerRadius = new CornerRadius(6),
+            Padding = new Thickness(16, 10, 16, 10),
+            Margin = new Thickness(0, 0, 0, 8),
+            Child = row
+        };
+    }
+
+    private async Task PerformBackupRestoreAsync(BackupInfo backup)
+    {
+        if (_isRestoring) return;
+
+        var confirm = MessageBox.Show(
+            $"Restore data from the backup of {backup.CreatedAt:yyyy-MM-dd HH:mm}?\n\nHorizon will restart.",
+            "Confirm Restore",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+
+        if (confirm != MessageBoxResult.Yes) return;
+
+        LogService.Write("RECOVERY", $"Restore requested from: {backup.Path}");
+
+        if (BackupService.LaunchExternalRestore(backup.Path)) return;
+
+        _isRestoring = true;
+        PanelProgress.Visibility = Visibility.Visible;
+        PanelInstallations.IsEnabled = false;
+        BtnClose.IsEnabled = false;
+        BtnDontAskAgain.IsEnabled = false;
+
+        var progress = new Progress<(string step, int percent)>(r =>
+        {
+            TxtProgressStatus.Text = r.step;
+            ProgressBarRestore.Value = r.percent;
+        });
+
+        try
+        {
+            await BackupService.RestoreBackupAsync(backup.Path, progress);
+            _isRestoring = false;
+            App.Restart();
+        }
+        catch (Exception ex)
+        {
+            LogService.RecordCrash(ex, "ExistingInstallationDialog.PerformBackupRestoreAsync");
+            _isRestoring = false;
+            PanelInstallations.IsEnabled = true;
+            BtnClose.IsEnabled = true;
+            BtnDontAskAgain.IsEnabled = true;
+            MessageBox.Show("Restore failed. Check the logs.", "Restore Failed", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 

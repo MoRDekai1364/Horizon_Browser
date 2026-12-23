@@ -36,6 +36,8 @@ public static class BackupService
         "Cache", "Code Cache", "GPUCache", "ShaderCache", "GrShaderCache", "Crashpad"
     };
 
+    public static bool RecoveryNeeded { get; set; }
+
     public static List<BackupInfo> GetAvailableBackups()
     {
         var list = new List<BackupInfo>();
@@ -295,6 +297,121 @@ public static class BackupService
                 throw;
             }
         });
+    }
+
+    private const string AutoPrefix = "Auto_";
+    private const int AutoKeepCount = 7;
+    private static readonly object AutoGate = new();
+    private static System.Threading.Timer? _autoTimer;
+
+    public static void StartAutomaticBackups()
+    {
+        RunAutomaticBackup();
+        _autoTimer ??= new System.Threading.Timer(_ => RunAutomaticBackup(), null, TimeSpan.FromHours(6), TimeSpan.FromHours(6));
+    }
+
+    private static void RunAutomaticBackup()
+    {
+        lock (AutoGate)
+        {
+            string tempFolder = Path.Combine(ConfigService.DataRoot, $"auto_backup_tmp_{Environment.ProcessId}");
+            try
+            {
+                string source = ConfigService.UserDataRoot;
+                if (!Directory.Exists(source)) return;
+
+                string build = GetBuildStamp();
+                var existing = GetAutomaticBackupFolders();
+
+                if (existing.Count > 0)
+                {
+                    string stampFile = Path.Combine(existing[0], "build.txt");
+                    bool sameBuild = File.Exists(stampFile) && File.ReadAllText(stampFile) == build;
+                    bool recent = DateTime.Now - Directory.GetCreationTime(existing[0]) < TimeSpan.FromHours(24);
+                    if (sameBuild && recent) return;
+                }
+
+                foreach (string name in new[] { "config.json", "bookmarks.json", "history.json" })
+                {
+                    string path = Path.Combine(source, name);
+                    if (!File.Exists(path)) continue;
+                    try
+                    {
+                        using var stream = File.OpenRead(path);
+                        using var document = JsonDocument.Parse(stream);
+                    }
+                    catch (JsonException ex)
+                    {
+                        LogService.Write("BACKUP", $"Automatic backup skipped, {name} is damaged: {ex.Message}");
+                        return;
+                    }
+                }
+
+                string dataFolder = Path.Combine(tempFolder, "HorizonData");
+                Directory.CreateDirectory(dataFolder);
+
+                var extensions = new[] { ".json", ".dat", ".sec", ".txt" };
+                foreach (string file in Directory.GetFiles(source))
+                {
+                    if (!extensions.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase)) continue;
+                    File.Copy(file, Path.Combine(dataFolder, Path.GetFileName(file)), true);
+                }
+
+                foreach (string folder in new[] { "FavouriteIcons", "member_images" })
+                {
+                    string path = Path.Combine(source, folder);
+                    if (Directory.Exists(path))
+                        CopyDirectoryFiltered(path, Path.Combine(dataFolder, folder));
+                }
+
+                File.WriteAllText(Path.Combine(tempFolder, "build.txt"), build);
+
+                Directory.CreateDirectory(DefaultBackupsRoot);
+                string destination = Path.Combine(DefaultBackupsRoot, $"{AutoPrefix}{DateTime.Now:yyyy-MM-dd_HHmmss}");
+                Directory.Move(tempFolder, destination);
+                LogService.Write("BACKUP", $"Automatic backup created at: {destination}");
+
+                foreach (string old in GetAutomaticBackupFolders().Skip(AutoKeepCount))
+                {
+                    Directory.Delete(old, true);
+                    LogService.Write("BACKUP", $"Old automatic backup removed: {old}");
+                }
+            }
+            catch (Exception ex)
+            {
+                LogService.RecordCrash(ex, "BackupService.RunAutomaticBackup");
+            }
+            finally
+            {
+                try
+                {
+                    if (Directory.Exists(tempFolder)) Directory.Delete(tempFolder, true);
+                }
+                catch (Exception ex)
+                {
+                    LogService.Write("BACKUP", $"Temp backup cleanup failed: {ex.Message}");
+                }
+            }
+        }
+    }
+
+    private static List<string> GetAutomaticBackupFolders()
+    {
+        if (!Directory.Exists(DefaultBackupsRoot)) return new List<string>();
+
+        return Directory.GetDirectories(DefaultBackupsRoot, AutoPrefix + "*")
+            .OrderByDescending(d => Path.GetFileName(d), StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    private static string GetBuildStamp()
+    {
+        string assembly = Path.Combine(AppContext.BaseDirectory, "Horizon.Browser.dll");
+        string target = File.Exists(assembly) ? assembly : (Environment.ProcessPath ?? "");
+        if (!File.Exists(target)) return "unknown";
+
+        var info = new FileInfo(target);
+        return $"{info.Length}_{info.LastWriteTimeUtc.Ticks}";
     }
 
     private static void CopyDirectoryFiltered(string sourceDir, string destDir)

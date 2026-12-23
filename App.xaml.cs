@@ -105,6 +105,7 @@ public partial class App : Application
         ConfigService.Initialize(e.Args);
         LogService.Initialize();
         SelfRepairService.ScheduleHealthyReset();
+        BackupService.StartAutomaticBackups();
         if (debugModeFlag)
         {
             DebugModeService.Enable(debugOutput, isReproProbe: false);

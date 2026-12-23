@@ -1,4 +1,4 @@
-using System;
+    using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -36,17 +36,15 @@ public static class HistoryService
         {
             Directory.CreateDirectory(DataRoot);
 
-            if (!File.Exists(DataFile) && File.Exists(LegacyFile))
+            if (!File.Exists(DataFile) && !File.Exists(DataFile + ".bak") && File.Exists(LegacyFile))
             {
                 File.Copy(LegacyFile, DataFile);
                 LogService.Write("HISTORY", "Migrated history.json → HorizonData\\history.json");
             }
 
-            if (!File.Exists(DataFile)) return;
-
-            string json = File.ReadAllText(DataFile);
-            _items = JsonSerializer.Deserialize<List<HistoryItem>>(json)
-                     ?? new List<HistoryItem>();
+            var items = SafeFile.Load(DataFile, json => JsonSerializer.Deserialize<List<HistoryItem>>(json));
+            if (items == null) return;
+            _items = items;
 
             LogService.Write("HISTORY", $"Loaded {_items.Count} history entries.");
         }
@@ -64,7 +62,7 @@ public static class HistoryService
             Directory.CreateDirectory(DataRoot);
             string json = JsonSerializer.Serialize(_items,
                 new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(DataFile, json);
+            SafeFile.WriteJson(DataFile, json); 
         }
         catch (Exception ex)
         {

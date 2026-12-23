@@ -5088,104 +5088,39 @@ public partial class MainWindow : Window
 
 
     private async void CheckExistingInstallationsWarning()
-
-
-
     {
-
-
-
         try
-
-
-
         {
-
-
-
             await Task.Delay(2000);
-
-
 
             var detected = ConfigService.IsDevMode
                 ? new System.Collections.Generic.List<HorizonInstallationInfo>()
                 : await Task.Run(() => InstallationDiscoveryService.DiscoverInstallations());
 
+            var backups = await Task.Run(() => BackupService.GetAvailableBackups()
+                .Where(b => b.Name != "pre_restore_snapshot")
+                .ToList());
 
+            bool recovery = BackupService.RecoveryNeeded;
+            if (!recovery && SettingsService.Current.DismissedAllInstallationPrompts) return;
 
-            if (detected.Count == 0) return;
+            var shown = recovery
+                ? detected
+                : detected.Where(d => !SettingsService.Current.DismissedInstallationPaths.Any(p =>
+                    string.Equals(
+                        InstallationDiscoveryService.NormalizePath(p),
+                        InstallationDiscoveryService.NormalizePath(d.Path),
+                        StringComparison.OrdinalIgnoreCase))).ToList();
 
+            if (shown.Count == 0 && backups.Count == 0) return;
 
-
-            if (SettingsService.Current.DismissedAllInstallationPrompts) return;
-
-            var unprompted = detected.Where(d =>
-
-
-
-            {
-
-
-
-                string normD = InstallationDiscoveryService.NormalizePath(d.Path);
-
-
-
-                return !SettingsService.Current.DismissedInstallationPaths.Any(p =>
-
-
-
-                    string.Equals(InstallationDiscoveryService.NormalizePath(p), normD, StringComparison.OrdinalIgnoreCase));
-
-
-
-            }).ToList();
-
-
-
-            if (unprompted.Count > 0)
-
-
-
-            {
-
-
-
-                var dlg = new ExistingInstallationDialog(unprompted) { Owner = this };
-
-
-
-                dlg.ShowDialog();
-
-
-
-            }
-
-
-
+            new ExistingInstallationDialog(shown, backups) { Owner = this }.ShowDialog();
         }
-
-
-
         catch (Exception ex)
-
-
-
         {
-
-
-
             LogService.RecordCrash(ex, "MainWindow.CheckExistingInstallationsWarning");
-
-
-
         }
-
-
-
     }
-
-
 
     private void UpdateCurrentTabInfo(string title, string url)
 

@@ -65,10 +65,10 @@
                 <TextBlock Grid.Column="0" Text="&#x26A0;&#xFE0F;" FontSize="32" VerticalAlignment="Center" Margin="0,0,16,0"/>
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Text="Existing Horizon Installation Detected"
+                    <TextBlock x:Name="TxtHeader" Text="Existing Horizon Installation Detected"
                                FontSize="16" FontWeight="Bold"
                                Foreground="#FFB800"/>
-                    <TextBlock Text="Multiple installations found on this computer. Running separate instances may lead to data fragmentation or profile desynchronization. You can migrate your passwords, bookmarks, cookies, and profile data below."
+                    <TextBlock x:Name="TxtSubHeader" Text="Multiple installations found on this computer. Running separate instances may lead to data fragmentation or profile desynchronization. You can migrate your passwords, bookmarks, cookies, and profile data below."
                                FontSize="11" Foreground="#C9D1D9" TextWrapping="Wrap" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>

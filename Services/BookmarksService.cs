@@ -1,4 +1,4 @@
-using System;
+    using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -253,7 +253,7 @@ public static class BookmarkService
         try
         {
             var json = JsonSerializer.Serialize(_items);
-            File.WriteAllText(_dataPath, json);
+            SafeFile.WriteJson(_dataPath, json);
         }
         catch (Exception ex)
         {
@@ -263,20 +263,13 @@ public static class BookmarkService
 
     public static void Load()
 	{
-		if (File.Exists(_dataPath))
-		{
-			try
-			{
-				var json = File.ReadAllText(_dataPath);
-				var data = JsonSerializer.Deserialize<List<BookmarkItem>>(json);
-				if (data != null) _items = data;
-				return;
-			}
-			catch (Exception ex)
-			{
-				LogService.RecordCrash(ex, "BookmarkService.Load");
-			}
-		}
+        var data = SafeFile.Load(_dataPath, json => JsonSerializer.Deserialize<List<BookmarkItem>>(json));
+        if (data != null)
+        {
+            _items = data;
+            return;
+        }
+        if (SafeFile.IsBlocked(_dataPath)) return;
 
 		var htmlFile = Directory.GetFiles(ConfigService.UserDataRoot, "*.html").FirstOrDefault();
 		if (htmlFile != null)

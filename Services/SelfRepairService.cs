@@ -439,10 +439,7 @@ public static class SelfRepairService
         int healed = 0;
         var jsonFiles = new List<string>
         {
-            Path.Combine(userDataRoot, "config.json"),
             Path.Combine(userDataRoot, "extensions.json"),
-            Path.Combine(userDataRoot, "bookmarks.json"),
-            Path.Combine(userDataRoot, "history.json"),
             Path.Combine(userDataRoot, "session.json")
         };
 
