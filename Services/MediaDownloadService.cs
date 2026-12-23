@@ -19,6 +19,8 @@ public sealed class MediaDownloadService : IDisposable
     /// <summary>Set as soon as the destination file name/path is resolved, even if the download later fails.</summary>
     public string? LastResolvedPath { get; private set; }
 
+    public bool Cancelled { get; private set; }
+
     private static readonly HttpClient _http;
     private static readonly string _appRoot;
     private static readonly string _ytDlpPath;
@@ -155,7 +157,10 @@ public sealed class MediaDownloadService : IDisposable
         string url,
         string mediaKind,
         Action<MediaDownloadProgress>? onProgress = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default,
+        string? referer = null,
+        string? userAgent = null,
+        string? cookieHeader = null)
     {
         InitLog();
         _silentSession = true;
@@ -174,14 +179,32 @@ public sealed class MediaDownloadService : IDisposable
             Log($"[OUTPUT] Directory: {outputDir}");
             Directory.CreateDirectory(outputDir);
 
-            using var resp = await _http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+            using var req = new HttpRequestMessage(HttpMethod.Get, url);
+            if (!string.IsNullOrWhiteSpace(userAgent))
+                req.Headers.TryAddWithoutValidation("User-Agent", userAgent);
+            req.Headers.TryAddWithoutValidation("Accept", mediaKind == "image"
+                ? "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
+                : "*/*");
+            if (Uri.TryCreate(referer, UriKind.Absolute, out var refererUri) &&
+                (refererUri.Scheme == Uri.UriSchemeHttp || refererUri.Scheme == Uri.UriSchemeHttps))
+                req.Headers.Referrer = refererUri;
+            if (!string.IsNullOrEmpty(cookieHeader))
+                req.Headers.TryAddWithoutValidation("Cookie", cookieHeader);
+
+            using var resp = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
             resp.EnsureSuccessStatusCode();
+
+            string? contentType = resp.Content.Headers.ContentType?.MediaType;
+            Log($"[HTTP] Status: {(int)resp.StatusCode}, Type: {contentType}, Length: {resp.Content.Headers.ContentLength}");
+            if (string.Equals(contentType, "text/html", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("The server returned a web page instead of the file.");
 
             string fileName = ResolveFileName(url, resp, mediaKind);
             string? pickedDest = null;
             Application.Current.Dispatcher.Invoke(() => pickedDest = Horizon.Stealth.Controls.BrowserView.ResolveDownloadTarget(fileName));
             if (pickedDest == null)
             {
+                Cancelled = true;
                 Log("[CANCEL] User cancelled the save dialog.");
                 DownloadsBridge.Fail(_downloadId);
                 return false;

@@ -259,6 +259,27 @@ public partial class MainWindow : Window
 
 
     private async void BtnDownloadImage_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrEmpty(_currentImageUrl)) return;
+        string targetUrl = _currentImageUrl;
+        var view = _activeTabView;
+        HideImageOverlay();
+        if (GetCurrentTabViewModel() is TabViewModel current)
+            current.ImageUrl = null;
+        if (view == null)
+        {
+            LogService.Write("DOWNLOAD", "Image download failed: no active tab view.");
+            return;
+        }
+        try
+        {
+            await view.DownloadContextMediaAsync(targetUrl, "image");
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("DOWNLOAD", $"Image download failed: {ex.Message}");
+        }
+    }
 
 
 

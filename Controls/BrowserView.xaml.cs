@@ -3067,7 +3067,7 @@ public partial class BrowserView : UserControl
     /// fetch, so it isn't subject to the browser's same-origin "download" attribute
     /// restriction the old JS anchor-click approach hit on cross-origin images.
     /// </summary>
-    private async Task<string?> DownloadContextMediaAsync(string uri, string mediaKind)
+    public async Task<string?> DownloadContextMediaAsync(string uri, string mediaKind)
     {
         if (string.IsNullOrWhiteSpace(uri) ||
             !(uri.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
@@ -3102,7 +3102,27 @@ public partial class BrowserView : UserControl
                 new DownloadInfo(progress, p.FilePath, false, speedMBs, etaSecs, uri)));
         }
 
-        bool ok = await service.DownloadDirectFileAsync(uri, mediaKind, OnProgress);
+        string? referer = null;
+        string? userAgent = null;
+        string? cookieHeader = null;
+        try
+        {
+            var core = MainWebView.CoreWebView2;
+            referer = core.Source;
+            userAgent = core.Settings.UserAgent;
+            var cookies = await core.CookieManager.GetCookiesAsync(uri);
+            if (cookies.Count > 0)
+                cookieHeader = string.Join("; ", cookies.ConvertAll(c => $"{c.Name}={c.Value}"));
+        }
+        catch (Exception ex)
+        {
+            LogService.Write("MEDIA", $"Request context unavailable: {ex.Message}");
+        }
+
+        bool ok = await service.DownloadDirectFileAsync(uri, mediaKind, OnProgress,
+            referer: referer, userAgent: userAgent, cookieHeader: cookieHeader);
+        if (!ok && !service.Cancelled)
+            ImageActionService.FlashStatus("Download failed. See the log for details.", 3500);
         if (!ok && string.IsNullOrEmpty(service.LastResolvedPath)) return null;
 
         string finalPath = service.LastResolvedPath ?? "";
@@ -3309,7 +3329,7 @@ public partial class BrowserView : UserControl
     {
         string template = SettingsService.Current.SearchEngineUrl;
         if (string.IsNullOrWhiteSpace(template) || !template.Contains("{query}"))
-            template = "https://www.startpage.com/sp/search?query={query}";
+            template = "https://www.startpage.com/sp/search?query={query}"; 
         return template.Replace("{query}", Uri.EscapeDataString(query));
     }
 
