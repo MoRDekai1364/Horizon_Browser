@@ -1,4 +1,4 @@
-using System;
+    using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -22,9 +22,7 @@ public static class NativeAdBlockService
     private static long _totalBlocked;
     private static int _hostsSyncStarted;
 
-    private static readonly string HostsCachePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Horizon_Browser", "HorizonData", "adblock_hosts.txt");
+    private static readonly string HostsCachePath = Path.Combine(ConfigService.UserDataRoot, "adblock_hosts.txt");
 
     private static readonly HashSet<string> _adDomains = new(StringComparer.OrdinalIgnoreCase)
     {

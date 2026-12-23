@@ -300,7 +300,34 @@ public partial class SettingsWindow : Window
         Closed += (_, __) => _detachGlassBackdrop?.Invoke();
         LoadState();
         LoadVersionDisplay();
+        LoadDataFolderInfo();
         CboAppLanguage.SelectionChanged += CboAppLanguage_SelectionChanged;
+    }
+
+    private void LoadDataFolderInfo()
+    {
+        TxtDataFolder.Text = ConfigService.UserDataRoot;
+        ChkShareData.IsChecked = ConfigService.DataFolderName == ConfigService.SharedFolderName;
+        ChkShareData.IsEnabled = !ConfigService.IsDevMode && !ConfigService.IsPrimaryInstall;
+        TxtDataFolderStatus.Text = ConfigService.IsDevMode
+            ? "Dev profile."
+            : ConfigService.IsPrimaryInstall ? "This is the daily driver." : "";
+    }
+
+    private void ChkShareData_Click(object sender, RoutedEventArgs e)
+    {
+        bool shared = ChkShareData.IsChecked == true;
+        if (ConfigService.SetSharedData(shared, out string error))
+        {
+            LogService.Write("DATA", $"Share data set to {shared}");
+            TxtDataFolderStatus.Text = "Quit Horizon and its Web Apps, then start it again to apply.";
+        }
+        else
+        {
+            ChkShareData.IsChecked = !shared;
+            LogService.Write("DATA", "Share data change failed: " + error);
+            TxtDataFolderStatus.Text = "Could not save: " + error;
+        }
     }
 
     private Action? _detachGlassBackdrop;
@@ -2654,7 +2681,7 @@ private void SettingsWindow_Loaded(object sender, RoutedEventArgs e)
                 var psi = new ProcessStartInfo
                 {
                     FileName = updaterExe,
-                    Arguments = $"--installer \"{installerPath}\" --target \"{targetDir}\" --pid {currentPid}",
+                    Arguments = $"--installer \"{installerPath}\" --target \"{targetDir}\" --pid {currentPid} --data \"{ConfigService.DataRoot}\" --webapps \"{WebAppService.RootDir}\"",
                     WorkingDirectory = Path.GetDirectoryName(updaterExe),
                     UseShellExecute = true
                 };

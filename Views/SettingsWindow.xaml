@@ -847,6 +847,15 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
                     <StackPanel Margin="10,10,20,10">
 
+                        <TextBlock Text="DATA FOLDER" Foreground="{StaticResource Brush_Accent}" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <TextBox x:Name="TxtDataFolder" IsReadOnly="True" TextWrapping="Wrap" Margin="0,0,0,8"
+                                 local:SearchIndex.Label="Data Folder" local:SearchIndex.Description="Folder where this installation keeps its data."/>
+                        <CheckBox x:Name="ChkShareData" Content="Share data with the daily driver" Foreground="{StaticResource Brush_Text}" Click="ChkShareData_Click"
+                                  local:SearchIndex.Label="Share Data" local:SearchIndex.Description="Use the daily driver data folder in this installation."/>
+                        <TextBlock x:Name="TxtDataFolderStatus" Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+                        <Rectangle Height="1" Fill="#333" Margin="0,25"/>
+
                         <TextBlock Text="BRING YOUR DATA IN" Foreground="{StaticResource Brush_Accent}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <TextBlock Text="Bookmarks Import" Foreground="{StaticResource Brush_Accent}" FontSize="14" FontWeight="Bold" Margin="0,0,0,5"/>

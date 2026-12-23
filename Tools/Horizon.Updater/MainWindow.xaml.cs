@@ -371,9 +371,7 @@ public partial class MainWindow : Window
 
             // ── Step 2: Safety snapshot of critical user data ──
             SetStatus("Creating safety snapshot of user data...", 25);
-            string snapshotDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Horizon_Browser", "Backups", "pre_update_snapshot");
+            string snapshotDir = Path.Combine(DataRoot, "Backups", "pre_update_snapshot");
             CreateSafetySnapshot(_targetDir, snapshotDir);
 
             // ── Step 3: Apply update ──
@@ -493,14 +491,12 @@ public partial class MainWindow : Window
         });
     }
 
-    private static void CreateSafetySnapshot(string targetDir, string snapshotDir)
+    private void CreateSafetySnapshot(string targetDir, string snapshotDir)
     {
         try
         {
             Directory.CreateDirectory(snapshotDir);
-            string localAppDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Horizon_Browser", "HorizonData");
+            string localAppDir = Path.Combine(DataRoot, "HorizonData");
 
             string[] criticalFiles = new[]
             {
@@ -523,15 +519,13 @@ public partial class MainWindow : Window
         catch { }
     }
 
-    private static void RestoreSafetySnapshot(string snapshotDir, string targetDir)
+    private void RestoreSafetySnapshot(string snapshotDir, string targetDir)
     {
         try
         {
             if (!Directory.Exists(snapshotDir)) return;
 
-            string localAppDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Horizon_Browser", "HorizonData");
+            string localAppDir = Path.Combine(DataRoot, "HorizonData");
 
             foreach (var file in Directory.GetFiles(snapshotDir))
             {

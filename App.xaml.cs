@@ -104,6 +104,7 @@ public partial class App : Application
 
         ConfigService.Initialize(e.Args);
         LogService.Initialize();
+        LogService.Write("BOOT", ConfigService.DataFolderNote);
         SelfRepairService.ScheduleHealthyReset();
         BackupService.StartAutomaticBackups();
         if (debugModeFlag)
@@ -718,7 +719,7 @@ public partial class App : Application
         try
         {
             base.OnStartup(e);
-            ConfigService.Initialize(e.Args);
+            ConfigService.Initialize(e.Args, allowPrompt: false);
             CrashReportPayload? payload = null;
             if (!string.IsNullOrWhiteSpace(payloadPath) && System.IO.File.Exists(payloadPath))
             {
@@ -751,7 +752,7 @@ public partial class App : Application
         {
             base.OnStartup(e);
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
-            ConfigService.Initialize(e.Args);
+            ConfigService.Initialize(e.Args, allowPrompt: false);
             LogService.Initialize();
 
             string tracePath = string.IsNullOrWhiteSpace(outputTracePath)
